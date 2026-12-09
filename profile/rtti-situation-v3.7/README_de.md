@@ -22,6 +22,11 @@ Straßensperrungen und empfohlenen Alternativrouten**, erzeugt mit dem
    prüft außerdem, dass Pflichtfelder, Ziele von Relationen und Oberklassen ausgewählt bleiben.
 4. **Schemas**: `selection.sel` ins Webtool hochgeladen, XML Schema und JSON Schema mit
    Definitionen erzeugt (`xsd/`, `json/`). `elements.txt` listet die ausgewählten Klassen und Felder.
+5. **Prüfungen**: [`checklist.txt`](checklist.txt) nennt, was der Importer schreibt und was die
+   TISA-RTTI-Kriterien verlangen, die erlaubten Namespaces und die ausgeschlossenen Klassen
+   (ALERT-C, TPEG, lineare Referenzierung, Meldungstypen außerhalb von Baustellen und
+   Verkehrsmanagement). `go test ./...` prüft `selection.sel` dagegen und hält `elements.txt`
+   aktuell.
 
 Neu erzeugen:
 
@@ -59,3 +64,15 @@ im Schema-Satz Unterklassen hat. Für jede Eigenschaft dieses Profils sind die S
 wie im breiten DATEX-II-v3.7-JSON-Schema; ein JSON-Dokument ist also gegen beide gültig. Nur die
 Typnamen der Erweiterungsplätze unterscheiden sich (`ExtensionTypeG` hier, eigene Typen dort), bei
 gleichen Schlüsseln.
+
+Geprüft mit den Beispielen in [`testdata/v3.7`](../../testdata/v3.7): Jede JSON-Datei ist gültig
+gegen das JSON Schema dieses Profils, das JSON Schema des Gesamtmodells und das JSON Schema, das
+[datex2-xml2json](https://github.com/datex2-tools/datex2-xml2json) mitbringt; jede XML-Datei ist
+gültig gegen das XML Schema dieses Profils und des Gesamtmodells.
+
+Zwei Kodierungsregeln, die das JSON Schema allein nicht zeigt:
+
+- Ein Element ohne `xsi:type` hat die im XML Schema deklarierte Klasse; in JSON bekommt es trotzdem
+  den Wrapper-Schlüssel dieser Klasse (`{"comDayWeekMonth": {…}}`).
+- Ein mehrsprachiger Text ist in XML `<values><value lang="en">…</value></values>` und in JSON
+  `"values": [{"value": "…", "lang": "en"}]`.

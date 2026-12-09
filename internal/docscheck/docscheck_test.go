@@ -9,7 +9,7 @@ import (
 )
 
 // skipDirs are not part of the documentation.
-var skipDirs = map[string]bool{".git": true, "_site": true, ".venv": true, "node_modules": true, "testdata": true}
+var skipDirs = map[string]bool{".git": true, "_site": true, ".venv": true, "node_modules": true}
 
 func repoRoot(t *testing.T) string {
 	t.Helper()

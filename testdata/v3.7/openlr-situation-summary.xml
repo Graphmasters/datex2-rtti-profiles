@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example: roadworks referenced by OpenLR and a GML line, temporary traffic lights at
+     a point, and a situation summary that groups both locations. -->
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:com="http://datex2.eu/schema/3/common" xmlns:sit="http://datex2.eu/schema/3/situation" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sit:SituationPublication" lang="de" modelBaseVersion="3">
+  <com:publicationTime>2026-12-01T08:00:00Z</com:publicationTime>
+  <com:publicationCreator>
+    <com:country>DE</com:country>
+    <com:nationalIdentifier>EXAMPLE-ROAD-AUTHORITY</com:nationalIdentifier>
+  </com:publicationCreator>
+  <sit:situation id="example-3">
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="example-3-works" version="2">
+      <sit:situationRecordCreationTime>2026-11-28T06:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-30T06:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-11-30T07:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-18T16:00:00+01:00</com:overallEndTime>
+          <com:exceptionPeriod>
+            <com:recurringDayWeekMonthPeriod>
+              <com:applicableDay>saturday</com:applicableDay>
+              <com:applicableDay>sunday</com:applicableDay>
+            </com:recurringDayWeekMonthPeriod>
+          </com:exceptionPeriod>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:impact>
+        <sit:residualLaneWidth>3.0</sit:residualLaneWidth>
+      </sit:impact>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:openlrLinear>
+          <loc:firstDirection>
+            <loc:openlrLocationReferencePoint>
+              <loc:openlrCoordinates>
+                <loc:latitude>51.5101</loc:latitude>
+                <loc:longitude>7.4652</loc:longitude>
+              </loc:openlrCoordinates>
+              <loc:openlrLineAttributes>
+                <loc:openlrFunctionalRoadClass>frc3</loc:openlrFunctionalRoadClass>
+                <loc:openlrFormOfWay>singleCarriageway</loc:openlrFormOfWay>
+                <loc:openlrBearing>84</loc:openlrBearing>
+              </loc:openlrLineAttributes>
+              <loc:openlrPathAttributes>
+                <loc:openlrLowestFrcToNextLRPoint>frc3</loc:openlrLowestFrcToNextLRPoint>
+                <loc:openlrDistanceToNextLRPoint>620</loc:openlrDistanceToNextLRPoint>
+              </loc:openlrPathAttributes>
+            </loc:openlrLocationReferencePoint>
+            <loc:openlrLastLocationReferencePoint>
+              <loc:openlrCoordinates>
+                <loc:latitude>51.5110</loc:latitude>
+                <loc:longitude>7.4740</loc:longitude>
+              </loc:openlrCoordinates>
+              <loc:openlrLineAttributes>
+                <loc:openlrFunctionalRoadClass>frc3</loc:openlrFunctionalRoadClass>
+                <loc:openlrFormOfWay>singleCarriageway</loc:openlrFormOfWay>
+                <loc:openlrBearing>262</loc:openlrBearing>
+              </loc:openlrLineAttributes>
+            </loc:openlrLastLocationReferencePoint>
+          </loc:firstDirection>
+        </loc:openlrLinear>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>51.5101 7.4652 51.5106 7.4697 51.5110 7.4740</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:actionPlanIdentifier>AA7</sit:actionPlanIdentifier>
+      <sit:subjects>
+        <sit:subjectTypeOfWorks>crashBarrier</sit:subjectTypeOfWorks>
+      </sit:subjects>
+      <sit:roadMaintenanceType>installationWork</sit:roadMaintenanceType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:GeneralNetworkManagement" id="example-3-lights" version="1">
+      <sit:situationRecordCreationTime>2026-11-28T06:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-28T06:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-11-30T07:00:00+01:00</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>51.5121</loc:latitude>
+            <loc:longitude>7.4801</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+        <loc:openlrPointLocationReference xsi:type="loc:OpenlrGeoCoordinate">
+          <loc:openlrCoordinates>
+            <loc:latitude>51.5121</loc:latitude>
+            <loc:longitude>7.4801</loc:longitude>
+          </loc:openlrCoordinates>
+        </loc:openlrPointLocationReference>
+      </sit:locationReference>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:generalNetworkManagementType>temporaryTrafficLights</sit:generalNetworkManagementType>
+    </sit:situationRecord>
+    <sit:situationSummary xsi:type="sit:MaintenanceWorks" id="example-3-summary" version="2">
+      <sit:situationRecordCreationTime>2026-11-28T06:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-30T06:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-11-30T07:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-18T16:00:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:LocationGroupByList">
+        <loc:locationContainedInGroup xsi:type="loc:LinearLocation">
+          <loc:gmlLineString srsName="EPSG:4326">
+            <loc:posList>51.5101 7.4652 51.5106 7.4697 51.5110 7.4740</loc:posList>
+          </loc:gmlLineString>
+        </loc:locationContainedInGroup>
+        <loc:locationContainedInGroup xsi:type="loc:PointLocation">
+          <loc:pointByCoordinates>
+            <loc:pointCoordinates>
+              <loc:latitude>51.5121</loc:latitude>
+              <loc:longitude>7.4801</loc:longitude>
+            </loc:pointCoordinates>
+          </loc:pointByCoordinates>
+        </loc:locationContainedInGroup>
+      </sit:locationReference>
+      <sit:roadMaintenanceType>roadworks</sit:roadMaintenanceType>
+    </sit:situationSummary>
+  </sit:situation>
+</d2:payload>

@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example: bridge works with a full closure, a weight limit for lorries and a signed
+     alternative route; the Part 8 extension adds the route split per vehicle class and the area
+     where the alternative route starts. -->
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:com="http://datex2.eu/schema/3/common" xmlns:sit="http://datex2.eu/schema/3/situation" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:rer="http://datex2.eu/schema/3/reroutingManagementEnhanced" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sit:SituationPublication" lang="en" modelBaseVersion="3">
+  <com:publicationTime>2026-12-01T08:00:00Z</com:publicationTime>
+  <com:publicationCreator>
+    <com:country>DE</com:country>
+    <com:nationalIdentifier>EXAMPLE-ROAD-AUTHORITY</com:nationalIdentifier>
+  </com:publicationCreator>
+  <sit:situation id="example-2">
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:ConstructionWorks" id="example-2-works" version="1">
+      <sit:situationRecordCreationTime>2026-11-25T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-25T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:severity>high</sit:severity>
+      <sit:validity>
+        <com:validityStatus>planned</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2027-03-01T00:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2027-10-31T23:59:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:roadInformation>
+            <loc:roadName>Example Street</loc:roadName>
+            <loc:roadNumber>B999</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.2601 10.5201 52.2611 10.5243</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:actionPlanIdentifier>B1</sit:actionPlanIdentifier>
+      <sit:roadworksDurationClassification>longTerm</sit:roadworksDurationClassification>
+      <sit:subjects>
+        <sit:subjectTypeOfWorks>bridge</sit:subjectTypeOfWorks>
+        <sit:numberOfSubjects>1</sit:numberOfSubjects>
+      </sit:subjects>
+      <sit:constructionWorkType>constructionWork</sit:constructionWorkType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="example-2-works_roadClosed" version="1">
+      <sit:situationRecordCreationTime>2026-11-25T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-25T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>planned</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2027-03-01T00:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2027-10-31T23:59:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference targetClass="sit:SituationRecord" id="example-2-works" version="1" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.2601 10.5201 52.2611 10.5243</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:roadOrCarriagewayOrLaneManagementType>roadClosed</sit:roadOrCarriagewayOrLaneManagementType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="example-2-works_weightRestrictionInOperation" version="1">
+      <sit:situationRecordCreationTime>2026-11-25T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-25T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>planned</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2027-03-01T00:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2027-10-31T23:59:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference targetClass="sit:SituationRecord" id="example-2-works" version="1" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>52.2588</loc:latitude>
+            <loc:longitude>10.5150</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+      </sit:locationReference>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:forVehiclesWithCharacteristicsOf>
+        <com:vehicleType>lorry</com:vehicleType>
+        <com:grossWeightCharacteristic>
+          <com:comparisonOperator>greaterThan</com:comparisonOperator>
+          <com:grossVehicleWeight>7.5</com:grossVehicleWeight>
+          <com:typeOfWeight>maximumPermitted</com:typeOfWeight>
+        </com:grossWeightCharacteristic>
+      </sit:forVehiclesWithCharacteristicsOf>
+      <sit:roadOrCarriagewayOrLaneManagementType>weightRestrictionInOperation</sit:roadOrCarriagewayOrLaneManagementType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:ReroutingManagement" id="example-2-works_alternativeRoute" version="1">
+      <sit:situationRecordCreationTime>2026-11-25T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-25T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>planned</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2027-03-01T00:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2027-10-31T23:59:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference targetClass="sit:SituationRecord" id="example-2-works_roadClosed" version="1" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.2601 10.5201 52.2611 10.5243</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:complianceOption>advisory</sit:complianceOption>
+      <sit:_networkManagementExtension>
+        <sit:reroutingManagementEnhanced>
+          <rer:type>alternative</rer:type>
+          <rer:routingOrigin xsi:type="loc:AreaLocation">
+            <loc:gmlMultiPolygon>
+              <loc:gmlPolygon>
+                <loc:exterior srsName="EPSG:4326">
+                  <loc:posList>52.25 10.50 52.25 10.51 52.26 10.51 52.26 10.50 52.25 10.50</loc:posList>
+                </loc:exterior>
+              </loc:gmlPolygon>
+            </loc:gmlMultiPolygon>
+          </rer:routingOrigin>
+          <rer:originalRoute>
+            <rer:nameOfRoute>
+              <com:values>
+                <com:value lang="en">B999 over the bridge</com:value>
+              </com:values>
+            </rer:nameOfRoute>
+            <rer:routeClosed>true</rer:routeClosed>
+          </rer:originalRoute>
+          <rer:alternativeRoute>
+            <rer:nameOfRoute>
+              <com:values>
+                <com:value lang="en">U1</com:value>
+              </com:values>
+            </rer:nameOfRoute>
+            <rer:signedRerouting>true</rer:signedRerouting>
+            <rer:itinerary xsi:type="loc:ItineraryByIndexedLocations">
+              <loc:locationContainedInItinerary index="1">
+                <loc:location xsi:type="loc:LinearLocation">
+                  <loc:gmlLineString srsName="EPSG:4326">
+                    <loc:posList>52.2588 10.5150 52.2540 10.5190 52.2551 10.5290</loc:posList>
+                  </loc:gmlLineString>
+                </loc:location>
+              </loc:locationContainedInItinerary>
+            </rer:itinerary>
+            <rer:routeAllocation xsi:type="rer:BasicAllocation">
+              <rer:routeProportion>100</rer:routeProportion>
+              <rer:condition xsi:type="rer:VehicleCondition">
+                <rer:vehicleCharacteristics>
+                  <com:vehicleType>anyVehicle</com:vehicleType>
+                </rer:vehicleCharacteristics>
+              </rer:condition>
+            </rer:routeAllocation>
+          </rer:alternativeRoute>
+        </sit:reroutingManagementEnhanced>
+      </sit:_networkManagementExtension>
+      <sit:reroutingManagementType>followDiversionSigns</sit:reroutingManagementType>
+      <sit:signedRerouting>true</sit:signedRerouting>
+      <sit:alternativeRouteIdentifier>U1</sit:alternativeRouteIdentifier>
+      <sit:alternativeRoute xsi:type="loc:ItineraryByIndexedLocations">
+        <loc:locationContainedInItinerary index="1">
+          <loc:location xsi:type="loc:LinearLocation">
+            <loc:gmlLineString srsName="EPSG:4326">
+              <loc:posList>52.2588 10.5150 52.2540 10.5190 52.2551 10.5290</loc:posList>
+            </loc:gmlLineString>
+          </loc:location>
+        </loc:locationContainedInItinerary>
+      </sit:alternativeRoute>
+      <sit:destination xsi:type="loc:PointDestination">
+        <loc:pointLocation>
+          <loc:pointByCoordinates>
+            <loc:pointCoordinates>
+              <loc:latitude>52.2551</loc:latitude>
+              <loc:longitude>10.5290</loc:longitude>
+            </loc:pointCoordinates>
+          </loc:pointByCoordinates>
+        </loc:pointLocation>
+      </sit:destination>
+    </sit:situationRecord>
+  </sit:situation>
+</d2:payload>

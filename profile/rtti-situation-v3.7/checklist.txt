@@ -1,0 +1,94 @@
+# Profile checklist, checked by TestProfileChecklist (internal/tools/sel) against selection.sel.
+#
+# "Namespace:Class member ..." lines: elements the importer writes or the TISA RTTI criteria
+# ask for (DATEX II v3, RRP-based records, polyline and/or OpenLR locations, lane-level impact,
+# vehicle classes, validity times). They must be selected.
+# "namespaces ..." line: the only namespaces the profile may use.
+# "- Namespace:Prefix" lines: classes whose name starts with Prefix must not be selected.
+
+namespaces Common LocationReferencing Situation ReroutingManagementEnhanced
+
+# Payload, situation, record metadata
+Common:PayloadPublication            defaultLanguage publicationCreator publicationTime
+Common:InternationalIdentifier       country nationalIdentifier
+Common:HeaderInformation             informationStatus
+Situation:SituationPublication       situation
+Situation:Situation                  headerInformation situationRecord situationSummary situationVersionTime
+Situation:SituationRecord            situationRecordCreationTime probabilityOfOccurrence severity validity locationReference impact cause generalPublicComment source
+Situation:Comment                    comment commentDateTime commentType
+Situation:Cause                      managedCause
+Situation:SituationRecordReference   objectReference
+Common:Source                        sourceName
+
+# Validity
+Common:Validity                      validityStatus validityTimeSpecification
+Common:OverallPeriod                 overallStartTime overallEndTime validPeriod exceptionPeriod
+Common:Period                        startOfPeriod endOfPeriod recurringTimePeriodOfDay recurringDayWeekMonthPeriod
+Common:TimePeriodOfDay               startTimeOfPeriod endTimeOfPeriod
+Common:DayWeekMonth                  applicableDay
+
+# Records
+Situation:OperatorAction             actionPlanIdentifier operatorActionStatus
+Situation:Roadworks                  roadworksDurationClassification subjects underTraffic urgentRoadworks
+Situation:Subjects                   subjectTypeOfWorks numberOfSubjects
+Situation:MaintenanceWorks           roadMaintenanceType
+Situation:ConstructionWorks          constructionWorkType
+Situation:NetworkManagement          complianceOption forVehiclesWithCharacteristicsOf applicableForTrafficDirection
+Situation:RoadOrCarriagewayOrLaneManagement roadOrCarriagewayOrLaneManagementType
+Situation:SpeedManagement            speedManagementType temporarySpeedLimit
+Situation:GeneralNetworkManagement   generalNetworkManagementType
+Situation:ReroutingManagement        reroutingManagementType signedRerouting alternativeRouteIdentifier alternativeRoute destination
+
+# Lane-level impact
+Situation:Impact                     numberOfLanesRestricted numberOfOperationalLanes residualLaneWidth residualRoadWidth
+LocationReferencing:Carriageway      carriageway originalNumberOfLanes lane
+LocationReferencing:Lane             laneNumber laneUsage
+
+# Vehicle classes and limits
+Common:VehicleCharacteristics        vehicleType grossWeightCharacteristic heightCharacteristic widthCharacteristic lengthCharacteristic heaviestAxleWeightCharacteristic
+Common:GrossWeightCharacteristic     comparisonOperator grossVehicleWeight typeOfWeight
+Common:HeightCharacteristic          comparisonOperator vehicleHeight
+Common:WidthCharacteristic           comparisonOperator vehicleWidth
+Common:LengthCharacteristic          comparisonOperator vehicleLength
+Common:HeaviestAxleWeightCharacteristic comparisonOperator heaviestAxleWeight
+
+# Locations: polyline, coordinates, OpenLR, polygons for routing areas
+LocationReferencing:LinearLocation   gmlLineString openlrLinear
+LocationReferencing:GmlLineString    posList srsName
+LocationReferencing:PointLocation    pointByCoordinates openlrPointLocationReference
+LocationReferencing:PointByCoordinates pointCoordinates
+LocationReferencing:PointCoordinates latitude longitude
+LocationReferencing:OpenlrLinear     firstDirection oppositeDirection
+LocationReferencing:OpenlrGeoCoordinate openlrCoordinates
+LocationReferencing:AreaLocation     gmlMultiPolygon
+LocationReferencing:GmlMultiPolygon  gmlPolygon
+LocationReferencing:GmlPolygon       exterior
+LocationReferencing:NetworkLocation  supplementaryPositionalDescription destination
+LocationReferencing:SupplementaryPositionalDescription carriageway lengthAffected roadInformation
+LocationReferencing:RoadInformation  roadName roadNumber
+LocationReferencing:ItineraryByIndexedLocations locationContainedInItinerary
+LocationReferencing:LocationGroupByList locationContainedInGroup
+LocationReferencing:PointDestination pointLocation
+LocationReferencing:AreaDestination  areaLocation
+
+# Part 8 enhanced rerouting
+ReroutingManagementEnhanced:ReroutingManagementEnhanced type routingOrigin routingThrough routingDestination originalRoute alternativeRoute
+ReroutingManagementEnhanced:RouteDescription nameOfRoute routeClosed signedRerouting itinerary routeAllocation
+ReroutingManagementEnhanced:BasicAllocation routeProportion condition
+ReroutingManagementEnhanced:VehicleCondition negate vehicleCharacteristics
+
+# Excluded location methods and records
+- LocationReferencing:AlertC
+- LocationReferencing:Tpeg
+- LocationReferencing:LinearElement
+- LocationReferencing:LinearWithinLinearElement
+- LocationReferencing:PointAlongLinearElement
+- LocationReferencing:Referent
+- LocationReferencing:DistanceAlong
+- LocationReferencing:NamedArea
+- Situation:Accident
+- Situation:AbnormalTraffic
+- Situation:Obstruction
+- Situation:PoorEnvironmentConditions
+- Situation:Vms
+- Situation:WinterDrivingManagement

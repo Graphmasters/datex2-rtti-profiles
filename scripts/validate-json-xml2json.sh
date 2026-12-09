@@ -5,12 +5,19 @@
 set -euo pipefail
 dir="${1:?usage: $0 <directory>}"
 version="0.0.5"
-mapfile -t files < <(find "$dir" -name '*.json' -type f | sort)
+files=()
+while IFS= read -r f; do files+=("$f"); done < <(find "$dir" -name '*.json' -type f | sort)
 if [ "${#files[@]}" -eq 0 ]; then
   echo "no JSON files below $dir" >&2
   exit 1
 fi
-uv run --no-project --python 3.12 --with "datex2-xml2json==${version}" python - "${files[@]}" <<'PY'
+# DATEX2_XML2JSON_PYTHON: a Python that already has datex2-xml2json installed (skips uv).
+if [ -n "${DATEX2_XML2JSON_PYTHON:-}" ]; then
+  run=("$DATEX2_XML2JSON_PYTHON" -I -)
+else
+  run=(uv run --no-project --python 3.12 --with "datex2-xml2json==${version}" python -)
+fi
+"${run[@]}" "${files[@]}" <<'PY'
 import sys
 from datex2_xml2json.json_validator import JsonValidator
 from datex2_xml2json.util import schema_path

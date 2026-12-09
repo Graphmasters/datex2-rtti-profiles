@@ -1,0 +1,223 @@
+{
+  "payload": {
+    "modelBaseVersionG": "3",
+    "sitSituationPublication": {
+      "lang": "de",
+      "publicationTime": "2026-12-01T08:00:00Z",
+      "publicationCreator": {
+        "country": "DE",
+        "nationalIdentifier": "EXAMPLE-ROAD-AUTHORITY"
+      },
+      "situation": [
+        {
+          "idG": "example-3",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitMaintenanceWorks": {
+                "idG": "example-3-works",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-28T06:00:00Z",
+                "situationRecordVersionTime": "2026-11-30T06:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "actionPlanIdentifier": "AA7",
+                "roadMaintenanceType": [
+                  {
+                    "value": "installationWork"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-11-30T07:00:00+01:00",
+                    "overallEndTime": "2026-12-18T16:00:00+01:00",
+                    "exceptionPeriod": [
+                      {
+                        "recurringDayWeekMonthPeriod": [
+                          {
+                            "comDayWeekMonth": {
+                              "applicableDay": [
+                                {
+                                  "value": "saturday"
+                                },
+                                {
+                                  "value": "sunday"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "impact": {
+                  "residualLaneWidth": 3.0
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "openlrLinear": {
+                      "firstDirection": {
+                        "openlrLocationReferencePoint": [
+                          {
+                            "openlrCoordinates": {
+                              "latitude": 51.5101,
+                              "longitude": 7.4652
+                            },
+                            "openlrLineAttributes": {
+                              "openlrFunctionalRoadClass": {
+                                "value": "frc3"
+                              },
+                              "openlrFormOfWay": {
+                                "value": "singleCarriageway"
+                              },
+                              "openlrBearing": 84
+                            },
+                            "openlrPathAttributes": {
+                              "openlrLowestFrcToNextLRPoint": {
+                                "value": "frc3"
+                              },
+                              "openlrDistanceToNextLRPoint": 620
+                            }
+                          }
+                        ],
+                        "openlrLastLocationReferencePoint": {
+                          "openlrCoordinates": {
+                            "latitude": 51.511,
+                            "longitude": 7.474
+                          },
+                          "openlrLineAttributes": {
+                            "openlrFunctionalRoadClass": {
+                              "value": "frc3"
+                            },
+                            "openlrFormOfWay": {
+                              "value": "singleCarriageway"
+                            },
+                            "openlrBearing": 262
+                          }
+                        }
+                      }
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "51.5101 7.4652 51.5106 7.4697 51.5110 7.4740"
+                      }
+                    }
+                  }
+                },
+                "subjects": {
+                  "subjectTypeOfWorks": {
+                    "value": "crashBarrier"
+                  }
+                }
+              }
+            },
+            {
+              "sitGeneralNetworkManagement": {
+                "idG": "example-3-lights",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-28T06:00:00Z",
+                "situationRecordVersionTime": "2026-11-28T06:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "generalNetworkManagementType": {
+                  "value": "temporaryTrafficLights"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-11-30T07:00:00+01:00"
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 51.5121,
+                        "longitude": 7.4801
+                      }
+                    },
+                    "openlrPointLocationReference": {
+                      "locOpenlrGeoCoordinate": {
+                        "openlrCoordinates": {
+                          "latitude": 51.5121,
+                          "longitude": 7.4801
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "situationSummary": {
+            "sitMaintenanceWorks": {
+              "idG": "example-3-summary",
+              "versionG": "2",
+              "situationRecordCreationTime": "2026-11-28T06:00:00Z",
+              "situationRecordVersionTime": "2026-11-30T06:00:00Z",
+              "probabilityOfOccurrence": {
+                "value": "certain"
+              },
+              "roadMaintenanceType": [
+                {
+                  "value": "roadworks"
+                }
+              ],
+              "validity": {
+                "validityStatus": {
+                  "value": "active"
+                },
+                "validityTimeSpecification": {
+                  "overallStartTime": "2026-11-30T07:00:00+01:00",
+                  "overallEndTime": "2026-12-18T16:00:00+01:00"
+                }
+              },
+              "locationReference": {
+                "locLocationGroupByList": {
+                  "locationContainedInGroup": [
+                    {
+                      "locLinearLocation": {
+                        "gmlLineString": {
+                          "locGmlLineString": {
+                            "srsName": "EPSG:4326",
+                            "posList": "51.5101 7.4652 51.5106 7.4697 51.5110 7.4740"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "locPointLocation": {
+                        "pointByCoordinates": {
+                          "pointCoordinates": {
+                            "latitude": 51.5121,
+                            "longitude": 7.4801
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "payload": {
+    "modelBaseVersionG": "3",
+    "sitSituationPublication": {
+      "lang": "en",
+      "publicationTime": "2026-12-01T08:00:00Z",
+      "publicationCreator": {
+        "country": "DE",
+        "nationalIdentifier": "EXAMPLE-ROAD-AUTHORITY"
+      },
+      "situation": [
+        {
+          "idG": "example-2",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitConstructionWorks": {
+                "idG": "example-2-works",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-25T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-25T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "severity": {
+                  "value": "high"
+                },
+                "actionPlanIdentifier": "B1",
+                "roadworksDurationClassification": {
+                  "value": "longTerm"
+                },
+                "constructionWorkType": {
+                  "value": "constructionWork"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "planned"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2027-03-01T00:00:00+01:00",
+                    "overallEndTime": "2027-10-31T23:59:00+01:00"
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadName": "Example Street",
+                            "roadNumber": "B999"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.2601 10.5201 52.2611 10.5243"
+                      }
+                    }
+                  }
+                },
+                "subjects": {
+                  "subjectTypeOfWorks": {
+                    "value": "bridge"
+                  },
+                  "numberOfSubjects": 1
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "example-2-works_roadClosed",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-25T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-25T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "roadClosed"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "planned"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2027-03-01T00:00:00+01:00",
+                    "overallEndTime": "2027-10-31T23:59:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "example-2-works",
+                      "versionG": "1"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.2601 10.5201 52.2611 10.5243"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "example-2-works_weightRestrictionInOperation",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-25T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-25T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "weightRestrictionInOperation"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "planned"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2027-03-01T00:00:00+01:00",
+                    "overallEndTime": "2027-10-31T23:59:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "example-2-works",
+                      "versionG": "1"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 52.2588,
+                        "longitude": 10.515
+                      }
+                    }
+                  }
+                },
+                "forVehiclesWithCharacteristicsOf": [
+                  {
+                    "vehicleType": [
+                      {
+                        "value": "lorry"
+                      }
+                    ],
+                    "grossWeightCharacteristic": [
+                      {
+                        "comparisonOperator": {
+                          "value": "greaterThan"
+                        },
+                        "grossVehicleWeight": 7.5,
+                        "typeOfWeight": {
+                          "value": "maximumPermitted"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "sitReroutingManagement": {
+                "idG": "example-2-works_alternativeRoute",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-25T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-25T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "complianceOption": {
+                  "value": "advisory"
+                },
+                "reroutingManagementType": [
+                  {
+                    "value": "followDiversionSigns"
+                  }
+                ],
+                "signedRerouting": true,
+                "alternativeRouteIdentifier": "U1",
+                "validity": {
+                  "validityStatus": {
+                    "value": "planned"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2027-03-01T00:00:00+01:00",
+                    "overallEndTime": "2027-10-31T23:59:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "example-2-works_roadClosed",
+                      "versionG": "1"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.2601 10.5201 52.2611 10.5243"
+                      }
+                    }
+                  }
+                },
+                "alternativeRoute": [
+                  {
+                    "locItineraryByIndexedLocations": {
+                      "locationContainedInItinerary": [
+                        {
+                          "index": 1,
+                          "location": {
+                            "locLinearLocation": {
+                              "gmlLineString": {
+                                "locGmlLineString": {
+                                  "srsName": "EPSG:4326",
+                                  "posList": "52.2588 10.5150 52.2540 10.5190 52.2551 10.5290"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "destination": {
+                  "locPointDestination": {
+                    "pointLocation": {
+                      "locPointLocation": {
+                        "pointByCoordinates": {
+                          "pointCoordinates": {
+                            "latitude": 52.2551,
+                            "longitude": 10.529
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "sitNetworkManagementExtensionG": {
+                  "ReroutingManagementEnhanced": {
+                    "type": {
+                      "value": "alternative"
+                    },
+                    "routingOrigin": [
+                      {
+                        "locAreaLocation": {
+                          "gmlMultiPolygon": {
+                            "gmlPolygon": [
+                              {
+                                "exterior": {
+                                  "srsName": "EPSG:4326",
+                                  "posList": "52.25 10.50 52.25 10.51 52.26 10.51 52.26 10.50 52.25 10.50"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "originalRoute": {
+                      "nameOfRoute": {
+                        "values": [
+                          {
+                            "lang": "en",
+                            "value": "B999 over the bridge"
+                          }
+                        ]
+                      },
+                      "routeClosed": true
+                    },
+                    "alternativeRoute": [
+                      {
+                        "nameOfRoute": {
+                          "values": [
+                            {
+                              "lang": "en",
+                              "value": "U1"
+                            }
+                          ]
+                        },
+                        "signedRerouting": true,
+                        "itinerary": {
+                          "locItineraryByIndexedLocations": {
+                            "locationContainedInItinerary": [
+                              {
+                                "index": 1,
+                                "location": {
+                                  "locLinearLocation": {
+                                    "gmlLineString": {
+                                      "locGmlLineString": {
+                                        "srsName": "EPSG:4326",
+                                        "posList": "52.2588 10.5150 52.2540 10.5190 52.2551 10.5290"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "routeAllocation": [
+                          {
+                            "rerBasicAllocation": {
+                              "routeProportion": 100,
+                              "condition": {
+                                "rerVehicleCondition": {
+                                  "vehicleCharacteristics": {
+                                    "vehicleType": [
+                                      {
+                                        "value": "anyVehicle"
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

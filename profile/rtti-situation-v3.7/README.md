@@ -22,6 +22,10 @@ closures and recommended alternative routes**, generated with the
    It also checks that mandatory members, relation targets and supertypes stay selected.
 4. **Schemas**: `selection.sel` uploaded to the webtool, XML Schema and JSON Schema generated with
    definitions (`xsd/`, `json/`). `elements.txt` lists the selected classes and members.
+5. **Checks**: [`checklist.txt`](checklist.txt) names what the importer writes and what the TISA
+   RTTI criteria ask for, the allowed namespaces and the excluded classes (ALERT-C, TPEG, linear
+   referencing, record types outside roadworks and network management). `go test ./...` checks
+   `selection.sel` against it and keeps `elements.txt` current.
 
 Rebuild:
 
@@ -59,3 +63,15 @@ has subclasses in the schema set. For every property of this profile the wrapper
 same as in the broad DATEX II v3.7 JSON Schema, so one JSON document validates against both. Only
 the type names of the extension slots differ (`ExtensionTypeG` here, typed slots there), with the
 same property keys.
+
+Checked with the examples in [`testdata/v3.7`](../../testdata/v3.7): each JSON file validates
+against this profile's JSON Schema, the whole-model JSON Schema and the JSON Schema bundled with
+[datex2-xml2json](https://github.com/datex2-tools/datex2-xml2json); each XML file validates against
+this profile's and the whole-model XML Schema.
+
+Two encoding rules that the JSON Schema alone does not show:
+
+- An element without `xsi:type` has the class declared in the XML Schema; in JSON it still gets
+  the wrapper key of that class (`{"comDayWeekMonth": {…}}`).
+- A multilingual string is `<values><value lang="en">…</value></values>` in XML and
+  `"values": [{"value": "…", "lang": "en"}]` in JSON.

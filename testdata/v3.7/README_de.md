@@ -1,0 +1,17 @@
+# DATEX-II-v3.7-Beispiele
+
+English: [README.md](README.md)
+
+Synthetische Beispiele, für dieses Repository erstellt. Namen, Kennungen und
+Koordinaten sind erfunden; Daten eines Datengebers sind nicht enthalten.
+
+| Beispiel | Inhalt |
+|---|---|
+| `roadworks-lane-closure` | Nächtliche Deckenerneuerung (`MaintenanceWorks`) an wiederkehrenden Wochentagen, einer von zwei Fahrstreifen gesperrt, mit abgeleiteter Fahrstreifensperrung und abgeleiteter Geschwindigkeitsbegrenzung auf 60 km/h, verknüpft über `cause.managedCause`; GML-Linienzug |
+| `road-closure-alternative-route` | Brückenbau (`ConstructionWorks`) mit Vollsperrung, 7,5-t-Gewichtsbeschränkung für Lkw und beschilderter Alternativroute (`ReroutingManagement` mit Route und Ziel); die Erweiterung aus Teil 8 ergänzt die ursprüngliche Route, den Routenanteil je Fahrzeugklasse und das Herkunftsgebiet als GML-Polygon |
+| `openlr-situation-summary` | Baustelle mit OpenLR und GML-Linienzug, Baustellenampel an einem Punkt (Koordinaten und OpenLR) und eine `situationSummary`, die beide Orte zusammenfasst |
+
+Jedes Beispiel gibt es als XML und als JSON mit gleichem Inhalt. `internal/schemacheck` prüft sie
+gegen die Schemas des Profils und des Gesamtmodells; die CI prüft die JSON-Dateien zusätzlich mit
+dem Validator von [datex2-xml2json](https://github.com/datex2-tools/datex2-xml2json)
+(`scripts/validate-json-xml2json.sh testdata/v3.7`).

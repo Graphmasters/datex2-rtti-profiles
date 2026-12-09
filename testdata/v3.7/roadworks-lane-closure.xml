@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example: overnight resurfacing with one lane closed and a temporary speed limit. -->
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:com="http://datex2.eu/schema/3/common" xmlns:sit="http://datex2.eu/schema/3/situation" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sit:SituationPublication" lang="en" modelBaseVersion="3">
+  <com:publicationTime>2026-12-01T08:00:00Z</com:publicationTime>
+  <com:publicationCreator>
+    <com:country>DE</com:country>
+    <com:nationalIdentifier>EXAMPLE-ROAD-AUTHORITY</com:nationalIdentifier>
+  </com:publicationCreator>
+  <sit:situation id="example-1">
+    <sit:situationVersionTime>2026-12-01T07:55:00Z</sit:situationVersionTime>
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="example-1-works" version="3">
+      <sit:situationRecordCreationTime>2026-11-20T10:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T07:55:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:severity>medium</sit:severity>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T20:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-12T05:00:00+01:00</com:overallEndTime>
+          <com:validPeriod>
+            <com:recurringTimePeriodOfDay>
+              <com:startTimeOfPeriod>20:00:00</com:startTimeOfPeriod>
+              <com:endTimeOfPeriod>05:00:00</com:endTimeOfPeriod>
+            </com:recurringTimePeriodOfDay>
+            <com:recurringDayWeekMonthPeriod>
+              <com:applicableDay>monday</com:applicableDay>
+              <com:applicableDay>tuesday</com:applicableDay>
+              <com:applicableDay>wednesday</com:applicableDay>
+              <com:applicableDay>thursday</com:applicableDay>
+            </com:recurringDayWeekMonthPeriod>
+          </com:validPeriod>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:impact>
+        <sit:numberOfLanesRestricted>1</sit:numberOfLanesRestricted>
+        <sit:numberOfOperationalLanes>1</sit:numberOfOperationalLanes>
+        <sit:residualRoadWidth>3.25</sit:residualRoadWidth>
+      </sit:impact>
+      <sit:generalPublicComment>
+        <sit:comment>
+          <com:values>
+            <com:value lang="en">Resurfacing between Example North and Example South</com:value>
+          </com:values>
+        </sit:comment>
+        <sit:commentType>roadworksName</sit:commentType>
+      </sit:generalPublicComment>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:lengthAffected>2400</loc:lengthAffected>
+          <loc:carriageway>
+            <loc:carriageway>mainCarriageway</loc:carriageway>
+            <loc:originalNumberOfLanes>2</loc:originalNumberOfLanes>
+            <loc:lane>
+              <loc:laneNumber>2</loc:laneNumber>
+              <loc:laneUsage>leftLane</loc:laneUsage>
+            </loc:lane>
+          </loc:carriageway>
+          <loc:roadInformation>
+            <loc:roadNumber>A99</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3701 9.7302 52.3815 9.7419 52.3902 9.7551</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:actionPlanIdentifier>F2</sit:actionPlanIdentifier>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:roadworksDurationClassification>shortTerm</sit:roadworksDurationClassification>
+      <sit:underTraffic>true</sit:underTraffic>
+      <sit:urgentRoadworks>false</sit:urgentRoadworks>
+      <sit:roadMaintenanceType>resurfacingWork</sit:roadMaintenanceType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="example-1-works_laneClosures" version="3">
+      <sit:situationRecordCreationTime>2026-11-20T10:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T07:55:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T20:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-12T05:00:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference targetClass="sit:SituationRecord" id="example-1-works" version="3" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3701 9.7302 52.3815 9.7419 52.3902 9.7551</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:roadOrCarriagewayOrLaneManagementType>laneClosures</sit:roadOrCarriagewayOrLaneManagementType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:SpeedManagement" id="example-1-works_speedRestrictionInOperation" version="3">
+      <sit:situationRecordCreationTime>2026-11-20T10:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T07:55:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T20:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-12T05:00:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference targetClass="sit:SituationRecord" id="example-1-works" version="3" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3701 9.7302 52.3815 9.7419 52.3902 9.7551</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:speedManagementType>speedRestrictionInOperation</sit:speedManagementType>
+      <sit:temporarySpeedLimit>60</sit:temporarySpeedLimit>
+    </sit:situationRecord>
+  </sit:situation>
+</d2:payload>

@@ -36,6 +36,11 @@ generate() { # ws schemaType(xml|json) outdir
   curl -sSf "$api/$1/results.zip" -o "$tmp/results.zip"
   unzip -oq "$tmp/results.zip" -d "$tmp/out"
   mkdir -p "$3"
+  # The webtool writes CRLF line ends; the repository stores LF.
+  for f in "$tmp"/out/DATEXII_3_* "$tmp/out/selection.sel"; do
+    [ -f "$f" ] || continue
+    tr -d '\r' <"$f" >"$f.lf" && mv "$f.lf" "$f"
+  done
   cp "$tmp"/out/DATEXII_3_* "$3/"
   if [ -s "$tmp/out/selection.sel" ] && [ "$(wc -c <"$tmp/out/selection.sel")" -gt 200 ]; then
     cp "$tmp/out/selection.sel" "$3/selection.sel"

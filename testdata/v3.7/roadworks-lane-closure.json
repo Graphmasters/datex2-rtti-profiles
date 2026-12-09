@@ -1,0 +1,240 @@
+{
+  "payload": {
+    "modelBaseVersionG": "3",
+    "sitSituationPublication": {
+      "lang": "en",
+      "publicationTime": "2026-12-01T08:00:00Z",
+      "publicationCreator": {
+        "country": "DE",
+        "nationalIdentifier": "EXAMPLE-ROAD-AUTHORITY"
+      },
+      "situation": [
+        {
+          "idG": "example-1",
+          "situationVersionTime": "2026-12-01T07:55:00Z",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitMaintenanceWorks": {
+                "idG": "example-1-works",
+                "versionG": "3",
+                "situationRecordCreationTime": "2026-11-20T10:00:00Z",
+                "situationRecordVersionTime": "2026-12-01T07:55:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "severity": {
+                  "value": "medium"
+                },
+                "actionPlanIdentifier": "F2",
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "roadworksDurationClassification": {
+                  "value": "shortTerm"
+                },
+                "underTraffic": true,
+                "urgentRoadworks": false,
+                "roadMaintenanceType": [
+                  {
+                    "value": "resurfacingWork"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T20:00:00+01:00",
+                    "overallEndTime": "2026-12-12T05:00:00+01:00",
+                    "validPeriod": [
+                      {
+                        "recurringTimePeriodOfDay": [
+                          {
+                            "startTimeOfPeriod": "20:00:00",
+                            "endTimeOfPeriod": "05:00:00"
+                          }
+                        ],
+                        "recurringDayWeekMonthPeriod": [
+                          {
+                            "comDayWeekMonth": {
+                              "applicableDay": [
+                                {
+                                  "value": "monday"
+                                },
+                                {
+                                  "value": "tuesday"
+                                },
+                                {
+                                  "value": "wednesday"
+                                },
+                                {
+                                  "value": "thursday"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "impact": {
+                  "numberOfLanesRestricted": 1,
+                  "numberOfOperationalLanes": 1,
+                  "residualRoadWidth": 3.25
+                },
+                "generalPublicComment": [
+                  {
+                    "comment": {
+                      "values": [
+                        {
+                          "lang": "en",
+                          "value": "Resurfacing between Example North and Example South"
+                        }
+                      ]
+                    },
+                    "commentType": {
+                      "value": "roadworksName"
+                    }
+                  }
+                ],
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "lengthAffected": 2400,
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 2,
+                          "lane": [
+                            {
+                              "laneNumber": 2,
+                              "laneUsage": {
+                                "value": "leftLane"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3701 9.7302 52.3815 9.7419 52.3902 9.7551"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "example-1-works_laneClosures",
+                "versionG": "3",
+                "situationRecordCreationTime": "2026-11-20T10:00:00Z",
+                "situationRecordVersionTime": "2026-12-01T07:55:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "laneClosures"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T20:00:00+01:00",
+                    "overallEndTime": "2026-12-12T05:00:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "example-1-works",
+                      "versionG": "3"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3701 9.7302 52.3815 9.7419 52.3902 9.7551"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitSpeedManagement": {
+                "idG": "example-1-works_speedRestrictionInOperation",
+                "versionG": "3",
+                "situationRecordCreationTime": "2026-11-20T10:00:00Z",
+                "situationRecordVersionTime": "2026-12-01T07:55:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "speedManagementType": {
+                  "value": "speedRestrictionInOperation"
+                },
+                "temporarySpeedLimit": 60,
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T20:00:00+01:00",
+                    "overallEndTime": "2026-12-12T05:00:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "example-1-works",
+                      "versionG": "3"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3701 9.7302 52.3815 9.7419 52.3902 9.7551"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

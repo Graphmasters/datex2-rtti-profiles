@@ -1,0 +1,17 @@
+# DATEX II v3.7 examples
+
+German: [README_de.md](README_de.md)
+
+Synthetic examples made for this repository. Names, identifiers and coordinates are
+made up; no publisher's data is included.
+
+| Example | Content |
+|---|---|
+| `roadworks-lane-closure` | Overnight resurfacing (`MaintenanceWorks`) on recurring weekdays, one of two lanes closed, with a derived lane closure and a derived 60 km/h speed limit linked by `cause.managedCause`; GML line string |
+| `road-closure-alternative-route` | Bridge works (`ConstructionWorks`) with a road closure, a 7.5 t weight limit for lorries and a signed alternative route (`ReroutingManagement` with itinerary and destination); the Part 8 extension adds the original route, the route share per vehicle class and the routing origin as a GML polygon |
+| `openlr-situation-summary` | Roadworks located by OpenLR and a GML line string, temporary traffic lights at a point (coordinates and OpenLR), and a `situationSummary` that groups both locations |
+
+Each example exists as XML and JSON with the same content. `internal/schemacheck` validates them
+against the profile and the whole-model schemas; CI also runs the
+[datex2-xml2json](https://github.com/datex2-tools/datex2-xml2json) validator on the JSON files
+(`scripts/validate-json-xml2json.sh testdata/v3.7`).
