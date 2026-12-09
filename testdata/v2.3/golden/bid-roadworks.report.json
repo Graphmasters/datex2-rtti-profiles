@@ -21,6 +21,14 @@
       "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]",
       "situationId": "BID-1",
       "recordId": "BID-1-works",
+      "message": "derived record BID-1-works_laneClosures"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]",
+      "situationId": "BID-1",
+      "recordId": "BID-1-works",
       "message": "derived record BID-1-works_singleAlternateLineTraffic"
     },
     {

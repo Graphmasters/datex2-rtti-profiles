@@ -103,6 +103,78 @@
             },
             {
               "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "1001_laneClosures",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "laneClosures"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00",
+                    "overallEndTime": "2026-12-18T17:00:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "1001",
+                      "versionG": "2"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "lengthAffected": 150,
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 3,
+                          "lane": [
+                            {
+                              "laneNumber": 3
+                            }
+                          ]
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadDestination": "Musterstadt",
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
                 "idG": "1001_weightRestrictionInOperation",
                 "versionG": "2",
                 "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
@@ -588,6 +660,79 @@
                 "subjects": {
                   "subjectTypeOfWorks": {
                     "value": "crashBarrier"
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "2001_laneClosures",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-28T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-28T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "laneClosures"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-10T20:00:00+01:00",
+                    "overallEndTime": "2026-12-11T05:00:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "2001",
+                      "versionG": "1"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 2,
+                          "lane": [
+                            {
+                              "laneNumber": 1
+                            },
+                            {
+                              "laneNumber": 2
+                            }
+                          ]
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadNumber": "B999"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3576875 9.767971 52.3568171 9.7635507"
+                      }
+                    }
                   }
                 }
               }

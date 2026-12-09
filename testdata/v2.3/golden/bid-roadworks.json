@@ -106,6 +106,69 @@
             },
             {
               "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "BID-1-works_laneClosures",
+                "versionG": "3",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "laneClosures"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00",
+                    "overallEndTime": "2027-03-31T17:00:00+02:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "BID-1-works",
+                      "versionG": "3"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 2,
+                          "lane": [
+                            {
+                              "laneNumber": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "50.093837 7.6019117 50.0942218 7.6039977 50.0944269 7.6060889"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
                 "idG": "BID-1-works_singleAlternateLineTraffic",
                 "versionG": "3",
                 "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",

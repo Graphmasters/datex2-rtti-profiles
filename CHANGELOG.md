@@ -22,7 +22,8 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   parties can extend. Flags: `source-crs`, `point-coordinates-crs`, `srs-name-aliases`,
   `operator-action-fallback`, `validity-status`, `roadworks-duration`,
   `linear-extension-pos-list`, `zero-section-whole-element`, `keep-rerouting-location`,
-  `route-weight-scale`, `deduplicate-ids`.
+  `route-weight-scale`, `deduplicate-ids`. MDM lane codes become lane numbers and derived records
+  for lane closures, road closures, alternate one-lane traffic and contraflow.
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
 - `cmd/datex2convert`: command-line converter from v2.3 XML to v3.7 XML or JSON.

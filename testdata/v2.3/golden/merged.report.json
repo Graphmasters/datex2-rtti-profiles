@@ -38,6 +38,15 @@
       "code": "derived.record",
       "severity": "info",
       "source": "mdm-roadworks.xml",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]",
+      "situationId": "EX-2026-001",
+      "recordId": "1001",
+      "message": "derived record 1001_laneClosures"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "source": "mdm-roadworks.xml",
       "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/impactExtension/impactExtended",
       "situationId": "EX-2026-001",
       "recordId": "1001",
@@ -130,6 +139,15 @@
       "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]",
       "situationId": "EX-2026-002",
       "recordId": "2001",
+      "message": "derived record 2001_laneClosures"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "source": "mdm-roadworks-update.xml",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]",
+      "situationId": "EX-2026-002",
+      "recordId": "2001",
       "message": "derived record 2001_contraflow"
     },
     {
@@ -145,6 +163,14 @@
       "path": "payload/situation/situationRecord/locationReference",
       "situationId": "EX-2026-001",
       "recordId": "1001",
+      "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
+    },
+    {
+      "code": "profile.class-demoted",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/locationReference",
+      "situationId": "EX-2026-001",
+      "recordId": "1001_laneClosures",
       "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
     },
     {
