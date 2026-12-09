@@ -1,0 +1,40 @@
+version: "2"
+run:
+  tests: true
+linters:
+  default: none
+  enable:
+    - errcheck # unhandled errors
+    - exhaustive # all "enum" values are covered in a `switch`
+    - gosec # security problems
+    - govet # Go's official linter
+    - ineffassign # assignment to a variable without effect
+    - staticcheck # bugs, simplifications, style
+    - unconvert # unnecessary type conversions
+    - unparam # unused parameters
+    - unused # unused constants, variables, functions and types
+  settings:
+    errcheck:
+      check-type-assertions: true # report `a := b.(MyStruct)` without an `ok`
+      check-blank: true # report `num, _ := strconv.Atoi(numStr)`
+    exhaustive:
+      ignore-constants:
+        - .+(?i:Unset|Unknown|Unspecified)
+    govet:
+      disable:
+        - fieldalignment # most often premature optimisation
+      enable-all: true
+    unparam:
+      check-exported: true
+  exclusions:
+    generated: lax # files marked "Code generated ... DO NOT EDIT." are not linted
+    rules:
+      - linters:
+          - gosec
+        text: G(104|304) # G104: same as errcheck; G304: reading files from paths given by the caller is the purpose of the CLI and the tests
+formatters:
+  # gofmt makes `golangci-lint run` fail on unformatted code.
+  enable:
+    - gofmt
+  exclusions:
+    generated: lax

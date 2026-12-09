@@ -1,0 +1,26 @@
+# Contributing
+
+German: [CONTRIBUTING_de.md](CONTRIBUTING_de.md)
+
+Issues and pull requests are welcome.
+
+## Before you open a pull request
+
+Run the same checks as the CI from the repository root:
+
+```bash
+test -z "$(gofmt -l .)" && go test --race ./... && golangci-lint run
+```
+
+- Generated code (`datex2v3/`, `datex2v2/`, the conformance tables and the generated UML blocks in
+  `docs/`) is never edited by hand. Change the generator in `internal/gen/` or its inputs and run
+  `go generate ./...`. A test fails when generated files are out of date.
+- New or changed behaviour ships with unit tests.
+- Test inputs are hand-written. Do not add DATEX II data from a publisher.
+- Every Markdown file has a German twin with the suffix `_de` (`README.md` and `README_de.md`). A
+  test fails when one is missing.
+- The documentation site builds with `mkdocs build --strict` (see `docs/requirements.txt`).
+
+## Licence
+
+By contributing you agree that your contribution is licensed under the Apache License 2.0.

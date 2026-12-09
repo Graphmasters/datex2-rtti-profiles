@@ -1,0 +1,69 @@
+# Documentation site, published at https://graphmasters.github.io/datex2-rtti-profiles/.
+# Preview: python3 -m venv .venv && .venv/bin/pip install -r docs/requirements.txt && .venv/bin/mkdocs serve
+site_name: DATEX II RTTI Profiles
+site_description: >-
+  DATEX II v3.7 profile for roadworks, closures and alternative routes, and a Go module that
+  converts DATEX II v2.3 into it. Data models and mappings explained with UML diagrams.
+site_url: https://graphmasters.github.io/datex2-rtti-profiles/
+site_author: Graphmasters GmbH
+repo_url: https://github.com/Graphmasters/datex2-rtti-profiles
+repo_name: Graphmasters/datex2-rtti-profiles
+edit_uri: edit/main/docs/
+copyright: >-
+  © Graphmasters GmbH · Apache License 2.0 ·
+  <a href="https://www.graphmasters.net/imprint">Impressum</a>
+
+docs_dir: docs
+site_dir: _site
+exclude_docs: |
+  requirements.txt
+
+nav:
+  - English:
+      - Overview: index.md
+  - Deutsch:
+      - Überblick: index_de.md
+
+theme:
+  # The built-in "mkdocs" theme. It ships its CSS, fonts and scripts with the site.
+  name: mkdocs
+  locale: en
+  navigation_depth: 3
+  # Code is highlighted at build time with Pygments (docs/css/pygments.css);
+  # highlight.js would be loaded from a CDN, so it stays off.
+  highlightjs: false
+
+extra_css:
+  - css/pygments.css
+  - css/site.css
+
+# Mermaid is bundled (see ATTRIBUTION.md), so the site makes no third-party requests.
+extra_javascript:
+  - assets/js/mermaid.min.js
+  - assets/js/mermaid-init.js
+
+plugins:
+  - search:
+      lang: [en, de]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      use_pygments: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  links:
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn

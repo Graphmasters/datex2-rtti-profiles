@@ -1,0 +1,5 @@
+# Documentation site (MkDocs, built-in "mkdocs" theme).
+# python3 -m venv .venv && .venv/bin/pip install -r docs/requirements.txt && .venv/bin/mkdocs serve
+mkdocs==1.6.1
+pymdown-extensions==13.1
+Pygments==2.21.0

@@ -1,0 +1,26 @@
+# Mitwirken
+
+English: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+Issues und Pull Requests sind willkommen.
+
+## Bevor du einen Pull Request öffnest
+
+Führe im Wurzelverzeichnis dieselben Prüfungen aus wie die CI:
+
+```bash
+test -z "$(gofmt -l .)" && go test --race ./... && golangci-lint run
+```
+
+- Erzeugter Code (`datex2v3/`, `datex2v2/`, die Konformitätstabellen und die erzeugten UML-Blöcke in
+  `docs/`) wird nie von Hand bearbeitet. Ändere den Generator in `internal/gen/` oder seine Eingaben
+  und führe `go generate ./...` aus. Ein Test schlägt fehl, wenn erzeugte Dateien veraltet sind.
+- Neues oder geändertes Verhalten kommt mit Unit-Tests.
+- Testeingaben sind von Hand geschrieben. Füge keine DATEX-II-Daten von Herausgebern hinzu.
+- Jede Markdown-Datei hat einen deutschen Zwilling mit der Endung `_de` (`README.md` und
+  `README_de.md`). Ein Test schlägt fehl, wenn einer fehlt.
+- Die Dokumentationsseite baut mit `mkdocs build --strict` (siehe `docs/requirements.txt`).
+
+## Lizenz
+
+Mit deinem Beitrag stimmst du zu, dass er unter der Apache License 2.0 steht.

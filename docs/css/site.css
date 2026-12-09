@@ -1,0 +1,10 @@
+/* UML diagrams: let wide class diagrams scroll instead of shrinking to illegibility. */
+pre.mermaid {
+  background: none;
+  border: none;
+  overflow-x: auto;
+  text-align: center;
+}
+pre.mermaid svg {
+  max-width: none !important;
+}

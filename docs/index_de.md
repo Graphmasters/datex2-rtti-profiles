@@ -1,0 +1,19 @@
+# DATEX II RTTI Profiles
+
+English: [Overview](index.md)
+
+Diese Seite dokumentiert ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen und Alternativrouten**
+und das Go-Modul, das DATEX-II-v2.3-Daten dorthin umwandelt. Sie erklärt die Datenmodelle und wie
+jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
+
+## Inhalt des Repositorys
+
+| Teil | Inhalt |
+|---|---|
+| Profil `rtti-situation-v3.7` | Auswahldatei, XML Schema und JSON Schema, erzeugt mit dem [DATEX II Webtool](https://webtool.datex2.eu/wizard). Frei von Lizenzbeschränkungen. |
+| `datex2v3` | Go-Structs für DATEX II v3.7, XML-Encoder mit Namespace-Präfixen, JSON-Encoder. |
+| `datex2v2` | Go-Structs für DATEX II v2.3: das Grundmodell und die deutschen Profile MDM Baustellen 04-00-00, BaustellenInfo digital 04-03-00 und StrategicRouting. Nur Dekodieren. |
+| `importer` | Strenger Importer von v2.3 nach v3.7 mit Flags pro Feed. |
+| `datex2convert` | Kommandozeilen-Konverter, Ausgabe als XML oder JSON. |
+
+Quellcode: <https://github.com/Graphmasters/datex2-rtti-profiles> (Apache License 2.0).

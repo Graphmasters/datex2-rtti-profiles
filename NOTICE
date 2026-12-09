@@ -1,0 +1,13 @@
+datex2-rtti-profiles
+Copyright 2026 Graphmasters GmbH
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The DATEX II profile in profile/ was generated with the DATEX II webtool
+(https://webtool.datex2.eu) and is free of licence restrictions. The DATEX II
+schemas in schemas/ are reproduced with their provenance (see the README in each
+directory).
+
+The documentation site bundles Mermaid (MIT), Copyright (c) 2014 - 2022 Knut Sveidqvist.
+
+See ATTRIBUTION.md for details.

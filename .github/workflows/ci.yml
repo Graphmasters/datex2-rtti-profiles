@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Install xmllint
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils
+      - name: Formatting
+        run: test -z "$(gofmt -l .)"
+      - name: Generated files are up to date
+        run: go generate ./... && git diff --exit-code
+      - name: Tests
+        env:
+          # Makes the XSD validation tests fail instead of skipping when xmllint is missing.
+          DATEX2_REQUIRE_XMLLINT: "1"
+        run: go test --race ./...
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: latest
+
+  datex2-xml2json:
+    # Validates the golden v3.7 JSON outputs with the JSON validator of datex2-xml2json
+    # (EUPL-1.2, installed from PyPI at test time, not part of this repository).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: scripts/validate-json-xml2json.sh testdata/golden
