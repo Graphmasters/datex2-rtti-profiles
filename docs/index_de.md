@@ -12,7 +12,7 @@ jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
 |---|---|
 | Profil `rtti-situation-v3.7` | Auswahldatei, XML Schema und JSON Schema, erzeugt mit dem [DATEX II Webtool](https://webtool.datex2.eu/wizard). Frei von Lizenzbeschränkungen. |
 | `datex2v3` | Go-Structs für DATEX II v3.7, XML-Encoder mit Namespace-Präfixen, JSON-Encoder. |
-| `datex2v2` | Go-Structs für DATEX II v2.3: das Grundmodell und die deutschen Profile MDM Baustellen 04-00-00, BaustellenInfo digital 04-03-00 und StrategicRouting. Nur Dekodieren. |
+| `datex2v2` | Go-Structs für DATEX II v2.3: das Grundmodell und das deutsche Baustellenprofil MDM Baustellen 04-00-00. Nur Dekodieren. |
 | `importer` | Strenger Importer von v2.3 nach v3.7 mit Flags pro Feed. |
 | `datex2convert` | Kommandozeilen-Konverter, Ausgabe als XML oder JSON. |
 
@@ -20,6 +20,14 @@ jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
 
 - [DATEX-II-v3.7-Modell](models-v3.7_de.md): Klassen und Attribute des Profils als
   UML-Klassendiagramme.
+- [DATEX-II-v2.3-Modell](models-v2.3_de.md): die Klassen von v2.3, die der Importer liest, und die
+  MDM-Erweiterungen.
+- [v2.3 auf v3.7 abbilden](mapping-v2.3_de.md): die Kernregeln für jede v2.3-Eingabe.
+- [MDM Baustellen 04-00-00 abbilden](mapping-mdm_de.md): Maßnahmencodes, Fahrstreifencodes,
+  abgeleitete Meldungen, Koordinaten.
+- [Import-Flags](import-flags_de.md): Schalter des Importers je Feed.
+- [Kommandozeilen-Konverter](cli_de.md): `datex2convert`.
+- [Architektur](architecture_de.md): Pakete, Ablauf eines Imports, das Modul nutzen und erweitern.
 
 Quellcode: <https://github.com/Graphmasters/datex2-rtti-profiles> (Apache License 2.0).
 

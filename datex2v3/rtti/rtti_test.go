@@ -166,3 +166,46 @@ func validateXML(t *testing.T, doc []byte) {
 		t.Errorf("xmllint: %v\n%s", err, out)
 	}
 }
+
+// A location of a class outside the profile is kept as its nearest allowed base class when that
+// class has content of its own: a SingleRoadLinearLocation with a GML line becomes a
+// LinearLocation with the same line.
+func TestRestrictDemotesClasses(t *testing.T) {
+	const path = "../../testdata/v3.7/roadworks-lane-closure.xml"
+	p := decode(t, path)
+	pub, ok := p.Publication.(*datex2v3.SituationPublication)
+	if !ok {
+		t.Fatalf("publication is %T", p.Publication)
+	}
+	rec := pub.Situation[0].SituationRecord[0].SituationRecordBase()
+	line, isLine := rec.LocationReference.(*datex2v3.LinearLocation)
+	if !isLine {
+		t.Fatalf("first record is located by %T, want a LinearLocation", rec.LocationReference)
+	}
+	rec.LocationReference = &datex2v3.SingleRoadLinearLocation{
+		LinearLocation: *line,
+		LinearWithinLinearElement: []datex2v3.LinearWithinLinearElement{{
+			LinearElement: &datex2v3.LinearElement{RoadNumber: datex2v3.Ptr("A99")},
+		}},
+	}
+	issues := rtti.Restrict(p)
+	if got := codes(issues); len(got) != 1 || !strings.HasPrefix(got[0], "profile.class-demoted ") {
+		t.Fatalf("issues %v, want one profile.class-demoted", got)
+	}
+	if issues[0].Severity != diag.Warning {
+		t.Errorf("not a warning: %s", issues[0])
+	}
+	if after := rtti.Check(p); len(after) > 0 {
+		t.Errorf("restricted payload still violates the profile: %v", after)
+	}
+	var out, orig bytes.Buffer
+	if _, err := datex2v3.EncodeXML(&out, p); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := datex2v3.EncodeXML(&orig, decode(t, path)); err != nil {
+		t.Fatal(err)
+	}
+	if out.String() != orig.String() {
+		t.Errorf("demoted payload differs from the example:\n%s", out.String())
+	}
+}

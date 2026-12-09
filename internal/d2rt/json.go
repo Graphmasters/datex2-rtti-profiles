@@ -70,6 +70,7 @@ func (d *jsonDecoder) object(obj map[string]any, v reflect.Value, skip map[strin
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
+	present := map[int]bool{}
 	for _, k := range keys {
 		if skip[k] {
 			continue
@@ -94,6 +95,7 @@ func (d *jsonDecoder) object(obj map[string]any, v reflect.Value, skip map[strin
 			d.p.pop()
 			continue
 		}
+		present[i] = true
 		f := m.fields[i]
 		d.p.push(k)
 		err := d.field(f, val, v.FieldByIndex(f.index))
@@ -102,6 +104,7 @@ func (d *jsonDecoder) object(obj map[string]any, v reflect.Value, skip map[strin
 			return err
 		}
 	}
+	d.p.missing(m, present, 0, true)
 	return nil
 }
 
@@ -213,7 +216,13 @@ func (d *jsonDecoder) polymorphic(obj map[string]any, iface reflect.Type) (refle
 	}
 	var key string
 	var body map[string]any
-	for k, val := range obj {
+	keys := make([]string, 0, len(obj))
+	for k := range obj {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys) // the first class key in sort order wins, every time
+	for _, k := range keys {
+		val := obj[k]
 		if wrapAttrs[k] || (k == "versionG" && len(wrapAttrs) > 0) {
 			continue
 		}

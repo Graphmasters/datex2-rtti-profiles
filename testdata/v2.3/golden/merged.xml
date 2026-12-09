@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:com="http://datex2.eu/schema/3/common" xmlns:comx="http://datex2.eu/schema/3/commonExtension" xmlns:sit="http://datex2.eu/schema/3/situation" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:locx="http://datex2.eu/schema/3/locationExtension" xmlns:rer="http://datex2.eu/schema/3/reroutingManagementEnhanced" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sit:SituationPublication" lang="de" modelBaseVersion="3">
+  <com:publicationTime>2026-12-01T09:00:00+01:00</com:publicationTime>
+  <com:publicationCreator>
+    <com:country>de</com:country>
+    <com:nationalIdentifier>EXAMPLE</com:nationalIdentifier>
+  </com:publicationCreator>
+  <sit:situation id="EX-2026-001">
+    <sit:situationVersionTime>2026-11-30T08:00:00+01:00</sit:situationVersionTime>
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="1001" version="2">
+      <sit:situationRecordCreationTime>2026-11-20T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-30T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T07:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-18T17:00:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:impact>
+        <sit:numberOfLanesRestricted>1</sit:numberOfLanesRestricted>
+        <sit:numberOfOperationalLanes>2</sit:numberOfOperationalLanes>
+        <sit:residualRoadWidth>6.5</sit:residualRoadWidth>
+      </sit:impact>
+      <sit:generalPublicComment>
+        <sit:comment>
+          <com:values>
+            <com:value lang="de">Fahrbahnerneuerung Musterstadt</com:value>
+          </com:values>
+        </sit:comment>
+        <sit:commentType>roadworksName</sit:commentType>
+      </sit:generalPublicComment>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:lengthAffected>150</loc:lengthAffected>
+          <loc:carriageway>
+            <loc:carriageway>mainCarriageway</loc:carriageway>
+            <loc:originalNumberOfLanes>3</loc:originalNumberOfLanes>
+            <loc:lane>
+              <loc:laneNumber>3</loc:laneNumber>
+            </loc:lane>
+          </loc:carriageway>
+          <loc:roadInformation>
+            <loc:roadDestination>Musterstadt</loc:roadDestination>
+            <loc:roadNumber>A99</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:actionPlanIdentifier>F2</sit:actionPlanIdentifier>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:roadMaintenanceType>resurfacingWork</sit:roadMaintenanceType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="1001_weightRestrictionInOperation" version="2">
+      <sit:situationRecordCreationTime>2026-11-20T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-30T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T07:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-18T17:00:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference id="1001" version="2" targetClass="sit:SituationRecord" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:lengthAffected>150</loc:lengthAffected>
+          <loc:carriageway>
+            <loc:carriageway>mainCarriageway</loc:carriageway>
+            <loc:originalNumberOfLanes>3</loc:originalNumberOfLanes>
+          </loc:carriageway>
+          <loc:roadInformation>
+            <loc:roadDestination>Musterstadt</loc:roadDestination>
+            <loc:roadNumber>A99</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:forVehiclesWithCharacteristicsOf>
+        <com:vehicleType>anyVehicle</com:vehicleType>
+        <com:grossWeightCharacteristic>
+          <com:comparisonOperator>greaterThan</com:comparisonOperator>
+          <com:grossVehicleWeight>7.5</com:grossVehicleWeight>
+          <com:typeOfWeight>actual</com:typeOfWeight>
+        </com:grossWeightCharacteristic>
+      </sit:forVehiclesWithCharacteristicsOf>
+      <sit:roadOrCarriagewayOrLaneManagementType>weightRestrictionInOperation</sit:roadOrCarriagewayOrLaneManagementType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="1001_heightRestrictionInOperation" version="2">
+      <sit:situationRecordCreationTime>2026-11-20T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-30T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T07:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-18T17:00:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference id="1001" version="2" targetClass="sit:SituationRecord" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:lengthAffected>150</loc:lengthAffected>
+          <loc:carriageway>
+            <loc:carriageway>mainCarriageway</loc:carriageway>
+            <loc:originalNumberOfLanes>3</loc:originalNumberOfLanes>
+          </loc:carriageway>
+          <loc:roadInformation>
+            <loc:roadDestination>Musterstadt</loc:roadDestination>
+            <loc:roadNumber>A99</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:forVehiclesWithCharacteristicsOf>
+        <com:vehicleType>anyVehicle</com:vehicleType>
+        <com:heightCharacteristic>
+          <com:comparisonOperator>greaterThan</com:comparisonOperator>
+          <com:vehicleHeight>4</com:vehicleHeight>
+        </com:heightCharacteristic>
+      </sit:forVehiclesWithCharacteristicsOf>
+      <sit:roadOrCarriagewayOrLaneManagementType>heightRestrictionInOperation</sit:roadOrCarriagewayOrLaneManagementType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:SpeedManagement" id="1001_speedRestrictionInOperation" version="2">
+      <sit:situationRecordCreationTime>2026-11-20T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-30T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T07:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-18T17:00:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference id="1001" version="2" targetClass="sit:SituationRecord" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:lengthAffected>150</loc:lengthAffected>
+          <loc:carriageway>
+            <loc:carriageway>mainCarriageway</loc:carriageway>
+            <loc:originalNumberOfLanes>3</loc:originalNumberOfLanes>
+          </loc:carriageway>
+          <loc:roadInformation>
+            <loc:roadDestination>Musterstadt</loc:roadDestination>
+            <loc:roadNumber>A99</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:speedManagementType>speedRestrictionInOperation</sit:speedManagementType>
+      <sit:temporarySpeedLimit>60</sit:temporarySpeedLimit>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:ConstructionWorks" id="1002" version="1">
+      <sit:situationRecordCreationTime>2026-11-20T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-20T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T07:00:00+01:00</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:impact>
+        <sit:numberOfLanesRestricted>0</sit:numberOfLanesRestricted>
+        <sit:numberOfOperationalLanes>1</sit:numberOfOperationalLanes>
+      </sit:impact>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>52.3497932</loc:latitude>
+            <loc:longitude>9.7370029</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+      </sit:locationReference>
+      <sit:actionPlanIdentifier>B1</sit:actionPlanIdentifier>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:roadworksIdentifier>EX-RW-17</sit:roadworksIdentifier>
+      <sit:constructionWorkType>constructionWork</sit:constructionWorkType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="1002_singleAlternateLineTraffic" version="1">
+      <sit:situationRecordCreationTime>2026-11-20T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-20T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T07:00:00+01:00</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference id="1002" version="1" targetClass="sit:SituationRecord" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>52.3497932</loc:latitude>
+            <loc:longitude>9.7370029</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+      </sit:locationReference>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:roadOrCarriagewayOrLaneManagementType>singleAlternateLineTraffic</sit:roadOrCarriagewayOrLaneManagementType>
+    </sit:situationRecord>
+    <sit:situationSummary xsi:type="sit:ConstructionWorks" id="1000" version="1">
+      <sit:situationRecordCreationTime>2026-11-20T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-30T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T07:00:00+01:00</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:LocationGroupByList">
+        <loc:locationContainedInGroup xsi:type="loc:LinearLocation">
+          <loc:supplementaryPositionalDescription>
+            <loc:lengthAffected>150</loc:lengthAffected>
+            <loc:carriageway>
+              <loc:carriageway>mainCarriageway</loc:carriageway>
+              <loc:originalNumberOfLanes>3</loc:originalNumberOfLanes>
+            </loc:carriageway>
+            <loc:roadInformation>
+              <loc:roadDestination>Musterstadt</loc:roadDestination>
+              <loc:roadNumber>A99</loc:roadNumber>
+            </loc:roadInformation>
+          </loc:supplementaryPositionalDescription>
+          <loc:gmlLineString srsName="EPSG:4326">
+            <loc:posList>52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102</loc:posList>
+          </loc:gmlLineString>
+        </loc:locationContainedInGroup>
+        <loc:locationContainedInGroup xsi:type="loc:PointLocation">
+          <loc:supplementaryPositionalDescription>
+            <loc:roadInformation>
+              <loc:roadName>Musterautobahn</loc:roadName>
+              <loc:roadNumber>A99</loc:roadNumber>
+            </loc:roadInformation>
+          </loc:supplementaryPositionalDescription>
+          <loc:pointByCoordinates>
+            <loc:pointCoordinates>
+              <loc:latitude>52.3497932</loc:latitude>
+              <loc:longitude>9.7370029</loc:longitude>
+            </loc:pointCoordinates>
+          </loc:pointByCoordinates>
+        </loc:locationContainedInGroup>
+      </sit:locationReference>
+      <sit:actionPlanIdentifier>B1</sit:actionPlanIdentifier>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:constructionWorkType>constructionWork</sit:constructionWorkType>
+    </sit:situationSummary>
+  </sit:situation>
+  <sit:situation id="EX-2026-002">
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="2001" version="1">
+      <sit:situationRecordCreationTime>2026-11-28T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-28T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-10T20:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-11T05:00:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:impact>
+        <sit:numberOfLanesRestricted>2</sit:numberOfLanesRestricted>
+        <sit:numberOfOperationalLanes>1</sit:numberOfOperationalLanes>
+      </sit:impact>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:carriageway>
+            <loc:carriageway>mainCarriageway</loc:carriageway>
+            <loc:originalNumberOfLanes>2</loc:originalNumberOfLanes>
+            <loc:lane>
+              <loc:laneNumber>1</loc:laneNumber>
+            </loc:lane>
+            <loc:lane>
+              <loc:laneNumber>2</loc:laneNumber>
+            </loc:lane>
+          </loc:carriageway>
+          <loc:roadInformation>
+            <loc:roadNumber>B999</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3576875 9.767971 52.3568171 9.7635507</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:actionPlanIdentifier>AA7</sit:actionPlanIdentifier>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:subjects>
+        <sit:subjectTypeOfWorks>crashBarrier</sit:subjectTypeOfWorks>
+      </sit:subjects>
+      <sit:roadMaintenanceType>installationWork</sit:roadMaintenanceType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="2001_contraflow" version="1">
+      <sit:situationRecordCreationTime>2026-11-28T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-28T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-10T20:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2026-12-11T05:00:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference id="2001" version="1" targetClass="sit:SituationRecord" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:carriageway>
+            <loc:carriageway>mainCarriageway</loc:carriageway>
+            <loc:originalNumberOfLanes>2</loc:originalNumberOfLanes>
+          </loc:carriageway>
+          <loc:roadInformation>
+            <loc:roadNumber>B999</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3576875 9.767971 52.3568171 9.7635507</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:roadOrCarriagewayOrLaneManagementType>contraflow</sit:roadOrCarriagewayOrLaneManagementType>
+    </sit:situationRecord>
+  </sit:situation>
+</d2:payload>

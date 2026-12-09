@@ -12,6 +12,9 @@ var handWritten = map[qname]string{
 	{"com", "MultilingualString"}:      "MultilingualString",
 	{"com", "MultilingualStringValue"}: "MultilingualStringValue",
 	{"com", "_ExtensionType"}:          "Extension",
+	{"d2", "MultilingualString"}:       "MultilingualString",
+	{"d2", "MultilingualStringValue"}:  "MultilingualStringValue",
+	{"d2", "_ExtensionType"}:           "Extension",
 }
 
 // selectTypes marks the complex types that are generated: every type of a core namespace whose

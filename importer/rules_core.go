@@ -1,0 +1,368 @@
+package importer
+
+import (
+	"context"
+	"fmt"
+	"reflect"
+
+	"github.com/Graphmasters/datex2-rtti-profiles/datex2v2"
+	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
+	"github.com/Graphmasters/datex2-rtti-profiles/diag"
+	"github.com/Graphmasters/datex2-rtti-profiles/geo"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
+)
+
+var (
+	info    = func(reason string) d2rt.Drop { return d2rt.Drop{Severity: diag.Info, Reason: reason} }
+	warning = func(reason string) d2rt.Drop { return d2rt.Drop{Severity: diag.Warning, Reason: reason} }
+)
+
+// coreRules are the rules every profile shares: the DATEX II v2.3 to v3.7 conversion where the
+// two models differ in more than names.
+func coreRules(m *d2rt.Mapper, p Profile) {
+	// Publication, situations and records: converted one by one, so that issues name them.
+	m.Rule(datex2v2.SituationPublication{}, d2rt.MapRule{Members: map[string]string{"situation": ""}, After: situations})
+	m.Rule(datex2v2.Situation{}, d2rt.MapRule{
+		Members: map[string]string{"situationRecord": ""},
+		Drop:    map[string]d2rt.Drop{"version": info("a v3.7 situation has no version")},
+		After:   records,
+	})
+	m.Rule(datex2v2.HeaderInformation{}, d2rt.MapRule{Drop: map[string]d2rt.Drop{
+		"urgency":        info("v3.7 has no urgency"),
+		"areaOfInterest": info("v3.7 has no area of interest"),
+	}})
+	m.Rule(datex2v2.SituationRecord{}, d2rt.MapRule{
+		Members: map[string]string{"groupOfLocations": "locationReference", "management": ""},
+		After:   recordCore,
+	})
+	m.Rule(datex2v2.OperatorAction{}, d2rt.MapRule{Target: func(c *d2rt.MapCtx, src reflect.Value) reflect.Type {
+		return plainOperatorAction(c, src)
+	}, After: plainOperatorActionAfter})
+	m.Rule(datex2v2.Roadworks{}, d2rt.MapRule{Members: map[string]string{"roadworksDuration": "roadworksDurationClassification"}})
+	m.Rule(datex2v2.Impact{}, d2rt.MapRule{
+		Members: map[string]string{"originalNumberOfLanes": ""}, // placed on the carriageway by recordCore
+		Drop:    map[string]d2rt.Drop{"trafficConstrictionType": warning("v3.7 has no traffic constriction type")},
+	})
+
+	// Causes: v3.7 has one Cause class for the managed and the other causes.
+	causeTarget := func(*d2rt.MapCtx, reflect.Value) reflect.Type { return reflect.TypeOf(datex2v3.Cause{}) }
+	m.Rule(datex2v2.ManagedCause{}, d2rt.MapRule{Target: causeTarget, Members: map[string]string{"managedCause": ""},
+		After: func(_ *d2rt.MapCtx, src, dst reflect.Value) {
+			if r := as[*datex2v2.ManagedCause](src).ManagedCause; r != nil {
+				as[*datex2v3.Cause](dst).ManagedCause = managedCause(r.ID, r.Version).ManagedCause
+			}
+		}})
+	m.Rule(datex2v2.NonManagedCause{}, d2rt.MapRule{Target: causeTarget})
+
+	// Locations.
+	m.Rule(datex2v2.Location{}, d2rt.MapRule{Members: map[string]string{"locationForDisplay": "coordinatesForDisplay"}})
+	m.Rule(datex2v2.Linear{}, d2rt.MapRule{
+		Target: func(_ *d2rt.MapCtx, src reflect.Value) reflect.Type {
+			if as[*datex2v2.Linear](src).LinearWithinLinearElement != nil {
+				return reflect.TypeOf(datex2v3.SingleRoadLinearLocation{})
+			}
+			return reflect.TypeOf(datex2v3.LinearLocation{})
+		},
+		Drop: map[string]d2rt.Drop{
+			"alertCLinear":       warning("ALERT-C locations are not converted"),
+			"tpegLinearLocation": warning("TPEG locations are not converted"),
+		},
+	})
+	m.Rule(datex2v2.Point{}, d2rt.MapRule{
+		Target: func(*d2rt.MapCtx, reflect.Value) reflect.Type { return reflect.TypeOf(datex2v3.PointLocation{}) },
+		Drop: map[string]d2rt.Drop{
+			"alertCPoint":       warning("ALERT-C locations are not converted"),
+			"tpegPointLocation": warning("TPEG locations are not converted"),
+		},
+	})
+	m.Rule(datex2v2.Area{}, d2rt.MapRule{
+		Target: func(*d2rt.MapCtx, reflect.Value) reflect.Type { return reflect.TypeOf(datex2v3.AreaLocation{}) },
+		Drop: map[string]d2rt.Drop{
+			"alertCArea":       warning("ALERT-C locations are not converted"),
+			"tpegAreaLocation": warning("TPEG locations are not converted"),
+		},
+	})
+	m.Rule(datex2v2.NonOrderedLocationGroupByList{}, d2rt.MapRule{
+		Target:  func(*d2rt.MapCtx, reflect.Value) reflect.Type { return reflect.TypeOf(datex2v3.LocationGroupByList{}) },
+		Members: map[string]string{"locationContainedInNonOrderedGroup": "locationContainedInGroup"},
+	})
+	m.Rule(datex2v2.PointDestination{}, d2rt.MapRule{Members: map[string]string{"point": "pointLocation"}})
+	m.Rule(datex2v2.AreaDestination{}, d2rt.MapRule{Members: map[string]string{"area": "areaLocation"}})
+	m.Rule(datex2v2.SupplementaryPositionalDescription{}, d2rt.MapRule{
+		Members: map[string]string{"locationDescriptor": "", "affectedCarriagewayAndLanes": ""},
+		After:   positionalDescription,
+	})
+	m.Rule(datex2v2.PointCoordinates{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) {
+		pointCoordinates(c, p, as[*datex2v2.PointCoordinates](src), as[*datex2v3.PointCoordinates](dst))
+	}})
+	m.Rule(datex2v2.LinearExtension{}, d2rt.MapRule{Drop: map[string]d2rt.Drop{
+		"openlrExtendedLinear": warning("OpenLR locations are not converted yet"),
+	}})
+	m.Rule(datex2v2.PointExtension{}, d2rt.MapRule{Drop: map[string]d2rt.Drop{
+		"openlrExtendedPoint": warning("OpenLR locations are not converted yet"),
+	}})
+
+	if p != ProfileMDM {
+		// Typed content of the MDM profile under another profile is extension content.
+		mdmOnly := warning("content of the MDM profile, ignored under " + string(p))
+		for _, x := range []struct {
+			v      any
+			member string
+		}{
+			{datex2v2.ImpactExtension{}, "impactExtended"},
+			{datex2v2.OperatorActionExtension{}, "operatorActionExtended"},
+			{datex2v2.RoadworksExtension{}, "roadworksExtended"},
+			{datex2v2.SituationExtension{}, "situationExtended"},
+			{datex2v2.CommentExtension{}, "commentExtended"},
+			{datex2v2.LinearExtension{}, "linearExtended"},
+		} {
+			m.Rule(x.v, d2rt.MapRule{Drop: map[string]d2rt.Drop{x.member: mdmOnly}})
+		}
+	}
+}
+
+// situations converts the situations of a publication one by one.
+func situations(c *d2rt.MapCtx, src, dst reflect.Value) {
+	s, d := as[*datex2v2.SituationPublication](src), as[*datex2v3.SituationPublication](dst)
+	for i := range s.Situation {
+		c.SituationID, c.RecordID = s.Situation[i].ID, ""
+		c.Push(fmt.Sprintf("situation[%d]", i+1))
+		if v := c.Convert(reflect.ValueOf(&s.Situation[i]), tSituation); v.IsValid() {
+			d.Situation = append(d.Situation, *as[*datex2v3.Situation](v))
+		}
+		c.Pop()
+	}
+	c.SituationID = ""
+}
+
+// records converts the records of a situation one by one, each followed by the records derived
+// from it. Records that their life cycle ended or cancelled are left out.
+func records(c *d2rt.MapCtx, src, dst reflect.Value) {
+	run := runOf(c)
+	s, d := as[*datex2v2.Situation](src), as[*datex2v3.Situation](dst)
+	for i, rec := range s.SituationRecord {
+		base := rec.SituationRecordBase()
+		c.RecordID = base.ID
+		c.Push(fmt.Sprintf("situationRecord[%d]", i+1))
+		if lc := lifeCycle(base); lc != "" {
+			issuef(c, CodeEnded, diag.Info, "left out: the record is %s", lc)
+			c.Pop()
+			continue
+		}
+		run.derived = nil
+		if v := c.Convert(reflect.ValueOf(rec), tSituationRecord); v.IsValid() {
+			d.SituationRecord = append(d.SituationRecord, as[datex2v3.SituationRecordG](v))
+			d.SituationRecord = append(d.SituationRecord, run.derived...)
+		}
+		run.derived = nil
+		c.Pop()
+	}
+	c.RecordID = ""
+}
+
+func lifeCycle(r *datex2v2.SituationRecord) string {
+	if r.Management == nil || r.Management.LifeCycleManagement == nil {
+		return ""
+	}
+	lc := r.Management.LifeCycleManagement
+	switch {
+	case lc.Cancel != nil && *lc.Cancel:
+		return "cancelled"
+	case lc.End != nil && *lc.End:
+		return "ended"
+	default:
+		return ""
+	}
+}
+
+// recordCore places the original number of lanes and resolves locations without coordinates.
+func recordCore(c *d2rt.MapCtx, src, dst reflect.Value) {
+	run := runOf(c)
+	s := as[datex2v2.SituationRecordG](src).SituationRecordBase()
+	d := as[datex2v3.SituationRecordG](dst).SituationRecordBase()
+	if s.Impact != nil && s.Impact.OriginalNumberOfLanes != nil {
+		setOriginalLanes(c, d, *s.Impact.OriginalNumberOfLanes)
+	}
+	if run.im.resolver != nil && s.GroupOfLocations != nil && !hasGeometry(d.LocationReference) {
+		ctx := run.ctx
+		if ctx == nil {
+			ctx = context.Background()
+		}
+		loc, err := run.im.resolver.ResolveLocation(ctx, s.GroupOfLocations)
+		switch {
+		case err != nil:
+			issuef(c, CodeNoGeometry, diag.Error, "the location resolver failed: %v", err)
+		case loc != nil:
+			d.LocationReference = loc
+		}
+	}
+}
+
+// setOriginalLanes records the number of lanes without the event on the main carriageway of every
+// network location of a record.
+func setOriginalLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, n int) {
+	locs := networkLocations(d.LocationReference)
+	if len(locs) == 0 {
+		issuef(c, d2rt.CodeDroppedMember, diag.Info, "originalNumberOfLanes dropped: the record has no road location to carry it")
+		return
+	}
+	for _, l := range locs {
+		cw := mainCarriageway(l)
+		if cw.OriginalNumberOfLanes == nil {
+			cw.OriginalNumberOfLanes = datex2v3.Ptr(n)
+		} else if *cw.OriginalNumberOfLanes != n {
+			issuef(c, CodeLanes, diag.Warning, "original number of lanes %d differs from %d; kept %d", n, *cw.OriginalNumberOfLanes, *cw.OriginalNumberOfLanes)
+		}
+	}
+}
+
+// mainCarriageway returns the first carriageway of a location's positional description, creating
+// a main carriageway if there is none.
+func mainCarriageway(l *datex2v3.NetworkLocation) *datex2v3.Carriageway {
+	if l.SupplementaryPositionalDescription == nil {
+		l.SupplementaryPositionalDescription = &datex2v3.SupplementaryPositionalDescription{}
+	}
+	spd := l.SupplementaryPositionalDescription
+	if len(spd.Carriageway) == 0 {
+		spd.Carriageway = []datex2v3.Carriageway{{Carriageway: datex2v3.E(datex2v3.CarriagewayMainCarriageway)}}
+	}
+	return &spd.Carriageway[0]
+}
+
+// positionalDescription converts the location descriptors and affected lanes, which v3.7 splits
+// differently.
+func positionalDescription(c *d2rt.MapCtx, src, dst reflect.Value) {
+	s := as[*datex2v2.SupplementaryPositionalDescription](src)
+	d := as[*datex2v3.SupplementaryPositionalDescription](dst)
+	for _, ld := range s.LocationDescriptor {
+		if v := datex2v3.InfrastructureDescriptorEnum(ld); v.Valid() && d.InfrastructureDescriptor.Value == "" {
+			d.InfrastructureDescriptor = datex2v3.E(v)
+			continue
+		}
+		if v := datex2v3.GeographicCharacteristicEnum(ld); v.Valid() && d.GeographicDescriptor.Value == "" {
+			d.GeographicDescriptor = datex2v3.E(v)
+			continue
+		}
+		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "locationDescriptor %s dropped: no free v3.7 descriptor takes it", ld)
+	}
+	for i, a := range s.AffectedCarriagewayAndLanes {
+		c.Push(fmt.Sprintf("affectedCarriagewayAndLanes[%d]", i+1))
+		cw := datex2v3.Carriageway{Carriageway: datex2v3.E(datex2v3.CarriagewayEnum(a.Carriageway))}
+		if !cw.Carriageway.Value.Valid() {
+			issuef(c, d2rt.CodeConvertEnum, diag.Error, "carriageway %s has no v3.7 counterpart", a.Carriageway)
+		}
+		for _, l := range a.Lane {
+			if n, ok := laneNumber(string(l)); ok {
+				cw.Lane = append(cw.Lane, datex2v3.Lane{LaneNumber: datex2v3.Ptr(n)})
+				continue
+			}
+			if l == "allLanesCompleteCarriageway" {
+				continue // the carriageway without lanes is the whole carriageway
+			}
+			if u := datex2v3.LaneEnum(l); u.Valid() {
+				cw.Lane = append(cw.Lane, datex2v3.Lane{LaneUsage: datex2v3.E(u)})
+				continue
+			}
+			issuef(c, d2rt.CodeConvertEnum, diag.Error, "lane %s has no v3.7 counterpart", l)
+		}
+		if a.LengthAffected != nil && d.LengthAffected == nil {
+			d.LengthAffected = a.LengthAffected
+		}
+		if a.Footpath != nil {
+			issuef(c, d2rt.CodeDroppedMember, diag.Info, "footpath dropped: v3.7 has no footpath flag")
+		}
+		d.Carriageway = append(d.Carriageway, cw)
+		c.Pop()
+	}
+}
+
+// laneNumber reads "lane1" to "lane9".
+func laneNumber(s string) (int, bool) {
+	if len(s) == 5 && s[:4] == "lane" && s[4] >= '1' && s[4] <= '9' {
+		return int(s[4] - '0'), true
+	}
+	return 0, false
+}
+
+// pointCoordinates checks coordinates and, with flag point-coordinates-crs, reads latitude as
+// northing and longitude as easting of a projected system.
+func pointCoordinates(c *d2rt.MapCtx, p Profile, s *datex2v2.PointCoordinates, d *datex2v3.PointCoordinates) {
+	if crs, ok := crsFlag(runOf(c), FlagPointCoordinatesCRS); ok {
+		if s.Latitude >= -90 && s.Latitude <= 90 && s.Longitude >= -180 && s.Longitude <= 180 {
+			issuef(c, CodeCoordinates, diag.Error, "%s %s look geographic, but flag %s says %s", formatCoord(s.Latitude), formatCoord(s.Longitude), FlagPointCoordinatesCRS, crs)
+			return
+		}
+		lat, lon, err := crs.ToLatLon(s.Longitude, s.Latitude)
+		if err != nil {
+			issuef(c, CodeCoordinates, diag.Error, "%v", err)
+			return
+		}
+		d.Latitude, d.Longitude = round7(lat), round7(lon)
+		return
+	}
+	if s.Latitude < -90 || s.Latitude > 90 || s.Longitude < -180 || s.Longitude > 180 {
+		issuef(c, CodeCoordinates, diag.Error, "latitude %s, longitude %s are out of range; projected coordinates need flag %s", formatCoord(s.Latitude), formatCoord(s.Longitude), FlagPointCoordinatesCRS)
+		return
+	}
+	if p == ProfileMDM && !geo.InGermanyArea(s.Latitude, s.Longitude) && geo.InGermanyArea(s.Longitude, s.Latitude) {
+		issuef(c, CodeAxisOrder, diag.Error, "latitude %s and longitude %s look swapped", formatCoord(s.Latitude), formatCoord(s.Longitude))
+	}
+}
+
+// plainOperatorAction types a plain OperatorAction, which is abstract in v3.7, by an action plan
+// or, without one, by flag operator-action-fallback.
+func plainOperatorAction(c *d2rt.MapCtx, src reflect.Value) reflect.Type {
+	if src.Type().Elem() != reflect.TypeOf(datex2v2.OperatorAction{}) {
+		return nil
+	}
+	if plan := actionPlanOf(c, as[*datex2v2.OperatorAction](src)); plan != nil {
+		switch plan.class {
+		case classConstructionWorks:
+			return reflect.TypeOf(datex2v3.ConstructionWorks{})
+		case classLaneManagement:
+			return reflect.TypeOf(datex2v3.RoadOrCarriagewayOrLaneManagement{})
+		default:
+			return reflect.TypeOf(datex2v3.MaintenanceWorks{})
+		}
+	}
+	if f, ok := runOf(c).Flag(FlagOperatorActionFallback); ok && f == (FallbackFlag{MaintenanceWorks: true}) {
+		issuef(c, CodeOperatorTyped, diag.Info, "plain OperatorAction typed as MaintenanceWorks roadworks by flag %s", FlagOperatorActionFallback)
+		return reflect.TypeOf(datex2v3.MaintenanceWorks{})
+	}
+	issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7 and has no known action plan code; flag %s can type it", FlagOperatorActionFallback)
+	return d2rt.SkipTarget
+}
+
+// plainOperatorActionAfter fills the type member of a typed plain OperatorAction.
+func plainOperatorActionAfter(c *d2rt.MapCtx, src, dst reflect.Value) {
+	if src.Type().Elem() != reflect.TypeOf(datex2v2.OperatorAction{}) {
+		return
+	}
+	plan := actionPlanOf(c, as[*datex2v2.OperatorAction](src))
+	if plan == nil {
+		plan = &actionPlan{class: classMaintenanceWorks, value: "roadworks"} // the fallback
+	}
+	switch d := dst.Interface().(type) {
+	case *datex2v3.ConstructionWorks:
+		d.ConstructionWorkType = datex2v3.E(datex2v3.ConstructionWorkTypeEnum(plan.value))
+	case *datex2v3.MaintenanceWorks:
+		d.RoadMaintenanceType = []datex2v3.Ext[datex2v3.RoadMaintenanceTypeEnum]{datex2v3.E(datex2v3.RoadMaintenanceTypeEnum(plan.value))}
+	case *datex2v3.RoadOrCarriagewayOrLaneManagement:
+		d.RoadOrCarriagewayOrLaneManagementType = datex2v3.E(datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum(plan.value))
+		if d.ComplianceOption.Value == "" {
+			d.ComplianceOption = datex2v3.E(datex2v3.ComplianceOptionMandatory)
+		}
+		if plan.subject != "" {
+			issuef(c, d2rt.CodeDroppedMember, diag.Info, "subject %s of action plan %s dropped: a RoadOrCarriagewayOrLaneManagement has no subjects", plan.subject, plan.name)
+		}
+	}
+	if rw, ok := dst.Interface().(datex2v3.RoadworksG); ok {
+		b := rw.RoadworksBase()
+		if plan.subject != "" && b.Subjects == nil {
+			b.Subjects = &datex2v3.Subjects{SubjectTypeOfWorks: datex2v3.E(datex2v3.SubjectTypeOfWorksEnum(plan.subject))}
+		}
+		if plan.urgent {
+			b.UrgentRoadworks = datex2v3.Ptr(true)
+		}
+	}
+}

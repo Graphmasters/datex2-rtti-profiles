@@ -6,7 +6,7 @@ set -euo pipefail
 dir="${1:?usage: $0 <directory>}"
 version="0.0.5"
 files=()
-while IFS= read -r f; do files+=("$f"); done < <(find "$dir" -name '*.json' -type f | sort)
+while IFS= read -r f; do files+=("$f"); done < <(find "$dir" -name '*.json' ! -name '*.report.json' -type f | sort)
 if [ "${#files[@]}" -eq 0 ]; then
   echo "no JSON files below $dir" >&2
   exit 1

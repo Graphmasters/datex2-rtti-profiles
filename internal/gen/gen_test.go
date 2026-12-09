@@ -10,6 +10,8 @@ import (
 
 var testGen = generator{modelDir: "../../schemas/v3.7-model", core: strings.Split("com,comx,sit,loc,locx,rer", ","), log: io.Discard}
 
+var testGenV2 = generator{modelDir: "../../schemas/v2.3", log: io.Discard}
+
 const profileDir = "../../profile/rtti-situation-v3.7"
 
 func checkCurrent(t *testing.T, path string, got []byte) {
@@ -31,21 +33,52 @@ func TestGeneratedFilesAreCurrent(t *testing.T) {
 	}
 	checkCurrent(t, "../../datex2v3/model_gen.go", src)
 
+	src, err = testGenV2.modelV2(v2Base, "datex2v2")
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkCurrent(t, "../../datex2v2/model_gen.go", src)
+
 	src, err = testGen.profile(profileDir, "rtti")
 	if err != nil {
 		t.Fatal(err)
 	}
 	checkCurrent(t, "../../datex2v3/rtti/profile_gen.go", src)
 
+	for _, tc := range []struct{ name, file string }{
+		{"datex2-v2.3", "DATEXIISchema_2_2_3_with_definitions.xsd"},
+		{"mdm-baustellen-04-00-00", "MDM_Datenmodell_Baustellen_04-00-00.xsd"},
+	} {
+		variable := map[string]string{"datex2-v2.3": "vanilla", "mdm-baustellen-04-00-00": "mdm"}[tc.name]
+		src, err = testGenV2.profileV2(v2Base, tc.file, profileTable{name: tc.name, pkg: "profile", variable: variable, prefix: v2Prefix})
+		if err != nil {
+			t.Fatal(err)
+		}
+		checkCurrent(t, "../../datex2v2/profile/"+variable+"_gen.go", src)
+	}
+
+	checkDocs(t, []string{"../../docs/models-v3.7.md", "../../docs/models-v3.7_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
+		return testGen.docs(profileDir, "views-v3.7.txt", pages)
+	})
+	checkDocs(t, []string{"../../docs/models-v2.3.md", "../../docs/models-v2.3_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
+		return testGenV2.docsV2(v2Base, "views-v2.3.txt", pages)
+	})
+}
+
+const v2Base = "DATEXIISchema_2_2_3_with_definitions.xsd"
+
+// checkDocs fails when the generated diagram blocks of the pages are not current.
+func checkDocs(t *testing.T, paths []string, update func(map[string][]byte) (map[string][]byte, error)) {
+	t.Helper()
 	pages := map[string][]byte{}
-	for _, p := range []string{"../../docs/models-v3.7.md", "../../docs/models-v3.7_de.md"} {
-		b, readErr := os.ReadFile(p) // #nosec G304 -- test data
-		if readErr != nil {
-			t.Fatal(readErr)
+	for _, p := range paths {
+		b, err := os.ReadFile(p) // #nosec G304 -- test data
+		if err != nil {
+			t.Fatal(err)
 		}
 		pages[p] = b
 	}
-	updated, err := testGen.docs(profileDir, "views-v3.7.txt", pages)
+	updated, err := update(pages)
 	if err != nil {
 		t.Fatal(err)
 	}

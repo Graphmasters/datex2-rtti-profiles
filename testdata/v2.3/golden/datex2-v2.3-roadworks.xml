@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:com="http://datex2.eu/schema/3/common" xmlns:comx="http://datex2.eu/schema/3/commonExtension" xmlns:sit="http://datex2.eu/schema/3/situation" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:locx="http://datex2.eu/schema/3/locationExtension" xmlns:rer="http://datex2.eu/schema/3/reroutingManagementEnhanced" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sit:SituationPublication" lang="en" modelBaseVersion="3">
+  <com:publicationTime>2026-12-01T09:00:00Z</com:publicationTime>
+  <com:publicationCreator>
+    <com:country>de</com:country>
+    <com:nationalIdentifier>EXAMPLE</com:nationalIdentifier>
+  </com:publicationCreator>
+  <sit:situation id="V-1">
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="V-1-a" version="2">
+      <sit:situationRecordCreationTime>2026-11-25T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-28T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-02T06:00:00Z</com:overallStartTime>
+          <com:overallEndTime>2027-03-31T18:00:00Z</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:impact>
+        <sit:numberOfLanesRestricted>1</sit:numberOfLanesRestricted>
+        <sit:numberOfOperationalLanes>1</sit:numberOfOperationalLanes>
+      </sit:impact>
+      <sit:generalPublicComment>
+        <sit:comment>
+          <com:values>
+            <com:value lang="en">Repairs on the bridge over the river</com:value>
+          </com:values>
+        </sit:comment>
+      </sit:generalPublicComment>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:lengthAffected>400</loc:lengthAffected>
+          <loc:carriageway>
+            <loc:carriageway>mainCarriageway</loc:carriageway>
+            <loc:originalNumberOfLanes>2</loc:originalNumberOfLanes>
+            <loc:lane>
+              <loc:laneNumber>2</loc:laneNumber>
+            </loc:lane>
+          </loc:carriageway>
+        </loc:supplementaryPositionalDescription>
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>51.2001</loc:latitude>
+            <loc:longitude>10.4502</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+      </sit:locationReference>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:roadworksDurationClassification>longTerm</sit:roadworksDurationClassification>
+      <sit:subjects>
+        <sit:subjectTypeOfWorks>bridge</sit:subjectTypeOfWorks>
+      </sit:subjects>
+      <sit:roadMaintenanceType>repairWork</sit:roadMaintenanceType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="V-1-b" version="1">
+      <sit:situationRecordCreationTime>2026-11-25T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-25T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-05T20:00:00Z</com:overallStartTime>
+          <com:overallEndTime>2026-12-06T05:00:00Z</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference id="V-1-a" version="2" targetClass="sit:SituationRecord" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>51.2001</loc:latitude>
+            <loc:longitude>10.4502</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+      </sit:locationReference>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:roadOrCarriagewayOrLaneManagementType>roadClosed</sit:roadOrCarriagewayOrLaneManagementType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:ReroutingManagement" id="V-1-c" version="1">
+      <sit:situationRecordCreationTime>2026-11-25T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-25T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-05T20:00:00Z</com:overallStartTime>
+          <com:overallEndTime>2026-12-06T05:00:00Z</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference id="V-1-b" version="1" targetClass="sit:SituationRecord" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>51.199</loc:latitude>
+            <loc:longitude>10.448</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+      </sit:locationReference>
+      <sit:operatorActionStatus>approved</sit:operatorActionStatus>
+      <sit:complianceOption>advisory</sit:complianceOption>
+      <sit:reroutingManagementType>followDiversionSigns</sit:reroutingManagementType>
+      <sit:reroutingItineraryDescription>
+        <com:values>
+          <com:value lang="en">Follow the signs via the ring road</com:value>
+        </com:values>
+      </sit:reroutingItineraryDescription>
+      <sit:signedRerouting>true</sit:signedRerouting>
+    </sit:situationRecord>
+  </sit:situation>
+  <sit:situation id="V-2">
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="V-2-a" version="1">
+      <sit:situationRecordCreationTime>2026-11-29T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-29T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>probable</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2027-01-10T06:00:00Z</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>51.31</loc:latitude>
+            <loc:longitude>10.52</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+      </sit:locationReference>
+      <sit:operatorActionStatus>requested</sit:operatorActionStatus>
+      <sit:roadMaintenanceType>roadworks</sit:roadMaintenanceType>
+    </sit:situationRecord>
+  </sit:situation>
+</d2:payload>

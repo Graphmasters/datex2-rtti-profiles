@@ -1,0 +1,80 @@
+{
+  "issues": [
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/version",
+      "situationId": "V-1",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/headerInformation/urgency",
+      "situationId": "V-1",
+      "message": "urgency dropped: v3.7 has no urgency"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "warning",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/trafficConstrictionType",
+      "situationId": "V-1",
+      "recordId": "V-1-a",
+      "message": "trafficConstrictionType dropped: v3.7 has no traffic constriction type"
+    },
+    {
+      "code": "record.ended",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[4]",
+      "situationId": "V-1",
+      "recordId": "V-1-d",
+      "message": "left out: the record is ended"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[2]/version",
+      "situationId": "V-2",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "operator-action.fallback",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[2]/situationRecord[1]",
+      "situationId": "V-2",
+      "recordId": "V-2-a",
+      "message": "plain OperatorAction typed as MaintenanceWorks roadworks by flag operator-action-fallback"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/headerInformation/confidentiality",
+      "situationId": "V-1",
+      "message": "com:confidentiality is not allowed"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/locationReference/supplementaryPositionalDescription/infrastructureDescriptor",
+      "situationId": "V-1",
+      "recordId": "V-1-a",
+      "message": "loc:infrastructureDescriptor is not allowed"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/headerInformation/confidentiality",
+      "situationId": "V-2",
+      "message": "com:confidentiality is not allowed"
+    },
+    {
+      "code": "profile.dropped-record",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord",
+      "situationId": "V-2",
+      "recordId": "V-2-b",
+      "message": "removed: class sit:Accident is not allowed"
+    }
+  ],
+  "dropped": []
+}

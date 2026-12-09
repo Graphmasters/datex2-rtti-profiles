@@ -1,0 +1,28 @@
+# Views of the generated UML class diagrams in docs/models-v2.3(_de).md: the classes of the
+# DATEX II v2.3 model that the importer converts, and the typed extensions of the MDM roadworks
+# profile 04-00-00. [name direction] starts a view; the lines after it list its classes as
+# d2:Class. Members are those of the union of the vanilla model and the MDM profile; extension
+# slots are drawn only where their type is part of the view.
+
+[situation-records LR]
+d2:SituationPublication d2:Situation d2:SituationRecord d2:OperatorAction d2:Roadworks
+d2:MaintenanceWorks d2:ConstructionWorks d2:NetworkManagement
+d2:RoadOrCarriagewayOrLaneManagement d2:SpeedManagement d2:ReroutingManagement
+
+[record-details LR]
+d2:SituationRecord d2:Cause d2:ManagedCause d2:NonManagedCause d2:Impact d2:Comment
+d2:Management d2:LifeCycleManagement d2:HeaderInformation
+
+[location-referencing TB]
+d2:GroupOfLocations d2:Location d2:NetworkLocation d2:Linear d2:Point d2:Area
+d2:NonOrderedLocations d2:NonOrderedLocationGroupByList d2:PointByCoordinates d2:PointCoordinates
+d2:SupplementaryPositionalDescription d2:AffectedCarriagewayAndLanes
+
+[mdm-impact-and-actions LR]
+d2:Impact d2:_ImpactExtensionType d2:ImpactExtended d2:LaneRestriction d2:OperatorAction
+d2:_OperatorActionExtensionType d2:OperatorActionExtended d2:Roadworks d2:_RoadworksExtensionType
+d2:RoadworksExtended d2:Comment d2:_CommentExtensionType d2:CommentExtended
+
+[mdm-locations-and-summary TB]
+d2:Situation d2:_SituationExtensionType d2:SituationExtended d2:SituationRecord d2:Linear
+d2:_LinearExtensionType d2:LinearExtended d2:GmlLineString d2:RoadInformation

@@ -1,0 +1,89 @@
+# Command-line converter
+
+Deutsch: [Kommandozeilen-Konverter](cli_de.md)
+
+`datex2convert` converts DATEX II v2.3 XML into DATEX II v3.7, as XML or JSON. It is a thin
+wrapper around the Go package `importer` and behaves exactly like it.
+
+## Install
+
+```bash
+go install github.com/Graphmasters/datex2-rtti-profiles/cmd/datex2convert@latest
+```
+
+## Usage
+
+```text
+datex2convert [options] [in.xml ... | -]
+```
+
+| Option | Meaning |
+|---|---|
+| `-config file` | Importer configuration as JSON, the same shape a feed configuration embeds (see [Architecture](architecture.md#configuration)). |
+| `-profile name` | Input profile, overrides the configuration: `datex2-v2.3` or `mdm-baustellen-04-00-00`. |
+| `-flag name=value` | Import flag, overrides the configuration; repeatable. A value that is not valid JSON is taken as a string; a bare name means `true`. See [Import flags](import-flags.md). |
+| `-output xml\|json` | Output format, default `xml`. |
+| `-full` | Keep the full DATEX II v3.7 model instead of restricting it to the RTTI profile. |
+| `-o file` | Output file, default stdout. |
+| `-report file` | Write the report as JSON to this file instead of as text to stderr. |
+| `-v` | Text report: list info issues too. |
+
+The inputs are files; `-` (once) reads stdin. Without an input, `datex2convert` reads stdin. A
+profile is required, from `-config` or `-profile`.
+
+Convert an MDM feed with UTM coordinates into v3.7 JSON:
+
+```bash
+datex2convert -profile mdm-baustellen-04-00-00 -flag source-crs=EPSG:25832 -flag point-coordinates-crs=EPSG:25832 -output json -o roadworks.json roadworks.xml
+```
+
+The same with a configuration file:
+
+```json
+{
+  "profile": "mdm-baustellen-04-00-00",
+  "flags": {"source-crs": "EPSG:25832", "point-coordinates-crs": "EPSG:25832"}
+}
+```
+
+```bash
+datex2convert -config feed.json -output json -o roadworks.json roadworks.xml
+```
+
+## Several inputs
+
+Several inputs of the same profile become one publication. The publication header comes from the
+first input and the publication time is the latest of all. Situation ids and record ids must be
+unique across all inputs; a repeated id is an error and the conversion fails.
+
+With flag `deduplicate-ids`, the first situation or record with an id wins, in the order of the
+inputs on the command line, and later ones with the same id are left out. The report lists each of
+them as a warning and under "dropped":
+
+```bash
+datex2convert -config feed.json -flag deduplicate-ids -o merged.xml today.xml update.xml
+```
+
+## Report
+
+The report lists every issue of the conversion: errors, warnings and, with `-v`, infos. Each line
+gives the severity, the code, the input (with several inputs), the path in the document, the
+situation or record, and the message. A summary line ends it:
+
+```text
+warning convert.dropped-member mdm-roadworks.xml d2LogicalModel/payloadPublication/situation[1]/situationRecord[2]/roadworksExtension/roadworksExtended/roadworksLayout record 1002: roadworksLayout "B I/1" (RSA plan) dropped: v3.7 has no member for it
+dropped mdm-roadworks-update.xml record 1002: record id 1002 is already used in mdm-roadworks.xml; flag deduplicate-ids keeps the first
+0 errors, 10 warnings, 12 infos
+```
+
+With `-report`, the report is written as JSON: `issues` (each with `code`, `severity`, `source`,
+`path`, `situationId`, `recordId`, `message`, `waivedBy`; empty fields are left out) and `dropped`.
+The report is written even when the conversion fails.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | Converted. The output is written. |
+| 1 | The conversion failed: the input has errors that no flag waives, and `on-error` is `fail`. No output is written; the report says why. |
+| 2 | Usage or configuration error: an unknown option, profile or flag, a bad flag value, an input that cannot be read, an output or report that cannot be written. |

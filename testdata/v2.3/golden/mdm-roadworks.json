@@ -1,0 +1,517 @@
+{
+  "payload": {
+    "modelBaseVersionG": "3",
+    "sitSituationPublication": {
+      "lang": "de",
+      "publicationTime": "2026-12-01T08:00:00+01:00",
+      "publicationCreator": {
+        "country": "de",
+        "nationalIdentifier": "EXAMPLE"
+      },
+      "situation": [
+        {
+          "idG": "EX-2026-001",
+          "situationVersionTime": "2026-11-30T08:00:00+01:00",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitMaintenanceWorks": {
+                "idG": "1001",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "actionPlanIdentifier": "F2",
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "roadMaintenanceType": [
+                  {
+                    "value": "resurfacingWork"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00",
+                    "overallEndTime": "2026-12-18T17:00:00+01:00"
+                  }
+                },
+                "impact": {
+                  "numberOfLanesRestricted": 1,
+                  "numberOfOperationalLanes": 2,
+                  "residualRoadWidth": 6.5
+                },
+                "generalPublicComment": [
+                  {
+                    "comment": {
+                      "values": [
+                        {
+                          "value": "Fahrbahnerneuerung Musterstadt",
+                          "lang": "de"
+                        }
+                      ]
+                    },
+                    "commentType": {
+                      "value": "roadworksName"
+                    }
+                  }
+                ],
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "lengthAffected": 150,
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 3,
+                          "lane": [
+                            {
+                              "laneNumber": 3
+                            }
+                          ]
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadDestination": "Musterstadt",
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "1001_weightRestrictionInOperation",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "weightRestrictionInOperation"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00",
+                    "overallEndTime": "2026-12-18T17:00:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "1001",
+                      "versionG": "2"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "lengthAffected": 150,
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 3
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadDestination": "Musterstadt",
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102"
+                      }
+                    }
+                  }
+                },
+                "forVehiclesWithCharacteristicsOf": [
+                  {
+                    "vehicleType": [
+                      {
+                        "value": "anyVehicle"
+                      }
+                    ],
+                    "grossWeightCharacteristic": [
+                      {
+                        "comparisonOperator": {
+                          "value": "greaterThan"
+                        },
+                        "grossVehicleWeight": 7.5,
+                        "typeOfWeight": {
+                          "value": "actual"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "1001_heightRestrictionInOperation",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "heightRestrictionInOperation"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00",
+                    "overallEndTime": "2026-12-18T17:00:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "1001",
+                      "versionG": "2"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "lengthAffected": 150,
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 3
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadDestination": "Musterstadt",
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102"
+                      }
+                    }
+                  }
+                },
+                "forVehiclesWithCharacteristicsOf": [
+                  {
+                    "vehicleType": [
+                      {
+                        "value": "anyVehicle"
+                      }
+                    ],
+                    "heightCharacteristic": [
+                      {
+                        "comparisonOperator": {
+                          "value": "greaterThan"
+                        },
+                        "vehicleHeight": 4
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "sitSpeedManagement": {
+                "idG": "1001_speedRestrictionInOperation",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "speedManagementType": {
+                  "value": "speedRestrictionInOperation"
+                },
+                "temporarySpeedLimit": 60,
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00",
+                    "overallEndTime": "2026-12-18T17:00:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "1001",
+                      "versionG": "2"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "lengthAffected": 150,
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 3
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadDestination": "Musterstadt",
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitConstructionWorks": {
+                "idG": "1002",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-20T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "actionPlanIdentifier": "B1",
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "roadworksIdentifier": "EX-RW-17",
+                "constructionWorkType": {
+                  "value": "constructionWork"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00"
+                  }
+                },
+                "impact": {
+                  "numberOfLanesRestricted": 0,
+                  "numberOfOperationalLanes": 1
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 52.3497932,
+                        "longitude": 9.7370029
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "1002_singleAlternateLineTraffic",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-20T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "singleAlternateLineTraffic"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "1002",
+                      "versionG": "1"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 52.3497932,
+                        "longitude": 9.7370029
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "situationSummary": {
+            "sitConstructionWorks": {
+              "idG": "1000",
+              "versionG": "1",
+              "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+              "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+              "probabilityOfOccurrence": {
+                "value": "certain"
+              },
+              "actionPlanIdentifier": "B1",
+              "operatorActionStatus": {
+                "value": "approved"
+              },
+              "constructionWorkType": {
+                "value": "constructionWork"
+              },
+              "validity": {
+                "validityStatus": {
+                  "value": "definedByValidityTimeSpec"
+                },
+                "validityTimeSpecification": {
+                  "overallStartTime": "2026-12-07T07:00:00+01:00"
+                }
+              },
+              "locationReference": {
+                "locLocationGroupByList": {
+                  "locationContainedInGroup": [
+                    {
+                      "locLinearLocation": {
+                        "supplementaryPositionalDescription": {
+                          "lengthAffected": 150,
+                          "carriageway": [
+                            {
+                              "carriageway": {
+                                "value": "mainCarriageway"
+                              },
+                              "originalNumberOfLanes": 3
+                            }
+                          ],
+                          "roadInformation": [
+                            {
+                              "locRoadInformation": {
+                                "roadDestination": "Musterstadt",
+                                "roadNumber": "A99"
+                              }
+                            }
+                          ]
+                        },
+                        "gmlLineString": {
+                          "locGmlLineString": {
+                            "srsName": "EPSG:4326",
+                            "posList": "52.3480135 9.7340371 52.3484539 9.7355125 52.3490795 9.7361102"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "locPointLocation": {
+                        "supplementaryPositionalDescription": {
+                          "roadInformation": [
+                            {
+                              "locRoadInformation": {
+                                "roadName": "Musterautobahn",
+                                "roadNumber": "A99"
+                              }
+                            }
+                          ]
+                        },
+                        "pointByCoordinates": {
+                          "pointCoordinates": {
+                            "latitude": 52.3497932,
+                            "longitude": 9.7370029
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

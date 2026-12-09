@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"reflect"
 	"sort"
+	"strings"
 	"sync"
 
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
@@ -19,6 +20,7 @@ const (
 	CodeExtensionContent diag.Code = "profile.extension-content"
 	CodeDroppedRecord    diag.Code = "profile.dropped-record"
 	CodeDroppedSituation diag.Code = "profile.dropped-situation"
+	CodeClassDemoted     diag.Code = "profile.class-demoted"
 )
 
 // Profile restricts a model to a subset of its classes and members.
@@ -80,7 +82,8 @@ func (r *Registry) CheckProfile(root any, p *Profile) []diag.Issue {
 }
 
 // RestrictProfile removes from root what the profile does not allow: members, values of classes
-// the profile does not know, and then every element that lacks a member the profile requires,
+// the profile does not know (a value whose class has an allowed concrete base class that fits the
+// member is cut down to that base class instead), and then every element that lacks a member the profile requires,
 // up to the nearest repeated element (a dropped situation record, a dropped situation). The
 // removals are returned as warnings; what cannot be removed is returned as errors.
 func (r *Registry) RestrictProfile(root any, p *Profile) []diag.Issue {
@@ -185,7 +188,7 @@ func (w *profileWalker) structure(v reflect.Value, pc *ProfileClass) bool {
 			continue
 		}
 		w.values(f, fv, member)
-		n := count(fv)
+		n := w.count(fv)
 		if member.Max >= 0 && n > member.Max {
 			w.add(CodeTooMany, w.severity(), "%s occurs %d times, at most %d allowed", key, n, member.Max)
 			if w.restrict {
@@ -210,15 +213,49 @@ func boolInt(b bool) int {
 	return 0
 }
 
-// count returns how many values a field holds.
-func count(v reflect.Value) int {
-	if v.Kind() == reflect.Slice {
+// count returns how many values a field holds. A scalar that is not a pointer is a required value
+// and always counts: zero and the empty string are valid values, and the decoders report a
+// required member that does not occur (CodeMissing). For the same reason a structure counts if it
+// holds such a value.
+func (w *profileWalker) count(v reflect.Value) int {
+	switch v.Kind() {
+	case reflect.Slice:
 		return v.Len()
-	}
-	if empty(v) {
+	case reflect.Struct:
+		if !v.IsZero() || w.holdsScalar(v.Type()) {
+			return 1
+		}
 		return 0
+	default:
 	}
-	return 1
+	if isScalarKind(v.Kind()) || !empty(v) {
+		return 1
+	}
+	return 0
+}
+
+func isScalarKind(k reflect.Kind) bool {
+	switch k {
+	case reflect.String, reflect.Bool, reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
+		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Float32, reflect.Float64:
+		return true
+	default:
+		return false
+	}
+}
+
+// holdsScalar reports whether a class has a required scalar of its own.
+func (w *profileWalker) holdsScalar(t reflect.Type) bool {
+	m, err := w.r.meta(t)
+	if err != nil {
+		return false // not a class (e.g. DateTime)
+	}
+	for _, f := range m.fields {
+		if f.kind == kScalar && !f.ptr && !f.slice && isScalarKind(f.elem.Kind()) {
+			return true
+		}
+	}
+	return false
 }
 
 // values checks the values of a member; in restrict mode it removes those that are not allowed.
@@ -262,6 +299,12 @@ func (w *profileWalker) value(f *fieldMeta, v reflect.Value, member ProfileMembe
 		st := v.Elem().Elem()
 		key, known := w.classKey(st.Type())
 		pc := w.p.Classes[key]
+		if known && pc == nil && w.restrict {
+			if b, bpc := w.demote(st, f.elem); bpc != nil {
+				v.Set(b)
+				return w.checked(b.Elem(), bpc)
+			}
+		}
 		if !known || pc == nil {
 			if !known {
 				key = st.Type().Name()
@@ -286,6 +329,67 @@ func (w *profileWalker) value(f *fieldMeta, v reflect.Value, member ProfileMembe
 	case kScalar:
 		if member.Enum != nil && f.enum {
 			return w.enum(fmt.Sprint(v.Interface()), member)
+		}
+	}
+	return true
+}
+
+// demote returns a pointer to a copy of the nearest base class part of st that the profile allows,
+// is concrete, implements iface and has content of its own, and reports the members it leaves out. bpc is nil if there is
+// no such base class.
+func (w *profileWalker) demote(st reflect.Value, iface reflect.Type) (b reflect.Value, bpc *ProfileClass) {
+	cur, depth := st, 0
+	for _, t := range chain(st.Type())[1:] {
+		cur, depth = cur.Field(0), depth+1
+		c := w.r.byType[t]
+		if c == nil || c.Abstract || !reflect.PointerTo(t).Implements(iface) {
+			continue
+		}
+		pc := w.p.Classes[c.Prefix+":"+c.Name.Local]
+		if pc == nil || !w.ownContent(cur) {
+			continue
+		}
+		var lost []string
+		if m, err := w.r.meta(st.Type()); err == nil {
+			for _, f := range m.fields {
+				if !inBase(f.index, depth) && !empty(st.FieldByIndex(f.index)) {
+					lost = append(lost, f.name.Local)
+				}
+			}
+		}
+		from, _ := w.classKey(st.Type())
+		w.add(CodeClassDemoted, diag.Warning, "class %s is not allowed, kept as %s:%s without %s", from, c.Prefix, c.Name.Local, strings.Join(lost, ", "))
+		p := reflect.New(t)
+		p.Elem().Set(cur)
+		return p, pc
+	}
+	return reflect.Value{}, nil
+}
+
+// ownContent reports whether a struct has a value in a member its class declares itself, not
+// inherited: a base class part without one would be an empty shell.
+func (w *profileWalker) ownContent(v reflect.Value) bool {
+	m, err := w.r.meta(v.Type())
+	if err != nil {
+		return false
+	}
+	for _, f := range m.fields {
+		if len(f.index) == 1 && f.kind != kFixed && f.kind != kAny && f.kind != kAnyJSON && !empty(v.FieldByIndex(f.index)) {
+			return true
+		}
+	}
+	return false
+}
+
+// inBase reports whether a field index path lies inside the base class embedded depth levels
+// down the first-field chain.
+func inBase(index []int, depth int) bool {
+	if len(index) <= depth {
+		return false
+	}
+	for _, i := range index[:depth] {
+		if i != 0 {
+			return false
 		}
 	}
 	return true
