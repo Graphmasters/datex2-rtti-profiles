@@ -36,12 +36,12 @@ description:
     longDescription: |
       datex2-rtti-profiles contains a DATEX II v3.7 profile for roadworks (including lane closures), road closures and recommended alternative routes. It is built with the DATEX II webtool from the RTTI Recommended Reference Profiles and the Part 8 enhanced rerouting, limits locations to coordinates, GML linestrings and OpenLR, and is aimed at the TISA RTTI 5-Star Rating.
 
-      The Go module provides DATEX II v3.7 structs with XML and JSON encoders, DATEX II v2.3 structs for the vanilla model and three German profiles, a strict importer from v2.3 to v3.7 with per-feed flags, and a command-line converter.
+      The Go module provides DATEX II v3.7 structs with XML and JSON encoders, DATEX II v2.3 structs for the vanilla model and four German profiles, a strict importer from v2.3 to v3.7 with per-feed flags, and a command-line converter.
     documentation: "https://graphmasters.github.io/datex2-rtti-profiles/"
     features:
       - "DATEX II v3.7 profile (XSD and JSON Schema) for roadworks, closures and alternative routes"
       - "DATEX II v3.7 structs with XML (namespace prefixes) and JSON encoders"
-      - "DATEX II v2.3 structs for the vanilla model, MDM Baustellen 04-00-00, BaustellenInfo digital 04-03-00 and StrategicRouting"
+      - "DATEX II v2.3 structs for the vanilla model, MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and StrategicRouting 01-00-00"
       - "Strict v2.3 to v3.7 importer with extensible per-feed flags"
       - "Command-line converter with XML or JSON output"
   de:
@@ -49,12 +49,12 @@ description:
     longDescription: |
       datex2-rtti-profiles enthält ein DATEX-II-v3.7-Profil für Baustellen (auch Fahrstreifensperrungen), Straßensperrungen und empfohlene Alternativrouten. Es ist mit dem DATEX II Webtool aus den RTTI Recommended Reference Profiles und dem erweiterten Rerouting aus Teil 8 erstellt, beschränkt Ortsangaben auf Koordinaten, GML-Linestrings und OpenLR und zielt auf das TISA RTTI 5-Star Rating.
 
-      Das Go-Modul bietet Structs für DATEX II v3.7 mit XML- und JSON-Encodern, Structs für DATEX II v2.3 (Grundmodell und drei deutsche Profile), einen strengen Importer von v2.3 nach v3.7 mit Flags pro Feed und einen Kommandozeilen-Konverter.
+      Das Go-Modul bietet Structs für DATEX II v3.7 mit XML- und JSON-Encodern, Structs für DATEX II v2.3 (Grundmodell und vier deutsche Profile), einen strengen Importer von v2.3 nach v3.7 mit Flags pro Feed und einen Kommandozeilen-Konverter.
     documentation: "https://graphmasters.github.io/datex2-rtti-profiles/"
     features:
       - "DATEX-II-v3.7-Profil (XSD und JSON Schema) für Baustellen, Sperrungen und Alternativrouten"
       - "Structs für DATEX II v3.7 mit XML- (Namespace-Präfixe) und JSON-Encodern"
-      - "Structs für DATEX II v2.3: Grundmodell, MDM Baustellen 04-00-00, BaustellenInfo digital 04-03-00 und StrategicRouting"
+      - "Structs für DATEX II v2.3: Grundmodell, MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 und StrategicRouting 01-00-00"
       - "Strenger Importer von v2.3 nach v3.7 mit erweiterbaren Flags pro Feed"
       - "Kommandozeilen-Konverter mit XML- oder JSON-Ausgabe"
 

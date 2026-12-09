@@ -21,6 +21,39 @@ DATEX-II-v2.3-Daten liest und sie als v3.7-XML oder -JSON nach diesem Profil sch
 
 Stand: in Entwicklung. Die API kann sich bis v1 ändern.
 
+## Schnellstart
+
+Den Konverter installieren (Go 1.25 oder neuer):
+
+```bash
+go install github.com/Graphmasters/datex2-rtti-profiles/cmd/datex2convert@latest
+```
+
+Das synthetische MDM-Baustellen-Beispiel dieses Repositorys in v3.7-JSON umwandeln:
+
+```bash
+datex2convert -config testdata/v2.3/mdm-roadworks.config.json -output json testdata/v2.3/mdm-roadworks.xml
+```
+
+Die Konfiguration nennt das Eingabeprofil und die Flags, die der Feed braucht, hier für die
+UTM-Koordinaten des Beispiels. Das v3.7-Dokument geht nach stdout, der Bericht darüber, was
+umgewandelt, geändert oder verworfen wurde, nach stderr. Ohne `-output json` ist die Ausgabe XML.
+Alle Optionen beschreibt der
+[Kommandozeilen-Konverter](https://graphmasters.github.io/datex2-rtti-profiles/cli_de/), die
+Go-Pakete direkt zu nutzen die
+[Architektur](https://graphmasters.github.io/datex2-rtti-profiles/architecture_de/#das-modul-verwenden).
+
+## Dokumentation
+
+Die Dokumentationsseite, auf Englisch und Deutsch, erklärt:
+
+- das [Profil](https://graphmasters.github.io/datex2-rtti-profiles/profile_de/) und wie es die
+  [TISA-RTTI-Kriterien](https://graphmasters.github.io/datex2-rtti-profiles/tisa_de/) erfüllt;
+- die Modelle von DATEX II v3.7 und v2.3 als UML-Klassendiagramme;
+- wie jedes v2.3-Profil auf v3.7 abgebildet wird, Regel für Regel;
+- die [Import-Flags](https://graphmasters.github.io/datex2-rtti-profiles/import-flags_de/), eines je
+  Abweichung vom Standard, die ein Feed brauchen kann.
+
 ## Von Claude erzeugt
 
 Der Code in diesem Repository ist von Claude erzeugt, dem KI-Modell von Anthropic, mit

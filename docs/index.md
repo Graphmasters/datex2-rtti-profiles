@@ -18,6 +18,10 @@ v2.3 model is mapped onto v3.7, with UML class diagrams.
 
 ## Pages
 
+- [The profile](profile.md): why the profile looks as it does, how it was made with the webtool,
+  its classes and its JSON shape.
+- [TISA RTTI 5-Star Rating](tisa.md): which quality criteria the profile and the importer address,
+  and which stay with the publisher.
 - [DATEX II v3.7 model](models-v3.7.md): the classes and members of the profile as UML class
   diagrams.
 - [DATEX II v2.3 model](models-v2.3.md): the v2.3 classes the importer reads, and the extensions

@@ -4,8 +4,31 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 
 ## Unreleased
 
-- DATEX II v3.7 profile for roadworks, closures and alternative routes, compatible with the RTTI
-  Recommended Reference Profiles and the TISA RTTI 5-Star Rating.
-- Go module: DATEX II v3.7 and v2.3 structs, XML and JSON encoders, an importer from v2.3 to v3.7
-  with per-feed flags, and the `datex2convert` CLI.
-- Documentation site in English and German with UML diagrams of the models and their mappings.
+### Profile
+
+- DATEX II v3.7 profile `rtti-situation-v3.7` for roadworks, closures and alternative routes, built
+  with the DATEX II webtool from the RTTI Recommended Reference Profiles plus the Part 8 enhanced
+  rerouting. Locations are coordinates, GML linestrings, OpenLR and, for routing areas, GML
+  multipolygons. Aimed at the TISA RTTI 5-Star Rating; free of licence restrictions.
+
+### Go module
+
+- `datex2v3`: DATEX II v3.7 structs, XML decoder and encoder with fixed namespace prefixes, JSON
+  decoder and encoder; `datex2v3/rtti` restricts a payload to the profile and checks it.
+- `datex2v2`: DATEX II v2.3 structs, decode only, for the vanilla model and the German profiles MDM
+  Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and
+  StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile.
+- `importer`: a strict v2.3 to v3.7 importer with a profile per feed and per-feed flags that third
+  parties can extend. Flags: `source-crs`, `point-coordinates-crs`, `srs-name-aliases`,
+  `operator-action-fallback`, `validity-status`, `roadworks-duration`,
+  `linear-extension-pos-list`, `zero-section-whole-element`, `keep-rerouting-location`,
+  `route-weight-scale`, `deduplicate-ids`.
+- `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
+- `diag`: the import report.
+- `cmd/datex2convert`: command-line converter from v2.3 XML to v3.7 XML or JSON.
+
+### Documentation
+
+- Documentation site in English and German: the profile, the TISA criteria it addresses, UML class
+  diagrams of both models, the mapping of each v2.3 profile onto v3.7, the import flags, the
+  command-line converter and the architecture of the module.
