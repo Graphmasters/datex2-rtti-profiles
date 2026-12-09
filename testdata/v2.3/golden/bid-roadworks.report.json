@@ -1,0 +1,88 @@
+{
+  "issues": [
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/version",
+      "situationId": "BID-1",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/impactExtension/impactExtended/laneStatusCoded",
+      "situationId": "BID-1",
+      "recordId": "BID-1-works",
+      "message": "laneStatusCoded \"wx\" decoded into lane counts and lane numbers; the code itself is dropped"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]",
+      "situationId": "BID-1",
+      "recordId": "BID-1-works",
+      "message": "derived record BID-1-works_singleAlternateLineTraffic"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/operatorActionExtension/operatorActionExtended",
+      "situationId": "BID-1",
+      "recordId": "BID-1-works",
+      "message": "derived record BID-1-works_speedRestrictionInOperation"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[3]/generalPublicComment",
+      "situationId": "BID-1",
+      "recordId": "BID-1-route",
+      "message": "commentType2 routeRecommendation dropped: v3.7 has no such comment type"
+    },
+    {
+      "code": "rerouting.location",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[3]/groupOfLocations",
+      "situationId": "BID-1",
+      "recordId": "BID-1-route",
+      "message": "the location, the alternative route of 2 lines, moves to alternativeRoute; the record takes the location of the situation's other records"
+    },
+    {
+      "code": "rerouting.location",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[3]/groupOfLocations",
+      "situationId": "BID-1",
+      "recordId": "BID-1-route",
+      "message": "the lines of the unordered location group are indexed in document order"
+    },
+    {
+      "code": "mdm.overall-situation",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationExtension/situationExtended/overallSituation",
+      "situationId": "BID-1",
+      "recordId": "BID-1-overall",
+      "message": "the location of the overall situation is built from the locations of 2 records"
+    },
+    {
+      "code": "flag.applied",
+      "severity": "info",
+      "message": "srs-name-aliases: srsName \"ETRS89 EPSG 25832\" read as EPSG:25832 4 times"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/headerInformation/confidentiality",
+      "situationId": "BID-1",
+      "message": "com:confidentiality is not allowed"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/mobility",
+      "situationId": "BID-1",
+      "recordId": "BID-1-works",
+      "message": "sit:mobility is not allowed"
+    }
+  ],
+  "dropped": []
+}

@@ -1,6 +1,6 @@
 // Package datex2v2 decodes DATEX II v2.3 documents: the vanilla v2.3 model and the typed
 // extensions of the German profiles (MDM Datenmodell für Baustellen 04-00-00, MDM Datenmodell
-// Verkehrsmeldungen 01-00-00).
+// Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00, StrategicRouting 01-00-00).
 //
 // The types are generated from the schemas in schemas/v2.3 as one union: every class and member
 // of the vanilla model, plus the classes and members the profiles add. Where a profile gives an

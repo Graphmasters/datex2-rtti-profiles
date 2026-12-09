@@ -12,10 +12,12 @@ genannten Ausnahmen.
 | `DATEXIISchema_2_2_3_with_definitions.xsd` | DATEX II v2.3, das Grundmodell, mit den Definitionen als Annotationen | `DATEXIISchema_2_2_3 with definitions.xsd` aus dem Archiv <https://docs.datex2.eu/_static/data/v2.3/DATEXIISchema_2_2_3_0.zip>, verlinkt als „DATEXII XML Schema 2.3“ auf <https://docs.datex2.eu/downloads/modelv23/> | 2026-12-09 |
 | `MDM_Datenmodell_Baustellen_04-00-00.xsd` | Deutsches Baustellenprofil „MDM Datenmodell für Baustellen“, Version 04-00-00 | <https://mobilithek.info/mdp-api/files/aux/schemas/DATEX_2/Profile_Road_Works/MDM_Datenmodell_Baustellen_04-00-00.xsd> | 2026-12-09 |
 | `MDM-Profile_TrafficMessages.xsd` | Deutsches Verkehrsmeldungsprofil „MDM Datenmodell Verkehrsmeldungen“, Version 01-00-00 | aus dem Archiv <https://mobilithek.info/cms/downloads/dataprofile-trafficinfo>, verlinkt als „Datenmodell Verkehrsmeldungen Version 01-00-00 – 08\|2012“ auf <https://mobilithek.info/help/download> | 2026-12-09 |
+| `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | Deutsches Baustellenprofil „BaustellenInfo digital“, Version 04-03-00 | Schemadatei eines Datenangebots der Mobilithek: <https://mobilithek.info/mdp-api/files/aux/110000000002861000/BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd> | 2026-12-09 |
+| `StrategicRouting.xsd` | Deutsches Profil „StrategicRouting“, Version 01-00-00 (Alternativrouten mit Routenanteilen je Fahrzeugklasse) | Schemadatei eines Datenangebots der Mobilithek: <https://mobilithek.info/mdp-api/files/aux/110000000003387000/StrategicRouting.xsd> | 2026-12-09 |
 
 Änderungen: Im Dateinamen des Grundmodells ist das Leerzeichen durch `_` ersetzt. Die
-CRLF-Zeilenenden des Grundmodells und von `MDM-Profile_TrafficMessages.xsd` sind in LF
-umgewandelt.
+CRLF-Zeilenenden des Grundmodells, von `MDM-Profile_TrafficMessages.xsd` und von
+`BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` sind in LF umgewandelt.
 
 SHA-256:
 
@@ -28,5 +30,8 @@ SHA-256:
 | Archiv von „Datenmodell Verkehrsmeldungen“ 01-00-00 (wie heruntergeladen) | `f9f8ec5ffd5ae55c8cbdfa346018899a81a48bff580c19ca82933ea48397e3f5` |
 | `MDM-Profile_TrafficMessages.xsd` (im Archiv, CRLF) | `f7e88c60baf9f42d18d779456c8e84ec64847d7bccca501ee68e667c0c28508b` |
 | `MDM-Profile_TrafficMessages.xsd` (eingecheckt, LF) | `44bffe1276dff13b5161d0e8cc2e9c081dd24ef8439f55985fe68ef193c0a4e3` |
+| `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` (wie heruntergeladen, CRLF) | `123844a22aaa5a4103aa7d2d909516b7ec6a58f1ee599bcc4ca61139614c6f56` |
+| `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` (eingecheckt, LF) | `867b9e880fe670a5b99c1f36f9d080350820b3709cb66630ee37189beef0c958` |
+| `StrategicRouting.xsd` (wie heruntergeladen und eingecheckt) | `4c8fc5423e4ca7f7aff550be0453e0f0b4f4ddbbeb676761dc9dda24d68a56a5` |
 
 Prüfen mit `shasum -a 256 schemas/v2.3/*.xsd`.

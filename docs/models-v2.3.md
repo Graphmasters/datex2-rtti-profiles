@@ -3,8 +3,10 @@
 Deutsch: [DATEX-II-v2.3-Modell](models-v2.3_de.md)
 
 These diagrams show the DATEX II v2.3 classes that the importer reads, and the typed extensions of
-the German profiles MDM Baustellen 04-00-00 (roadworks) and MDM Verkehrsmeldungen 01-00-00
-(traffic messages). `internal/gen` generates them from the
+the German profiles MDM Baustellen 04-00-00 (roadworks), MDM Verkehrsmeldungen 01-00-00 (traffic
+messages) and StrategicRouting 01-00-00. The typed extensions of BaustellenInfo digital 04-03-00
+are a subset of those of MDM Baustellen, so the MDM views show them too. `internal/gen` generates
+them from the
 schemas in `schemas/v2.3`, the same input it uses for the Go package `datex2v2`. A test fails when
 a diagram is out of date.
 
@@ -599,3 +601,113 @@ classDiagram
   SituationExtensionType --> "0..1" SituationExtended : situationExtended
 ```
 <!-- END GENERATED view traffic-messages-extensions -->
+
+## Areas and polygons
+
+The vanilla model already describes an area by polygons in `areaExtension/areaExtended`; the
+traffic messages profile and StrategicRouting use them for the area of a record and for trigger
+areas. Each polygon lists its points by index.
+
+<!-- BEGIN GENERATED view areas-and-polygons -->
+```mermaid
+classDiagram
+  direction LR
+  class Area {
+    +alertCArea : AlertCArea [0..1]
+    +tpegAreaLocation : TpegAreaLocation [0..1]
+  }
+  class AreaExtensionType {
+    +openlrExtendedArea : OpenlrExtendedArea [0..1]
+  }
+  class AreaExtended {
+    +namedArea : NamedArea [0..1]
+  }
+  class PolygonArea {
+    +sectionName : MultilingualString [0..1]
+  }
+  class PolygonAreaIndexPointCoordinates {
+    +@index : int [1]
+  }
+  class PointCoordinates {
+    +latitude : Float [1]
+    +longitude : Float [1]
+  }
+  Area --> "0..1" AreaExtensionType : areaExtension
+  AreaExtended --> "0..*" PolygonArea : polygonArea
+  AreaExtensionType --> "0..1" AreaExtended : areaExtended
+  PolygonArea --> "0..*" PolygonAreaIndexPointCoordinates : pointCoordinates
+  PolygonAreaIndexPointCoordinates --> "1" PointCoordinates : pointCoordinates
+```
+<!-- END GENERATED view areas-and-polygons -->
+
+## StrategicRouting: extensions
+
+StrategicRouting puts a `StrategicRouteManagement` into the extension of a
+`GeneralNetworkManagement` record: trigger areas, an original route and alternative routes, each
+with shares per set of vehicles. The other class it allows there, `TrafficSignalManagement`, is
+not converted. `NonManagedCause` gets further cause types. The profile's linear referencing is that
+of the traffic messages profile.
+
+<!-- BEGIN GENERATED view strategic-routing-extensions -->
+```mermaid
+classDiagram
+  direction TB
+  class GeneralNetworkManagement {
+    +generalNetworkManagementType : GeneralNetworkManagementTypeEnum [1]
+    +trafficManuallyDirectedBy : PersonCategoryEnum [0..1]
+  }
+  class GeneralNetworkManagementExtensionType
+  class GeneralNetworkManagementExtended
+  class StrategicRouteManagement {
+    +nameOfRouteManagement : MultilingualString [0..1]
+  }
+  class TrafficSignalManagement {
+    +additionalGreenTime : Seconds [0..1]
+    +recommendedSpeed : KilometresPerHour [0..1]
+    +trafficSignalManagementType : TrafficSignalManagementTypeEnum [1]
+    +trafficSignal : TrafficSignalManagementIndexTrafficSignal [0..*]
+  }
+  class Trigger {
+    +triggerDescription : String [0..1]
+    +location : Location [1]
+  }
+  class Route {
+    +nameOfRoute : MultilingualString [0..1]
+    +originalRoute : Boolean [0..1]
+    +itinerary : Itinerary [1]
+    +travelTimeData : TravelTimeData [0..*]
+  }
+  class RouteIndexWeightingAndVehicleClassification {
+    +@index : int [1]
+  }
+  class WeightingAndVehicleClassification {
+    +weight : Percentage [1]
+    +validForVehiclesWithCharacteristics : VehicleCharacteristics [0..*]
+    +validForVehiclesWithoutCharacteristics : VehicleCharacteristics [0..*]
+  }
+  class AdditionalManagement {
+    +additionalManagementReference : SituationRecordVersionedReference [0..1]
+    +additionalManagementType : AdditionalManagementTypeEnum [1]
+  }
+  class NonManagedCause {
+    +causeDescription : MultilingualString [0..1]
+    +causeType : CauseTypeEnum [0..1]
+  }
+  class NonManagedCauseExtensionType
+  class NonManagedCauseExtended {
+    +causeTypeExtended : CauseTypeExtendedEnum [1]
+  }
+  GeneralNetworkManagement --> "0..1" GeneralNetworkManagementExtensionType : generalNetworkManagementExtension
+  GeneralNetworkManagementExtended <|-- StrategicRouteManagement
+  GeneralNetworkManagementExtended <|-- TrafficSignalManagement
+  GeneralNetworkManagementExtensionType --> "0..1" GeneralNetworkManagementExtended : generalNetworkManagementExtended
+  NonManagedCause --> "0..1" NonManagedCauseExtensionType : nonManagedCauseExtension
+  NonManagedCauseExtensionType --> "0..1" NonManagedCauseExtended : nonManagedCauseExtended
+  Route --> "0..*" AdditionalManagement : additionalManagement
+  Route --> "0..*" RouteIndexWeightingAndVehicleClassification : weightingAndVehicleClassification
+  RouteIndexWeightingAndVehicleClassification --> "1" WeightingAndVehicleClassification : weightingAndVehicleClassification
+  StrategicRouteManagement --> "0..*" Trigger : triggerDestination
+  StrategicRouteManagement --> "1..*" Route : route
+  StrategicRouteManagement --> "1..*" Trigger : triggerOrigin
+```
+<!-- END GENERATED view strategic-routing-extensions -->

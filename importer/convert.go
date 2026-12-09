@@ -36,9 +36,14 @@ func newMapper(p Profile) *d2rt.Mapper {
 		mdmRules(m)
 	case ProfileTrafficMessages:
 		trafficMessagesRules(m)
+	case ProfileBID:
+		bidRules(m)
+	case ProfileStrategicRouting:
+		strategicRoutingRules(m)
 	default:
 	}
 	rawPosListRules(m) // after the profile rules: a line geometry of the schema wins
+	pointsLineRules(m) // last: any line read from the document wins
 	return m
 }
 

@@ -56,6 +56,7 @@ classDiagram
 |---|---|---|
 | `d2LogicalModel/exchange` | — | Not converted: a v3.7 payload has no exchange header. |
 | `SituationPublication` `lang`, `publicationTime`, `publicationCreator` | the same | Copied. |
+| `lang` of the publication and of each text value | the same | Written in lower case (info `text.language`): the v3.7 JSON schema allows only lower-case language codes, and language codes do not depend on case. |
 | `Situation/@version` | — | Dropped (info): a v3.7 situation has no version. |
 | `headerInformation/urgency`, `areaOfInterest` | — | Dropped (info): v3.7 has neither. |
 | `SituationRecord/groupOfLocations` | `locationReference` | Renamed; the location classes are mapped below. |
@@ -107,6 +108,9 @@ classDiagram
 | `tpegLinearLocation`, `tpegPointLocation`, `tpegAreaLocation` | — | Dropped (warning): TPEG is not converted. |
 | `linearExtension/openlrExtendedLinear`, `pointExtension/openlrExtendedPoint` | `openlrLinear`, `openlrPointLocationReference` | See [OpenLR](#openlr). |
 | `areaExtension/openlrExtendedArea` | — | Dropped (warning): OpenLR areas are not converted. |
+| `areaExtension/areaExtended/polygonArea` | `AreaLocation/gmlMultiPolygon` | See [Polygons](#polygons). |
+| `areaExtension/areaExtended/namedArea` | — | Dropped (warning): named areas are not converted. |
+| linear elements given by points with coordinates | `gmlLineString` | See [Line through the points](#line-through-the-points). |
 | `supplementaryPositionalDescription/locationDescriptor` | `infrastructureDescriptor` or `geographicDescriptor` | The first value that fits each v3.7 member; other values are dropped (warning). |
 | `affectedCarriagewayAndLanes` | `carriageway` | One carriageway each. `lane1`…`lane9` become lane numbers, other lane values a lane usage; `allLanesCompleteCarriageway` is the carriageway without lanes. `lengthAffected` moves to the positional description; `footpath` is dropped (info). |
 
@@ -118,6 +122,46 @@ list into `linearExtension` needs flag
 [`linear-extension-pos-list`](import-flags.md#linear-extension-pos-list).
 A program that uses the Go module can turn such locations into coordinates with a location resolver
 (`importer.WithLocationResolver`); the module itself ships none.
+
+### Line through the points
+
+Linear referencing names a linear element and a section of it (`linearWithinLinearElement`, and in
+the traffic messages profile and StrategicRouting further sections in `linearExtension`). When
+every linear element of a location is given by points with coordinates (`LinearElementByPoints`,
+each point with `pointCoordinates`), the importer also draws the GML line of the v3.7 location,
+which the RTTI profile keeps:
+
+1. The line of a linear element runs through its points: the start point, the intermediate points
+   in index order, the end point.
+2. The section cuts it at its distances from the start of the element
+   (`DistanceFromLinearElementStart`), in metres along the line. A section that ends beyond the line
+   ends at its last point (info). With `directionRelativeOnLinearSection` `opposite` the piece runs
+   backwards.
+3. The pieces join in the order of the sections, the one of `linearWithinLinearElement` first. A
+   gap of up to 10 m between two pieces is bridged.
+4. A linear element whose points all lie in one place adds nothing (info).
+
+The line is written in WGS84 (`srsName` `EPSG:4326`); each line drawn is an info
+(`location.points-line`). No line is drawn, with a warning, when only some sections have
+coordinates on their points, when a section is given by distances from a referent, runs backwards,
+or runs from 0 m to 0 m (see flag
+[`zero-section-whole-element`](import-flags.md#zero-section-whole-element)), when two pieces are
+more than 10 m apart, or when the sections cover no length. A line of the schema, or one read by
+flag `linear-extension-pos-list`, wins. Linear elements given by referents alone have no
+coordinates: they draw no line and add no finding.
+
+### Polygons
+
+`areaExtension/areaExtended/polygonArea` describes an area by polygons; the traffic messages
+profile and StrategicRouting use it. Each polygon becomes a `gmlPolygon` of the area's
+`gmlMultiPolygon`, in WGS84:
+
+- the points are taken in index order; a point that repeats the one before it is left out;
+- the ring is closed: it ends with its first point, which a polygon that already repeats it does not
+  get twice;
+- a polygon with fewer than three different points is an error (`coords.invalid`);
+- the `sectionName` of a single polygon becomes the `gmlAreaName`; with several polygons the names
+  are dropped (info), since a polygon of a v3.7 multipolygon has no name.
 
 ### OpenLR
 

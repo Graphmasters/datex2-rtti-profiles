@@ -26,6 +26,9 @@ var goldens = []golden{
 	{"merged", []string{"-config", "mdm-roadworks.config.json", "-flag", "deduplicate-ids", "mdm-roadworks.xml", "mdm-roadworks-update.xml"}},
 	{"mdm-traffic-messages", []string{"-config", "mdm-traffic-messages.config.json", "mdm-traffic-messages.xml"}},
 	{"mdm-traffic-messages-full", []string{"-config", "mdm-traffic-messages.config.json", "-full", "mdm-traffic-messages.xml"}},
+	{"bid-roadworks", []string{"-config", "bid-roadworks.config.json", "bid-roadworks.xml"}},
+	{"strategic-routing", []string{"-config", "strategic-routing.config.json", "strategic-routing.xml"}},
+	{"strategic-routing-full", []string{"-config", "strategic-routing.config.json", "-full", "strategic-routing.xml"}},
 }
 
 // TestGolden converts the synthetic inputs and compares output and report with the golden files.

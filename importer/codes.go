@@ -25,4 +25,7 @@ const (
 	CodeOperatorOther diag.Code = "operator-action.other"    // an empty plain OperatorAction of the traffic messages profile
 	CodeDuplicateID   diag.Code = "ids.duplicate"            // a situation or record id that is used twice
 	CodeMerge         diag.Code = "merge.publication"        // publication headers of several inputs that differ
+	CodeRerouting     diag.Code = "rerouting.location"       // how the location of a rerouting record and its alternative route were placed
+	CodeRoutes        diag.Code = "routes.allocation"        // route shares that do not add up or cannot be expressed
+	CodeLanguage      diag.Code = "text.language"            // a language code written in lower case
 )

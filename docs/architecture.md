@@ -41,7 +41,7 @@ flowchart LR
 | `datex2v3` | Go structs for the DATEX II v3.7 situation model (namespaces `com`, `comx`, `sit`, `loc`, `locx`, `rer`), XML decoder and encoder with fixed namespace prefixes, JSON decoder and encoder. Generated from the full v3.7 model exported from the webtool. |
 | `datex2v3/rtti` | The profile `rtti-situation-v3.7` as a table: `Restrict` removes what the profile does not allow, `Check` reports it. |
 | `datex2v2` | Go structs for DATEX II v2.3: the vanilla model plus the typed extensions of the German profiles, as one union. XML decoder only. |
-| `datex2v2/profile` | One table per v2.3 profile (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`): `Check` reports what a document has beyond its profile. |
+| `datex2v2/profile` | One table per v2.3 profile (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`): `Check` reports what a document has beyond its profile. |
 | `importer` | The v2.3 to v3.7 import: configuration, flag registry, conversion rules, pipeline. |
 | `diag` | `Issue` (code, severity, path, situation and record id, message), `Report`. |
 | `geo` | Parses GML `srsName` values and transforms UTM coordinates (ETRS89 and WGS84 zones) into latitude and longitude. |
@@ -100,7 +100,7 @@ feed configuration:
 | Field | Values |
 |---|---|
 | `format` | `datex2-v2.3-xml` (default) |
-| `profile` | `datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00` |
+| `profile` | `datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00` |
 | `flags` | flag name to JSON value; a string flag may be given as a bare string |
 | `on-error` | `fail` (default) or `drop-situation` |
 

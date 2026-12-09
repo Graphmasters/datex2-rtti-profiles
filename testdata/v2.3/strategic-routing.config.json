@@ -1,0 +1,7 @@
+{
+  "profile": "strategic-routing-01-00-00",
+  "flags": {
+    "route-weight-scale": "fraction",
+    "zero-section-whole-element": true
+  }
+}

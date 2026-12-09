@@ -1,0 +1,7 @@
+{
+  "profile": "bid-roadworks-04-03-00",
+  "flags": {
+    "source-crs": "EPSG:25832",
+    "srs-name-aliases": {"ETRS89 EPSG 25832": "EPSG:25832"}
+  }
+}

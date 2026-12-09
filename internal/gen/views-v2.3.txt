@@ -1,6 +1,7 @@
 # Views of the generated UML class diagrams in docs/models-v2.3(_de).md: the classes of the
 # DATEX II v2.3 model that the importer converts, and the typed extensions of the German profiles
-# MDM Baustellen 04-00-00 and MDM Verkehrsmeldungen 01-00-00. [name direction] starts a view; the
+# MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00 and StrategicRouting 01-00-00 (the
+# extensions of BaustellenInfo digital 04-03-00 are a subset of those of MDM Baustellen). [name direction] starts a view; the
 # lines after it list its classes as d2:Class. Members are those of the union of the vanilla model
 # and the profiles; extension slots are drawn only where their type is part of the view.
 
@@ -39,3 +40,14 @@ d2:Situation d2:_SituationExtensionType d2:SituationExtended d2:TMCEvent d2:Line
 d2:_LinearExtensionType d2:ExtendedLinear d2:AdditonalLinearWithinLinearElement
 d2:LinearWithinLinearElement d2:Point d2:_PointExtensionType d2:ExtendedPoint
 d2:AdditonalPointAlongLinearElement d2:PointAlongLinearElement
+
+[areas-and-polygons LR]
+d2:Area d2:_AreaExtensionType d2:AreaExtended d2:PolygonArea d2:_PolygonAreaIndexPointCoordinates
+d2:PointCoordinates
+
+[strategic-routing-extensions TB]
+d2:GeneralNetworkManagement d2:_GeneralNetworkManagementExtensionType
+d2:GeneralNetworkManagementExtended d2:StrategicRouteManagement d2:TrafficSignalManagement
+d2:Trigger d2:Route d2:_RouteIndexWeightingAndVehicleClassification
+d2:WeightingAndVehicleClassification d2:AdditionalManagement d2:NonManagedCause
+d2:_NonManagedCauseExtensionType d2:NonManagedCauseExtended

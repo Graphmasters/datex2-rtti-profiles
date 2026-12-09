@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example of the BaustellenInfo digital roadworks profile 04-03-00. All ids, names and coordinates are made up. -->
+<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2">
+  <exchange>
+    <supplierIdentification><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="SituationPublication" lang="de">
+    <publicationTime>2026-12-01T08:00:00+01:00</publicationTime>
+    <publicationCreator><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></publicationCreator>
+    <situation id="BID-1" version="3">
+      <situationVersionTime>2026-11-30T08:00:00+01:00</situationVersionTime>
+      <headerInformation><confidentiality>noRestriction</confidentiality><informationStatus>real</informationStatus></headerInformation>
+      <!-- Bridge repair: one lane with alternating traffic at 30 km/h. The srsName is not an EPSG
+           name; flag srs-name-aliases reads it as EPSG:25832. -->
+      <situationRecord xsi:type="MaintenanceWorks" id="BID-1-works" version="3">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-30T08:00:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-07T07:00:00+01:00</overallStartTime>
+            <overallEndTime>2027-03-31T17:00:00+02:00</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <impact>
+          <impactExtension><impactExtended><laneStatusCoded>wx</laneStatusCoded></impactExtended></impactExtension>
+        </impact>
+        <cause xsi:type="NonManagedCause"><causeDescription><values><value lang="de">Brückeninstandsetzung</value></values></causeDescription></cause>
+        <generalPublicComment>
+          <comment><values><value lang="de">Instandsetzung Beispielbrücke</value></values></comment>
+          <commentExtension><commentExtended><commentType2>roadworksName</commentType2></commentExtended></commentExtension>
+        </generalPublicComment>
+        <groupOfLocations xsi:type="Linear">
+          <linearExtension>
+            <linearExtended>
+              <gmlLineString>
+                <srsName>ETRS89 EPSG 25832</srsName>
+                <posList>400000.00 5550000.00 400150.00 5550040.00 400300.00 5550060.00</posList>
+              </gmlLineString>
+            </linearExtended>
+          </linearExtension>
+        </groupOfLocations>
+        <actionPlanIdentifier>A4</actionPlanIdentifier>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <operatorActionExtension><operatorActionExtended><mainSpeedLimit>30</mainSpeedLimit></operatorActionExtended></operatorActionExtension>
+        <roadworksDuration>longTerm</roadworksDuration>
+        <mobility><mobilityType>stationary</mobilityType></mobility>
+        <roadMaintenanceType>maintenanceWork</roadMaintenanceType>
+      </situationRecord>
+      <!-- The bridge is closed to lorries. -->
+      <situationRecord xsi:type="RoadOrCarriagewayOrLaneManagement" id="BID-1-closure" version="3">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-30T08:00:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-07T07:00:00+01:00</overallStartTime>
+            <overallEndTime>2027-03-31T17:00:00+02:00</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <groupOfLocations xsi:type="Linear">
+          <linearExtension>
+            <linearExtended>
+              <gmlLineString>
+                <srsName>ETRS89 EPSG 25832</srsName>
+                <posList>400000.00 5550000.00 400150.00 5550040.00 400300.00 5550060.00</posList>
+              </gmlLineString>
+            </linearExtended>
+          </linearExtension>
+        </groupOfLocations>
+        <actionPlanIdentifier>SP1</actionPlanIdentifier>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <complianceOption>mandatory</complianceOption>
+        <forVehiclesWithCharacteristicsOf><vehicleType>lorry</vehicleType></forVehiclesWithCharacteristicsOf>
+        <roadOrCarriagewayOrLaneManagementType>roadClosed</roadOrCarriagewayOrLaneManagementType>
+      </situationRecord>
+      <!-- The alternative route for lorries in two pieces. The profile locates the record by the
+           route; the importer moves the route to alternativeRoute and locates the record by the
+           closure of the same situation. -->
+      <situationRecord xsi:type="ReroutingManagement" id="BID-1-route" version="3">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-30T08:00:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-07T07:00:00+01:00</overallStartTime>
+            <overallEndTime>2027-03-31T17:00:00+02:00</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <generalPublicComment>
+          <comment><values><value lang="de">Lkw-Umleitung über die Talstraße</value></values></comment>
+          <commentExtension><commentExtended><commentType2>routeRecommendation</commentType2></commentExtended></commentExtension>
+        </generalPublicComment>
+        <groupOfLocations xsi:type="NonOrderedLocationGroupByList">
+          <locationContainedInGroup xsi:type="Linear">
+            <linearExtension>
+              <linearExtended>
+                <gmlLineString>
+                  <srsName>ETRS89 EPSG 25832</srsName>
+                  <posList>400000.00 5550000.00 400050.00 5550300.00 400200.00 5550350.00</posList>
+                </gmlLineString>
+              </linearExtended>
+            </linearExtension>
+          </locationContainedInGroup>
+          <locationContainedInGroup xsi:type="Linear">
+            <linearExtension>
+              <linearExtended>
+                <gmlLineString>
+                  <srsName>ETRS89 EPSG 25832</srsName>
+                  <posList>400200.00 5550350.00 400320.00 5550250.00 400300.00 5550060.00</posList>
+                </gmlLineString>
+              </linearExtended>
+            </linearExtension>
+          </locationContainedInGroup>
+        </groupOfLocations>
+        <actionPlanIdentifier>SP1</actionPlanIdentifier>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <complianceOption>advisory</complianceOption>
+        <forVehiclesWithCharacteristicsOf><vehicleType>lorry</vehicleType></forVehiclesWithCharacteristicsOf>
+        <reroutingManagementType>followLocalDiversion</reroutingManagementType>
+        <signedRerouting>true</signedRerouting>
+      </situationRecord>
+      <situationExtension>
+        <situationExtended>
+          <!-- The overall situation has no coordinates; its location is built from the works and
+               the closure, not from the alternative route. -->
+          <overallSituation xsi:type="MaintenanceWorks" id="BID-1-overall" version="3">
+            <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+            <situationRecordVersionTime>2026-11-30T08:00:00+01:00</situationRecordVersionTime>
+            <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+            <validity>
+              <validityStatus>definedByValidityTimeSpec</validityStatus>
+              <validityTimeSpecification>
+                <overallStartTime>2026-12-07T07:00:00+01:00</overallStartTime>
+                <overallEndTime>2027-03-31T17:00:00+02:00</overallEndTime>
+              </validityTimeSpecification>
+            </validity>
+            <groupOfLocations xsi:type="Linear">
+              <linearWithinLinearElement>
+                <linearElement><roadNumber>L999</roadNumber></linearElement>
+                <fromPoint xsi:type="DistanceFromLinearElementReferent">
+                  <distanceAlong>0</distanceAlong>
+                  <fromReferent><referentIdentifier>EX-100</referentIdentifier><referentType>referenceMarker</referentType></fromReferent>
+                </fromPoint>
+                <toPoint xsi:type="DistanceFromLinearElementReferent">
+                  <distanceAlong>320</distanceAlong>
+                  <fromReferent><referentIdentifier>EX-100</referentIdentifier><referentType>referenceMarker</referentType></fromReferent>
+                </toPoint>
+              </linearWithinLinearElement>
+            </groupOfLocations>
+            <actionPlanIdentifier>A4</actionPlanIdentifier>
+            <roadMaintenanceType>maintenanceWork</roadMaintenanceType>
+          </overallSituation>
+        </situationExtended>
+      </situationExtension>
+    </situation>
+  </payloadPublication>
+</d2LogicalModel>
