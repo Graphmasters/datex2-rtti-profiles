@@ -116,7 +116,10 @@ classDiagram
 Eine Meldung, deren Ort keine Koordinaten hat (zum Beispiel nur ALERT-C oder Stationierung),
 bleibt im vollständigen Modell. Das RTTI-Profil verlangt eine Ortsangabe des Profils (einen
 GML-Linienzug oder eine OpenLR-Linie, Koordinaten oder einen OpenLR-Punkt, ein GML-Multipolygon);
-die Beschränkung entfernt die Meldung deshalb und meldet es (`profile.dropped-record`). Ein Programm, das das Go-Modul nutzt, kann solche Orte mit einem
+die Beschränkung entfernt die Meldung deshalb und meldet es (`profile.dropped-record`). Ein Feed,
+der seine Linien als rohe Koordinatenliste in `linearExtension` schreibt, braucht das Flag
+[`linear-extension-pos-list`](import-flags_de.md#linear-extension-pos-list). Ein Programm, das das
+Go-Modul nutzt, kann solche Orte mit einem
 Location-Resolver in Koordinaten umwandeln (`importer.WithLocationResolver`); das Modul selbst
 liefert keinen mit.
 

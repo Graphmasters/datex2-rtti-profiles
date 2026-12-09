@@ -38,6 +38,7 @@ func newMapper(p Profile) *d2rt.Mapper {
 		trafficMessagesRules(m)
 	default:
 	}
+	rawPosListRules(m) // after the profile rules: a line geometry of the schema wins
 	return m
 }
 

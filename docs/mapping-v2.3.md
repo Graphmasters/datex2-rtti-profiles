@@ -113,7 +113,9 @@ classDiagram
 A record whose location has no coordinates (for example only ALERT-C or reference markers) stays in
 the full model. The RTTI profile requires a location method of the profile (a GML line string or
 OpenLR line, coordinates or an OpenLR point, a GML multipolygon), so the restriction removes the
-record and reports it (`profile.dropped-record`).
+record and reports it (`profile.dropped-record`). A feed that writes its lines as a raw coordinate
+list into `linearExtension` needs flag
+[`linear-extension-pos-list`](import-flags.md#linear-extension-pos-list).
 A program that uses the Go module can turn such locations into coordinates with a location resolver
 (`importer.WithLocationResolver`); the module itself ships none.
 

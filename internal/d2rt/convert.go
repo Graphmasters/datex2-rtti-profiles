@@ -37,6 +37,10 @@ type MapRule struct {
 	// After runs once the members are copied, base class rules first. src and dst are pointers to
 	// the source and target structs.
 	After func(c *MapCtx, src, dst reflect.Value)
+	// Raw, on a rule of an extension type, reports whether a rule of the owning class reads the raw
+	// XML element e of the slot. Such an element is not reported as dropped; the rule that reads it
+	// reports its own findings.
+	Raw func(c *MapCtx, e RawElement) bool
 }
 
 // Drop describes a source member without target.
@@ -347,6 +351,28 @@ func skipEmpty(f *fieldMeta, v reflect.Value) bool {
 	return true
 }
 
+// unread counts the raw elements of an extension slot that no rule reads (MapRule.Raw).
+func (c *MapCtx) unread(rules []*MapRule, raw reflect.Value) int {
+	els, ok := raw.Interface().([]RawElement)
+	if !ok {
+		return raw.Len()
+	}
+	n := 0
+	for _, e := range els {
+		read := false
+		for _, r := range rules {
+			if r.Raw != nil && r.Raw(c, e) {
+				read = true
+				break
+			}
+		}
+		if !read {
+			n++
+		}
+	}
+	return n
+}
+
 func findMember(dm *typeMeta, name string, attr bool) *fieldMeta {
 	for _, f := range dm.fields {
 		if f.name.Local == name && f.attr == attr && f.kind != kFixed {
@@ -395,7 +421,13 @@ func (c *MapCtx) extension(v reflect.Value) {
 		if empty(fv) {
 			continue
 		}
-		if f.kind == kAny || f.kind == kAnyJSON {
+		if f.kind == kAny {
+			if n := c.unread(rules, fv); n > 0 {
+				c.Add(CodeDroppedExtension, diag.Warning, "extension content outside the model dropped: %d elements", n)
+			}
+			continue
+		}
+		if f.kind == kAnyJSON {
 			c.Add(CodeDroppedExtension, diag.Warning, "extension content outside the model dropped")
 			continue
 		}

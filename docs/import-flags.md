@@ -25,6 +25,7 @@ add their own flags (see [Architecture](architecture.md#custom-flags)).
 |---|---|---|
 | [`source-crs`](#source-crs) | coordinate system, e.g. `"EPSG:25832"` | System of GML coordinates |
 | [`point-coordinates-crs`](#point-coordinates-crs) | projected system, e.g. `"EPSG:25832"` | Point coordinates hold northing and easting |
+| [`linear-extension-pos-list`](#linear-extension-pos-list) | element name, e.g. `"{http://www.w3.org/2001/XMLSchema}any"` | Reads a line from a raw coordinate list in `linearExtension` |
 | [`operator-action-fallback`](#operator-action-fallback) | `"fail"` or `"maintenance-works"` | Type of a plain OperatorAction without a known code |
 | [`validity-status`](#validity-status) | a v3.7 `validityStatus`, e.g. `"planned"` | Sets the validity status of every record |
 | [`roadworks-duration`](#roadworks-duration) | a v3.7 roadworks duration, e.g. `"longTerm"` | Duration of roadworks that have none |
@@ -56,6 +57,40 @@ Some feeds write projected coordinates into `pointCoordinates`: the northing int
 the easting into `longitude`. This flag says so and names the projected system; the importer
 transforms the values into latitude and longitude. Values that look geographic are then an error,
 so a feed that mixes both is noticed. A geographic system is not accepted as value.
+
+## linear-extension-pos-list
+
+Some feeds put the line of a location outside the schema: an element they add to `linearExtension`
+holds the coordinate pairs as text, like a GML `posList`. The schema accepts any element from
+another namespace there but gives it no meaning, so without this flag the importer drops it as
+extension content (`convert.dropped-extension`). The location then has no coordinates, and the
+RTTI profile removes the record (`profile.dropped-record`).
+
+The flag names that element, as `"{namespace}name"`, or as `"name"` for an element without a
+namespace:
+
+```json
+{
+  "profile": "mdm-verkehrsmeldungen-01-00-00",
+  "flags": {
+    "linear-extension-pos-list": "{http://www.w3.org/2001/XMLSchema}any"
+  }
+}
+```
+
+The importer reads the text like a `posList` without `srsName` and writes it as the
+`gmlLineString` of the v3.7 location, with the same checks:
+
+- the pairs are WGS84, latitude before longitude, unless [`source-crs`](#source-crs) names another
+  system;
+- fewer than two pairs, an odd count of numbers or a value that is not a number is an error
+  (`coords.invalid`), and so is a child element inside the element;
+- pairs that look like longitude before latitude are an error (`coords.axis-order`).
+
+Each line read this way is an info (`flag.applied`). If the location already has a `gmlLineString`
+of the schema (MDM Baustellen), that line wins and the list is dropped with a warning. If one
+extension holds several such elements, the first is read (warning `convert.cardinality`). Other raw
+content of the extension is still reported as dropped.
 
 ## operator-action-fallback
 

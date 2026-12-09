@@ -140,40 +140,48 @@ func reversePairs(posList string) string {
 // gmlLineString transforms the coordinates of an MDM line into latitude and longitude.
 func gmlLineString(c *d2rt.MapCtx, src, dst reflect.Value) {
 	g, d := as[*datex2v2.GmlLineString](src), as[*datex2v3.GmlLineString](dst)
-	crs, ok := sourceCRS(c, g.SrsName)
-	if !ok {
-		return
+	if posList, ok := latLonPosList(c, "posList", g.PosList, g.SrsName); ok {
+		d.PosList = posList
+		d.SrsName = datex2v3.Ptr(geo.WGS84.String())
 	}
-	fields := strings.Fields(g.PosList)
+}
+
+// latLonPosList transforms the coordinate pairs of a line, in the system sourceCRS gives for
+// srsName, into a WGS84 posList of latitude and longitude. label names the list in findings.
+func latLonPosList(c *d2rt.MapCtx, label, posList string, srsName *string) (string, bool) {
+	crs, ok := sourceCRS(c, srsName)
+	if !ok {
+		return "", false
+	}
+	fields := strings.Fields(posList)
 	if len(fields) < 4 || len(fields)%2 != 0 {
-		issuef(c, CodeCoordinates, diag.Error, "posList has %d numbers; a line needs at least two coordinate pairs", len(fields))
-		return
+		issuef(c, CodeCoordinates, diag.Error, "%s has %d numbers; a line needs at least two coordinate pairs", label, len(fields))
+		return "", false
 	}
 	out := make([]string, 0, len(fields))
 	for i := 0; i < len(fields); i += 2 {
 		a, err1 := strconv.ParseFloat(fields[i], 64)
 		b, err2 := strconv.ParseFloat(fields[i+1], 64)
 		if err := errors.Join(err1, err2); err != nil {
-			issuef(c, CodeCoordinates, diag.Error, "posList: %v", err)
-			return
+			issuef(c, CodeCoordinates, diag.Error, "%s: %v", label, err)
+			return "", false
 		}
 		lat, lon, err := crs.ToLatLon(a, b)
 		if err != nil {
-			issuef(c, CodeCoordinates, diag.Error, "posList: %v", err)
-			return
+			issuef(c, CodeCoordinates, diag.Error, "%s: %v", label, err)
+			return "", false
 		}
 		if crs.Geographic() {
 			if !geo.InGermanyArea(lat, lon) && geo.InGermanyArea(lon, lat) {
-				issuef(c, CodeAxisOrder, diag.Error, "posList %s %s looks like longitude before latitude", fields[i], fields[i+1])
-				return
+				issuef(c, CodeAxisOrder, diag.Error, "%s %s %s looks like longitude before latitude", label, fields[i], fields[i+1])
+				return "", false
 			}
 		} else {
 			lat, lon = round7(lat), round7(lon)
 		}
 		out = append(out, formatCoord(lat), formatCoord(lon))
 	}
-	d.PosList = strings.Join(out, " ")
-	d.SrsName = datex2v3.Ptr(geo.WGS84.String())
+	return strings.Join(out, " "), true
 }
 
 // sourceCRS returns the system of GML coordinates: the srsName if it is geographic or confirmed by
