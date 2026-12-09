@@ -11,7 +11,7 @@ Der Quellcode von datex2-rtti-profiles steht unter der Apache License 2.0 (siehe
 |---|---|---|
 | `profile/rtti-situation-v3.7/` (Auswahl, XSD, JSON Schema) | Erzeugt mit dem [DATEX II Webtool](https://webtool.datex2.eu/wizard) | Frei von Lizenzbeschränkungen |
 | `schemas/v3.7-model/` (vollständiges DATEX-II-v3.7-Modell, Eingabe des Codegenerators) | Erzeugt mit dem DATEX II Webtool | Frei von Lizenzbeschränkungen |
-| `schemas/v2.3/` (DATEX II v2.3 und deutsche v2.3-Profile) | Quelle, Datum und SHA-256 jeder Datei stehen in [schemas/v2.3/README_de.md](schemas/v2.3/README_de.md) | Wie vom jeweiligen Herausgeber angegeben |
+| `schemas/v2.3/` (DATEX II v2.3 und deutsche v2.3-Profile) | Quelle, Datum und SHA-256 jeder Datei stehen in [schemas/v2.3/README_de.md](schemas/v2.3/README_de.md) | BaustellenInfo digital 04-03-00 und StrategicRouting: lizenzfrei nach den Nutzungsbedingungen der Datenangebote der Mobilithek, die sie veröffentlichen, mit den Quellenvermerken „Verkehrsbehörden in Rheinland-Pfalz“ und „Landesbetrieb Straßenbau und Verkehr Schleswig-Holstein“. DATEX II v2.3, MDM Baustellen und MDM Verkehrsmeldungen: öffentliche Downloads, deren Seiten keine Lizenz nennen. Einzelheiten in [schemas/v2.3/README_de.md](schemas/v2.3/README_de.md#nutzungsbedingungen). |
 
 ## Mit der Dokumentationsseite ausgelieferte Software
 
