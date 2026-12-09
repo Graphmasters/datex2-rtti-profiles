@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "BasicAllocation": {
+      "title": "BasicAllocation",
+      "description": "Specifiying allocation by using a basic set of Conditions, but without using the TrafficRegulations namespace ",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "routeProportion": {
+          "title": "routeProportion",
+          "description": "The weight of this specific route against other alternative routes (and possibly the original route) that have identical specific applied characteristics in their route allocation. Those sets of weights should always sum up to 100%.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Percentage"
+        },
+        "reroutingAdvice": {
+          "title": "reroutingAdvice",
+          "description": "Type of rerouting advice instigated by operator.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/ReroutingAdviceTypeEnumG"
+          },
+          "minItems": 0
+        },
+        "complianceOptionOverride": {
+          "title": "complianceOptionOverride",
+          "description": "Override the compliance option for the specific route to make it mandatory or advisory.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ComplianceOptionEnumG"
+        },
+        "condition": {
+          "title": "condition",
+          "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/ConditionG"
+        },
+        "rerRouteAllocationExtensionG": {
+          "title": "rerRouteAllocationExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "rerBasicAllocationExtensionG": {
+          "title": "rerBasicAllocationExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "condition"
+      ]
+    },
+    "ConditionG": {
+      "title": "ConditionG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rerVehicleCondition": {
+          "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/VehicleCondition"
+        }
+      }
+    },
+    "ReroutingAdviceTypeEnum": {
+      "title": "ReroutingAdviceTypeEnum",
+      "description": "Advices related to rerouting.",
+      "type": "string",
+      "enum": [
+        "doNotFollowDiversionSigns",
+        "doNotUseEntry",
+        "doNotUseExit",
+        "doNotUseIntersectionOrJunction",
+        "followDiversionSigns",
+        "followLocalDiversion",
+        "followSpecialMarkers",
+        "useEntry",
+        "useExit",
+        "useIntersectionOrJunction",
+        "extendedG"
+      ]
+    },
+    "ReroutingAdviceTypeEnumG": {
+      "title": "ReroutingAdviceTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/ReroutingAdviceTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ReroutingManagementEnhanced": {
+      "title": "ReroutingManagementEnhanced",
+      "description": "Description of one or more alternative routes (and additional measures) which are differentiated from the original route that may be congested, blocked or closed.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "name",
+          "description": "A given name for the specific route management.",
+          "$ref": "DATEXII_3_Common.json#/$defs/MultilingualString"
+        },
+        "type": {
+          "title": "type",
+          "description": "The type of rerouting.",
+          "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/ReroutingTypeEnumG"
+        },
+        "routingOrigin": {
+          "title": "routingOrigin",
+          "description": "A location serving as a geo-filter for routing itineraries that have their starting point within this location and for which this rerouting management should become applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationG"
+          },
+          "minItems": 0
+        },
+        "routingThrough": {
+          "title": "routingThrough",
+          "description": "A location serving as a geo-filter for routing itineraries that touch or pass through this location and for which this rerouting management should become applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationG"
+          },
+          "minItems": 0
+        },
+        "routingDestination": {
+          "title": "routingDestination",
+          "description": "A location serving as a geo-filter for routing itineraries that have their end point within this location and for which this rerouting management should become applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationG"
+          },
+          "minItems": 0
+        },
+        "originalRoute": {
+          "title": "originalRoute",
+          "description": "The original route, for which alternative routes are specified, which may be congested, blocked or closed.",
+          "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/RouteDescription"
+        },
+        "alternativeRoute": {
+          "title": "alternativeRoute",
+          "description": "An alternative route on the transport network that provides a functionally equivalent but distinct route from the original route.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/RouteDescription"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "ReroutingTypeEnum": {
+      "title": "ReroutingTypeEnum",
+      "description": "Types of rerouting management.",
+      "type": "string",
+      "enum": [
+        "alternative",
+        "kpiForNavigationServices",
+        "parkAndRide",
+        "parkingGuidance",
+        "strategyConform",
+        "urbanCompatible",
+        "extendedG"
+      ]
+    },
+    "ReroutingTypeEnumG": {
+      "title": "ReroutingTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/ReroutingTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "RouteAllocation": {
+      "title": "RouteAllocation",
+      "description": "Supports the allocation of traffic by proportion for a specific route against other alternative routes that perform the same functional purpose. This may also include the original route.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "routeProportion": {
+          "title": "routeProportion",
+          "description": "The weight of this specific route against other alternative routes (and possibly the original route) that have identical specific applied characteristics in their route allocation. Those sets of weights should always sum up to 100%.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Percentage"
+        },
+        "reroutingAdvice": {
+          "title": "reroutingAdvice",
+          "description": "Type of rerouting advice instigated by operator.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/ReroutingAdviceTypeEnumG"
+          },
+          "minItems": 0
+        },
+        "complianceOptionOverride": {
+          "title": "complianceOptionOverride",
+          "description": "Override the compliance option for the specific route to make it mandatory or advisory.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ComplianceOptionEnumG"
+        },
+        "rerRouteAllocationExtensionG": {
+          "title": "rerRouteAllocationExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      }
+    },
+    "RouteAllocationG": {
+      "title": "RouteAllocationG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rerRouteAllocation": {
+          "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/RouteAllocation"
+        },
+        "rerBasicAllocation": {
+          "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/BasicAllocation"
+        }
+      }
+    },
+    "RouteDescription": {
+      "title": "RouteDescription",
+      "description": "Description of a route (original/alternatives), the location of which is defined by an Itinerary.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nameOfRoute": {
+          "title": "nameOfRoute",
+          "description": "Human oriented name or identifier for the route for better usability.",
+          "$ref": "DATEXII_3_Common.json#/$defs/MultilingualString"
+        },
+        "routeClosed": {
+          "title": "routeClosed",
+          "description": "Whether the route is closed for all kind of traffic",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "signedRerouting": {
+          "title": "signedRerouting",
+          "description": "Indication of whether the rerouting is signed with road traffic signs.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "entry": {
+          "title": "entry",
+          "description": "The specified entry on to a road, not forming part of the original route, at which the alternative route commences.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "exit": {
+          "title": "exit",
+          "description": "The specified exit from the normal route/road at which this specific alternative route commences.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "roadOrJunctionNumber": {
+          "title": "roadOrJunctionNumber",
+          "description": "The intersecting road or the junction at which this specific alternative route commences.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "itinerary": {
+          "title": "itinerary",
+          "description": "Group of one or more physically separate locations arranged as an ordered set that defines a route (SOURCE: EN16157-2)",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/ItineraryG"
+        },
+        "routeAllocation": {
+          "title": "routeAllocation",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/RouteAllocationG"
+          },
+          "minItems": 0
+        },
+        "supplementaryPositionalDescription": {
+          "title": "supplementaryPositionalDescription",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/SupplementaryPositionalDescription"
+        },
+        "rerRouteDescriptionExtensionG": {
+          "title": "rerRouteDescriptionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      }
+    },
+    "VehicleCondition": {
+      "title": "VehicleCondition",
+      "description": "Conditions for a vehicle.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "negate": {
+          "title": "negate",
+          "description": "If set to true means that the entire condition shall be negated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "vehicleCharacteristics": {
+          "title": "vehicleCharacteristics",
+          "$ref": "DATEXII_3_Common.json#/$defs/VehicleCharacteristics"
+        },
+        "rerConditionExtensionG": {
+          "title": "rerConditionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "rerVehicleConditionExtensionG": {
+          "title": "rerVehicleConditionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "vehicleCharacteristics"
+      ]
+    }
+  }
+}

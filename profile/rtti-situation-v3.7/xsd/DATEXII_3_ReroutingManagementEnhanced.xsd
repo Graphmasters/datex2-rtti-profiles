@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<xs:schema elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:rer="http://datex2.eu/schema/3/reroutingManagementEnhanced" version="00-05-00" targetNamespace="http://datex2.eu/schema/3/reroutingManagementEnhanced" xmlns:com="http://datex2.eu/schema/3/common" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:sit="http://datex2.eu/schema/3/situation" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://datex2.eu/schema/3/situation" schemaLocation="DATEXII_3_Situation.xsd" />
+  <xs:import namespace="http://datex2.eu/schema/3/locationReferencing" schemaLocation="DATEXII_3_LocationReferencing.xsd" />
+  <xs:import namespace="http://datex2.eu/schema/3/common" schemaLocation="DATEXII_3_Common.xsd" />
+  <xs:complexType name="_ReroutingAdviceTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="rer:ReroutingAdviceTypeEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_ReroutingTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="rer:ReroutingTypeEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="BasicAllocation">
+    <xs:annotation>
+      <xs:documentation>Specifiying allocation by using a basic set of Conditions, but without using the TrafficRegulations namespace </xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="rer:RouteAllocation">
+        <xs:sequence>
+          <xs:element name="condition" type="rer:Condition" />
+          <xs:element name="_basicAllocationExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="Condition" abstract="true">
+    <xs:annotation>
+      <xs:documentation>Abstract class that specifies a condition for applicabilities or exemptions of a traffic regulation.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="negate" type="com:Boolean" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>If set to true means that the entire condition shall be negated.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="_conditionExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ReroutingAdviceTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Advices related to rerouting.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="doNotFollowDiversionSigns">
+        <xs:annotation>
+          <xs:documentation>Do not follow diversion signs.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="doNotUseEntry">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is not to use the specified entry onto the identified road to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="doNotUseExit">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is not to use the specified exit from the identified road to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="doNotUseIntersectionOrJunction">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is not to use the specified intersection or junction.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="followDiversionSigns">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to follow the diversion signs.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="followLocalDiversion">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to follow local diversion.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="followSpecialMarkers">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to follow the special diversion markers.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="useEntry">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to use the specified entry onto the identified road to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="useExit">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to use the specified exit from the identified road to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="useIntersectionOrJunction">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to use the specified intersection or junction to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ReroutingManagementEnhanced">
+    <xs:annotation>
+      <xs:documentation>Description of one or more alternative routes (and additional measures) which are differentiated from the original route that may be congested, blocked or closed.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="com:MultilingualString" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>A given name for the specific route management.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="type" type="rer:_ReroutingTypeEnum" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The type of rerouting.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="routingOrigin" type="loc:Location" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>A location serving as a geo-filter for routing itineraries that have their starting point within this location and for which this rerouting management should become applicable.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="routingThrough" type="loc:Location" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>A location serving as a geo-filter for routing itineraries that touch or pass through this location and for which this rerouting management should become applicable.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="routingDestination" type="loc:Location" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>A location serving as a geo-filter for routing itineraries that have their end point within this location and for which this rerouting management should become applicable.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="originalRoute" type="rer:RouteDescription" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>The original route, for which alternative routes are specified, which may be congested, blocked or closed.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="alternativeRoute" type="rer:RouteDescription" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>An alternative route on the transport network that provides a functionally equivalent but distinct route from the original route.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ReroutingTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Types of rerouting management.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="alternative">
+        <xs:annotation>
+          <xs:documentation>A general alternative rerouting.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="kpiForNavigationServices">
+        <xs:annotation>
+          <xs:documentation>A rerouting for navigation services to match defined key performance indicators, for example reduce of traffic.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="parkAndRide">
+        <xs:annotation>
+          <xs:documentation>A rerouting in combination with park &amp; ride.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="parkingGuidance">
+        <xs:annotation>
+          <xs:documentation>A parking guidance rerouting.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="strategyConform">
+        <xs:annotation>
+          <xs:documentation>A strategy conform rerouting.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="urbanCompatible">
+        <xs:annotation>
+          <xs:documentation>An urban compatible rerouting.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="RouteAllocation">
+    <xs:annotation>
+      <xs:documentation>Supports the allocation of traffic by proportion for a specific route against other alternative routes that perform the same functional purpose. This may also include the original route.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="routeProportion" type="com:Percentage" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The weight of this specific route against other alternative routes (and possibly the original route) that have identical specific applied characteristics in their route allocation. Those sets of weights should always sum up to 100%.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="reroutingAdvice" type="rer:_ReroutingAdviceTypeEnum" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>Type of rerouting advice instigated by operator.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="complianceOptionOverride" type="sit:_ComplianceOptionEnum" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Override the compliance option for the specific route to make it mandatory or advisory.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="_routeAllocationExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="RouteDescription">
+    <xs:annotation>
+      <xs:documentation>Description of a route (original/alternatives), the location of which is defined by an Itinerary.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="nameOfRoute" type="com:MultilingualString" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Human oriented name or identifier for the route for better usability.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="routeClosed" type="com:Boolean" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Whether the route is closed for all kind of traffic</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="signedRerouting" type="com:Boolean" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Indication of whether the rerouting is signed with road traffic signs.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="entry" type="com:String" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The specified entry on to a road, not forming part of the original route, at which the alternative route commences.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="exit" type="com:String" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The specified exit from the normal route/road at which this specific alternative route commences.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="roadOrJunctionNumber" type="com:String" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The intersecting road or the junction at which this specific alternative route commences.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="itinerary" type="loc:Itinerary" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>Group of one or more physically separate locations arranged as an ordered set that defines a route (SOURCE: EN16157-2)</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="routeAllocation" type="rer:RouteAllocation" minOccurs="0" maxOccurs="unbounded" />
+      <xs:element name="supplementaryPositionalDescription" type="loc:SupplementaryPositionalDescription" minOccurs="0" />
+      <xs:element name="_routeDescriptionExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="VehicleCondition">
+    <xs:annotation>
+      <xs:documentation>Conditions for a vehicle.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="rer:Condition">
+        <xs:sequence>
+          <xs:element name="vehicleCharacteristics" type="com:VehicleCharacteristics" />
+          <xs:element name="_vehicleConditionExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+</xs:schema>

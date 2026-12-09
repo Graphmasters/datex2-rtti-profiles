@@ -1,0 +1,1835 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Cause": {
+      "title": "Cause",
+      "description": "Contains details of the cause of a record within a situation",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "causeDescription": {
+          "title": "causeDescription",
+          "description": "Description of a cause which is not managed by the publication creator (e.g. an off network cause).",
+          "$ref": "DATEXII_3_Common.json#/$defs/MultilingualString"
+        },
+        "causeType": {
+          "title": "causeType",
+          "description": "Indicates an external influence that may be the causation of components of a situation.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/CauseTypeEnumG"
+        },
+        "managedCause": {
+          "title": "managedCause",
+          "description": "A reference to another situation record which defines a cause of the event defined here.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SituationRecordReference"
+        },
+        "sitCauseExtensionG": {
+          "title": "sitCauseExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      }
+    },
+    "CauseTypeEnum": {
+      "title": "CauseTypeEnum",
+      "description": "Types of causes of situations which are not managed or are off network.",
+      "type": "string",
+      "enum": [
+        "abnormalTraffic",
+        "accident",
+        "animalPresence",
+        "authorityOperation",
+        "constructionWork",
+        "disturbance",
+        "drivingConditions",
+        "environmentalObstruction",
+        "equipmentOrSystemFault",
+        "infrastructureDamageObstruction",
+        "instructionToRoadUsers",
+        "networkManagement",
+        "nonWeatherRelatedRoadConditions",
+        "obstruction",
+        "poorEnvironment",
+        "publicEvent",
+        "rerouting",
+        "roadMaintenance",
+        "roadOperatorServiceDisruption",
+        "roadOrCarriagewayOrLaneManagement",
+        "roadsideAssistance",
+        "roadsideServiceDisruption",
+        "speedManagement",
+        "transitServiceDisruption",
+        "vehicleObstruction",
+        "weatherRelatedRoadConditions",
+        "winterEquipmentManagement",
+        "earlierEvent",
+        "earlierIncident",
+        "holidayTraffic",
+        "problemsAtBorderPost",
+        "problemsAtCustomPost",
+        "problemsOnLocalRoads",
+        "roadsideEvent",
+        "rubberNecking",
+        "technicalProblems",
+        "vandalism",
+        "other",
+        "extendedG"
+      ]
+    },
+    "CauseTypeEnumExtensionTypeG": {
+      "title": "CauseTypeEnumExtensionTypeG",
+      "type": "string"
+    },
+    "CauseTypeEnumG": {
+      "title": "CauseTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/CauseTypeEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/CauseTypeEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A free text comment with an optional date/time stamp that can be used by the operator to convey additional observations/information that are not possible to code otherwise.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "title": "comment",
+          "description": "A free text comment that can be used by the operator to convey un-coded observations/information.",
+          "$ref": "DATEXII_3_Common.json#/$defs/MultilingualString"
+        },
+        "commentDateTime": {
+          "title": "commentDateTime",
+          "description": "The date/time at which the comment was made.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "commentType": {
+          "title": "commentType",
+          "description": "A classification of the the type of comment.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/CommentTypeEnumG"
+        },
+        "sitCommentExtensionG": {
+          "title": "sitCommentExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "comment"
+      ]
+    },
+    "CommentTypeEnum": {
+      "title": "CommentTypeEnum",
+      "description": "Classification of comment types.",
+      "type": "string",
+      "enum": [
+        "abnormalLoadMovementNote",
+        "dataProcessingNote",
+        "description",
+        "internalNote",
+        "roadworksName",
+        "warning",
+        "other",
+        "extendedG"
+      ]
+    },
+    "CommentTypeEnumExtensionTypeG": {
+      "title": "CommentTypeEnumExtensionTypeG",
+      "type": "string"
+    },
+    "CommentTypeEnumG": {
+      "title": "CommentTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/CommentTypeEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/CommentTypeEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ComplianceOptionEnum": {
+      "title": "ComplianceOptionEnum",
+      "description": "Types of compliance.",
+      "type": "string",
+      "enum": [
+        "advisory",
+        "mandatory",
+        "extendedG"
+      ]
+    },
+    "ComplianceOptionEnumExtensionTypeG": {
+      "title": "ComplianceOptionEnumExtensionTypeG",
+      "type": "string"
+    },
+    "ComplianceOptionEnumG": {
+      "title": "ComplianceOptionEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ComplianceOptionEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ComplianceOptionEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ConstructionWorks": {
+      "title": "ConstructionWorks",
+      "description": "Roadworks involving the construction of new infrastructure.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "actionPlanIdentifier": {
+          "title": "actionPlanIdentifier",
+          "description": "The identifier of the traffic management action plan to which this action relates.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "operatorActionStatus": {
+          "title": "operatorActionStatus",
+          "description": "The status of the defined operator action.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/OperatorActionStatusEnumG"
+        },
+        "roadworksDurationClassification": {
+          "title": "roadworksDurationClassification",
+          "description": "Indicates in general terms the expected duration of the roadworks.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadworksDurationEnumG"
+        },
+        "roadworksIdentifier": {
+          "title": "roadworksIdentifier",
+          "description": "An external identifier for the roadworks",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "roadworksScale": {
+          "title": "roadworksScale",
+          "description": "Grade of complexity of the roadworks according to the responsible road operator. For example determined by size, duration and/or traffic disruption.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadworksScaleEnumG"
+        },
+        "underTraffic": {
+          "title": "underTraffic",
+          "description": "Indicates that the road section where the roadworks are located is under traffic or not under traffic. 'True' indicates the road is under traffic.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "urgentRoadworks": {
+          "title": "urgentRoadworks",
+          "description": "Indication of whether the roadworks are considered to be urgent whereby emergency work is being, or needs to be, undertaken to mitigate safety concerns. 'True' indicates they are urgent.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "constructionWorkType": {
+          "title": "constructionWorkType",
+          "description": "The type of construction work being performed.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ConstructionWorkTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "subjects": {
+          "title": "subjects",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Subjects"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitOperatorActionExtensionG": {
+          "title": "sitOperatorActionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitRoadworksExtensionG": {
+          "title": "sitRoadworksExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitConstructionWorksExtensionG": {
+          "title": "sitConstructionWorksExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "constructionWorkType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "ConstructionWorkTypeEnum": {
+      "title": "ConstructionWorkTypeEnum",
+      "description": "Types of works relating to construction.",
+      "type": "string",
+      "enum": [
+        "blastingWork",
+        "constructionWork",
+        "demolitionWork",
+        "roadImprovementOrUpgrading",
+        "roadWideningWork",
+        "extendedG"
+      ]
+    },
+    "ConstructionWorkTypeEnumG": {
+      "title": "ConstructionWorkTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ConstructionWorkTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "GeneralNetworkManagement": {
+      "title": "GeneralNetworkManagement",
+      "description": "Network management action that is instigated either manually or automatically by the network/road operator.  Compliance with any resulting control may be advisory or mandatory.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "actionPlanIdentifier": {
+          "title": "actionPlanIdentifier",
+          "description": "The identifier of the traffic management action plan to which this action relates.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "operatorActionStatus": {
+          "title": "operatorActionStatus",
+          "description": "The status of the defined operator action.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/OperatorActionStatusEnumG"
+        },
+        "complianceOption": {
+          "title": "complianceOption",
+          "description": "Defines whether the network management instruction or the control resulting from a network management action is advisory or mandatory.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ComplianceOptionEnumG"
+        },
+        "applicableForTrafficDirection": {
+          "title": "applicableForTrafficDirection",
+          "description": "The ultimate traffic direction to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_LocationReferencing.json#/$defs/DirectionEnumG"
+          },
+          "minItems": 0
+        },
+        "applicableForTrafficType": {
+          "title": "applicableForTrafficType",
+          "description": "The type of traffic to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/TrafficTypeEnumG"
+          },
+          "minItems": 0
+        },
+        "generalNetworkManagementType": {
+          "title": "generalNetworkManagementType",
+          "description": "The type of traffic management action instigated by the network/road operator.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralNetworkManagementTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "forVehiclesWithCharacteristicsOf": {
+          "title": "forVehiclesWithCharacteristicsOf",
+          "description": "The characteristics of those vehicles for which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/VehicleCharacteristics"
+          },
+          "minItems": 0
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitOperatorActionExtensionG": {
+          "title": "sitOperatorActionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitNetworkManagementExtensionG": {
+          "title": "sitNetworkManagementExtensionG",
+          "$ref": "DATEXII_3_Situation.json#/$defs/NetworkManagementExtensionTypeG"
+        },
+        "sitGeneralNetworkManagementExtensionG": {
+          "title": "sitGeneralNetworkManagementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "complianceOption",
+        "generalNetworkManagementType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "GeneralNetworkManagementTypeEnum": {
+      "title": "GeneralNetworkManagementTypeEnum",
+      "description": "Types of network management actions.",
+      "type": "string",
+      "enum": [
+        "bridgeSwingInOperation",
+        "convoyService",
+        "obstacleSignalling",
+        "rampMeteringInOperation",
+        "temporaryTrafficLights",
+        "tollGatesOpen",
+        "trafficBeingManuallyDirected",
+        "trafficHeld",
+        "other",
+        "extendedG"
+      ]
+    },
+    "GeneralNetworkManagementTypeEnumExtensionTypeG": {
+      "title": "GeneralNetworkManagementTypeEnumExtensionTypeG",
+      "type": "string"
+    },
+    "GeneralNetworkManagementTypeEnumG": {
+      "title": "GeneralNetworkManagementTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralNetworkManagementTypeEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralNetworkManagementTypeEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "Impact": {
+      "title": "Impact",
+      "description": "An assessment of the impact that an event or operator action defined by the situation record has on the driving conditions.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capacityRemaining": {
+          "title": "capacityRemaining",
+          "description": "The ratio of current capacity to the normal (free flow) road capacity in the defined direction, expressed as a percentage. Capacity is the maximum number of vehicles that can pass a specified point on the road, in unit time given the specified conditions.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Percentage"
+        },
+        "numberOfLanesRestricted": {
+          "title": "numberOfLanesRestricted",
+          "description": "The number of normally usable lanes on the carriageway which are now restricted either fully or partially (this may include the hard shoulder if it is normally available for operational use, e.g. in hard shoulder running schemes).",
+          "$ref": "DATEXII_3_Common.json#/$defs/NonNegativeInteger"
+        },
+        "numberOfOperationalLanes": {
+          "title": "numberOfOperationalLanes",
+          "description": "The number of usable lanes in the specified direction which remain fully operational (this may include the hard shoulder if it is being used as an operational lane).",
+          "$ref": "DATEXII_3_Common.json#/$defs/NonNegativeInteger"
+        },
+        "residualLaneWidth": {
+          "title": "residualLaneWidth",
+          "description": "The width of lanes after any lane narrowing",
+          "$ref": "DATEXII_3_Common.json#/$defs/MetresAsFloat"
+        },
+        "residualRoadWidth": {
+          "title": "residualRoadWidth",
+          "description": "The total width of the combined operational lanes in the specified direction.",
+          "$ref": "DATEXII_3_Common.json#/$defs/MetresAsFloat"
+        },
+        "sitImpactExtensionG": {
+          "title": "sitImpactExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      }
+    },
+    "MaintenanceWorks": {
+      "title": "MaintenanceWorks",
+      "description": "Roadworks involving the maintenance or installation of infrastructure.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "actionPlanIdentifier": {
+          "title": "actionPlanIdentifier",
+          "description": "The identifier of the traffic management action plan to which this action relates.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "operatorActionStatus": {
+          "title": "operatorActionStatus",
+          "description": "The status of the defined operator action.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/OperatorActionStatusEnumG"
+        },
+        "roadworksDurationClassification": {
+          "title": "roadworksDurationClassification",
+          "description": "Indicates in general terms the expected duration of the roadworks.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadworksDurationEnumG"
+        },
+        "roadworksIdentifier": {
+          "title": "roadworksIdentifier",
+          "description": "An external identifier for the roadworks",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "roadworksScale": {
+          "title": "roadworksScale",
+          "description": "Grade of complexity of the roadworks according to the responsible road operator. For example determined by size, duration and/or traffic disruption.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadworksScaleEnumG"
+        },
+        "underTraffic": {
+          "title": "underTraffic",
+          "description": "Indicates that the road section where the roadworks are located is under traffic or not under traffic. 'True' indicates the road is under traffic.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "urgentRoadworks": {
+          "title": "urgentRoadworks",
+          "description": "Indication of whether the roadworks are considered to be urgent whereby emergency work is being, or needs to be, undertaken to mitigate safety concerns. 'True' indicates they are urgent.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "roadMaintenanceType": {
+          "title": "roadMaintenanceType",
+          "description": "The type of road maintenance or installation work at the specified location.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/RoadMaintenanceTypeEnumG"
+          },
+          "minItems": 1
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "subjects": {
+          "title": "subjects",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Subjects"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitOperatorActionExtensionG": {
+          "title": "sitOperatorActionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitRoadworksExtensionG": {
+          "title": "sitRoadworksExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitMaintenanceWorksExtensionG": {
+          "title": "sitMaintenanceWorksExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "roadMaintenanceType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "NetworkManagementExtensionTypeG": {
+      "title": "NetworkManagementExtensionTypeG",
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "ReroutingManagementEnhanced": {
+          "title": "ReroutingManagementEnhanced",
+          "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/ReroutingManagementEnhanced"
+        }
+      }
+    },
+    "NetworkManagementG": {
+      "title": "NetworkManagementG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitReroutingManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ReroutingManagement"
+        },
+        "sitRoadOrCarriagewayOrLaneManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadOrCarriagewayOrLaneManagement"
+        },
+        "sitSpeedManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/SpeedManagement"
+        },
+        "sitGeneralNetworkManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralNetworkManagement"
+        }
+      }
+    },
+    "OperatorActionG": {
+      "title": "OperatorActionG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitReroutingManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ReroutingManagement"
+        },
+        "sitRoadOrCarriagewayOrLaneManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadOrCarriagewayOrLaneManagement"
+        },
+        "sitSpeedManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/SpeedManagement"
+        },
+        "sitGeneralNetworkManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralNetworkManagement"
+        },
+        "sitConstructionWorks": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ConstructionWorks"
+        },
+        "sitMaintenanceWorks": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/MaintenanceWorks"
+        }
+      }
+    },
+    "OperatorActionStatusEnum": {
+      "title": "OperatorActionStatusEnum",
+      "description": "List of statuses associated with operator actions.",
+      "type": "string",
+      "enum": [
+        "requested",
+        "approved",
+        "beingImplemented",
+        "implemented",
+        "rejected",
+        "terminationRequested",
+        "beingTerminated",
+        "extendedG"
+      ]
+    },
+    "OperatorActionStatusEnumG": {
+      "title": "OperatorActionStatusEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/OperatorActionStatusEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ProbabilityOfOccurrenceEnum": {
+      "title": "ProbabilityOfOccurrenceEnum",
+      "description": "Levels of confidence that the sender has in the information, ordered {certain, probable, risk of}.",
+      "type": "string",
+      "enum": [
+        "certain",
+        "probable",
+        "riskOf",
+        "extendedG"
+      ]
+    },
+    "ProbabilityOfOccurrenceEnumG": {
+      "title": "ProbabilityOfOccurrenceEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ReroutingManagement": {
+      "title": "ReroutingManagement",
+      "description": "Rerouting management action that is issued by the network/road operator.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "actionPlanIdentifier": {
+          "title": "actionPlanIdentifier",
+          "description": "The identifier of the traffic management action plan to which this action relates.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "operatorActionStatus": {
+          "title": "operatorActionStatus",
+          "description": "The status of the defined operator action.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/OperatorActionStatusEnumG"
+        },
+        "complianceOption": {
+          "title": "complianceOption",
+          "description": "Defines whether the network management instruction or the control resulting from a network management action is advisory or mandatory.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ComplianceOptionEnumG"
+        },
+        "applicableForTrafficDirection": {
+          "title": "applicableForTrafficDirection",
+          "description": "The ultimate traffic direction to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_LocationReferencing.json#/$defs/DirectionEnumG"
+          },
+          "minItems": 0
+        },
+        "applicableForTrafficType": {
+          "title": "applicableForTrafficType",
+          "description": "The type of traffic to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/TrafficTypeEnumG"
+          },
+          "minItems": 0
+        },
+        "reroutingManagementType": {
+          "title": "reroutingManagementType",
+          "description": "Type of rerouting management action instigated by operator.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/ReroutingManagementTypeEnumG"
+          },
+          "minItems": 1
+        },
+        "reroutingItineraryDescription": {
+          "title": "reroutingItineraryDescription",
+          "description": "A description of the rerouting itinerary.",
+          "$ref": "DATEXII_3_Common.json#/$defs/MultilingualString"
+        },
+        "signedRerouting": {
+          "title": "signedRerouting",
+          "description": "Indication of whether the rerouting is signed.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "alternativeRouteIdentifier": {
+          "title": "alternativeRouteIdentifier",
+          "description": "Identity used on signs to identify the alternative route, typically a very short sequence of letters and/or digits",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "entry": {
+          "title": "entry",
+          "description": "The specified entry on to another road at which the alternative route commences.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "exit": {
+          "title": "exit",
+          "description": "The specified exit from the normal route/road at which the alternative route commences.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "roadOrJunctionNumber": {
+          "title": "roadOrJunctionNumber",
+          "description": "The intersecting road or the junction at which the alternative route commences.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "forVehiclesWithCharacteristicsOf": {
+          "title": "forVehiclesWithCharacteristicsOf",
+          "description": "The characteristics of those vehicles for which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/VehicleCharacteristics"
+          },
+          "minItems": 0
+        },
+        "alternativeRoute": {
+          "title": "alternativeRoute",
+          "description": "The definition of the alternative route (rerouting) specified as an ordered set of locations (itinerary) which may be specific to one or more defined destinations.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_LocationReferencing.json#/$defs/ItineraryG"
+          },
+          "minItems": 0
+        },
+        "destination": {
+          "title": "destination",
+          "description": "The destination of the rerouting. Use this direct property when there is no detailed Itinerary available.",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/DestinationG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitOperatorActionExtensionG": {
+          "title": "sitOperatorActionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitNetworkManagementExtensionG": {
+          "title": "sitNetworkManagementExtensionG",
+          "$ref": "DATEXII_3_Situation.json#/$defs/NetworkManagementExtensionTypeG"
+        },
+        "sitReroutingManagementExtensionG": {
+          "title": "sitReroutingManagementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "complianceOption",
+        "reroutingManagementType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "ReroutingManagementTypeEnum": {
+      "title": "ReroutingManagementTypeEnum",
+      "description": "Management actions relating to rerouting.",
+      "type": "string",
+      "enum": [
+        "doNotFollowDiversionSigns",
+        "doNotUseEntry",
+        "doNotUseExit",
+        "doNotUseIntersectionOrJunction",
+        "followDiversionSigns",
+        "followLocalDiversion",
+        "followSpecialMarkers",
+        "useEntry",
+        "useExit",
+        "useIntersectionOrJunction",
+        "extendedG"
+      ]
+    },
+    "ReroutingManagementTypeEnumG": {
+      "title": "ReroutingManagementTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ReroutingManagementTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "RoadMaintenanceTypeEnum": {
+      "title": "RoadMaintenanceTypeEnum",
+      "description": "Types of road maintenance.",
+      "type": "string",
+      "enum": [
+        "accidentRepairWork",
+        "clearanceWork",
+        "controlledAvalanche",
+        "installationWork",
+        "grassCuttingWork",
+        "litterClearance",
+        "maintenanceWork",
+        "maintenancePeopleOnRoad",
+        "overheadWorks",
+        "repairWork",
+        "resurfacingWork",
+        "roadMarkingWork",
+        "roadsideWork",
+        "roadworksClearance",
+        "roadworks",
+        "rockFallPreventativeMaintenance",
+        "saltingInProgress",
+        "snowploughsInUse",
+        "sweepingOfRoad",
+        "treeAndVegetationCuttingWork",
+        "other",
+        "extendedG"
+      ]
+    },
+    "RoadMaintenanceTypeEnumG": {
+      "title": "RoadMaintenanceTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadMaintenanceTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "RoadOrCarriagewayOrLaneManagement": {
+      "title": "RoadOrCarriagewayOrLaneManagement",
+      "description": "Road, carriageway or lane management action that is instigated by the network/road operator.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "actionPlanIdentifier": {
+          "title": "actionPlanIdentifier",
+          "description": "The identifier of the traffic management action plan to which this action relates.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "operatorActionStatus": {
+          "title": "operatorActionStatus",
+          "description": "The status of the defined operator action.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/OperatorActionStatusEnumG"
+        },
+        "complianceOption": {
+          "title": "complianceOption",
+          "description": "Defines whether the network management instruction or the control resulting from a network management action is advisory or mandatory.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ComplianceOptionEnumG"
+        },
+        "applicableForTrafficDirection": {
+          "title": "applicableForTrafficDirection",
+          "description": "The ultimate traffic direction to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_LocationReferencing.json#/$defs/DirectionEnumG"
+          },
+          "minItems": 0
+        },
+        "applicableForTrafficType": {
+          "title": "applicableForTrafficType",
+          "description": "The type of traffic to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/TrafficTypeEnumG"
+          },
+          "minItems": 0
+        },
+        "roadOrCarriagewayOrLaneManagementType": {
+          "title": "roadOrCarriagewayOrLaneManagementType",
+          "description": "Type of road, carriageway or lane management action instigated by operator.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadOrCarriagewayOrLaneManagementTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "forVehiclesWithCharacteristicsOf": {
+          "title": "forVehiclesWithCharacteristicsOf",
+          "description": "The characteristics of those vehicles for which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/VehicleCharacteristics"
+          },
+          "minItems": 0
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitOperatorActionExtensionG": {
+          "title": "sitOperatorActionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitNetworkManagementExtensionG": {
+          "title": "sitNetworkManagementExtensionG",
+          "$ref": "DATEXII_3_Situation.json#/$defs/NetworkManagementExtensionTypeG"
+        },
+        "sitRoadOrCarriagewayOrLaneManagementExtensionG": {
+          "title": "sitRoadOrCarriagewayOrLaneManagementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "complianceOption",
+        "roadOrCarriagewayOrLaneManagementType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "RoadOrCarriagewayOrLaneManagementTypeEnum": {
+      "title": "RoadOrCarriagewayOrLaneManagementTypeEnum",
+      "description": "Management actions relating to road, carriageway or lane usage.",
+      "type": "string",
+      "enum": [
+        "carPoolLaneInOperation",
+        "carriagewayClosures",
+        "clearALaneForEmergencyVehicles",
+        "clearALaneForSnowploughsAndGrittingVehicles",
+        "closedPermanentlyForTheWinter",
+        "contraflow",
+        "doNotUseSpecifiedLanesOrCarriageways",
+        "hardShoulderRunningInOperation",
+        "hardShoulderRunningNotInOperation",
+        "heightRestrictionInOperation",
+        "intermittentShortTermClosures",
+        "keepToTheLeft",
+        "keepToTheRight",
+        "laneClosures",
+        "lanesDeviated",
+        "narrowLanes",
+        "newRoadworksLayout",
+        "overnightClosures",
+        "roadCleared",
+        "roadClosed",
+        "rollingRoadBlock",
+        "rushHourLaneInOperation",
+        "singleAlternateLineTraffic",
+        "tidalFlowLaneInOperation",
+        "turnAroundInOperation",
+        "useOfSpecifiedLanesOrCarriagewaysAllowed",
+        "useSpecifiedLanesOrCarriageways",
+        "vehicleStorageInOperation",
+        "weightRestrictionInOperation",
+        "other",
+        "extendedG"
+      ]
+    },
+    "RoadOrCarriagewayOrLaneManagementTypeEnumExtensionTypeG": {
+      "title": "RoadOrCarriagewayOrLaneManagementTypeEnumExtensionTypeG",
+      "type": "string"
+    },
+    "RoadOrCarriagewayOrLaneManagementTypeEnumG": {
+      "title": "RoadOrCarriagewayOrLaneManagementTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadOrCarriagewayOrLaneManagementTypeEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadOrCarriagewayOrLaneManagementTypeEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "RoadworksDurationEnum": {
+      "title": "RoadworksDurationEnum",
+      "description": "Expected durations of roadworks in general terms.",
+      "type": "string",
+      "enum": [
+        "longTerm",
+        "mediumTerm",
+        "shortTerm",
+        "extendedG"
+      ]
+    },
+    "RoadworksDurationEnumG": {
+      "title": "RoadworksDurationEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadworksDurationEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "RoadworksG": {
+      "title": "RoadworksG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitConstructionWorks": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ConstructionWorks"
+        },
+        "sitMaintenanceWorks": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/MaintenanceWorks"
+        }
+      }
+    },
+    "RoadworksScaleEnum": {
+      "title": "RoadworksScaleEnum",
+      "description": "Grade of complexity of the roadworks according to the responsible road operator. For example determined by size, duration and/or traffic disruption.",
+      "type": "string",
+      "enum": [
+        "major",
+        "medium",
+        "minor",
+        "extendedG"
+      ]
+    },
+    "RoadworksScaleEnumG": {
+      "title": "RoadworksScaleEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadworksScaleEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "SeverityEnum": {
+      "title": "SeverityEnum",
+      "description": "Levels of severity of a situation as whole assessed by the impact that the situation may have on traffic flow as perceived by the supplier.",
+      "type": "string",
+      "enum": [
+        "highest",
+        "high",
+        "medium",
+        "low",
+        "lowest",
+        "none",
+        "unknown",
+        "extendedG"
+      ]
+    },
+    "SeverityEnumG": {
+      "title": "SeverityEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "Situation": {
+      "title": "Situation",
+      "description": "An identifiable instance of a traffic/travel situation comprising one or more traffic/travel circumstances which are linked by one or more causal relationships. Each traffic/travel circumstance is represented by a Situation Record.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "situationVersionTime": {
+          "title": "situationVersionTime",
+          "description": "The date/time that this current version of the Situation was written into the database of the supplier which is involved in the data exchange. Identity and version of the situation are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "headerInformation": {
+          "title": "headerInformation",
+          "$ref": "DATEXII_3_Common.json#/$defs/HeaderInformation"
+        },
+        "situationRecord": {
+          "title": "situationRecord",
+          "description": "Details of the Situation",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/SituationRecordG"
+          },
+          "minItems": 1
+        },
+        "situationSummary": {
+          "title": "situationSummary",
+          "description": "A SituationRecord that provides a summary of the information described by the corresponding Situation, i.e. a superset of at least the location and validity information of all (other) SituationRecords in this Situation. ",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SituationRecordG"
+        },
+        "sitSituationExtensionG": {
+          "title": "sitSituationExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "headerInformation",
+        "situationRecord"
+      ]
+    },
+    "SituationPublication": {
+      "title": "SituationPublication",
+      "description": "A publication containing zero or more traffic/travel situations.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lang": {
+          "title": "lang",
+          "description": "The default language used throughout the payload publication.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Language"
+        },
+        "publicationTime": {
+          "title": "publicationTime",
+          "description": "Date/time at which the payload publication was created.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "publicationCreator": {
+          "title": "publicationCreator",
+          "$ref": "DATEXII_3_Common.json#/$defs/InternationalIdentifier"
+        },
+        "situation": {
+          "title": "situation",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Situation"
+          },
+          "minItems": 0
+        },
+        "comPayloadPublicationExtensionG": {
+          "title": "comPayloadPublicationExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitSituationPublicationExtensionG": {
+          "title": "sitSituationPublicationExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "lang",
+        "publicationTime",
+        "publicationCreator"
+      ]
+    },
+    "SituationRecordG": {
+      "title": "SituationRecordG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitReroutingManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ReroutingManagement"
+        },
+        "sitRoadOrCarriagewayOrLaneManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/RoadOrCarriagewayOrLaneManagement"
+        },
+        "sitSpeedManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/SpeedManagement"
+        },
+        "sitGeneralNetworkManagement": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralNetworkManagement"
+        },
+        "sitConstructionWorks": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ConstructionWorks"
+        },
+        "sitMaintenanceWorks": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/MaintenanceWorks"
+        }
+      }
+    },
+    "SituationRecordReference": {
+      "title": "SituationRecordReference",
+      "description": "Reference to a SituationRecord",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "objectReference": {
+          "title": "objectReference",
+          "description": "A reference to a specific versioned identifiable object, which may be in this publication or an external publication",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SituationRecordVersionedReferenceG"
+        },
+        "comGlobalReferenceExtensionG": {
+          "title": "comGlobalReferenceExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitSituationRecordReferenceExtensionG": {
+          "title": "sitSituationRecordReferenceExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "objectReference"
+      ]
+    },
+    "SituationRecordVersionedReferenceG": {
+      "title": "SituationRecordVersionedReferenceG",
+      "type": "object",
+      "properties": {
+        "targetClass": {
+          "type": "string",
+          "default": "SituationRecord"
+        },
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "targetClass",
+        "idG"
+      ]
+    },
+    "SpeedManagement": {
+      "title": "SpeedManagement",
+      "description": "Speed management action that is instigated by the network/road operator.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "actionPlanIdentifier": {
+          "title": "actionPlanIdentifier",
+          "description": "The identifier of the traffic management action plan to which this action relates.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "operatorActionStatus": {
+          "title": "operatorActionStatus",
+          "description": "The status of the defined operator action.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/OperatorActionStatusEnumG"
+        },
+        "complianceOption": {
+          "title": "complianceOption",
+          "description": "Defines whether the network management instruction or the control resulting from a network management action is advisory or mandatory.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ComplianceOptionEnumG"
+        },
+        "applicableForTrafficDirection": {
+          "title": "applicableForTrafficDirection",
+          "description": "The ultimate traffic direction to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_LocationReferencing.json#/$defs/DirectionEnumG"
+          },
+          "minItems": 0
+        },
+        "applicableForTrafficType": {
+          "title": "applicableForTrafficType",
+          "description": "The type of traffic to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/TrafficTypeEnumG"
+          },
+          "minItems": 0
+        },
+        "speedManagementType": {
+          "title": "speedManagementType",
+          "description": "Type of speed management action instigated by operator.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SpeedManagementTypeEnumG"
+        },
+        "temporarySpeedLimit": {
+          "title": "temporarySpeedLimit",
+          "description": "Temporary limit defining the maximum advisory or mandatory speed of vehicles.",
+          "$ref": "DATEXII_3_Common.json#/$defs/KilometresPerHour"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "forVehiclesWithCharacteristicsOf": {
+          "title": "forVehiclesWithCharacteristicsOf",
+          "description": "The characteristics of those vehicles for which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/VehicleCharacteristics"
+          },
+          "minItems": 0
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitOperatorActionExtensionG": {
+          "title": "sitOperatorActionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitNetworkManagementExtensionG": {
+          "title": "sitNetworkManagementExtensionG",
+          "$ref": "DATEXII_3_Situation.json#/$defs/NetworkManagementExtensionTypeG"
+        },
+        "sitSpeedManagementExtensionG": {
+          "title": "sitSpeedManagementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "complianceOption",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "SpeedManagementTypeEnum": {
+      "title": "SpeedManagementTypeEnum",
+      "description": "Management actions relating to speed.",
+      "type": "string",
+      "enum": [
+        "activeSpeedControlInOperation",
+        "doNotSlowdownUnnecessarily",
+        "observeSpeedLimit",
+        "policeSpeedChecksInOperation",
+        "reduceYourSpeed",
+        "speedRestrictionInOperation",
+        "other",
+        "extendedG"
+      ]
+    },
+    "SpeedManagementTypeEnumG": {
+      "title": "SpeedManagementTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/SpeedManagementTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "Subjects": {
+      "title": "Subjects",
+      "description": "The subjects with which the roadworks are associated.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subjectTypeOfWorks": {
+          "title": "subjectTypeOfWorks",
+          "description": "The subject type of the roadworks (i.e. on what the construction or maintenance work is being performed).",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SubjectTypeOfWorksEnumG"
+        },
+        "numberOfSubjects": {
+          "title": "numberOfSubjects",
+          "description": "The number of subjects on which the roadworks (construction or maintenance) are being performed.",
+          "$ref": "DATEXII_3_Common.json#/$defs/NonNegativeInteger"
+        },
+        "sitSubjectsExtensionG": {
+          "title": "sitSubjectsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "subjectTypeOfWorks"
+      ]
+    },
+    "SubjectTypeOfWorksEnum": {
+      "title": "SubjectTypeOfWorksEnum",
+      "description": "Subject types of construction or maintenance work.",
+      "type": "string",
+      "enum": [
+        "bridge",
+        "buriedCables",
+        "buriedServices",
+        "crashBarrier",
+        "cycleTrack",
+        "footpath",
+        "gallery",
+        "gantry",
+        "gasMainWork",
+        "heatingPipe",
+        "interchange",
+        "junction",
+        "levelCrossing",
+        "lightingSystem",
+        "lock",
+        "measurementEquipment",
+        "metro",
+        "noiseProtection",
+        "parking",
+        "publicTransportInfrastructure",
+        "publicTransportStop",
+        "road",
+        "roadSigns",
+        "roadsideDrains",
+        "roadsideEmbankment",
+        "roadsideEquipment",
+        "roundabout",
+        "sewer",
+        "streetParking",
+        "tollGate",
+        "trafficSignals",
+        "tunnel",
+        "waterBank",
+        "waterMain",
+        "other",
+        "extendedG"
+      ]
+    },
+    "SubjectTypeOfWorksEnumG": {
+      "title": "SubjectTypeOfWorksEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/SubjectTypeOfWorksEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "TrafficTypeEnum": {
+      "title": "TrafficTypeEnum",
+      "description": "Types of traffic, mostly classified by its destination type.",
+      "type": "string",
+      "enum": [
+        "accessOnlyTraffic",
+        "destinedForAirport",
+        "destinedForAirportArrivals",
+        "destinedForAirportDepartures",
+        "destinedForFerryService",
+        "destinedForRailService",
+        "holidayTraffic",
+        "localTraffic",
+        "longDistanceTraffic",
+        "regionalTraffic",
+        "residentsOnlyTraffic",
+        "throughTraffic",
+        "visitorTraffic",
+        "extendedG"
+      ]
+    },
+    "TrafficTypeEnumExtensionTypeG": {
+      "title": "TrafficTypeEnumExtensionTypeG",
+      "type": "string"
+    },
+    "TrafficTypeEnumG": {
+      "title": "TrafficTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficTypeEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficTypeEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    }
+  }
+}

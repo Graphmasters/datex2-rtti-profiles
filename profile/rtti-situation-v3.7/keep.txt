@@ -1,0 +1,55 @@
+# Keep-list for internal/tools/sel: what the profile adds to the RTTI RRP selection
+# (Roadworks, Lane closures, Road closures, Bridge closures, Temporary traffic
+# management measures) and the location profiles (GML LineString, OpenLR Linear,
+# Point by coordinates, OpenLR Point, GML multipolygon). Everything the RRP
+# selection contains is kept anyway; this list names only the additions.
+# One line per class: Namespace:Class member member ...
+
+# Situation and record metadata
+Situation:Situation                 situationVersionTime situationSummary
+Situation:SituationRecord           severity source generalPublicComment impact cause
+Common:Source                       sourceIdentification sourceName
+Situation:Comment                   comment commentDateTime commentType
+Situation:Cause                     causeType causeDescription managedCause
+Situation:SituationRecordReference  objectReference
+
+# Lane-level impact
+Situation:Impact                    capacityRemaining numberOfLanesRestricted numberOfOperationalLanes residualLaneWidth residualRoadWidth
+
+# Roadworks
+Situation:OperatorAction            actionPlanIdentifier operatorActionStatus
+Situation:Roadworks                 roadworksDurationClassification roadworksIdentifier roadworksScale underTraffic subjects
+Situation:Subjects                  subjectTypeOfWorks numberOfSubjects
+
+# Network management: speed limits, alternative routes
+Situation:NetworkManagement         applicableForTrafficDirection applicableForTrafficType
+Situation:SpeedManagement           speedManagementType temporarySpeedLimit
+Situation:ReroutingManagement       reroutingManagementType reroutingItineraryDescription signedRerouting entry exit roadOrJunctionNumber alternativeRouteIdentifier alternativeRoute destination
+
+# Part 8 enhanced rerouting (extension of NetworkManagement)
+ReroutingManagementEnhanced:ReroutingManagementEnhanced name type routingOrigin routingThrough routingDestination originalRoute alternativeRoute
+ReroutingManagementEnhanced:RouteDescription  nameOfRoute entry exit roadOrJunctionNumber signedRerouting routeClosed itinerary routeAllocation supplementaryPositionalDescription
+ReroutingManagementEnhanced:RouteAllocation   routeProportion reroutingAdvice complianceOptionOverride
+ReroutingManagementEnhanced:BasicAllocation   condition
+ReroutingManagementEnhanced:Condition         negate
+ReroutingManagementEnhanced:VehicleCondition  vehicleCharacteristics
+
+# Locations: positional details, itineraries, destinations, groups
+LocationReferencing:SupplementaryPositionalDescription lengthAffected locationDescription roadInformation
+LocationReferencing:RoadInformation           roadName roadNumber roadDestination
+LocationReferencing:Carriageway               originalNumberOfLanes
+LocationReferencing:Itinerary                 routeDestination
+LocationReferencing:ItineraryByIndexedLocations locationContainedInItinerary
+LocationReferencing:Destination
+LocationReferencing:AreaDestination           areaLocation
+LocationReferencing:PointDestination          pointLocation
+LocationReferencing:LocationGroup
+LocationReferencing:LocationGroupByList       locationContainedInGroup
+LocationReferencing:NetworkLocation           destination
+
+# Validity schedules
+Common:OverallPeriod                exceptionPeriod
+
+# Needed for consistency: referenced by RRP elements or supertypes of kept classes
+LocationReferencing:PositionAccuracy accuracyPercentile50 accuracyPercentile75 accuracyPercentile95
+Common:GlobalReference

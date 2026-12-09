@@ -1,0 +1,1712 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<xs:schema elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:sit="http://datex2.eu/schema/3/situation" version="3.7" targetNamespace="http://datex2.eu/schema/3/situation" xmlns:rer="http://datex2.eu/schema/3/reroutingManagementEnhanced" xmlns:com="http://datex2.eu/schema/3/common" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://datex2.eu/schema/3/locationReferencing" schemaLocation="DATEXII_3_LocationReferencing.xsd" />
+  <xs:import namespace="http://datex2.eu/schema/3/common" schemaLocation="DATEXII_3_Common.xsd" />
+  <xs:import namespace="http://datex2.eu/schema/3/reroutingManagementEnhanced" schemaLocation="DATEXII_3_ReroutingManagementEnhanced.xsd" />
+  <xs:complexType name="_CauseTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:CauseTypeEnum">
+        <xs:attribute name="_extendedValue" type="sit:_CauseTypeEnumExtensionType" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="_CauseTypeEnumExtensionType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:complexType name="_CommentTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:CommentTypeEnum">
+        <xs:attribute name="_extendedValue" type="sit:_CommentTypeEnumExtensionType" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="_CommentTypeEnumExtensionType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:complexType name="_ComplianceOptionEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:ComplianceOptionEnum">
+        <xs:attribute name="_extendedValue" type="sit:_ComplianceOptionEnumExtensionType" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="_ComplianceOptionEnumExtensionType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:complexType name="_ConstructionWorkTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:ConstructionWorkTypeEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_GeneralNetworkManagementTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:GeneralNetworkManagementTypeEnum">
+        <xs:attribute name="_extendedValue" type="sit:_GeneralNetworkManagementTypeEnumExtensionType" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="_GeneralNetworkManagementTypeEnumExtensionType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:complexType name="_NetworkManagementExtensionType">
+    <xs:sequence>
+      <xs:element name="reroutingManagementEnhanced" type="rer:ReroutingManagementEnhanced" minOccurs="0" />
+      <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="_OperatorActionStatusEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:OperatorActionStatusEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_ProbabilityOfOccurrenceEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:ProbabilityOfOccurrenceEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_ReroutingManagementTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:ReroutingManagementTypeEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_RoadMaintenanceTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:RoadMaintenanceTypeEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_RoadOrCarriagewayOrLaneManagementTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:RoadOrCarriagewayOrLaneManagementTypeEnum">
+        <xs:attribute name="_extendedValue" type="sit:_RoadOrCarriagewayOrLaneManagementTypeEnumExtensionType" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="_RoadOrCarriagewayOrLaneManagementTypeEnumExtensionType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:complexType name="_RoadworksDurationEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:RoadworksDurationEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_RoadworksScaleEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:RoadworksScaleEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_SeverityEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:SeverityEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_SituationRecordVersionedReference">
+    <xs:complexContent>
+      <xs:extension base="com:VersionedReference">
+        <xs:attribute name="targetClass" type="xs:string" use="required" fixed="sit:SituationRecord" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="_SpeedManagementTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:SpeedManagementTypeEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_SubjectTypeOfWorksEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:SubjectTypeOfWorksEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="_TrafficTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="sit:TrafficTypeEnum">
+        <xs:attribute name="_extendedValue" type="sit:_TrafficTypeEnumExtensionType" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="_TrafficTypeEnumExtensionType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:complexType name="Cause">
+    <xs:annotation>
+      <xs:documentation>Contains details of the cause of a record within a situation</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="causeDescription" type="com:MultilingualString" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Description of a cause which is not managed by the publication creator (e.g. an off network cause).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="causeType" type="sit:_CauseTypeEnum" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Indicates an external influence that may be the causation of components of a situation.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="managedCause" type="sit:SituationRecordReference" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>A reference to another situation record which defines a cause of the event defined here.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="_causeExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="CauseTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Types of causes of situations which are not managed or are off network.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="abnormalTraffic">
+        <xs:annotation>
+          <xs:documentation>A traffic condition that is not normal.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="accident">
+        <xs:annotation>
+          <xs:documentation>Accident.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="animalPresence">
+        <xs:annotation>
+          <xs:documentation>An obstruction on the road resulting from the presence of animals</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="authorityOperation">
+        <xs:annotation>
+          <xs:documentation>Authority initiated operation or activity</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="constructionWork">
+        <xs:annotation>
+          <xs:documentation>Roadworks involving the construction of new infrastructure.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="disturbance">
+        <xs:annotation>
+          <xs:documentation>Deliberate human action of either a public disorder nature or of a situation alert type which could disrupt traffic.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="drivingConditions">
+        <xs:annotation>
+          <xs:documentation>Degraded driving conditions.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="environmentalObstruction">
+        <xs:annotation>
+          <xs:documentation>An obstruction on the road resulting from an environmental cause</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="equipmentOrSystemFault">
+        <xs:annotation>
+          <xs:documentation>Equipment or system which is faulty, malfunctioning or not in a fully operational state</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="infrastructureDamageObstruction">
+        <xs:annotation>
+          <xs:documentation>An obstruction on the road resulting from the failure or damage of infrastructure on, under, above or close to the road</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="instructionToRoadUsers">
+        <xs:annotation>
+          <xs:documentation>Instruction and/or message issued by the network/road operator</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="networkManagement">
+        <xs:annotation>
+          <xs:documentation>Network management action which is applicable to the road network and its users.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="nonWeatherRelatedRoadConditions">
+        <xs:annotation>
+          <xs:documentation>Road surface conditions that are not related to the weather</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="obstruction">
+        <xs:annotation>
+          <xs:documentation>Obstruction on the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="poorEnvironment">
+        <xs:annotation>
+          <xs:documentation>Poor environmental conditions</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="publicEvent">
+        <xs:annotation>
+          <xs:documentation>Organised public event</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="rerouting">
+        <xs:annotation>
+          <xs:documentation>Rerouting management action issued by the network/road operator</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadMaintenance">
+        <xs:annotation>
+          <xs:documentation>Roadworks involving the maintenance or installation of infrastructure</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadOperatorServiceDisruption">
+        <xs:annotation>
+          <xs:documentation>Disruption to normal road operator services</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadOrCarriagewayOrLaneManagement">
+        <xs:annotation>
+          <xs:documentation>Road, carriageway or lane management action instigated by the network/road operator</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadsideAssistance">
+        <xs:annotation>
+          <xs:documentation>Road side assistance</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadsideServiceDisruption">
+        <xs:annotation>
+          <xs:documentation>Disruption to normal roadside services</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="speedManagement">
+        <xs:annotation>
+          <xs:documentation>Speed management action instigated by the network/road operator</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="transitServiceDisruption">
+        <xs:annotation>
+          <xs:documentation>Disruption to transit services of direct relevance to road users, e.g. connecting rail or ferry services</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="vehicleObstruction">
+        <xs:annotation>
+          <xs:documentation>An obstruction on the road caused by one or more vehicles.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="weatherRelatedRoadConditions">
+        <xs:annotation>
+          <xs:documentation>Road surface conditions related to the weather</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="winterEquipmentManagement">
+        <xs:annotation>
+          <xs:documentation>Winter driving management action instigated by the network/road operator</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="earlierEvent">
+        <xs:annotation>
+          <xs:documentation>An earlier event.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="earlierIncident">
+        <xs:annotation>
+          <xs:documentation>An earlier incident.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="holidayTraffic">
+        <xs:annotation>
+          <xs:documentation>Holiday traffic.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="problemsAtBorderPost">
+        <xs:annotation>
+          <xs:documentation>Problems at the border crossing.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="problemsAtCustomPost">
+        <xs:annotation>
+          <xs:documentation>Problems at the customs post on the border.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="problemsOnLocalRoads">
+        <xs:annotation>
+          <xs:documentation>Problems (of an unspecified nature) on the local roads.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadsideEvent">
+        <xs:annotation>
+          <xs:documentation>A roadside event (of unspecified nature) whether planned or not.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="rubberNecking">
+        <xs:annotation>
+          <xs:documentation>Drivers being distracted and turning to look at an accident or other roadside event.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="technicalProblems">
+        <xs:annotation>
+          <xs:documentation>Technical problems.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="vandalism">
+        <xs:annotation>
+          <xs:documentation>A vandalism incident.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="other">
+        <xs:annotation>
+          <xs:documentation>Other than as defined in this enumeration.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Comment">
+    <xs:annotation>
+      <xs:documentation>A free text comment with an optional date/time stamp that can be used by the operator to convey additional observations/information that are not possible to code otherwise.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="comment" type="com:MultilingualString" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>A free text comment that can be used by the operator to convey un-coded observations/information.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="commentDateTime" type="com:DateTime" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The date/time at which the comment was made.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="commentType" type="sit:_CommentTypeEnum" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>A classification of the the type of comment.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="_commentExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="CommentTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Classification of comment types.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="abnormalLoadMovementNote">
+        <xs:annotation>
+          <xs:documentation>A free text human oriented note describing details of abnormal load movements associated with the SituationRecord.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="dataProcessingNote">
+        <xs:annotation>
+          <xs:documentation>A free text human oriented note describing the way the information in the SituationRecord has been or should be processed.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="description">
+        <xs:annotation>
+          <xs:documentation>A free text human oriented description of the situation element defined by the SituationRecord.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="internalNote">
+        <xs:annotation>
+          <xs:documentation>A free text human oriented note that supports internal traffic control operations relating to the situation element defined by the SituationRecord.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadworksName">
+        <xs:annotation>
+          <xs:documentation>Human-readable name by which the associated roadworks is known</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="warning">
+        <xs:annotation>
+          <xs:documentation>A free text human oriented warning relating to the SituationRecord, such as advising the recipient that an advanced warning on VMS should be activated.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="other">
+        <xs:annotation>
+          <xs:documentation>Other than as defined in this enumeration.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ComplianceOptionEnum">
+    <xs:annotation>
+      <xs:documentation>Types of compliance.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="advisory">
+        <xs:annotation>
+          <xs:documentation>Advisory compliance.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="mandatory">
+        <xs:annotation>
+          <xs:documentation>Mandatory compliance.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ConstructionWorks">
+    <xs:annotation>
+      <xs:documentation>Roadworks involving the construction of new infrastructure.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="sit:Roadworks">
+        <xs:sequence>
+          <xs:element name="constructionWorkType" type="sit:_ConstructionWorkTypeEnum" minOccurs="1" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The type of construction work being performed.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_constructionWorksExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="ConstructionWorkTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Types of works relating to construction.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="blastingWork">
+        <xs:annotation>
+          <xs:documentation>Blasting or quarrying work at the specified location.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="constructionWork">
+        <xs:annotation>
+          <xs:documentation>Construction work of a general nature at the specified location.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="demolitionWork">
+        <xs:annotation>
+          <xs:documentation>Demolition work associated with the construction work.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadImprovementOrUpgrading">
+        <xs:annotation>
+          <xs:documentation>Construction work associated with improvements to the road or its layout or with it upgrading.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadWideningWork">
+        <xs:annotation>
+          <xs:documentation>Road widening work at the specified location.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="GeneralNetworkManagement">
+    <xs:annotation>
+      <xs:documentation>Network management action that is instigated either manually or automatically by the network/road operator.  Compliance with any resulting control may be advisory or mandatory.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="sit:NetworkManagement">
+        <xs:sequence>
+          <xs:element name="generalNetworkManagementType" type="sit:_GeneralNetworkManagementTypeEnum" minOccurs="1" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The type of traffic management action instigated by the network/road operator.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_generalNetworkManagementExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="GeneralNetworkManagementTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Types of network management actions.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="bridgeSwingInOperation">
+        <xs:annotation>
+          <xs:documentation>The bridge at the specified location has swung or lifted and is therefore temporarily closed to traffic.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="convoyService">
+        <xs:annotation>
+          <xs:documentation>A vehicle convoy service is in operation, for example with a snowplough running ahead due to bad weather conditions.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="obstacleSignalling">
+        <xs:annotation>
+          <xs:documentation>Signs are being put out before or around an obstacle to protect drivers.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="rampMeteringInOperation">
+        <xs:annotation>
+          <xs:documentation>Ramp metering is now active at the specified location.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="temporaryTrafficLights">
+        <xs:annotation>
+          <xs:documentation>Traffic is being controlled by temporary traffic lights (red-yellow-green or red-green).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="tollGatesOpen">
+        <xs:annotation>
+          <xs:documentation>Toll gates are open with no fee collection at the specified location.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="trafficBeingManuallyDirected">
+        <xs:annotation>
+          <xs:documentation>Traffic is being manually directed.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="trafficHeld">
+        <xs:annotation>
+          <xs:documentation>Traffic in the specified direction is temporarily held up due to an unplanned event (e.g. for clearance of wreckage following an accident).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="other">
+        <xs:annotation>
+          <xs:documentation>Other than as defined in this enumeration.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Impact">
+    <xs:annotation>
+      <xs:documentation>An assessment of the impact that an event or operator action defined by the situation record has on the driving conditions.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="capacityRemaining" type="com:Percentage" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The ratio of current capacity to the normal (free flow) road capacity in the defined direction, expressed as a percentage. Capacity is the maximum number of vehicles that can pass a specified point on the road, in unit time given the specified conditions.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="numberOfLanesRestricted" type="com:NonNegativeInteger" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The number of normally usable lanes on the carriageway which are now restricted either fully or partially (this may include the hard shoulder if it is normally available for operational use, e.g. in hard shoulder running schemes).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="numberOfOperationalLanes" type="com:NonNegativeInteger" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The number of usable lanes in the specified direction which remain fully operational (this may include the hard shoulder if it is being used as an operational lane).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="residualLaneWidth" type="com:MetresAsFloat" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The width of lanes after any lane narrowing</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="residualRoadWidth" type="com:MetresAsFloat" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The total width of the combined operational lanes in the specified direction.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="_impactExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MaintenanceWorks">
+    <xs:annotation>
+      <xs:documentation>Roadworks involving the maintenance or installation of infrastructure.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="sit:Roadworks">
+        <xs:sequence>
+          <xs:element name="roadMaintenanceType" type="sit:_RoadMaintenanceTypeEnum" minOccurs="1" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>The type of road maintenance or installation work at the specified location.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_maintenanceWorksExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="NetworkManagement" abstract="true">
+    <xs:annotation>
+      <xs:documentation>Network management action which is applicable to the road network and its users.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="sit:OperatorAction">
+        <xs:sequence>
+          <xs:element name="complianceOption" type="sit:_ComplianceOptionEnum" minOccurs="1" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Defines whether the network management instruction or the control resulting from a network management action is advisory or mandatory.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="applicableForTrafficDirection" type="loc:_DirectionEnum" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>The ultimate traffic direction to which the network management is applicable.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="applicableForTrafficType" type="sit:_TrafficTypeEnum" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>The type of traffic to which the network management is applicable.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="forVehiclesWithCharacteristicsOf" type="com:VehicleCharacteristics" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>The characteristics of those vehicles for which the network management is applicable.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_networkManagementExtension" type="sit:_NetworkManagementExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="OperatorAction" abstract="true">
+    <xs:annotation>
+      <xs:documentation>Actions that an authorised operator can decide to implement to prevent or help correct dangerous or poor driving conditions, or any actions affecting normal operation of a road.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="sit:SituationRecord">
+        <xs:sequence>
+          <xs:element name="actionPlanIdentifier" type="com:String" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The identifier of the traffic management action plan to which this action relates.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="operatorActionStatus" type="sit:_OperatorActionStatusEnum" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The status of the defined operator action.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_operatorActionExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="OperatorActionStatusEnum">
+    <xs:annotation>
+      <xs:documentation>List of statuses associated with operator actions.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="requested">
+        <xs:annotation>
+          <xs:documentation>A request, either internal or external, has been received to implement an action. It has neither been approved nor has any activity yet been undertaken to implement the action.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="approved">
+        <xs:annotation>
+          <xs:documentation>The action has been approved by the recipient of the request but activity to implement the action has not yet commenced.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="beingImplemented">
+        <xs:annotation>
+          <xs:documentation>The action is in the process of being implemented.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="implemented">
+        <xs:annotation>
+          <xs:documentation>The action is fully implemented.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="rejected">
+        <xs:annotation>
+          <xs:documentation>The action has been rejected by the recipient of the request and hence is not implemented.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="terminationRequested">
+        <xs:annotation>
+          <xs:documentation>A request, either internal or external, has been received to terminate the action, but activity to terminate the action has not yet commenced.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="beingTerminated">
+        <xs:annotation>
+          <xs:documentation>The action is in the process of being terminated either because the action has reached the end of its validity period or because new circumstances have arisen and its termination has been requested, e.g. because of a traffic jam on the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ProbabilityOfOccurrenceEnum">
+    <xs:annotation>
+      <xs:documentation>Levels of confidence that the sender has in the information, ordered {certain, probable, risk of}.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="certain">
+        <xs:annotation>
+          <xs:documentation>The source is completely certain of the occurrence of the situation record version content.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="probable">
+        <xs:annotation>
+          <xs:documentation>The source has a reasonably high level of confidence of the occurrence of the situation record version content.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="riskOf">
+        <xs:annotation>
+          <xs:documentation>The source has a moderate level of confidence of the occurrence of the situation record version content.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ReroutingManagement">
+    <xs:annotation>
+      <xs:documentation>Rerouting management action that is issued by the network/road operator.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="sit:NetworkManagement">
+        <xs:sequence>
+          <xs:element name="reroutingManagementType" type="sit:_ReroutingManagementTypeEnum" minOccurs="1" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>Type of rerouting management action instigated by operator.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="reroutingItineraryDescription" type="com:MultilingualString" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>A description of the rerouting itinerary.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="signedRerouting" type="com:Boolean" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Indication of whether the rerouting is signed.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="alternativeRouteIdentifier" type="com:String" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Identity used on signs to identify the alternative route, typically a very short sequence of letters and/or digits</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="entry" type="com:String" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The specified entry on to another road at which the alternative route commences.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="exit" type="com:String" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The specified exit from the normal route/road at which the alternative route commences.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="roadOrJunctionNumber" type="com:String" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>The intersecting road or the junction at which the alternative route commences.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="alternativeRoute" type="loc:Itinerary" minOccurs="0" maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>The definition of the alternative route (rerouting) specified as an ordered set of locations (itinerary) which may be specific to one or more defined destinations.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="destination" type="loc:Destination" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>The destination of the rerouting. Use this direct property when there is no detailed Itinerary available.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_reroutingManagementExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="ReroutingManagementTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Management actions relating to rerouting.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="doNotFollowDiversionSigns">
+        <xs:annotation>
+          <xs:documentation>Do not follow diversion signs.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="doNotUseEntry">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is not to use the specified entry onto the identified road to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="doNotUseExit">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is not to use the specified exit from the identified road to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="doNotUseIntersectionOrJunction">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is not to use the specified intersection or junction.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="followDiversionSigns">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to follow the diversion signs.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="followLocalDiversion">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to follow local diversion.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="followSpecialMarkers">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to follow the special diversion markers.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="useEntry">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to use the specified entry onto the identified road to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="useExit">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to use the specified exit from the identified road to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="useIntersectionOrJunction">
+        <xs:annotation>
+          <xs:documentation>Rerouted traffic is to use the specified intersection or junction to commence the alternative route.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RoadMaintenanceTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Types of road maintenance.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="accidentRepairWork">
+        <xs:annotation>
+          <xs:documentation>repairing works after an accident, not clearance work but rebuilding of infrastructure</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="clearanceWork">
+        <xs:annotation>
+          <xs:documentation>Clearance work of an unspecified nature.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="controlledAvalanche">
+        <xs:annotation>
+          <xs:documentation>Controlled avalanche work.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="installationWork">
+        <xs:annotation>
+          <xs:documentation>Installation of new equipments or systems on or along-side the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="grassCuttingWork">
+        <xs:annotation>
+          <xs:documentation>Grass cutting work.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="litterClearance">
+        <xs:annotation>
+          <xs:documentation>Work to collect litter from the roadway and/or adjacent verges.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="maintenanceWork">
+        <xs:annotation>
+          <xs:documentation>Maintenance of road, associated infrastructure or equipments.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="maintenancePeopleOnRoad">
+        <xs:annotation>
+          <xs:documentation>People on road for general maintenance purpose</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="overheadWorks">
+        <xs:annotation>
+          <xs:documentation>Works which are overhead of the carriageway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="repairWork">
+        <xs:annotation>
+          <xs:documentation>Repair work to road, associated infrastructure or equipments.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="resurfacingWork">
+        <xs:annotation>
+          <xs:documentation>Work associated with relaying or renewal of worn-out road surface (pavement).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadMarkingWork">
+        <xs:annotation>
+          <xs:documentation>Striping and repainting of road markings, plus placement or replacement of reflecting studs (cats' eyes).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadsideWork">
+        <xs:annotation>
+          <xs:documentation>Road side work of an unspecified nature.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadworksClearance">
+        <xs:annotation>
+          <xs:documentation>Roadworks are completed and are being cleared.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadworks">
+        <xs:annotation>
+          <xs:documentation>Road maintenance or improvement activity of an unspecified nature which may potentially cause traffic disruption.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="rockFallPreventativeMaintenance">
+        <xs:annotation>
+          <xs:documentation>Rock fall preventative maintenance.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="saltingInProgress">
+        <xs:annotation>
+          <xs:documentation>Spreading of salt and / or grit on the road surface to prevent or melt snow or ice.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="snowploughsInUse">
+        <xs:annotation>
+          <xs:documentation>Snowploughs or other similar mechanical devices in use to clear snow from the road.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="sweepingOfRoad">
+        <xs:annotation>
+          <xs:documentation>Sweeping of the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="treeAndVegetationCuttingWork">
+        <xs:annotation>
+          <xs:documentation>Tree and vegetation cutting work adjacent to the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="other">
+        <xs:annotation>
+          <xs:documentation>Other than as defined in this enumeration.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="RoadOrCarriagewayOrLaneManagement">
+    <xs:annotation>
+      <xs:documentation>Road, carriageway or lane management action that is instigated by the network/road operator.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="sit:NetworkManagement">
+        <xs:sequence>
+          <xs:element name="roadOrCarriagewayOrLaneManagementType" type="sit:_RoadOrCarriagewayOrLaneManagementTypeEnum" minOccurs="1" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Type of road, carriageway or lane management action instigated by operator.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_roadOrCarriagewayOrLaneManagementExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="RoadOrCarriagewayOrLaneManagementTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Management actions relating to road, carriageway or lane usage.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="carPoolLaneInOperation">
+        <xs:annotation>
+          <xs:documentation>Dedicated car pool lane(s) are in operation for vehicles carrying at least the specified number of occupants.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="carriagewayClosures">
+        <xs:annotation>
+          <xs:documentation>Carriageway closures are in operation at the specified location.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="clearALaneForEmergencyVehicles">
+        <xs:annotation>
+          <xs:documentation>Clear a lane for emergency vehicles.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="clearALaneForSnowploughsAndGrittingVehicles">
+        <xs:annotation>
+          <xs:documentation>Clear a lane for snow ploughs and gritting vehicles.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="closedPermanentlyForTheWinter">
+        <xs:annotation>
+          <xs:documentation>The road is closed to vehicles with the specified characteristics or all, if none defined, for the duration of the winter.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="contraflow">
+        <xs:annotation>
+          <xs:documentation>Two-way traffic is temporarily sharing a single carriageway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="doNotUseSpecifiedLanesOrCarriageways">
+        <xs:annotation>
+          <xs:documentation>Do not use the specified lane(s) or carriageway(s).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="hardShoulderRunningInOperation">
+        <xs:annotation>
+          <xs:documentation>The hard shoulder is open as an operational lane.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="hardShoulderRunningNotInOperation">
+        <xs:annotation>
+          <xs:documentation>the hardshoulder used for dynamic hardshoulder management is closed to vehicles i.e. not running</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="heightRestrictionInOperation">
+        <xs:annotation>
+          <xs:documentation>A height restriction is in operation.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="intermittentShortTermClosures">
+        <xs:annotation>
+          <xs:documentation>Road closures occur intermittently on the specified road in the specified direction for short durations.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="keepToTheLeft">
+        <xs:annotation>
+          <xs:documentation>Keep to the left.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="keepToTheRight">
+        <xs:annotation>
+          <xs:documentation>Keep to the right.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="laneClosures">
+        <xs:annotation>
+          <xs:documentation>Lane closures are in operation at the specified location for vehicles with the specified characteristics or all, if none defined, in the specified direction.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="lanesDeviated">
+        <xs:annotation>
+          <xs:documentation>Lane deviations are in operation at the specified location.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="narrowLanes">
+        <xs:annotation>
+          <xs:documentation>Normal lane widths are temporarily reduced.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="newRoadworksLayout">
+        <xs:annotation>
+          <xs:documentation>A new layout of lanes/carriageway has been implemented associated with roadworks.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="overnightClosures">
+        <xs:annotation>
+          <xs:documentation>Every night the road is closed to vehicles with the specified characteristics or all, if none defined, in the specified direction by decision of the appropriate authorities.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadCleared">
+        <xs:annotation>
+          <xs:documentation>The road has been cleared of earlier reported problems.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadClosed">
+        <xs:annotation>
+          <xs:documentation>The road is closed to vehicles with the specified characteristics or all, if none defined, in the specified direction.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="rollingRoadBlock">
+        <xs:annotation>
+          <xs:documentation>Traffic officers or police are driving slowly in front of a queue of traffic to create a gap in the traffic to allow for clearance activities to take place in safety on the road ahead.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="rushHourLaneInOperation">
+        <xs:annotation>
+          <xs:documentation>Dedicated rush (peak) hour lane(s) are in operation.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="singleAlternateLineTraffic">
+        <xs:annotation>
+          <xs:documentation>Traffic is being controlled to move in alternate single lines. This control may be undertaken by traffic lights or flagman.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="tidalFlowLaneInOperation">
+        <xs:annotation>
+          <xs:documentation>Dedicated tidal flow lane(s) are in operation in the specified direction.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="turnAroundInOperation">
+        <xs:annotation>
+          <xs:documentation>Traffic is being directed back down the opposite carriageway, possibly requiring the temporary removal of the central crash barrier.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="useOfSpecifiedLanesOrCarriagewaysAllowed">
+        <xs:annotation>
+          <xs:documentation>The specified lane(s) or carriageway(s) may be used. The normal lane(s) or carriageway(s) restrictions are not currently in force.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="useSpecifiedLanesOrCarriageways">
+        <xs:annotation>
+          <xs:documentation>Use the specified lane(s) or carriageway(s).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="vehicleStorageInOperation">
+        <xs:annotation>
+          <xs:documentation>Vehicles are being stored on the roadway and/or at a rest area or service area at the specified location.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="weightRestrictionInOperation">
+        <xs:annotation>
+          <xs:documentation>A weight restriction is in operation.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="other">
+        <xs:annotation>
+          <xs:documentation>Other than as defined in this enumeration.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Roadworks" abstract="true">
+    <xs:annotation>
+      <xs:documentation>Road maintenance, installation and construction activities, works in the road, or other construction or maintenance actions that may affect normal operation of a road.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="sit:OperatorAction">
+        <xs:sequence>
+          <xs:element name="roadworksDurationClassification" type="sit:_RoadworksDurationEnum" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Indicates in general terms the expected duration of the roadworks.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="roadworksIdentifier" type="com:String" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>An external identifier for the roadworks</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="roadworksScale" type="sit:_RoadworksScaleEnum" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Grade of complexity of the roadworks according to the responsible road operator. For example determined by size, duration and/or traffic disruption.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="underTraffic" type="com:Boolean" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Indicates that the road section where the roadworks are located is under traffic or not under traffic. 'True' indicates the road is under traffic.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="urgentRoadworks" type="com:Boolean" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Indication of whether the roadworks are considered to be urgent whereby emergency work is being, or needs to be, undertaken to mitigate safety concerns. 'True' indicates they are urgent.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="subjects" type="sit:Subjects" minOccurs="0" />
+          <xs:element name="_roadworksExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="RoadworksDurationEnum">
+    <xs:annotation>
+      <xs:documentation>Expected durations of roadworks in general terms.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="longTerm">
+        <xs:annotation>
+          <xs:documentation>The roadworks are expected to last for a long term (according to a classification scheme used by the responsible road operator)</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="mediumTerm">
+        <xs:annotation>
+          <xs:documentation>The roadworks are expected to last for a medium term (according to a classification scheme used by the responsible road operator)</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="shortTerm">
+        <xs:annotation>
+          <xs:documentation>The roadworks are expected to last for a short term (according to a classification scheme used by the responsible road operator)</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RoadworksScaleEnum">
+    <xs:annotation>
+      <xs:documentation>Grade of complexity of the roadworks according to the responsible road operator. For example determined by size, duration and/or traffic disruption.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="major">
+        <xs:annotation>
+          <xs:documentation>The roadworks scale is major according to the responsible road operator.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="medium">
+        <xs:annotation>
+          <xs:documentation>The roadworks scale is medium according to the responsible road operator.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="minor">
+        <xs:annotation>
+          <xs:documentation>The roadworks scale is minor according to the responsible road operator.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SeverityEnum">
+    <xs:annotation>
+      <xs:documentation>Levels of severity of a situation as whole assessed by the impact that the situation may have on traffic flow as perceived by the supplier.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="highest">
+        <xs:annotation>
+          <xs:documentation>Perceived by supplier as being of the highest level.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="high">
+        <xs:annotation>
+          <xs:documentation>Perceived by supplier as being of a high level.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="medium">
+        <xs:annotation>
+          <xs:documentation>Perceived by supplier as being of a medium level.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="low">
+        <xs:annotation>
+          <xs:documentation>Perceived by supplier as being of a low level.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="lowest">
+        <xs:annotation>
+          <xs:documentation>Perceived by supplier as being of the lowest discernible level.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="none">
+        <xs:annotation>
+          <xs:documentation>Perceived by supplier as having a severity rating of none.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="unknown">
+        <xs:annotation>
+          <xs:documentation>Perceived by supplier as being of an unknown level.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Situation">
+    <xs:annotation>
+      <xs:documentation>An identifiable instance of a traffic/travel situation comprising one or more traffic/travel circumstances which are linked by one or more causal relationships. Each traffic/travel circumstance is represented by a Situation Record.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="situationVersionTime" type="com:DateTime" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The date/time that this current version of the Situation was written into the database of the supplier which is involved in the data exchange. Identity and version of the situation are defined by the class stereotype implementation.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="headerInformation" type="com:HeaderInformation" />
+      <xs:element name="situationRecord" type="sit:SituationRecord" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>Details of the Situation</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="situationSummary" type="sit:SituationRecord" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>A SituationRecord that provides a summary of the information described by the corresponding Situation, i.e. a superset of at least the location and validity information of all (other) SituationRecords in this Situation. </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="_situationExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required" />
+  </xs:complexType>
+  <xs:complexType name="SituationPublication">
+    <xs:annotation>
+      <xs:documentation>A publication containing zero or more traffic/travel situations.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="com:PayloadPublication">
+        <xs:sequence>
+          <xs:element name="situation" type="sit:Situation" minOccurs="0" maxOccurs="unbounded" />
+          <xs:element name="_situationPublicationExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="SituationRecord" abstract="true">
+    <xs:annotation>
+      <xs:documentation>An identifiable versioned instance of a single record/element within a situation.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="situationRecordCreationTime" type="com:DateTime" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="situationRecordVersionTime" type="com:DateTime" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="probabilityOfOccurrence" type="sit:_ProbabilityOfOccurrenceEnum" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>An assessment of the degree of likelihood that the reported event will occur.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="severity" type="sit:_SeverityEnum" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="source" type="com:Source" minOccurs="0" />
+      <xs:element name="validity" type="com:Validity" />
+      <xs:element name="impact" type="sit:Impact" minOccurs="0">
+        <xs:annotation>
+          <xs:documentation>Impact of the situation element</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="cause" type="sit:Cause" minOccurs="0" />
+      <xs:element name="generalPublicComment" type="sit:Comment" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>A comment which may be freely distributed to the general public</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="locationReference" type="loc:LocationReference" />
+      <xs:element name="_situationRecordExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required" />
+    <xs:attribute name="version" type="xs:string" use="required" />
+  </xs:complexType>
+  <xs:complexType name="SituationRecordReference">
+    <xs:annotation>
+      <xs:documentation>Reference to a SituationRecord</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="com:GlobalReference">
+        <xs:sequence>
+          <xs:element name="objectReference" type="sit:_SituationRecordVersionedReference" minOccurs="1" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>A reference to a specific versioned identifiable object, which may be in this publication or an external publication</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_situationRecordReferenceExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="SpeedManagement">
+    <xs:annotation>
+      <xs:documentation>Speed management action that is instigated by the network/road operator.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="sit:NetworkManagement">
+        <xs:sequence>
+          <xs:element name="speedManagementType" type="sit:_SpeedManagementTypeEnum" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Type of speed management action instigated by operator.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="temporarySpeedLimit" type="com:KilometresPerHour" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Temporary limit defining the maximum advisory or mandatory speed of vehicles.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_speedManagementExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="SpeedManagementTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Management actions relating to speed.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="activeSpeedControlInOperation">
+        <xs:annotation>
+          <xs:documentation>Automatic speed control measures are in place at the specified location, whereby speed limits are set by an automatic system which is triggered by traffic sensing equipment.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="doNotSlowdownUnnecessarily">
+        <xs:annotation>
+          <xs:documentation>Do not slow down unnecessarily.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="observeSpeedLimit">
+        <xs:annotation>
+          <xs:documentation>Observe speed limit.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="policeSpeedChecksInOperation">
+        <xs:annotation>
+          <xs:documentation>Police speed checks are in operation.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="reduceYourSpeed">
+        <xs:annotation>
+          <xs:documentation>Reduce your speed.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="speedRestrictionInOperation">
+        <xs:annotation>
+          <xs:documentation>A speed restriction is in operation.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="other">
+        <xs:annotation>
+          <xs:documentation>Other than as defined in this enumeration.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Subjects">
+    <xs:annotation>
+      <xs:documentation>The subjects with which the roadworks are associated.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="subjectTypeOfWorks" type="sit:_SubjectTypeOfWorksEnum" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The subject type of the roadworks (i.e. on what the construction or maintenance work is being performed).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="numberOfSubjects" type="com:NonNegativeInteger" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The number of subjects on which the roadworks (construction or maintenance) are being performed.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="_subjectsExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="SubjectTypeOfWorksEnum">
+    <xs:annotation>
+      <xs:documentation>Subject types of construction or maintenance work.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="bridge">
+        <xs:annotation>
+          <xs:documentation>Bridge on, over or under the highway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="buriedCables">
+        <xs:annotation>
+          <xs:documentation>Buried cables under or along the highway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="buriedServices">
+        <xs:annotation>
+          <xs:documentation>Unspecified buried services on, under or along the highway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="crashBarrier">
+        <xs:annotation>
+          <xs:documentation>Crash barrier.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="cycleTrack">
+        <xs:annotation>
+          <xs:documentation>Cycle track adjacent to the road</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="footpath">
+        <xs:annotation>
+          <xs:documentation>a footpath</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="gallery">
+        <xs:annotation>
+          <xs:documentation>Gallery.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="gantry">
+        <xs:annotation>
+          <xs:documentation>Gantry over or above the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="gasMainWork">
+        <xs:annotation>
+          <xs:documentation>Gas mains.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="heatingPipe">
+        <xs:annotation>
+          <xs:documentation>a heating pipe</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="interchange">
+        <xs:annotation>
+          <xs:documentation>Motorway or major road interchange.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="junction">
+        <xs:annotation>
+          <xs:documentation>Motorway or major road junction.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="levelCrossing">
+        <xs:annotation>
+          <xs:documentation>Level-crossing or associated equipment.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="lightingSystem">
+        <xs:annotation>
+          <xs:documentation>Road lighting system.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="lock">
+        <xs:annotation>
+          <xs:documentation>lock on a waterway adjacent to the road</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="measurementEquipment">
+        <xs:annotation>
+          <xs:documentation>Equipment used for determining traffic measurements.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="metro">
+        <xs:annotation>
+          <xs:documentation>passenger railway system, typically underground, in a metropolitan area</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="noiseProtection">
+        <xs:annotation>
+          <xs:documentation>Installations along the roadway designed to reduce road noise in the surrounding environment.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="parking">
+        <xs:annotation>
+          <xs:documentation>parking facilities</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="publicTransportInfrastructure">
+        <xs:annotation>
+          <xs:documentation>public transport infrastructure</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="publicTransportStop">
+        <xs:annotation>
+          <xs:documentation>public transport stop (including but not limited to bus stops, trams stops, taxi stops)</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="road">
+        <xs:annotation>
+          <xs:documentation>Road.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadSigns">
+        <xs:annotation>
+          <xs:documentation>Road signs.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadsideDrains">
+        <xs:annotation>
+          <xs:documentation>Roadside drains.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadsideEmbankment">
+        <xs:annotation>
+          <xs:documentation>Roadside embankment.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadsideEquipment">
+        <xs:annotation>
+          <xs:documentation>Roadside equipment.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roundabout">
+        <xs:annotation>
+          <xs:documentation>Roundabout.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="sewer">
+        <xs:annotation>
+          <xs:documentation>a sewer</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="streetParking">
+        <xs:annotation>
+          <xs:documentation>street parking places</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="tollGate">
+        <xs:annotation>
+          <xs:documentation>Toll gate.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="trafficSignals">
+        <xs:annotation>
+          <xs:documentation>traffic signals</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="tunnel">
+        <xs:annotation>
+          <xs:documentation>Road tunnel.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="waterBank">
+        <xs:annotation>
+          <xs:documentation>bank of a waterway adjacent to the road</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="waterMain">
+        <xs:annotation>
+          <xs:documentation>Water main under or along the highway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="other">
+        <xs:annotation>
+          <xs:documentation>Other than as defined in this enumeration.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TrafficTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Types of traffic, mostly classified by its destination type.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="accessOnlyTraffic">
+        <xs:annotation>
+          <xs:documentation>Traffic destined for local access only.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="destinedForAirport">
+        <xs:annotation>
+          <xs:documentation>Traffic destined for the airport.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="destinedForAirportArrivals">
+        <xs:annotation>
+          <xs:documentation>Traffic destined for airport arrivals.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="destinedForAirportDepartures">
+        <xs:annotation>
+          <xs:documentation>Traffic destined for airport departures.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="destinedForFerryService">
+        <xs:annotation>
+          <xs:documentation>Traffic destined for the ferry service.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="destinedForRailService">
+        <xs:annotation>
+          <xs:documentation>Traffic destined for the rail service.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="holidayTraffic">
+        <xs:annotation>
+          <xs:documentation>Traffic heading towards holiday destinations.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="localTraffic">
+        <xs:annotation>
+          <xs:documentation>Traffic heading towards local destinations.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="longDistanceTraffic">
+        <xs:annotation>
+          <xs:documentation>Traffic heading towards destinations which are a long distance away.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="regionalTraffic">
+        <xs:annotation>
+          <xs:documentation>Traffic heading towards local regional destinations.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="residentsOnlyTraffic">
+        <xs:annotation>
+          <xs:documentation>Local residents only traffic.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="throughTraffic">
+        <xs:annotation>
+          <xs:documentation>Traffic which is not for local access, i.e. traffic not destined for local town, city or built up area but for transit though the area.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="visitorTraffic">
+        <xs:annotation>
+          <xs:documentation>Traffic heading towards local visitor attraction.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>
