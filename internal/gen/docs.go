@@ -104,7 +104,7 @@ func diagram(p *model, v view) (string, error) {
 				rels = append(rels, fmt.Sprintf("  %s --> \"%s\" %s : %s", name, cardinality(f), mermaidName(f.Type), f.XMLName))
 				continue
 			}
-			if strings.HasPrefix(f.XMLName, "_") && strings.HasSuffix(f.XMLName, "Extension") {
+			if isExtensionSlot(f) {
 				continue // extension slots are drawn only when their type is part of the view
 			}
 			prefix := "+"
@@ -160,4 +160,10 @@ func updateDocs(page []byte, diagrams map[string]string) ([]byte, error) {
 		}
 	}
 	return out, nil
+}
+
+// isExtensionSlot reports whether a member is an extension slot: "_impactExtension" in v3,
+// "impactExtension" in v2, of a type "_…ExtensionType".
+func isExtensionSlot(f *field) bool {
+	return strings.HasSuffix(f.XMLName, "Extension") && strings.HasPrefix(f.Type.Local, "_") && strings.HasSuffix(f.Type.Local, "ExtensionType")
 }

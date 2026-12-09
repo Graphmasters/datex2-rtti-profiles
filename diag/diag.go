@@ -55,6 +55,7 @@ type Code string
 type Issue struct {
 	Code        Code     `json:"code"`
 	Severity    Severity `json:"severity"`
+	Source      string   `json:"source,omitempty"` // input document, when there are several
 	Path        string   `json:"path,omitempty"`
 	Line        int      `json:"line,omitempty"`
 	SituationID string   `json:"situationId,omitempty"`
@@ -68,6 +69,9 @@ func (i Issue) String() string {
 	b.WriteString(i.Severity.String())
 	b.WriteString(" ")
 	b.WriteString(string(i.Code))
+	if i.Source != "" {
+		b.WriteString(" " + i.Source)
+	}
 	if i.Line > 0 {
 		fmt.Fprintf(&b, " line %d", i.Line)
 	}
@@ -88,6 +92,7 @@ func (i Issue) String() string {
 
 // Dropped names a situation or record that was left out of the output.
 type Dropped struct {
+	Source      string `json:"source,omitempty"` // input document, when there are several
 	SituationID string `json:"situationId"`
 	RecordID    string `json:"recordId,omitempty"`
 	Reason      string `json:"reason"`

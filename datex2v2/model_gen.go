@@ -54,6 +54,21 @@ const (
 	AbnormalTrafficTypeOther AbnormalTrafficTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of AbnormalTrafficTypeEnum.
+func (v AbnormalTrafficTypeEnum) Valid() bool {
+	switch v {
+	case AbnormalTrafficTypeStationaryTraffic,
+		AbnormalTrafficTypeQueuingTraffic,
+		AbnormalTrafficTypeSlowTraffic,
+		AbnormalTrafficTypeHeavyTraffic,
+		AbnormalTrafficTypeUnspecifiedAbnormalTraffic,
+		AbnormalTrafficTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // AccessCategoryEnum (d2:AccessCategoryEnum): Specifies the category of the access.
 type AccessCategoryEnum string
 
@@ -86,6 +101,27 @@ const (
 	AccessCategoryOther AccessCategoryEnum = "other"
 )
 
+// Valid reports whether v is a literal of AccessCategoryEnum.
+func (v AccessCategoryEnum) Valid() bool {
+	switch v {
+	case AccessCategoryVehicleEntranceAndExit,
+		AccessCategoryVehicleEntrance,
+		AccessCategoryVehicleExit,
+		AccessCategoryPedestrianEntranceAndExit,
+		AccessCategoryPedestrianEntrance,
+		AccessCategoryPedestrianExit,
+		AccessCategoryRentalCarReturn,
+		AccessCategoryBicycles,
+		AccessCategoryEmergencyExit,
+		AccessCategoryUnspecified,
+		AccessCategoryUnknown,
+		AccessCategoryOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // AccessEquipmentEnum (d2:AccessEquipmentEnum): Specifies additional equipment for this access.
 type AccessEquipmentEnum string
 
@@ -105,6 +141,21 @@ const (
 	// Other.
 	AccessEquipmentOther AccessEquipmentEnum = "other"
 )
+
+// Valid reports whether v is a literal of AccessEquipmentEnum.
+func (v AccessEquipmentEnum) Valid() bool {
+	switch v {
+	case AccessEquipmentBarrier,
+		AccessEquipmentTrafficSignal,
+		AccessEquipmentTicketButtonMachine,
+		AccessEquipmentTicketCardMachine,
+		AccessEquipmentPayAndExitMachine,
+		AccessEquipmentOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // AccessibilityEnum (d2:AccessibilityEnum): Special forms of accessibility, easements and marking
 // for handicapped people.
@@ -135,6 +186,24 @@ const (
 	// Other.
 	AccessibilityOther AccessibilityEnum = "other"
 )
+
+// Valid reports whether v is a literal of AccessibilityEnum.
+func (v AccessibilityEnum) Valid() bool {
+	switch v {
+	case AccessibilityBarrierFreeAccessible,
+		AccessibilityHandicappedAccessible,
+		AccessibilityWheelChairAccessible,
+		AccessibilityHandicappedEasements,
+		AccessibilityOrientationSystemForBlindPeople,
+		AccessibilityHandicappedMarked,
+		AccessibilityNone,
+		AccessibilityUnknown,
+		AccessibilityOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // AccidentCauseEnum (d2:AccidentCauseEnum): Collection of the type of accident causes.
 type AccidentCauseEnum string
@@ -183,6 +252,35 @@ const (
 	// Other than as defined in this enumeration.
 	AccidentCauseOther AccidentCauseEnum = "other"
 )
+
+// Valid reports whether v is a literal of AccidentCauseEnum.
+func (v AccidentCauseEnum) Valid() bool {
+	switch v {
+	case AccidentCauseAvoidanceOfObstacles,
+		AccidentCauseDriverDistraction,
+		AccidentCauseDriverDrugAbuse,
+		AccidentCauseDriverIllness,
+		AccidentCauseExceedingSpeedsLimits,
+		AccidentCauseExcessAlcohol,
+		AccidentCauseExcessiveDriverTiredness,
+		AccidentCauseImpermissibleManoeuvre,
+		AccidentCauseLimitedVisibility,
+		AccidentCauseNotKeepingASafeDistance,
+		AccidentCauseOnTheWrongSideOfTheRoad,
+		AccidentCausePedestrianInRoad,
+		AccidentCausePoorLaneAdherence,
+		AccidentCausePoorMergeEntryOrExitJudgement,
+		AccidentCausePoorRoadSurfaceCondition,
+		AccidentCausePoorSurfaceAdherence,
+		AccidentCauseUndisclosed,
+		AccidentCauseUnknown,
+		AccidentCauseVehicleFailure,
+		AccidentCauseOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // AccidentTypeEnum (d2:AccidentTypeEnum): Collection of descriptive terms for types of accidents.
 type AccidentTypeEnum string
@@ -275,6 +373,50 @@ const (
 	AccidentTypeOther AccidentTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of AccidentTypeEnum.
+func (v AccidentTypeEnum) Valid() bool {
+	switch v {
+	case AccidentTypeAccident,
+		AccidentTypeAccidentInvolvingBicycles,
+		AccidentTypeAccidentInvolvingBuses,
+		AccidentTypeAccidentInvolvingHazardousMaterials,
+		AccidentTypeAccidentInvolvingHeavyLorries,
+		AccidentTypeAccidentInvolvingMassTransitVehicle,
+		AccidentTypeAccidentInvolvingMopeds,
+		AccidentTypeAccidentInvolvingMotorcycles,
+		AccidentTypeAccidentInvolvingRadioactiveMaterial,
+		AccidentTypeAccidentInvolvingTrain,
+		AccidentTypeChemicalSpillageAccident,
+		AccidentTypeCollision,
+		AccidentTypeCollisionWithAnimal,
+		AccidentTypeCollisionWithObstruction,
+		AccidentTypeCollisionWithPerson,
+		AccidentTypeEarlierAccident,
+		AccidentTypeFuelSpillageAccident,
+		AccidentTypeHeadOnCollision,
+		AccidentTypeHeadOnOrSideCollision,
+		AccidentTypeJackknifedArticulatedLorry,
+		AccidentTypeJackknifedCaravan,
+		AccidentTypeJackknifedTrailer,
+		AccidentTypeMultipleVehicleCollision,
+		AccidentTypeMultivehicleAccident,
+		AccidentTypeOilSpillageAccident,
+		AccidentTypeOverturnedHeavyLorry,
+		AccidentTypeOverturnedTrailer,
+		AccidentTypeOverturnedVehicle,
+		AccidentTypeRearCollision,
+		AccidentTypeSecondaryAccident,
+		AccidentTypeSeriousAccident,
+		AccidentTypeSideCollision,
+		AccidentTypeVehicleOffRoad,
+		AccidentTypeVehicleSpunAround,
+		AccidentTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // AlertCDirectionEnum (d2:AlertCDirectionEnum): The direction of traffic flow concerned by a
 // situation or traffic data. In ALERT-C the positive (resp. negative) direction corresponds to the
 // positive offset direction within the RDS location table.
@@ -295,6 +437,19 @@ const (
 	AlertCDirectionUnknown AlertCDirectionEnum = "unknown"
 )
 
+// Valid reports whether v is a literal of AlertCDirectionEnum.
+func (v AlertCDirectionEnum) Valid() bool {
+	switch v {
+	case AlertCDirectionBoth,
+		AlertCDirectionNegative,
+		AlertCDirectionPositive,
+		AlertCDirectionUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // AnimalPresenceTypeEnum (d2:AnimalPresenceTypeEnum): Types of animal presence.
 type AnimalPresenceTypeEnum string
 
@@ -307,6 +462,18 @@ const (
 	// Traffic may be disrupted due to large animals on the roadway.
 	AnimalPresenceTypeLargeAnimalsOnTheRoad AnimalPresenceTypeEnum = "largeAnimalsOnTheRoad"
 )
+
+// Valid reports whether v is a literal of AnimalPresenceTypeEnum.
+func (v AnimalPresenceTypeEnum) Valid() bool {
+	switch v {
+	case AnimalPresenceTypeAnimalsOnTheRoad,
+		AnimalPresenceTypeHerdOfAnimalsOnTheRoad,
+		AnimalPresenceTypeLargeAnimalsOnTheRoad:
+		return true
+	default:
+		return false
+	}
+}
 
 // AreaOfInterestEnum (d2:AreaOfInterestEnum): Types of areas of interest.
 type AreaOfInterestEnum string
@@ -324,6 +491,20 @@ const (
 	// Area of the local region.
 	AreaOfInterestRegional AreaOfInterestEnum = "regional"
 )
+
+// Valid reports whether v is a literal of AreaOfInterestEnum.
+func (v AreaOfInterestEnum) Valid() bool {
+	switch v {
+	case AreaOfInterestContinentWide,
+		AreaOfInterestNational,
+		AreaOfInterestNeighbouringCountries,
+		AreaOfInterestNotSpecified,
+		AreaOfInterestRegional:
+		return true
+	default:
+		return false
+	}
+}
 
 // AuthorityOperationTypeEnum (d2:AuthorityOperationTypeEnum): Types of authority operations.
 type AuthorityOperationTypeEnum string
@@ -375,6 +556,30 @@ const (
 	AuthorityOperationTypeOther AuthorityOperationTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of AuthorityOperationTypeEnum.
+func (v AuthorityOperationTypeEnum) Valid() bool {
+	switch v {
+	case AuthorityOperationTypeAccidentInvestigationWork,
+		AuthorityOperationTypeBombSquadInAction,
+		AuthorityOperationTypeCivilEmergency,
+		AuthorityOperationTypeCustomsOperation,
+		AuthorityOperationTypeJuridicalReconstruction,
+		AuthorityOperationTypePoliceCheckPoint,
+		AuthorityOperationTypePoliceInvestigation,
+		AuthorityOperationTypeRoadOperatorCheckPoint,
+		AuthorityOperationTypeSurvey,
+		AuthorityOperationTypeTransportOfVip,
+		AuthorityOperationTypeUndefinedAuthorityActivity,
+		AuthorityOperationTypeVehicleInspectionCheckPoint,
+		AuthorityOperationTypeVehicleWeighing,
+		AuthorityOperationTypeWeighInMotion,
+		AuthorityOperationTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // AvailabilityEnum (d2:AvailabilityEnum): An enumeration which states if something is available or
 // not.
 type AvailabilityEnum string
@@ -388,6 +593,18 @@ const (
 	// There is no information about whether the element in question is available or not.
 	AvailabilityUnknown AvailabilityEnum = "unknown"
 )
+
+// Valid reports whether v is a literal of AvailabilityEnum.
+func (v AvailabilityEnum) Valid() bool {
+	switch v {
+	case AvailabilityAvailable,
+		AvailabilityNotAvailable,
+		AvailabilityUnknown:
+		return true
+	default:
+		return false
+	}
+}
 
 // CarParkConfigurationEnum (d2:CarParkConfigurationEnum): Types of configuration/layout of a car
 // park.
@@ -404,6 +621,19 @@ const (
 	// Parking is on one or more floors below ground level.
 	CarParkConfigurationUnderground CarParkConfigurationEnum = "underground"
 )
+
+// Valid reports whether v is a literal of CarParkConfigurationEnum.
+func (v CarParkConfigurationEnum) Valid() bool {
+	switch v {
+	case CarParkConfigurationMultiStorey,
+		CarParkConfigurationParkAndRide,
+		CarParkConfigurationSingleLevel,
+		CarParkConfigurationUnderground:
+		return true
+	default:
+		return false
+	}
+}
 
 // CarParkStatusEnum (d2:CarParkStatusEnum): Collection of statuses which may be associated with car
 // parks.
@@ -446,6 +676,31 @@ const (
 	CarParkStatusSpecialParkingRestrictionsInForce CarParkStatusEnum = "specialParkingRestrictionsInForce"
 )
 
+// Valid reports whether v is a literal of CarParkStatusEnum.
+func (v CarParkStatusEnum) Valid() bool {
+	switch v {
+	case CarParkStatusCarParkClosed,
+		CarParkStatusAllCarParksFull,
+		CarParkStatusCarParkFacilityFaulty,
+		CarParkStatusCarParkFull,
+		CarParkStatusCarParkStatusUnknown,
+		CarParkStatusEnoughSpacesAvailable,
+		CarParkStatusMultiStoryCarParksFull,
+		CarParkStatusNoMoreParkingSpacesAvailable,
+		CarParkStatusNoParkAndRideInformation,
+		CarParkStatusNoParkingAllowed,
+		CarParkStatusNoParkingInformationAvailable,
+		CarParkStatusNormalParkingRestrictionsLifted,
+		CarParkStatusOnlyAFewSpacesAvailable,
+		CarParkStatusParkAndRideServiceNotOperating,
+		CarParkStatusParkAndRideServiceOperating,
+		CarParkStatusSpecialParkingRestrictionsInForce:
+		return true
+	default:
+		return false
+	}
+}
+
 // CarriagewayEnum (d2:CarriagewayEnum): List of descriptors identifying specific carriageway
 // details.
 type CarriagewayEnum string
@@ -483,6 +738,30 @@ const (
 	// On the underpass, i.e. the section of road passing under another.
 	CarriagewayUnderpass CarriagewayEnum = "underpass"
 )
+
+// Valid reports whether v is a literal of CarriagewayEnum.
+func (v CarriagewayEnum) Valid() bool {
+	switch v {
+	case CarriagewayConnectingCarriageway,
+		CarriagewayEntrySlipRoad,
+		CarriagewayExitSlipRoad,
+		CarriagewayFlyover,
+		CarriagewayLeftHandFeederRoad,
+		CarriagewayLeftHandParallelCarriageway,
+		CarriagewayMainCarriageway,
+		CarriagewayOppositeCarriageway,
+		CarriagewayParallelCarriageway,
+		CarriagewayRightHandFeederRoad,
+		CarriagewayRightHandParallelCarriageway,
+		CarriagewayRoundabout,
+		CarriagewayServiceRoad,
+		CarriagewaySlipRoads,
+		CarriagewayUnderpass:
+		return true
+	default:
+		return false
+	}
+}
 
 // CauseTypeEnum (d2:CauseTypeEnum): Types of causes of situations which are not managed or are off
 // network.
@@ -546,6 +825,42 @@ const (
 	CauseTypeOther CauseTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of CauseTypeEnum.
+func (v CauseTypeEnum) Valid() bool {
+	switch v {
+	case CauseTypeAccident,
+		CauseTypeCongestion,
+		CauseTypeEarlierAccident,
+		CauseTypeEarlierEvent,
+		CauseTypeEarlierIncident,
+		CauseTypeEquipmentFailure,
+		CauseTypeExcessiveHeat,
+		CauseTypeFrost,
+		CauseTypeHolidayTraffic,
+		CauseTypeInfrastructureFailure,
+		CauseTypeLargeNumbersOfVisitors,
+		CauseTypeObstruction,
+		CauseTypePollutionAlert,
+		CauseTypePoorWeather,
+		CauseTypeProblemsAtBorderPost,
+		CauseTypeProblemsAtCustomPost,
+		CauseTypeProblemsOnLocalRoads,
+		CauseTypeRadioactiveLeakAlert,
+		CauseTypeRoadsideEvent,
+		CauseTypeRubberNecking,
+		CauseTypeSecurityIncident,
+		CauseTypeShearWeightOfTraffic,
+		CauseTypeTechnicalProblems,
+		CauseTypeTerrorism,
+		CauseTypeToxicCloudAlert,
+		CauseTypeVandalism,
+		CauseTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ChangedFlagEnum (d2:ChangedFlagEnum): List of flags to indicate what has changed in an exchage.
 type ChangedFlagEnum string
 
@@ -556,6 +871,17 @@ const (
 	// Filter has changed indicator.
 	ChangedFlagFilter ChangedFlagEnum = "filter"
 )
+
+// Valid reports whether v is a literal of ChangedFlagEnum.
+func (v ChangedFlagEnum) Valid() bool {
+	switch v {
+	case ChangedFlagCatalogue,
+		ChangedFlagFilter:
+		return true
+	default:
+		return false
+	}
+}
 
 // ChargeTypeEnum (d2:ChargeTypeEnum): Charge type
 type ChargeTypeEnum string
@@ -584,6 +910,25 @@ const (
 	ChargeTypeOther ChargeTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of ChargeTypeEnum.
+func (v ChargeTypeEnum) Valid() bool {
+	switch v {
+	case ChargeTypeMinimum,
+		ChargeTypeMaximum,
+		ChargeTypeAdditionalIntervalPrice,
+		ChargeTypeSeasonTicket,
+		ChargeTypeTemporaryPrice,
+		ChargeTypeFirstIntervalPrice,
+		ChargeTypeFreeParking,
+		ChargeTypeFlat,
+		ChargeTypeUnknown,
+		ChargeTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ChargingStationUsageTypeEnum (d2:ChargingStationUsageTypeEnum): Type of usage for electric
 // charging station(s).
 type ChargingStationUsageTypeEnum string
@@ -603,6 +948,21 @@ const (
 	// Other usage for the electric charging stations.
 	ChargingStationUsageTypeOther ChargingStationUsageTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of ChargingStationUsageTypeEnum.
+func (v ChargingStationUsageTypeEnum) Valid() bool {
+	switch v {
+	case ChargingStationUsageTypeElectricVehicle,
+		ChargingStationUsageTypeMotorhomeOrCaravanSupply,
+		ChargingStationUsageTypeElectricBikeOrMotorcycle,
+		ChargingStationUsageTypeLorryPowerConsumption,
+		ChargingStationUsageTypeElectricalDevices,
+		ChargingStationUsageTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // CodedReasonForSettingMessageEnum (d2:CodedReasonForSettingMessageEnum): Coded reasons why a
 // message has been selected for display on the sign.
@@ -626,6 +986,21 @@ const (
 	CodedReasonForSettingMessageDefault CodedReasonForSettingMessageEnum = "default"
 )
 
+// Valid reports whether v is a literal of CodedReasonForSettingMessageEnum.
+func (v CodedReasonForSettingMessageEnum) Valid() bool {
+	switch v {
+	case CodedReasonForSettingMessageSituation,
+		CodedReasonForSettingMessageOperatorCreated,
+		CodedReasonForSettingMessageTrafficManagement,
+		CodedReasonForSettingMessageTravelTime,
+		CodedReasonForSettingMessageCampaign,
+		CodedReasonForSettingMessageDefault:
+		return true
+	default:
+		return false
+	}
+}
+
 // ColourEnum (d2:ColourEnum): Colours.
 type ColourEnum string
 
@@ -645,6 +1020,21 @@ const (
 	ColourWhiteYellow ColourEnum = "whiteYellow"
 )
 
+// Valid reports whether v is a literal of ColourEnum.
+func (v ColourEnum) Valid() bool {
+	switch v {
+	case ColourAmber,
+		ColourBlue,
+		ColourGreen,
+		ColourRed,
+		ColourWhite,
+		ColourWhiteYellow:
+		return true
+	default:
+		return false
+	}
+}
+
 // CommentType2Enum (d2:CommentType2Enum): Addtional types of comments.
 type CommentType2Enum string
 
@@ -663,6 +1053,21 @@ const (
 	// A route recommendation.
 	CommentType2RouteRecommendation CommentType2Enum = "routeRecommendation"
 )
+
+// Valid reports whether v is a literal of CommentType2Enum.
+func (v CommentType2Enum) Valid() bool {
+	switch v {
+	case CommentType2RoadworksName,
+		CommentType2RoadworksType,
+		CommentType2AdditionalRestriction,
+		CommentType2HeavyDutyTransportRestriction,
+		CommentType2TrafficInformation,
+		CommentType2RouteRecommendation:
+		return true
+	default:
+		return false
+	}
+}
 
 // CommentTypeEnum (d2:CommentTypeEnum): Classification of comment types.
 type CommentTypeEnum string
@@ -690,6 +1095,22 @@ const (
 	CommentTypeOther CommentTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of CommentTypeEnum.
+func (v CommentTypeEnum) Valid() bool {
+	switch v {
+	case CommentTypeAbnormalLoadMovementNote,
+		CommentTypeDataProcessingNote,
+		CommentTypeDescription,
+		CommentTypeInternalNote,
+		CommentTypeLocationDescriptor,
+		CommentTypeWarning,
+		CommentTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ComparisonOperatorEnum (d2:ComparisonOperatorEnum): Logical comparison operations.
 type ComparisonOperatorEnum string
 
@@ -707,6 +1128,20 @@ const (
 	ComparisonOperatorLessThanOrEqualTo ComparisonOperatorEnum = "lessThanOrEqualTo"
 )
 
+// Valid reports whether v is a literal of ComparisonOperatorEnum.
+func (v ComparisonOperatorEnum) Valid() bool {
+	switch v {
+	case ComparisonOperatorEqualTo,
+		ComparisonOperatorGreaterThan,
+		ComparisonOperatorGreaterThanOrEqualTo,
+		ComparisonOperatorLessThan,
+		ComparisonOperatorLessThanOrEqualTo:
+		return true
+	default:
+		return false
+	}
+}
+
 // ComplianceOptionEnum (d2:ComplianceOptionEnum): Types of compliance.
 type ComplianceOptionEnum string
 
@@ -717,6 +1152,17 @@ const (
 	// Mandatory compliance.
 	ComplianceOptionMandatory ComplianceOptionEnum = "mandatory"
 )
+
+// Valid reports whether v is a literal of ComplianceOptionEnum.
+func (v ComplianceOptionEnum) Valid() bool {
+	switch v {
+	case ComplianceOptionAdvisory,
+		ComplianceOptionMandatory:
+		return true
+	default:
+		return false
+	}
+}
 
 // ComputationMethodEnum (d2:ComputationMethodEnum): Types of computational methods used in deriving
 // data values for data sets.
@@ -735,6 +1181,20 @@ const (
 	// Moving average of sample values.
 	ComputationMethodMovingAverageOfSamples ComputationMethodEnum = "movingAverageOfSamples"
 )
+
+// Valid reports whether v is a literal of ComputationMethodEnum.
+func (v ComputationMethodEnum) Valid() bool {
+	switch v {
+	case ComputationMethodArithmeticAverageOfSamplesBasedOnAFixedNumberOfSamples,
+		ComputationMethodArithmeticAverageOfSamplesInATimePeriod,
+		ComputationMethodHarmonicAverageOfSamplesInATimePeriod,
+		ComputationMethodMedianOfSamplesInATimePeriod,
+		ComputationMethodMovingAverageOfSamples:
+		return true
+	default:
+		return false
+	}
+}
 
 // ConfidentialityValueEnum (d2:ConfidentialityValueEnum): Values of confidentiality.
 type ConfidentialityValueEnum string
@@ -756,6 +1216,21 @@ const (
 	ConfidentialityValueRestrictedToAuthoritiesTrafficOperatorsAndVms ConfidentialityValueEnum = "restrictedToAuthoritiesTrafficOperatorsAndVms"
 )
 
+// Valid reports whether v is a literal of ConfidentialityValueEnum.
+func (v ConfidentialityValueEnum) Valid() bool {
+	switch v {
+	case ConfidentialityValueInternalUse,
+		ConfidentialityValueNoRestriction,
+		ConfidentialityValueRestrictedToAuthorities,
+		ConfidentialityValueRestrictedToAuthoritiesAndTrafficOperators,
+		ConfidentialityValueRestrictedToAuthoritiesTrafficOperatorsAndPublishers,
+		ConfidentialityValueRestrictedToAuthoritiesTrafficOperatorsAndVms:
+		return true
+	default:
+		return false
+	}
+}
+
 // ConstructionWorkTypeEnum (d2:ConstructionWorkTypeEnum): Types of works relating to construction.
 type ConstructionWorkTypeEnum string
 
@@ -772,6 +1247,20 @@ const (
 	// Road widening work at the specified location.
 	ConstructionWorkTypeRoadWideningWork ConstructionWorkTypeEnum = "roadWideningWork"
 )
+
+// Valid reports whether v is a literal of ConstructionWorkTypeEnum.
+func (v ConstructionWorkTypeEnum) Valid() bool {
+	switch v {
+	case ConstructionWorkTypeBlastingWork,
+		ConstructionWorkTypeConstructionWork,
+		ConstructionWorkTypeDemolitionWork,
+		ConstructionWorkTypeRoadImprovementOrUpgrading,
+		ConstructionWorkTypeRoadWideningWork:
+		return true
+	default:
+		return false
+	}
+}
 
 // CountryEnum (d2:CountryEnum): List of countries.
 type CountryEnum string
@@ -870,6 +1359,60 @@ const (
 	CountryOther CountryEnum = "other"
 )
 
+// Valid reports whether v is a literal of CountryEnum.
+func (v CountryEnum) Valid() bool {
+	switch v {
+	case CountryAt,
+		CountryBe,
+		CountryBg,
+		CountryCh,
+		CountryCs,
+		CountryCy,
+		CountryCz,
+		CountryDe,
+		CountryDk,
+		CountryEe,
+		CountryEs,
+		CountryFi,
+		CountryFo,
+		CountryFr,
+		CountryGb,
+		CountryGg,
+		CountryGi,
+		CountryGr,
+		CountryHr,
+		CountryHu,
+		CountryIe,
+		CountryIm,
+		CountryIs,
+		CountryIt,
+		CountryJe,
+		CountryLi,
+		CountryLt,
+		CountryLu,
+		CountryLv,
+		CountryMa,
+		CountryMc,
+		CountryMk,
+		CountryMt,
+		CountryNl,
+		CountryNo,
+		CountryPl,
+		CountryPt,
+		CountryRo,
+		CountrySe,
+		CountrySi,
+		CountrySk,
+		CountrySm,
+		CountryTr,
+		CountryVa,
+		CountryOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // CurrencyEnum (d2:CurrencyEnum): Three letter code defining the currency according to ISO 4217
 // (e.g. EUR for Euro). This enumeration only contains European currencies including the US dollar.
 type CurrencyEnum string
@@ -934,6 +1477,43 @@ const (
 	CurrencyOther CurrencyEnum = "other"
 )
 
+// Valid reports whether v is a literal of CurrencyEnum.
+func (v CurrencyEnum) Valid() bool {
+	switch v {
+	case CurrencyEur,
+		CurrencyAll,
+		CurrencyAmd,
+		CurrencyAzn,
+		CurrencyBam,
+		CurrencyBgn,
+		CurrencyByr,
+		CurrencyChf,
+		CurrencyCzk,
+		CurrencyDkk,
+		CurrencyGbp,
+		CurrencyGel,
+		CurrencyHrk,
+		CurrencyHuf,
+		CurrencyIsk,
+		CurrencyLtl,
+		CurrencyMdl,
+		CurrencyMkd,
+		CurrencyNok,
+		CurrencyPln,
+		CurrencyRon,
+		CurrencyRsd,
+		CurrencyRub,
+		CurrencySek,
+		CurrencyTry,
+		CurrencyUah,
+		CurrencyUsd,
+		CurrencyOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // DangerousGoodsRegulationsEnum (d2:DangerousGoodsRegulationsEnum): Types of dangerous goods
 // regulations.
 type DangerousGoodsRegulationsEnum string
@@ -951,6 +1531,19 @@ const (
 	// International regulations concerning the international carriage of dangerous goods by rail.
 	DangerousGoodsRegulationsRailroadDangerousGoodsBook DangerousGoodsRegulationsEnum = "railroadDangerousGoodsBook"
 )
+
+// Valid reports whether v is a literal of DangerousGoodsRegulationsEnum.
+func (v DangerousGoodsRegulationsEnum) Valid() bool {
+	switch v {
+	case DangerousGoodsRegulationsAdr,
+		DangerousGoodsRegulationsIataIcao,
+		DangerousGoodsRegulationsImoImdg,
+		DangerousGoodsRegulationsRailroadDangerousGoodsBook:
+		return true
+	default:
+		return false
+	}
+}
 
 // DayEnum (d2:DayEnum): Days of the week.
 type DayEnum string
@@ -972,6 +1565,22 @@ const (
 	// Sunday.
 	DaySunday DayEnum = "sunday"
 )
+
+// Valid reports whether v is a literal of DayEnum.
+func (v DayEnum) Valid() bool {
+	switch v {
+	case DayMonday,
+		DayTuesday,
+		DayWednesday,
+		DayThursday,
+		DayFriday,
+		DaySaturday,
+		DaySunday:
+		return true
+	default:
+		return false
+	}
+}
 
 // DelayBandEnum (d2:DelayBandEnum): Classifications of a delay banded by length (i.e. the
 // additional travel time).
@@ -995,6 +1604,22 @@ const (
 	DelayBandLongerThanSixHours DelayBandEnum = "longerThanSixHours"
 )
 
+// Valid reports whether v is a literal of DelayBandEnum.
+func (v DelayBandEnum) Valid() bool {
+	switch v {
+	case DelayBandNegligible,
+		DelayBandUpToTenMinutes,
+		DelayBandBetweenTenMinutesAndThirtyMinutes,
+		DelayBandBetweenThirtyMinutesAndOneHour,
+		DelayBandBetweenOneHourAndThreeHours,
+		DelayBandBetweenThreeHoursAndSixHours,
+		DelayBandLongerThanSixHours:
+		return true
+	default:
+		return false
+	}
+}
+
 // DelaysTypeEnum (d2:DelaysTypeEnum): Course classifications of a delay.
 type DelaysTypeEnum string
 
@@ -1009,6 +1634,19 @@ const (
 	// Delays on the road network of abnormally unusual severity.
 	DelaysTypeVeryLongDelays DelaysTypeEnum = "veryLongDelays"
 )
+
+// Valid reports whether v is a literal of DelaysTypeEnum.
+func (v DelaysTypeEnum) Valid() bool {
+	switch v {
+	case DelaysTypeDelays,
+		DelaysTypeDelaysOfUncertainDuration,
+		DelaysTypeLongDelays,
+		DelaysTypeVeryLongDelays:
+		return true
+	default:
+		return false
+	}
+}
 
 // DenyReasonEnum (d2:DenyReasonEnum): Reasons for denial of a request.
 type DenyReasonEnum string
@@ -1026,6 +1664,20 @@ const (
 	// Wrong partner specified.
 	DenyReasonWrongPartner DenyReasonEnum = "wrongPartner"
 )
+
+// Valid reports whether v is a literal of DenyReasonEnum.
+func (v DenyReasonEnum) Valid() bool {
+	switch v {
+	case DenyReasonUnknownReason,
+		DenyReasonWrongCatalogue,
+		DenyReasonWrongFilter,
+		DenyReasonWrongOrder,
+		DenyReasonWrongPartner:
+		return true
+	default:
+		return false
+	}
+}
 
 // DirectionCompassEnum (d2:DirectionCompassEnum): Cardinal direction points of the compass.
 type DirectionCompassEnum string
@@ -1065,6 +1717,31 @@ const (
 	// West south west.
 	DirectionCompassWestSouthWest DirectionCompassEnum = "westSouthWest"
 )
+
+// Valid reports whether v is a literal of DirectionCompassEnum.
+func (v DirectionCompassEnum) Valid() bool {
+	switch v {
+	case DirectionCompassEast,
+		DirectionCompassEastNorthEast,
+		DirectionCompassEastSouthEast,
+		DirectionCompassNorth,
+		DirectionCompassNorthEast,
+		DirectionCompassNorthNorthEast,
+		DirectionCompassNorthNorthWest,
+		DirectionCompassNorthWest,
+		DirectionCompassSouth,
+		DirectionCompassSouthEast,
+		DirectionCompassSouthSouthEast,
+		DirectionCompassSouthSouthWest,
+		DirectionCompassSouthWest,
+		DirectionCompassWest,
+		DirectionCompassWestNorthWest,
+		DirectionCompassWestSouthWest:
+		return true
+	default:
+		return false
+	}
+}
 
 // DirectionEnum (d2:DirectionEnum): List of directions of travel.
 type DirectionEnum string
@@ -1110,6 +1787,34 @@ const (
 	// Other than as defined in this enumeration.
 	DirectionOther DirectionEnum = "other"
 )
+
+// Valid reports whether v is a literal of DirectionEnum.
+func (v DirectionEnum) Valid() bool {
+	switch v {
+	case DirectionAllDirections,
+		DirectionBothWays,
+		DirectionClockwise,
+		DirectionAnticlockwise,
+		DirectionInnerRing,
+		DirectionOuterRing,
+		DirectionNorthBound,
+		DirectionNorthEastBound,
+		DirectionEastBound,
+		DirectionSouthEastBound,
+		DirectionSouthBound,
+		DirectionSouthWestBound,
+		DirectionWestBound,
+		DirectionNorthWestBound,
+		DirectionInboundTowardsTown,
+		DirectionOutboundFromTown,
+		DirectionUnknown,
+		DirectionOpposite,
+		DirectionOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // DisturbanceActivityTypeEnum (d2:DisturbanceActivityTypeEnum): Types of disturbance activities.
 type DisturbanceActivityTypeEnum string
@@ -1187,6 +1892,44 @@ const (
 	DisturbanceActivityTypeOther DisturbanceActivityTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of DisturbanceActivityTypeEnum.
+func (v DisturbanceActivityTypeEnum) Valid() bool {
+	switch v {
+	case DisturbanceActivityTypeAirRaid,
+		DisturbanceActivityTypeAltercationOfVehicleOccupants,
+		DisturbanceActivityTypeAssault,
+		DisturbanceActivityTypeAssetDestruction,
+		DisturbanceActivityTypeAttack,
+		DisturbanceActivityTypeAttackOnVehicle,
+		DisturbanceActivityTypeBlockadeOrBarrier,
+		DisturbanceActivityTypeBombAlert,
+		DisturbanceActivityTypeCrowd,
+		DisturbanceActivityTypeDemonstration,
+		DisturbanceActivityTypeEvacuation,
+		DisturbanceActivityTypeFilterBlockade,
+		DisturbanceActivityTypeGoSlowOperation,
+		DisturbanceActivityTypeGunfireOnRoadway,
+		DisturbanceActivityTypeIllVehicleOccupants,
+		DisturbanceActivityTypeMarch,
+		DisturbanceActivityTypePublicDisturbance,
+		DisturbanceActivityTypeRadioactiveLeakAlert,
+		DisturbanceActivityTypeRiot,
+		DisturbanceActivityTypeSabotage,
+		DisturbanceActivityTypeSecurityAlert,
+		DisturbanceActivityTypeSecurityIncident,
+		DisturbanceActivityTypeSightseersObstructingAccess,
+		DisturbanceActivityTypeStrike,
+		DisturbanceActivityTypeTerroristIncident,
+		DisturbanceActivityTypeTheft,
+		DisturbanceActivityTypeToxicCloudAlert,
+		DisturbanceActivityTypeUnspecifiedAlert,
+		DisturbanceActivityTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // DrivingConditionTypeEnum (d2:DrivingConditionTypeEnum): Types of the perceived driving
 // conditions.
 type DrivingConditionTypeEnum string
@@ -1211,6 +1954,23 @@ const (
 	DrivingConditionTypeOther DrivingConditionTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of DrivingConditionTypeEnum.
+func (v DrivingConditionTypeEnum) Valid() bool {
+	switch v {
+	case DrivingConditionTypeImpossible,
+		DrivingConditionTypeHazardous,
+		DrivingConditionTypeNormal,
+		DrivingConditionTypePassableWithCare,
+		DrivingConditionTypeUnknown,
+		DrivingConditionTypeVeryHazardous,
+		DrivingConditionTypeWinterConditions,
+		DrivingConditionTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ElaboratedDataFaultEnum (d2:ElaboratedDataFaultEnum): Types of elaborated data faults.
 type ElaboratedDataFaultEnum string
 
@@ -1228,6 +1988,20 @@ const (
 	// Other than as defined in this enumeration.
 	ElaboratedDataFaultOther ElaboratedDataFaultEnum = "other"
 )
+
+// Valid reports whether v is a literal of ElaboratedDataFaultEnum.
+func (v ElaboratedDataFaultEnum) Valid() bool {
+	switch v {
+	case ElaboratedDataFaultIntermittentDataValues,
+		ElaboratedDataFaultNoDataValuesAvailable,
+		ElaboratedDataFaultSpuriousUnreliableDataValues,
+		ElaboratedDataFaultUnspecifiedOrUnknownFault,
+		ElaboratedDataFaultOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // EnvironmentalObstructionTypeEnum (d2:EnvironmentalObstructionTypeEnum): Types of environmental
 // obstructions.
@@ -1274,6 +2048,33 @@ const (
 	EnvironmentalObstructionTypeOther EnvironmentalObstructionTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of EnvironmentalObstructionTypeEnum.
+func (v EnvironmentalObstructionTypeEnum) Valid() bool {
+	switch v {
+	case EnvironmentalObstructionTypeAvalanches,
+		EnvironmentalObstructionTypeEarthquakeDamage,
+		EnvironmentalObstructionTypeFallenTrees,
+		EnvironmentalObstructionTypeFallingIce,
+		EnvironmentalObstructionTypeFallingLightIceOrSnow,
+		EnvironmentalObstructionTypeFlashFloods,
+		EnvironmentalObstructionTypeFlooding,
+		EnvironmentalObstructionTypeForestFire,
+		EnvironmentalObstructionTypeGrassFire,
+		EnvironmentalObstructionTypeLandslips,
+		EnvironmentalObstructionTypeMudSlide,
+		EnvironmentalObstructionTypeSewerOverflow,
+		EnvironmentalObstructionTypeRockfalls,
+		EnvironmentalObstructionTypeSeriousFire,
+		EnvironmentalObstructionTypeSmokeOrFumes,
+		EnvironmentalObstructionTypeStormDamage,
+		EnvironmentalObstructionTypeSubsidence,
+		EnvironmentalObstructionTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // EquipmentOrSystemFaultTypeEnum (d2:EquipmentOrSystemFaultTypeEnum): Types of fault,
 // malfunctioning or non operational conditions of equipment or systems.
 type EquipmentOrSystemFaultTypeEnum string
@@ -1289,6 +2090,19 @@ const (
 	// Working intermittently.
 	EquipmentOrSystemFaultTypeWorkingIntermittently EquipmentOrSystemFaultTypeEnum = "workingIntermittently"
 )
+
+// Valid reports whether v is a literal of EquipmentOrSystemFaultTypeEnum.
+func (v EquipmentOrSystemFaultTypeEnum) Valid() bool {
+	switch v {
+	case EquipmentOrSystemFaultTypeNotWorking,
+		EquipmentOrSystemFaultTypeOutOfService,
+		EquipmentOrSystemFaultTypeWorkingIncorrectly,
+		EquipmentOrSystemFaultTypeWorkingIntermittently:
+		return true
+	default:
+		return false
+	}
+}
 
 // EquipmentOrSystemTypeEnum (d2:EquipmentOrSystemTypeEnum): Types of equipment and systems used to
 // support the operation of the road network.
@@ -1340,6 +2154,36 @@ const (
 	// Other than as defined in this enumeration.
 	EquipmentOrSystemTypeOther EquipmentOrSystemTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of EquipmentOrSystemTypeEnum.
+func (v EquipmentOrSystemTypeEnum) Valid() bool {
+	switch v {
+	case EquipmentOrSystemTypeAnprCameras,
+		EquipmentOrSystemTypeAutomatedTollSystem,
+		EquipmentOrSystemTypeCctvCameras,
+		EquipmentOrSystemTypeEmergencyRoadsideTelephones,
+		EquipmentOrSystemTypeGalleryLights,
+		EquipmentOrSystemTypeLaneControlSigns,
+		EquipmentOrSystemTypeLevelCrossing,
+		EquipmentOrSystemTypeMatrixSigns,
+		EquipmentOrSystemTypeRampControls,
+		EquipmentOrSystemTypeRoadsideCommunicationsSystem,
+		EquipmentOrSystemTypeRoadsidePowerSystem,
+		EquipmentOrSystemTypeSpeedControlSigns,
+		EquipmentOrSystemTypeStreetLighting,
+		EquipmentOrSystemTypeTemporaryTrafficLights,
+		EquipmentOrSystemTypeTollGates,
+		EquipmentOrSystemTypeTrafficLightSets,
+		EquipmentOrSystemTypeTrafficSignals,
+		EquipmentOrSystemTypeTunnelLights,
+		EquipmentOrSystemTypeTunnelVentilation,
+		EquipmentOrSystemTypeVariableMessageSigns,
+		EquipmentOrSystemTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // EquipmentTypeEnum (d2:EquipmentTypeEnum): Equipment available on the parking or parking space or
 // grouped parking spaces.
@@ -1428,6 +2272,51 @@ const (
 	EquipmentTypeOther EquipmentTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of EquipmentTypeEnum.
+func (v EquipmentTypeEnum) Valid() bool {
+	switch v {
+	case EquipmentTypeToilet,
+		EquipmentTypeShower,
+		EquipmentTypeInformationPoint,
+		EquipmentTypeInformatonStele,
+		EquipmentTypeInternetTerminal,
+		EquipmentTypeInternetWireless,
+		EquipmentTypePayDesk,
+		EquipmentTypePaymentMachine,
+		EquipmentTypeCashMachine,
+		EquipmentTypeVendingMachine,
+		EquipmentTypeFaxMachineOrService,
+		EquipmentTypeCopyMachineOrService,
+		EquipmentTypeSafeDeposit,
+		EquipmentTypeLuggageLocker,
+		EquipmentTypePublicPhone,
+		EquipmentTypePublicCoinPhone,
+		EquipmentTypePublicCardPhone,
+		EquipmentTypeElevator,
+		EquipmentTypePicnicFacilities,
+		EquipmentTypeDumpingStation,
+		EquipmentTypeFreshWater,
+		EquipmentTypeWasteDisposal,
+		EquipmentTypeRefuseBin,
+		EquipmentTypeIceFreeScaffold,
+		EquipmentTypePlayground,
+		EquipmentTypeElectricChargingStation,
+		EquipmentTypeBikeParking,
+		EquipmentTypeTollTerminal,
+		EquipmentTypeDefibrillator,
+		EquipmentTypeFirstAidEquipment,
+		EquipmentTypeFireHose,
+		EquipmentTypeFireExtingiusher,
+		EquipmentTypeFireHydrant,
+		EquipmentTypeNone,
+		EquipmentTypeUnknown,
+		EquipmentTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // FaultSeverityEnum (d2:FaultSeverityEnum): Classification of the severity of faults.
 type FaultSeverityEnum string
 
@@ -1446,6 +2335,19 @@ const (
 	// usefulness of the data generated by the equipment can not be assessed.
 	FaultSeverityUnknown FaultSeverityEnum = "unknown"
 )
+
+// Valid reports whether v is a literal of FaultSeverityEnum.
+func (v FaultSeverityEnum) Valid() bool {
+	switch v {
+	case FaultSeverityLow,
+		FaultSeverityMedium,
+		FaultSeverityHigh,
+		FaultSeverityUnknown:
+		return true
+	default:
+		return false
+	}
+}
 
 // FuelType2Enum (d2:FuelType2Enum): Fuel types that are currently not supported in FuelTypeEnum.
 type FuelType2Enum string
@@ -1467,6 +2369,22 @@ const (
 	// Other.
 	FuelType2Other FuelType2Enum = "other"
 )
+
+// Valid reports whether v is a literal of FuelType2Enum.
+func (v FuelType2Enum) Valid() bool {
+	switch v {
+	case FuelType2All,
+		FuelType2Petrol95Octane,
+		FuelType2Petrol98Octane,
+		FuelType2PetrolLeaded,
+		FuelType2PetrolUnleaded,
+		FuelType2Unknown,
+		FuelType2Other:
+		return true
+	default:
+		return false
+	}
+}
 
 // FuelTypeEnum (d2:FuelTypeEnum): Type of fuel used by a vehicle.
 type FuelTypeEnum string
@@ -1496,6 +2414,26 @@ const (
 	// Petrol and battery hybrid.
 	FuelTypePetrolBatteryHybrid FuelTypeEnum = "petrolBatteryHybrid"
 )
+
+// Valid reports whether v is a literal of FuelTypeEnum.
+func (v FuelTypeEnum) Valid() bool {
+	switch v {
+	case FuelTypeBattery,
+		FuelTypeBiodiesel,
+		FuelTypeDiesel,
+		FuelTypeDieselBatteryHybrid,
+		FuelTypeEthanol,
+		FuelTypeHydrogen,
+		FuelTypeLiquidGas,
+		FuelTypeLpg,
+		FuelTypeMethane,
+		FuelTypePetrol,
+		FuelTypePetrolBatteryHybrid:
+		return true
+	default:
+		return false
+	}
+}
 
 // GeneralInstructionToRoadUsersTypeEnum (d2:GeneralInstructionToRoadUsersTypeEnum): General
 // instructions that may be issued to road users (specifically drivers and sometimes passengers) by
@@ -1591,6 +2529,57 @@ const (
 	GeneralInstructionToRoadUsersTypeOther GeneralInstructionToRoadUsersTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of GeneralInstructionToRoadUsersTypeEnum.
+func (v GeneralInstructionToRoadUsersTypeEnum) Valid() bool {
+	switch v {
+	case GeneralInstructionToRoadUsersTypeAllowEmergencyVehiclesToPass,
+		GeneralInstructionToRoadUsersTypeApproachWithCare,
+		GeneralInstructionToRoadUsersTypeAvoidTheArea,
+		GeneralInstructionToRoadUsersTypeCloseAllWindowsTurnOffHeaterAndVents,
+		GeneralInstructionToRoadUsersTypeCrossJunctionWithCare,
+		GeneralInstructionToRoadUsersTypeDoNotAllowUnnecessaryGaps,
+		GeneralInstructionToRoadUsersTypeDoNotLeaveYourVehicle,
+		GeneralInstructionToRoadUsersTypeDoNotThrowOutAnyBurningObjects,
+		GeneralInstructionToRoadUsersTypeDoNotUseNavigationSystems,
+		GeneralInstructionToRoadUsersTypeDriveCarefully,
+		GeneralInstructionToRoadUsersTypeDriveWithExtremeCaution,
+		GeneralInstructionToRoadUsersTypeFlashYourLights,
+		GeneralInstructionToRoadUsersTypeFollowTheVehicleInFrontSmoothly,
+		GeneralInstructionToRoadUsersTypeIncreaseNormalFollowingDistance,
+		GeneralInstructionToRoadUsersTypeInEmergencyWaitForPatrolService,
+		GeneralInstructionToRoadUsersTypeKeepYourDistance,
+		GeneralInstructionToRoadUsersTypeLeaveYourVehicleProceedToNextSafePlace,
+		GeneralInstructionToRoadUsersTypeNoNakedFlames,
+		GeneralInstructionToRoadUsersTypeNoOvertaking,
+		GeneralInstructionToRoadUsersTypeNoSmoking,
+		GeneralInstructionToRoadUsersTypeNoStopping,
+		GeneralInstructionToRoadUsersTypeNoUturns,
+		GeneralInstructionToRoadUsersTypeObserveAmberAlert,
+		GeneralInstructionToRoadUsersTypeObserveSignals,
+		GeneralInstructionToRoadUsersTypeObserveSigns,
+		GeneralInstructionToRoadUsersTypeOnlyTravelIfAbsolutelyNecessary,
+		GeneralInstructionToRoadUsersTypeOvertakeWithCare,
+		GeneralInstructionToRoadUsersTypePullOverToTheEdgeOfTheRoadway,
+		GeneralInstructionToRoadUsersTypeStopAtNextSafePlace,
+		GeneralInstructionToRoadUsersTypeStopAtNextServiceArea,
+		GeneralInstructionToRoadUsersTypeSwitchOffEngine,
+		GeneralInstructionToRoadUsersTypeSwitchOffMobilePhonesAndTwoWayRadios,
+		GeneralInstructionToRoadUsersTypeTestYourBrakes,
+		GeneralInstructionToRoadUsersTypeUseBusService,
+		GeneralInstructionToRoadUsersTypeUseFogLights,
+		GeneralInstructionToRoadUsersTypeUseHazardWarningLights,
+		GeneralInstructionToRoadUsersTypeUseHeadlights,
+		GeneralInstructionToRoadUsersTypeUseRailService,
+		GeneralInstructionToRoadUsersTypeUseTramService,
+		GeneralInstructionToRoadUsersTypeUseUndergroundService,
+		GeneralInstructionToRoadUsersTypeWaitForEscortVehicle,
+		GeneralInstructionToRoadUsersTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // GeneralNetworkManagementTypeEnum (d2:GeneralNetworkManagementTypeEnum): Types of network
 // management actions.
 type GeneralNetworkManagementTypeEnum string
@@ -1619,6 +2608,24 @@ const (
 	GeneralNetworkManagementTypeOther GeneralNetworkManagementTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of GeneralNetworkManagementTypeEnum.
+func (v GeneralNetworkManagementTypeEnum) Valid() bool {
+	switch v {
+	case GeneralNetworkManagementTypeBridgeSwingInOperation,
+		GeneralNetworkManagementTypeConvoyService,
+		GeneralNetworkManagementTypeObstacleSignalling,
+		GeneralNetworkManagementTypeRampMeteringInOperation,
+		GeneralNetworkManagementTypeTemporaryTrafficLights,
+		GeneralNetworkManagementTypeTollGatesOpen,
+		GeneralNetworkManagementTypeTrafficBeingManuallyDirected,
+		GeneralNetworkManagementTypeTrafficHeld,
+		GeneralNetworkManagementTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // GroupOfParkingSitesStatusEnum (d2:GroupOfParkingSitesStatusEnum): The status of the group of
 // parking sites (available spaces or not).
 type GroupOfParkingSitesStatusEnum string
@@ -1639,6 +2646,21 @@ const (
 	GroupOfParkingSitesStatusOther GroupOfParkingSitesStatusEnum = "other"
 )
 
+// Valid reports whether v is a literal of GroupOfParkingSitesStatusEnum.
+func (v GroupOfParkingSitesStatusEnum) Valid() bool {
+	switch v {
+	case GroupOfParkingSitesStatusAllParkingsFull,
+		GroupOfParkingSitesStatusMultiStoreyParkingsFull,
+		GroupOfParkingSitesStatusNoMoreParkingSpacesAvailable,
+		GroupOfParkingSitesStatusEnoughSpacesAvailable,
+		GroupOfParkingSitesStatusUnknown,
+		GroupOfParkingSitesStatusOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // GroupOfParkingSitesTypeEnum (d2:GroupOfParkingSitesTypeEnum): The type of this group of parking
 // sites.
 type GroupOfParkingSitesTypeEnum string
@@ -1656,6 +2678,19 @@ const (
 	GroupOfParkingSitesTypeInhabitantZone GroupOfParkingSitesTypeEnum = "inhabitantZone"
 )
 
+// Valid reports whether v is a literal of GroupOfParkingSitesTypeEnum.
+func (v GroupOfParkingSitesTypeEnum) Valid() bool {
+	switch v {
+	case GroupOfParkingSitesTypeParkingArea,
+		GroupOfParkingSitesTypeTruckParkingPriorityZone,
+		GroupOfParkingSitesTypeAggregationOfInformation,
+		GroupOfParkingSitesTypeInhabitantZone:
+		return true
+	default:
+		return false
+	}
+}
+
 // HardShoulderStatusEnum (d2:HardShoulderStatusEnum): Describes the status of the hard shoulder.
 type HardShoulderStatusEnum string
 
@@ -1669,6 +2704,18 @@ const (
 	HardShoulderStatusClosed HardShoulderStatusEnum = "closed"
 )
 
+// Valid reports whether v is a literal of HardShoulderStatusEnum.
+func (v HardShoulderStatusEnum) Valid() bool {
+	switch v {
+	case HardShoulderStatusAvailableForDriving,
+		HardShoulderStatusAvailableForStopping,
+		HardShoulderStatusClosed:
+		return true
+	default:
+		return false
+	}
+}
+
 // HeightGradeEnum (d2:HeightGradeEnum): List of height or vertical gradings of road sections.
 type HeightGradeEnum string
 
@@ -1681,6 +2728,18 @@ const (
 	// Below or under the normal road grade elevation.
 	HeightGradeBelowGrade HeightGradeEnum = "belowGrade"
 )
+
+// Valid reports whether v is a literal of HeightGradeEnum.
+func (v HeightGradeEnum) Valid() bool {
+	switch v {
+	case HeightGradeAboveGrade,
+		HeightGradeAtGrade,
+		HeightGradeBelowGrade:
+		return true
+	default:
+		return false
+	}
+}
 
 // InformationStatusEnum (d2:InformationStatusEnum): Status of the related information (i.e. real,
 // test or exercise).
@@ -1697,6 +2756,19 @@ const (
 	// The information is part of a test for checking the exchange of this type of information.
 	InformationStatusTest InformationStatusEnum = "test"
 )
+
+// Valid reports whether v is a literal of InformationStatusEnum.
+func (v InformationStatusEnum) Valid() bool {
+	switch v {
+	case InformationStatusReal,
+		InformationStatusSecurityExercise,
+		InformationStatusTechnicalExercise,
+		InformationStatusTest:
+		return true
+	default:
+		return false
+	}
+}
 
 // InfrastructureDamageTypeEnum (d2:InfrastructureDamageTypeEnum): Types of infrastructure damage
 // which may have an effect on the road network.
@@ -1738,6 +2810,30 @@ const (
 	InfrastructureDamageTypeOther InfrastructureDamageTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of InfrastructureDamageTypeEnum.
+func (v InfrastructureDamageTypeEnum) Valid() bool {
+	switch v {
+	case InfrastructureDamageTypeBurstPipe,
+		InfrastructureDamageTypeBurstWaterMain,
+		InfrastructureDamageTypeCollapsedSewer,
+		InfrastructureDamageTypeDamagedBridge,
+		InfrastructureDamageTypeDamagedCrashBarrier,
+		InfrastructureDamageTypeDamagedFlyover,
+		InfrastructureDamageTypeDamagedGallery,
+		InfrastructureDamageTypeDamagedGantry,
+		InfrastructureDamageTypeDamagedRoadSurface,
+		InfrastructureDamageTypeDamagedTunnel,
+		InfrastructureDamageTypeDamagedViaduct,
+		InfrastructureDamageTypeFallenPowerCables,
+		InfrastructureDamageTypeGasLeak,
+		InfrastructureDamageTypeWeakBridge,
+		InfrastructureDamageTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // InjuryStatusTypeEnum (d2:InjuryStatusTypeEnum): Types of injury status of people.
 type InjuryStatusTypeEnum string
 
@@ -1757,6 +2853,21 @@ const (
 	InjuryStatusTypeUnknown InjuryStatusTypeEnum = "unknown"
 )
 
+// Valid reports whether v is a literal of InjuryStatusTypeEnum.
+func (v InjuryStatusTypeEnum) Valid() bool {
+	switch v {
+	case InjuryStatusTypeDead,
+		InjuryStatusTypeInjured,
+		InjuryStatusTypeSeriouslyInjured,
+		InjuryStatusTypeSlightlyInjured,
+		InjuryStatusTypeUninjured,
+		InjuryStatusTypeUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // InterUrbanParkingSiteLocationEnum (d2:InterUrbanParkingSiteLocationEnum): Location of the truck
 // or motorway related parking.
 type InterUrbanParkingSiteLocationEnum string
@@ -1775,6 +2886,20 @@ const (
 	// The parking is located somewhere else.
 	InterUrbanParkingSiteLocationOther InterUrbanParkingSiteLocationEnum = "other"
 )
+
+// Valid reports whether v is a literal of InterUrbanParkingSiteLocationEnum.
+func (v InterUrbanParkingSiteLocationEnum) Valid() bool {
+	switch v {
+	case InterUrbanParkingSiteLocationMotorway,
+		InterUrbanParkingSiteLocationNearbyMotorway,
+		InterUrbanParkingSiteLocationLayBy,
+		InterUrbanParkingSiteLocationOnStreet,
+		InterUrbanParkingSiteLocationOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // InvolvementRolesEnum (d2:InvolvementRolesEnum): Involvement role of a person in event.
 type InvolvementRolesEnum string
@@ -1796,6 +2921,22 @@ const (
 	// Witness.
 	InvolvementRolesWitness InvolvementRolesEnum = "witness"
 )
+
+// Valid reports whether v is a literal of InvolvementRolesEnum.
+func (v InvolvementRolesEnum) Valid() bool {
+	switch v {
+	case InvolvementRolesCyclist,
+		InvolvementRolesPedestrian,
+		InvolvementRolesUnknown,
+		InvolvementRolesVehicleDriver,
+		InvolvementRolesVehicleOccupant,
+		InvolvementRolesVehiclePassenger,
+		InvolvementRolesWitness:
+		return true
+	default:
+		return false
+	}
+}
 
 // JunctionClassificationEnum (d2:JunctionClassificationEnum): Explicit type of a junction.
 type JunctionClassificationEnum string
@@ -1823,6 +2964,24 @@ const (
 	JunctionClassificationOther JunctionClassificationEnum = "other"
 )
 
+// Valid reports whether v is a literal of JunctionClassificationEnum.
+func (v JunctionClassificationEnum) Valid() bool {
+	switch v {
+	case JunctionClassificationThreeWayInterchange,
+		JunctionClassificationInterchange,
+		JunctionClassificationMotorwayConnection,
+		JunctionClassificationJunction,
+		JunctionClassificationTemporaryJunction,
+		JunctionClassificationBorderCrossing,
+		JunctionClassificationJunctionInOneDirection,
+		JunctionClassificationOperationalServiceJunction,
+		JunctionClassificationOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // LABELSecurityLevelEnum (d2:LABELSecurityLevelEnum): Security level defined by the LABEL project
 // http://truckparkinglabel.eu.
 type LABELSecurityLevelEnum string
@@ -1845,6 +3004,22 @@ const (
 	LABELSecurityLevelUnknown LABELSecurityLevelEnum = "unknown"
 )
 
+// Valid reports whether v is a literal of LABELSecurityLevelEnum.
+func (v LABELSecurityLevelEnum) Valid() bool {
+	switch v {
+	case LABELSecurityLevelNone,
+		LABELSecurityLevelSecurityLevel1,
+		LABELSecurityLevelSecurityLevel2,
+		LABELSecurityLevelSecurityLevel3,
+		LABELSecurityLevelSecurityLevel4,
+		LABELSecurityLevelSecurityLevel5,
+		LABELSecurityLevelUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // LABELServiceLevelEnum (d2:LABELServiceLevelEnum): Service level defined by the LABEL project
 // http://truckparkinglabel.eu.
 type LABELServiceLevelEnum string
@@ -1866,6 +3041,22 @@ const (
 	// Unknown.
 	LABELServiceLevelUnknown LABELServiceLevelEnum = "unknown"
 )
+
+// Valid reports whether v is a literal of LABELServiceLevelEnum.
+func (v LABELServiceLevelEnum) Valid() bool {
+	switch v {
+	case LABELServiceLevelNone,
+		LABELServiceLevelServiceLevel1,
+		LABELServiceLevelServiceLevel2,
+		LABELServiceLevelServiceLevel3,
+		LABELServiceLevelServiceLevel4,
+		LABELServiceLevelServiceLevel5,
+		LABELServiceLevelUnknown:
+		return true
+	default:
+		return false
+	}
+}
 
 // LaneEnum (d2:LaneEnum): List of descriptors identifying specific lanes.
 type LaneEnum string
@@ -1946,6 +3137,51 @@ const (
 	LaneVerge LaneEnum = "verge"
 )
 
+// Valid reports whether v is a literal of LaneEnum.
+func (v LaneEnum) Valid() bool {
+	switch v {
+	case LaneAllLanesCompleteCarriageway,
+		LaneBusLane,
+		LaneBusStop,
+		LaneCarPoolLane,
+		LaneCentralReservation,
+		LaneCrawlerLane,
+		LaneEmergencyLane,
+		LaneEscapeLane,
+		LaneExpressLane,
+		LaneHardShoulder,
+		LaneHeavyVehicleLane,
+		LaneLane1,
+		LaneLane2,
+		LaneLane3,
+		LaneLane4,
+		LaneLane5,
+		LaneLane6,
+		LaneLane7,
+		LaneLane8,
+		LaneLane9,
+		LaneLayBy,
+		LaneLeftHandTurningLane,
+		LaneLeftLane,
+		LaneLocalTrafficLane,
+		LaneMiddleLane,
+		LaneOpposingLanes,
+		LaneOvertakingLane,
+		LaneRightHandTurningLane,
+		LaneRightLane,
+		LaneRushHourLane,
+		LaneSetDownArea,
+		LaneSlowVehicleLane,
+		LaneThroughTrafficLane,
+		LaneTidalFlowLane,
+		LaneTurningLane,
+		LaneVerge:
+		return true
+	default:
+		return false
+	}
+}
+
 // LinearElementNatureEnum (d2:LinearElementNatureEnum): List of indicative natures of linear
 // elements.
 type LinearElementNatureEnum string
@@ -1961,6 +3197,19 @@ const (
 	// Other than as defined in this enumeration.
 	LinearElementNatureOther LinearElementNatureEnum = "other"
 )
+
+// Valid reports whether v is a literal of LinearElementNatureEnum.
+func (v LinearElementNatureEnum) Valid() bool {
+	switch v {
+	case LinearElementNatureRoad,
+		LinearElementNatureRoadSection,
+		LinearElementNatureSlipRoad,
+		LinearElementNatureOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // LinearReferencingDirectionEnum (d2:LinearReferencingDirectionEnum): Directions of traffic flow
 // relative to the direction in which the linear element is defined.
@@ -1982,6 +3231,19 @@ const (
 	LinearReferencingDirectionUnknown LinearReferencingDirectionEnum = "unknown"
 )
 
+// Valid reports whether v is a literal of LinearReferencingDirectionEnum.
+func (v LinearReferencingDirectionEnum) Valid() bool {
+	switch v {
+	case LinearReferencingDirectionBoth,
+		LinearReferencingDirectionOpposite,
+		LinearReferencingDirectionAligned,
+		LinearReferencingDirectionUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // LoadType2Enum (d2:LoadType2Enum): Loads that are currently not supported in loadType.
 type LoadType2Enum string
 
@@ -1990,6 +3252,16 @@ const (
 	// Refrigerated goods.
 	LoadType2RefrigeratedGoods LoadType2Enum = "refrigeratedGoods"
 )
+
+// Valid reports whether v is a literal of LoadType2Enum.
+func (v LoadType2Enum) Valid() bool {
+	switch v {
+	case LoadType2RefrigeratedGoods:
+		return true
+	default:
+		return false
+	}
+}
 
 // LoadTypeEnum (d2:LoadTypeEnum): Types of load carried by a vehicle.
 type LoadTypeEnum string
@@ -2065,6 +3337,46 @@ const (
 	LoadTypeOther LoadTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of LoadTypeEnum.
+func (v LoadTypeEnum) Valid() bool {
+	switch v {
+	case LoadTypeAbnormalLoad,
+		LoadTypeAmmunition,
+		LoadTypeChemicals,
+		LoadTypeCombustibleMaterials,
+		LoadTypeCorrosiveMaterials,
+		LoadTypeDebris,
+		LoadTypeEmpty,
+		LoadTypeExplosiveMaterials,
+		LoadTypeExtraHighLoad,
+		LoadTypeExtraLongLoad,
+		LoadTypeExtraWideLoad,
+		LoadTypeFuel,
+		LoadTypeGlass,
+		LoadTypeGoods,
+		LoadTypeHazardousMaterials,
+		LoadTypeLiquid,
+		LoadTypeLivestock,
+		LoadTypeMaterials,
+		LoadTypeMaterialsDangerousForPeople,
+		LoadTypeMaterialsDangerousForTheEnvironment,
+		LoadTypeMaterialsDangerousForWater,
+		LoadTypeOil,
+		LoadTypeOrdinary,
+		LoadTypePerishableProducts,
+		LoadTypePetrol,
+		LoadTypePharmaceuticalMaterials,
+		LoadTypeRadioactiveMaterials,
+		LoadTypeRefuse,
+		LoadTypeToxicMaterials,
+		LoadTypeVehicles,
+		LoadTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // LocationDescriptorEnum (d2:LocationDescriptorEnum): List of descriptors to help to identify a
 // specific location.
 type LocationDescriptorEnum string
@@ -2131,6 +3443,44 @@ const (
 	LocationDescriptorWithinJunction LocationDescriptorEnum = "withinJunction"
 )
 
+// Valid reports whether v is a literal of LocationDescriptorEnum.
+func (v LocationDescriptorEnum) Valid() bool {
+	switch v {
+	case LocationDescriptorAroundABendInRoad,
+		LocationDescriptorAtMotorwayInterchange,
+		LocationDescriptorAtRestArea,
+		LocationDescriptorAtServiceArea,
+		LocationDescriptorAtTollPlaza,
+		LocationDescriptorAtTunnelEntryOrExit,
+		LocationDescriptorInbound,
+		LocationDescriptorInGallery,
+		LocationDescriptorInTheCentre,
+		LocationDescriptorInTheOppositeDirection,
+		LocationDescriptorInTunnel,
+		LocationDescriptorOnBorder,
+		LocationDescriptorOnBridge,
+		LocationDescriptorOnConnector,
+		LocationDescriptorOnElevatedSection,
+		LocationDescriptorOnFlyover,
+		LocationDescriptorOnIceRoad,
+		LocationDescriptorOnLevelCrossing,
+		LocationDescriptorOnLinkRoad,
+		LocationDescriptorOnPass,
+		LocationDescriptorOnRoundabout,
+		LocationDescriptorOnTheLeft,
+		LocationDescriptorOnTheRight,
+		LocationDescriptorOnTheRoadway,
+		LocationDescriptorOnUndergroundSection,
+		LocationDescriptorOnUnderpass,
+		LocationDescriptorOutbound,
+		LocationDescriptorOverCrestOfHill,
+		LocationDescriptorWithinJunction:
+		return true
+	default:
+		return false
+	}
+}
+
 // MaintenanceVehicleActionsEnum (d2:MaintenanceVehicleActionsEnum): Types of maintenance vehicle
 // actions associated with roadworks.
 type MaintenanceVehicleActionsEnum string
@@ -2149,6 +3499,20 @@ const (
 	// Maintenance vehicles are stopping to service equipments on or next to the roadway.
 	MaintenanceVehicleActionsStoppingToServiceEquipments MaintenanceVehicleActionsEnum = "stoppingToServiceEquipments"
 )
+
+// Valid reports whether v is a literal of MaintenanceVehicleActionsEnum.
+func (v MaintenanceVehicleActionsEnum) Valid() bool {
+	switch v {
+	case MaintenanceVehicleActionsMaintenanceVehiclesMergingIntoTrafficFlow,
+		MaintenanceVehicleActionsSaltAndGritSpreading,
+		MaintenanceVehicleActionsSlowMoving,
+		MaintenanceVehicleActionsSnowClearing,
+		MaintenanceVehicleActionsStoppingToServiceEquipments:
+		return true
+	default:
+		return false
+	}
+}
 
 // MeansOfPaymentEnum (d2:MeansOfPaymentEnum): Means of payment
 type MeansOfPaymentEnum string
@@ -2180,6 +3544,26 @@ const (
 	// Other.
 	MeansOfPaymentOther MeansOfPaymentEnum = "other"
 )
+
+// Valid reports whether v is a literal of MeansOfPaymentEnum.
+func (v MeansOfPaymentEnum) Valid() bool {
+	switch v {
+	case MeansOfPaymentPaymentCard,
+		MeansOfPaymentCash,
+		MeansOfPaymentCashCoinsOnly,
+		MeansOfPaymentDirectCashTransfer,
+		MeansOfPaymentElectronicSettlement,
+		MeansOfPaymentRfid,
+		MeansOfPaymentMobileApp,
+		MeansOfPaymentPayBySMS,
+		MeansOfPaymentMobilePhone,
+		MeansOfPaymentUnknown,
+		MeansOfPaymentOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // MeasuredOrDerivedDataTypeEnum (d2:MeasuredOrDerivedDataTypeEnum): Types of measured or derived
 // data.
@@ -2221,6 +3605,31 @@ const (
 	MeasuredOrDerivedDataTypeWindInformation MeasuredOrDerivedDataTypeEnum = "windInformation"
 )
 
+// Valid reports whether v is a literal of MeasuredOrDerivedDataTypeEnum.
+func (v MeasuredOrDerivedDataTypeEnum) Valid() bool {
+	switch v {
+	case MeasuredOrDerivedDataTypeHumidityInformation,
+		MeasuredOrDerivedDataTypeIndividualVehicleMeasurements,
+		MeasuredOrDerivedDataTypePollutionInformation,
+		MeasuredOrDerivedDataTypePrecipitationInformation,
+		MeasuredOrDerivedDataTypePressureInformation,
+		MeasuredOrDerivedDataTypeRadiationInformation,
+		MeasuredOrDerivedDataTypeRoadSurfaceConditionInformation,
+		MeasuredOrDerivedDataTypeTemperatureInformation,
+		MeasuredOrDerivedDataTypeTrafficConcentration,
+		MeasuredOrDerivedDataTypeTrafficFlow,
+		MeasuredOrDerivedDataTypeTrafficHeadway,
+		MeasuredOrDerivedDataTypeTrafficSpeed,
+		MeasuredOrDerivedDataTypeTrafficStatusInformation,
+		MeasuredOrDerivedDataTypeTravelTimeInformation,
+		MeasuredOrDerivedDataTypeVisibilityInformation,
+		MeasuredOrDerivedDataTypeWindInformation:
+		return true
+	default:
+		return false
+	}
+}
+
 // MeasurementEquipmentFaultEnum (d2:MeasurementEquipmentFaultEnum): Types of measurement equipment
 // faults.
 type MeasurementEquipmentFaultEnum string
@@ -2240,6 +3649,20 @@ const (
 	MeasurementEquipmentFaultOther MeasurementEquipmentFaultEnum = "other"
 )
 
+// Valid reports whether v is a literal of MeasurementEquipmentFaultEnum.
+func (v MeasurementEquipmentFaultEnum) Valid() bool {
+	switch v {
+	case MeasurementEquipmentFaultIntermittentDataValues,
+		MeasurementEquipmentFaultNoDataValuesAvailable,
+		MeasurementEquipmentFaultSpuriousUnreliableDataValues,
+		MeasurementEquipmentFaultUnspecifiedOrUnknownFault,
+		MeasurementEquipmentFaultOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // MobilityEnum (d2:MobilityEnum): Types of mobility relating to a situation element defined by a
 // SituationReord.
 type MobilityEnum string
@@ -2253,6 +3676,18 @@ const (
 	// The mobility of the described element of a situation is unknown.
 	MobilityUnknown MobilityEnum = "unknown"
 )
+
+// Valid reports whether v is a literal of MobilityEnum.
+func (v MobilityEnum) Valid() bool {
+	switch v {
+	case MobilityMobile,
+		MobilityStationary,
+		MobilityUnknown:
+		return true
+	default:
+		return false
+	}
+}
 
 // MonthOfYearEnum (d2:MonthOfYearEnum): A list of the months of the year.
 type MonthOfYearEnum string
@@ -2285,6 +3720,27 @@ const (
 	MonthOfYearDecember MonthOfYearEnum = "december"
 )
 
+// Valid reports whether v is a literal of MonthOfYearEnum.
+func (v MonthOfYearEnum) Valid() bool {
+	switch v {
+	case MonthOfYearJanuary,
+		MonthOfYearFebruary,
+		MonthOfYearMarch,
+		MonthOfYearApril,
+		MonthOfYearMay,
+		MonthOfYearJune,
+		MonthOfYearJuly,
+		MonthOfYearAugust,
+		MonthOfYearSeptember,
+		MonthOfYearOctober,
+		MonthOfYearNovember,
+		MonthOfYearDecember:
+		return true
+	default:
+		return false
+	}
+}
+
 // NonWeatherRelatedRoadConditionTypeEnum (d2:NonWeatherRelatedRoadConditionTypeEnum): Types of road
 // surface conditions which are not related to the weather.
 type NonWeatherRelatedRoadConditionTypeEnum string
@@ -2312,6 +3768,25 @@ const (
 	// Other than as defined in this enumeration.
 	NonWeatherRelatedRoadConditionTypeOther NonWeatherRelatedRoadConditionTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of NonWeatherRelatedRoadConditionTypeEnum.
+func (v NonWeatherRelatedRoadConditionTypeEnum) Valid() bool {
+	switch v {
+	case NonWeatherRelatedRoadConditionTypeDieselOnRoad,
+		NonWeatherRelatedRoadConditionTypeLeavesOnRoad,
+		NonWeatherRelatedRoadConditionTypeLooseChippings,
+		NonWeatherRelatedRoadConditionTypeLooseSandOnRoad,
+		NonWeatherRelatedRoadConditionTypeMudOnRoad,
+		NonWeatherRelatedRoadConditionTypeOilOnRoad,
+		NonWeatherRelatedRoadConditionTypePetrolOnRoad,
+		NonWeatherRelatedRoadConditionTypeRoadSurfaceInPoorCondition,
+		NonWeatherRelatedRoadConditionTypeSlipperyRoad,
+		NonWeatherRelatedRoadConditionTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // ObstructionTypeEnum (d2:ObstructionTypeEnum): Types of obstructions on the roadway.
 type ObstructionTypeEnum string
@@ -2379,6 +3854,42 @@ const (
 	ObstructionTypeOther ObstructionTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of ObstructionTypeEnum.
+func (v ObstructionTypeEnum) Valid() bool {
+	switch v {
+	case ObstructionTypeAirCrash,
+		ObstructionTypeChildrenOnRoadway,
+		ObstructionTypeClearanceWork,
+		ObstructionTypeCraneOperating,
+		ObstructionTypeCyclistsOnRoadway,
+		ObstructionTypeDebris,
+		ObstructionTypeExplosion,
+		ObstructionTypeExplosionHazard,
+		ObstructionTypeHazardsOnTheRoad,
+		ObstructionTypeHighSpeedChase,
+		ObstructionTypeHouseFire,
+		ObstructionTypeIncident,
+		ObstructionTypeIndustrialAccident,
+		ObstructionTypeObjectOnTheRoad,
+		ObstructionTypeObjectsFallingFromMovingVehicle,
+		ObstructionTypeObstructionOnTheRoad,
+		ObstructionTypePeopleOnRoadway,
+		ObstructionTypeRailCrash,
+		ObstructionTypeRecklessDriver,
+		ObstructionTypeRescueAndRecoveryWork,
+		ObstructionTypeSevereFrostDamagedRoadway,
+		ObstructionTypeShedLoad,
+		ObstructionTypeSnowAndIceDebris,
+		ObstructionTypeSpillageOccurringFromMovingVehicle,
+		ObstructionTypeSpillageOnTheRoad,
+		ObstructionTypeUnprotectedAccidentArea,
+		ObstructionTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // OccupancyDetectionTypeEnum (d2:OccupancyDetectionTypeEnum): Type of parking occupancy detection
 // (balancing, single slot, ... ).
 type OccupancyDetectionTypeEnum string
@@ -2403,6 +3914,23 @@ const (
 	OccupancyDetectionTypeUnknown OccupancyDetectionTypeEnum = "unknown"
 )
 
+// Valid reports whether v is a literal of OccupancyDetectionTypeEnum.
+func (v OccupancyDetectionTypeEnum) Valid() bool {
+	switch v {
+	case OccupancyDetectionTypeNone,
+		OccupancyDetectionTypeBalancing,
+		OccupancyDetectionTypeSingleSpaceDetection,
+		OccupancyDetectionTypeModelBased,
+		OccupancyDetectionTypeManual,
+		OccupancyDetectionTypeUnspecified,
+		OccupancyDetectionTypeOther,
+		OccupancyDetectionTypeUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // OpeningStatusEnum (d2:OpeningStatusEnum): The opening status of some entity (e.g. parking site,
 // service facility, access,...)
 type OpeningStatusEnum string
@@ -2423,6 +3951,21 @@ const (
 	// Other.
 	OpeningStatusOther OpeningStatusEnum = "other"
 )
+
+// Valid reports whether v is a literal of OpeningStatusEnum.
+func (v OpeningStatusEnum) Valid() bool {
+	switch v {
+	case OpeningStatusOpen,
+		OpeningStatusClosed,
+		OpeningStatusClosedAbnormal,
+		OpeningStatusOpeningTimesInForce,
+		OpeningStatusStatusUnknown,
+		OpeningStatusOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // OpenlrFormOfWayEnum (d2:OpenlrFormOfWayEnum): Enumeration of for of way
 type OpenlrFormOfWayEnum string
@@ -2446,6 +3989,23 @@ const (
 	// other
 	OpenlrFormOfWayOther OpenlrFormOfWayEnum = "other"
 )
+
+// Valid reports whether v is a literal of OpenlrFormOfWayEnum.
+func (v OpenlrFormOfWayEnum) Valid() bool {
+	switch v {
+	case OpenlrFormOfWayUndefined,
+		OpenlrFormOfWayMotorway,
+		OpenlrFormOfWayMultipleCarriageway,
+		OpenlrFormOfWaySingleCarriageway,
+		OpenlrFormOfWayRoundabout,
+		OpenlrFormOfWaySlipRoad,
+		OpenlrFormOfWayTrafficSquare,
+		OpenlrFormOfWayOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // OpenlrFunctionalRoadClassEnum (d2:OpenlrFunctionalRoadClassEnum): Enemuration of functional road
 // class
@@ -2471,6 +4031,23 @@ const (
 	OpenlrFunctionalRoadClassFRC7 OpenlrFunctionalRoadClassEnum = "FRC7"
 )
 
+// Valid reports whether v is a literal of OpenlrFunctionalRoadClassEnum.
+func (v OpenlrFunctionalRoadClassEnum) Valid() bool {
+	switch v {
+	case OpenlrFunctionalRoadClassFRC0,
+		OpenlrFunctionalRoadClassFRC1,
+		OpenlrFunctionalRoadClassFRC2,
+		OpenlrFunctionalRoadClassFRC3,
+		OpenlrFunctionalRoadClassFRC4,
+		OpenlrFunctionalRoadClassFRC5,
+		OpenlrFunctionalRoadClassFRC6,
+		OpenlrFunctionalRoadClassFRC7:
+		return true
+	default:
+		return false
+	}
+}
+
 // OpenlrOrientationEnum (d2:OpenlrOrientationEnum): Enumeration of side of road
 type OpenlrOrientationEnum string
 
@@ -2485,6 +4062,19 @@ const (
 	// Both directions
 	OpenlrOrientationBoth OpenlrOrientationEnum = "both"
 )
+
+// Valid reports whether v is a literal of OpenlrOrientationEnum.
+func (v OpenlrOrientationEnum) Valid() bool {
+	switch v {
+	case OpenlrOrientationNoOrientationOrUnknown,
+		OpenlrOrientationWithLineDirection,
+		OpenlrOrientationAgainstLineDirection,
+		OpenlrOrientationBoth:
+		return true
+	default:
+		return false
+	}
+}
 
 // OpenlrSideOfRoadEnum (d2:OpenlrSideOfRoadEnum): Enumeration of side of road
 type OpenlrSideOfRoadEnum string
@@ -2501,6 +4091,19 @@ const (
 	OpenlrSideOfRoadBoth OpenlrSideOfRoadEnum = "both"
 )
 
+// Valid reports whether v is a literal of OpenlrSideOfRoadEnum.
+func (v OpenlrSideOfRoadEnum) Valid() bool {
+	switch v {
+	case OpenlrSideOfRoadOnRoadOrUnknown,
+		OpenlrSideOfRoadRight,
+		OpenlrSideOfRoadLeft,
+		OpenlrSideOfRoadBoth:
+		return true
+	default:
+		return false
+	}
+}
+
 // OperatingModeEnum (d2:OperatingModeEnum): Modes of operation of the exchange.
 type OperatingModeEnum string
 
@@ -2515,6 +4118,19 @@ const (
 	// "Client Pull" operating mode.
 	OperatingModeOperatingMode3 OperatingModeEnum = "operatingMode3"
 )
+
+// Valid reports whether v is a literal of OperatingModeEnum.
+func (v OperatingModeEnum) Valid() bool {
+	switch v {
+	case OperatingModeOperatingMode0,
+		OperatingModeOperatingMode1,
+		OperatingModeOperatingMode2,
+		OperatingModeOperatingMode3:
+		return true
+	default:
+		return false
+	}
+}
 
 // OperationStatusEnum (d2:OperationStatusEnum): Specifies, whether some scenario or equipment is in
 // operation or not.
@@ -2537,6 +4153,21 @@ const (
 	OperationStatusUnknown OperationStatusEnum = "unknown"
 )
 
+// Valid reports whether v is a literal of OperationStatusEnum.
+func (v OperationStatusEnum) Valid() bool {
+	switch v {
+	case OperationStatusInOperation,
+		OperationStatusLimitedOperation,
+		OperationStatusNotInOperation,
+		OperationStatusNotInOperationAbnormal,
+		OperationStatusTechnicalDefect,
+		OperationStatusUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // OperatorActionOriginEnum (d2:OperatorActionOriginEnum): Origins of operator actions.
 type OperatorActionOriginEnum string
 
@@ -2547,6 +4178,17 @@ const (
 	// Operator action originated within the authority which is taking the action.
 	OperatorActionOriginInternal OperatorActionOriginEnum = "internal"
 )
+
+// Valid reports whether v is a literal of OperatorActionOriginEnum.
+func (v OperatorActionOriginEnum) Valid() bool {
+	switch v {
+	case OperatorActionOriginExternal,
+		OperatorActionOriginInternal:
+		return true
+	default:
+		return false
+	}
+}
 
 // OperatorActionStatusEnum (d2:OperatorActionStatusEnum): List of statuses associated with operator
 // actions.
@@ -2575,6 +4217,22 @@ const (
 	OperatorActionStatusBeingTerminated OperatorActionStatusEnum = "beingTerminated"
 )
 
+// Valid reports whether v is a literal of OperatorActionStatusEnum.
+func (v OperatorActionStatusEnum) Valid() bool {
+	switch v {
+	case OperatorActionStatusRequested,
+		OperatorActionStatusApproved,
+		OperatorActionStatusBeingImplemented,
+		OperatorActionStatusImplemented,
+		OperatorActionStatusRejected,
+		OperatorActionStatusTerminationRequested,
+		OperatorActionStatusBeingTerminated:
+		return true
+	default:
+		return false
+	}
+}
+
 // OwnershipTypeEnum (d2:OwnershipTypeEnum): Ownership type enum.
 type OwnershipTypeEnum string
 
@@ -2594,6 +4252,21 @@ const (
 	OwnershipTypeOther OwnershipTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of OwnershipTypeEnum.
+func (v OwnershipTypeEnum) Valid() bool {
+	switch v {
+	case OwnershipTypePublic,
+		OwnershipTypePrivate,
+		OwnershipTypePublicPrivate,
+		OwnershipTypeResident,
+		OwnershipTypeUnknown,
+		OwnershipTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingConditionsEnum (d2:ParkingConditionsEnum): Defines if normal parking conditions are
 // suspended or special parking conditions are in force.
 type ParkingConditionsEnum string
@@ -2609,6 +4282,18 @@ const (
 	// Other.
 	ParkingConditionsOther ParkingConditionsEnum = "other"
 )
+
+// Valid reports whether v is a literal of ParkingConditionsEnum.
+func (v ParkingConditionsEnum) Valid() bool {
+	switch v {
+	case ParkingConditionsNormalParkingConditionsSuspended,
+		ParkingConditionsSpecialParkingConditionsInForce,
+		ParkingConditionsOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // ParkingDurationEnum (d2:ParkingDurationEnum): Parking durations.
 type ParkingDurationEnum string
@@ -2634,6 +4319,24 @@ const (
 	// Other.
 	ParkingDurationOther ParkingDurationEnum = "other"
 )
+
+// Valid reports whether v is a literal of ParkingDurationEnum.
+func (v ParkingDurationEnum) Valid() bool {
+	switch v {
+	case ParkingDurationPickUpDropOff,
+		ParkingDurationShortTerm,
+		ParkingDurationShortTerm24hours,
+		ParkingDurationShortTerm48hours,
+		ParkingDurationShortTerm72hours,
+		ParkingDurationShortTerm96hours,
+		ParkingDurationLongTerm,
+		ParkingDurationUnknown,
+		ParkingDurationOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // ParkingFaultEnum (d2:ParkingFaultEnum): Types of parking site or access faults.
 type ParkingFaultEnum string
@@ -2666,6 +4369,26 @@ const (
 	ParkingFaultOther ParkingFaultEnum = "other"
 )
 
+// Valid reports whether v is a literal of ParkingFaultEnum.
+func (v ParkingFaultEnum) Valid() bool {
+	switch v {
+	case ParkingFaultCommunicationsFailure,
+		ParkingFaultBarrierMalfunction,
+		ParkingFaultEntranceExitObstructed,
+		ParkingFaultErroneousOccupancyInformation,
+		ParkingFaultErroneousOccupancyDisplayed,
+		ParkingFaultPaymentMachinesInoperative,
+		ParkingFaultReservationServiceOutOfOrder,
+		ParkingFaultNoParkingInformationAvailable,
+		ParkingFaultUnspecified,
+		ParkingFaultUnknown,
+		ParkingFaultOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingLayoutEnum (d2:ParkingLayoutEnum): Types of layout of the parking site.
 type ParkingLayoutEnum string
 
@@ -2696,6 +4419,26 @@ const (
 	ParkingLayoutOther ParkingLayoutEnum = "other"
 )
 
+// Valid reports whether v is a literal of ParkingLayoutEnum.
+func (v ParkingLayoutEnum) Valid() bool {
+	switch v {
+	case ParkingLayoutMultiStorey,
+		ParkingLayoutSingleLevel,
+		ParkingLayoutUnderground,
+		ParkingLayoutUndergroundAndMultistorey,
+		ParkingLayoutAutomatedParkingGarage,
+		ParkingLayoutOpenSpace,
+		ParkingLayoutCovered,
+		ParkingLayoutNested,
+		ParkingLayoutField,
+		ParkingLayoutUnknown,
+		ParkingLayoutOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingModeEnum (d2:ParkingModeEnum): The arrangement of the parking space or the group of
 // parking spaces in relation to the road.
 type ParkingModeEnum string
@@ -2713,6 +4456,20 @@ const (
 	// Other.
 	ParkingModeOther ParkingModeEnum = "other"
 )
+
+// Valid reports whether v is a literal of ParkingModeEnum.
+func (v ParkingModeEnum) Valid() bool {
+	switch v {
+	case ParkingModePerpendicularParking,
+		ParkingModeParallelParking,
+		ParkingModeEchelonParking,
+		ParkingModeParkingOnOppositeSideOfRoad,
+		ParkingModeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // ParkingOccupancyEnum (d2:ParkingOccupancyEnum): Parking Occupancy enum.
 type ParkingOccupancyEnum string
@@ -2745,6 +4502,27 @@ const (
 	ParkingOccupancyUnknown ParkingOccupancyEnum = "unknown"
 )
 
+// Valid reports whether v is a literal of ParkingOccupancyEnum.
+func (v ParkingOccupancyEnum) Valid() bool {
+	switch v {
+	case ParkingOccupancyExpectCarParkToBeFull,
+		ParkingOccupancyPercentage10,
+		ParkingOccupancyPercentage20,
+		ParkingOccupancyPercentage30,
+		ParkingOccupancyPercentage40,
+		ParkingOccupancyPercentage50,
+		ParkingOccupancyPercentage60,
+		ParkingOccupancyPercentage70,
+		ParkingOccupancyPercentage80,
+		ParkingOccupancyPercentage90,
+		ParkingOccupancyFull,
+		ParkingOccupancyUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingOccupancyTrendEnum (d2:ParkingOccupancyTrendEnum): List of terms used to describe the
 // trend in parking space occupancy.
 type ParkingOccupancyTrendEnum string
@@ -2771,6 +4549,24 @@ const (
 	ParkingOccupancyTrendOther ParkingOccupancyTrendEnum = "other"
 )
 
+// Valid reports whether v is a literal of ParkingOccupancyTrendEnum.
+func (v ParkingOccupancyTrendEnum) Valid() bool {
+	switch v {
+	case ParkingOccupancyTrendDecreasing,
+		ParkingOccupancyTrendIncreasing,
+		ParkingOccupancyTrendStable,
+		ParkingOccupancyTrendIncreasingQuickly,
+		ParkingOccupancyTrendIncreasingSlowly,
+		ParkingOccupancyTrendDecreasingQuickly,
+		ParkingOccupancyTrendDecreasingSlowly,
+		ParkingOccupancyTrendUnknown,
+		ParkingOccupancyTrendOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingPaymentModeEnum (d2:ParkingPaymentModeEnum): Mode of payment for parking.
 type ParkingPaymentModeEnum string
 
@@ -2792,6 +4588,21 @@ const (
 	ParkingPaymentModeOther ParkingPaymentModeEnum = "other"
 )
 
+// Valid reports whether v is a literal of ParkingPaymentModeEnum.
+func (v ParkingPaymentModeEnum) Valid() bool {
+	switch v {
+	case ParkingPaymentModePayAndDisplay,
+		ParkingPaymentModePayManualAtExitBooth,
+		ParkingPaymentModePayPriorToExit,
+		ParkingPaymentModePayByPrepaidToken,
+		ParkingPaymentModePayAndExit,
+		ParkingPaymentModeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingRouteDirectionEnum (d2:ParkingRouteDirectionEnum): The direction of the parking route.
 type ParkingRouteDirectionEnum string
 
@@ -2802,6 +4613,17 @@ const (
 	// Away from parking site.
 	ParkingRouteDirectionAwayFromParkingSite ParkingRouteDirectionEnum = "awayFromParkingSite"
 )
+
+// Valid reports whether v is a literal of ParkingRouteDirectionEnum.
+func (v ParkingRouteDirectionEnum) Valid() bool {
+	switch v {
+	case ParkingRouteDirectionTowardsParkingSite,
+		ParkingRouteDirectionAwayFromParkingSite:
+		return true
+	default:
+		return false
+	}
+}
 
 // ParkingRouteTypeEnum (d2:ParkingRouteTypeEnum): The type of the parking route.
 type ParkingRouteTypeEnum string
@@ -2817,6 +4639,19 @@ const (
 	// Another type of parking route.
 	ParkingRouteTypeOther ParkingRouteTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of ParkingRouteTypeEnum.
+func (v ParkingRouteTypeEnum) Valid() bool {
+	switch v {
+	case ParkingRouteTypePedestrian,
+		ParkingRouteTypeBicycle,
+		ParkingRouteTypeLorry,
+		ParkingRouteTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // ParkingSecurityEnum (d2:ParkingSecurityEnum): Specifies security measures related to the parking
 // site or particular spaces.
@@ -2853,6 +4688,28 @@ const (
 	ParkingSecurityOther ParkingSecurityEnum = "other"
 )
 
+// Valid reports whether v is a literal of ParkingSecurityEnum.
+func (v ParkingSecurityEnum) Valid() bool {
+	switch v {
+	case ParkingSecuritySocialControl,
+		ParkingSecuritySecurityStaff,
+		ParkingSecurityExternalSecurity,
+		ParkingSecurityCctv,
+		ParkingSecurityDog,
+		ParkingSecurityGuard24hours,
+		ParkingSecurityLighting,
+		ParkingSecurityFloodLight,
+		ParkingSecurityFences,
+		ParkingSecurityAreaSeperatedFromSurroundings,
+		ParkingSecurityNone,
+		ParkingSecurityUnknown,
+		ParkingSecurityOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingSiteOvercrowdingStatusEnum (d2:ParkingSiteOvercrowdingStatusEnum): The overcrowding status
 // of the parking site. Choose between two levels or simply (no) overcrowding.
 type ParkingSiteOvercrowdingStatusEnum string
@@ -2872,6 +4729,21 @@ const (
 	// Other.
 	ParkingSiteOvercrowdingStatusOther ParkingSiteOvercrowdingStatusEnum = "other"
 )
+
+// Valid reports whether v is a literal of ParkingSiteOvercrowdingStatusEnum.
+func (v ParkingSiteOvercrowdingStatusEnum) Valid() bool {
+	switch v {
+	case ParkingSiteOvercrowdingStatusOvercrowding,
+		ParkingSiteOvercrowdingStatusNoOvercrowding,
+		ParkingSiteOvercrowdingStatusOvercrowdingLevel1,
+		ParkingSiteOvercrowdingStatusOvercrowdingLevel2,
+		ParkingSiteOvercrowdingStatusUnknown,
+		ParkingSiteOvercrowdingStatusOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // ParkingSiteStatusEnum (d2:ParkingSiteStatusEnum): The status of the parking site (spaces
 // available or not).
@@ -2894,6 +4766,21 @@ const (
 	ParkingSiteStatusOther ParkingSiteStatusEnum = "other"
 )
 
+// Valid reports whether v is a literal of ParkingSiteStatusEnum.
+func (v ParkingSiteStatusEnum) Valid() bool {
+	switch v {
+	case ParkingSiteStatusSpacesAvailable,
+		ParkingSiteStatusAlmostFull,
+		ParkingSiteStatusFullAtEntrance,
+		ParkingSiteStatusFull,
+		ParkingSiteStatusUnknown,
+		ParkingSiteStatusOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingSpaceAccessibilityEnum (d2:ParkingSpaceAccessibilityEnum): Easements for handicapped
 // people expecially related to a parking space or a group of parking spaces.
 type ParkingSpaceAccessibilityEnum string
@@ -2915,6 +4802,20 @@ const (
 	ParkingSpaceAccessibilityOther ParkingSpaceAccessibilityEnum = "other"
 )
 
+// Valid reports whether v is a literal of ParkingSpaceAccessibilityEnum.
+func (v ParkingSpaceAccessibilityEnum) Valid() bool {
+	switch v {
+	case ParkingSpaceAccessibilityExtraSpaceLeftSide,
+		ParkingSpaceAccessibilityExtraSpaceRightSide,
+		ParkingSpaceAccessibilityNearbyPedestrianExit,
+		ParkingSpaceAccessibilityBordersMarked,
+		ParkingSpaceAccessibilityOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingSpacePhysicsEnum (d2:ParkingSpacePhysicsEnum): Specifies drive through and open air
 // properties for the parking space or the group of parking spaces.
 type ParkingSpacePhysicsEnum string
@@ -2927,6 +4828,17 @@ const (
 	// rain, for example.
 	ParkingSpacePhysicsOpenAir ParkingSpacePhysicsEnum = "openAir"
 )
+
+// Valid reports whether v is a literal of ParkingSpacePhysicsEnum.
+func (v ParkingSpacePhysicsEnum) Valid() bool {
+	switch v {
+	case ParkingSpacePhysicsDriveThrough,
+		ParkingSpacePhysicsOpenAir:
+		return true
+	default:
+		return false
+	}
+}
 
 // ParkingSpecialLocationEnum (d2:ParkingSpecialLocationEnum): Locations, often associated with a
 // building, for a SpecialLocationParkingSite.
@@ -2977,6 +4889,34 @@ const (
 	ParkingSpecialLocationOther ParkingSpecialLocationEnum = "other"
 )
 
+// Valid reports whether v is a literal of ParkingSpecialLocationEnum.
+func (v ParkingSpecialLocationEnum) Valid() bool {
+	switch v {
+	case ParkingSpecialLocationAirportTerminal,
+		ParkingSpecialLocationExhibitonCentre,
+		ParkingSpecialLocationShoppingCentre,
+		ParkingSpecialLocationSpecificFacility,
+		ParkingSpecialLocationTrainStation,
+		ParkingSpecialLocationCampground,
+		ParkingSpecialLocationThemePark,
+		ParkingSpecialLocationFerryTerminal,
+		ParkingSpecialLocationVehicleOnRailTerminal,
+		ParkingSpecialLocationCoachStation,
+		ParkingSpecialLocationCableCarStation,
+		ParkingSpecialLocationPublicTransportStation,
+		ParkingSpecialLocationMarket,
+		ParkingSpecialLocationReligiousCentre,
+		ParkingSpecialLocationConventionCentre,
+		ParkingSpecialLocationCinema,
+		ParkingSpecialLocationSkilift,
+		ParkingSpecialLocationUnknown,
+		ParkingSpecialLocationOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingSupervisionEnum (d2:ParkingSupervisionEnum): Defines the kind of supervision of the
 // parking site.
 type ParkingSupervisionEnum string
@@ -3000,6 +4940,23 @@ const (
 	// Other.
 	ParkingSupervisionOther ParkingSupervisionEnum = "other"
 )
+
+// Valid reports whether v is a literal of ParkingSupervisionEnum.
+func (v ParkingSupervisionEnum) Valid() bool {
+	switch v {
+	case ParkingSupervisionRemote,
+		ParkingSupervisionOnSite,
+		ParkingSupervisionControlCentreOnSite,
+		ParkingSupervisionControlCentreOffSite,
+		ParkingSupervisionPatrol,
+		ParkingSupervisionNone,
+		ParkingSupervisionUnknown,
+		ParkingSupervisionOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // ParkingTypeOfGroup (d2:ParkingTypeOfGroup): The type of group specification (group of parking
 // spaces).
@@ -3027,6 +4984,22 @@ const (
 	// Some other kind of group.
 	ParkingTypeOfGroupOther ParkingTypeOfGroup = "other"
 )
+
+// Valid reports whether v is a literal of ParkingTypeOfGroup.
+func (v ParkingTypeOfGroup) Valid() bool {
+	switch v {
+	case ParkingTypeOfGroupAdjacentSpaces,
+		ParkingTypeOfGroupNonAdjacentSpaces,
+		ParkingTypeOfGroupCompleteFloor,
+		ParkingTypeOfGroupMixedUsage,
+		ParkingTypeOfGroupStatisticsOnly,
+		ParkingTypeOfGroupSingleParameters,
+		ParkingTypeOfGroupOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // ParkingUsageScenarioEnum (d2:ParkingUsageScenarioEnum): Types of parking usage (park & ride, kiss
 // & ride, ...)
@@ -3084,6 +5057,35 @@ const (
 	ParkingUsageScenarioOther ParkingUsageScenarioEnum = "other"
 )
 
+// Valid reports whether v is a literal of ParkingUsageScenarioEnum.
+func (v ParkingUsageScenarioEnum) Valid() bool {
+	switch v {
+	case ParkingUsageScenarioTruckParking,
+		ParkingUsageScenarioParkAndRide,
+		ParkingUsageScenarioParkAndCycle,
+		ParkingUsageScenarioParkAndWalk,
+		ParkingUsageScenarioKissAndRide,
+		ParkingUsageScenarioLiftshare,
+		ParkingUsageScenarioCarSharing,
+		ParkingUsageScenarioRestArea,
+		ParkingUsageScenarioServiceArea,
+		ParkingUsageScenarioDropOffWithValet,
+		ParkingUsageScenarioDropOffMechanical,
+		ParkingUsageScenarioEventParking,
+		ParkingUsageScenarioAutomaticParkingGuidance,
+		ParkingUsageScenarioStaffGuidesToSpace,
+		ParkingUsageScenarioVehicleLift,
+		ParkingUsageScenarioLoadingBay,
+		ParkingUsageScenarioDropOff,
+		ParkingUsageScenarioOvernightParking,
+		ParkingUsageScenarioUnknown,
+		ParkingUsageScenarioOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ParkingVacantSpacesEnum (d2:ParkingVacantSpacesEnum): Parking vacant spaces enum.
 type ParkingVacantSpacesEnum string
 
@@ -3110,6 +5112,25 @@ const (
 	// Other.
 	ParkingVacantSpacesOther ParkingVacantSpacesEnum = "other"
 )
+
+// Valid reports whether v is a literal of ParkingVacantSpacesEnum.
+func (v ParkingVacantSpacesEnum) Valid() bool {
+	switch v {
+	case ParkingVacantSpacesNoParkingSpacesAvailable,
+		ParkingVacantSpacesExpectNoSpacesAvailable,
+		ParkingVacantSpacesOnlyAFewSpacesAvailable,
+		ParkingVacantSpacesLessThan10SpacesAvailable,
+		ParkingVacantSpacesLessThan20SpacesAvailable,
+		ParkingVacantSpacesLessThan30SpacesAvailable,
+		ParkingVacantSpacesLessThan40SpacesAvailable,
+		ParkingVacantSpacesLessThan50SpacesAvailable,
+		ParkingVacantSpacesUnknown,
+		ParkingVacantSpacesOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // PaymentCardBrandsEnum (d2:PaymentCardBrandsEnum): Brands of payment cards.
 type PaymentCardBrandsEnum string
@@ -3138,6 +5159,25 @@ const (
 	PaymentCardBrandsOther PaymentCardBrandsEnum = "other"
 )
 
+// Valid reports whether v is a literal of PaymentCardBrandsEnum.
+func (v PaymentCardBrandsEnum) Valid() bool {
+	switch v {
+	case PaymentCardBrandsAmericanExpress,
+		PaymentCardBrandsCirrus,
+		PaymentCardBrandsDinersClub,
+		PaymentCardBrandsDiscoverCard,
+		PaymentCardBrandsGiroCard,
+		PaymentCardBrandsMaestro,
+		PaymentCardBrandsMasterCard,
+		PaymentCardBrandsVisa,
+		PaymentCardBrandsVPay,
+		PaymentCardBrandsOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // PaymentCardTypesEnum (d2:PaymentCardTypesEnum): Types of payment cards.
 type PaymentCardTypesEnum string
 
@@ -3156,6 +5196,21 @@ const (
 	// Some other type of card.
 	PaymentCardTypesOther PaymentCardTypesEnum = "other"
 )
+
+// Valid reports whether v is a literal of PaymentCardTypesEnum.
+func (v PaymentCardTypesEnum) Valid() bool {
+	switch v {
+	case PaymentCardTypesCreditCard,
+		PaymentCardTypesDebitCard,
+		PaymentCardTypesChargeCard,
+		PaymentCardTypesFleetCard,
+		PaymentCardTypesStoredValueCard,
+		PaymentCardTypesOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // PermitTypeEnum (d2:PermitTypeEnum): Type of permission for parking.
 type PermitTypeEnum string
@@ -3194,6 +5249,30 @@ const (
 	PermitTypeOther PermitTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of PermitTypeEnum.
+func (v PermitTypeEnum) Valid() bool {
+	switch v {
+	case PermitTypeBlueZonePermit,
+		PermitTypeCareTakingPermit,
+		PermitTypeCarpoolingPermit,
+		PermitTypeCarSharingPermit,
+		PermitTypeDisabledPermit,
+		PermitTypeEmergencyVehiclePermit,
+		PermitTypeEmployeePermit,
+		PermitTypeFairPermit,
+		PermitTypeGovernmentPermit,
+		PermitTypeMaintenanceVehiclePermit,
+		PermitTypeResidentPermit,
+		PermitTypeRoadWorksPermit,
+		PermitTypeSpecificIdentifiedVehiclePermit,
+		PermitTypeTaxiPermit,
+		PermitTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // PersonCategoryEnum (d2:PersonCategoryEnum): Categories of person.
 type PersonCategoryEnum string
 
@@ -3229,6 +5308,29 @@ const (
 	PersonCategoryVeryImportantPerson PersonCategoryEnum = "veryImportantPerson"
 )
 
+// Valid reports whether v is a literal of PersonCategoryEnum.
+func (v PersonCategoryEnum) Valid() bool {
+	switch v {
+	case PersonCategoryAdult,
+		PersonCategoryChild,
+		PersonCategoryEmergencyServicesPerson,
+		PersonCategoryFireman,
+		PersonCategoryInfant,
+		PersonCategoryMedicalStaff,
+		PersonCategoryMemberOfThePublic,
+		PersonCategoryPoliceman,
+		PersonCategoryPolitician,
+		PersonCategoryPublicTransportPassenger,
+		PersonCategorySickPerson,
+		PersonCategoryTrafficOfficer,
+		PersonCategoryTrafficWarden,
+		PersonCategoryVeryImportantPerson:
+		return true
+	default:
+		return false
+	}
+}
+
 // PhysicalMountingEnum (d2:PhysicalMountingEnum): The ways in which equipments such as VMS are
 // mounted or deployed on the road.
 type PhysicalMountingEnum string
@@ -3252,6 +5354,23 @@ const (
 	// Equipment mounted on a vehicle.
 	PhysicalMountingVehicleMounted PhysicalMountingEnum = "vehicleMounted"
 )
+
+// Valid reports whether v is a literal of PhysicalMountingEnum.
+func (v PhysicalMountingEnum) Valid() bool {
+	switch v {
+	case PhysicalMountingCentralReservationMounted,
+		PhysicalMountingGantryMounted,
+		PhysicalMountingOverheadBridgeMounted,
+		PhysicalMountingRoadsideCantileverMounted,
+		PhysicalMountingRoadsideMounted,
+		PhysicalMountingTrailerMounted,
+		PhysicalMountingTunnelEntranceMounted,
+		PhysicalMountingVehicleMounted:
+		return true
+	default:
+		return false
+	}
+}
 
 // PlacesEnum (d2:PlacesEnum): List of types of places.
 type PlacesEnum string
@@ -3328,6 +5447,49 @@ const (
 	PlacesOther PlacesEnum = "other"
 )
 
+// Valid reports whether v is a literal of PlacesEnum.
+func (v PlacesEnum) Valid() bool {
+	switch v {
+	case PlacesAroundBendsInTheRoad,
+		PlacesAtCustomsPosts,
+		PlacesAtHighAltitudes,
+		PlacesAtTollPlazas,
+		PlacesInBuiltUpAreas,
+		PlacesInContraflowSections,
+		PlacesInForestedAreas,
+		PlacesInGalleries,
+		PlacesInLowLyingAreas,
+		PlacesInRoadworksAreas,
+		PlacesInRuralAreas,
+		PlacesInShadedAreas,
+		PlacesInTheCityCentre,
+		PlacesInTheInnerCityAreas,
+		PlacesInTunnels,
+		PlacesOnBridges,
+		PlacesOnDownHillSections,
+		PlacesOnDualCarriagewaySections,
+		PlacesOnElevatedSections,
+		PlacesOnEnteringOrLeavingTunnels,
+		PlacesOnEnteringTheCountry,
+		PlacesOnFlyovers,
+		PlacesOnLeavingTheCountry,
+		PlacesOnMotorways,
+		PlacesOnNonMotorways,
+		PlacesOnPasses,
+		PlacesOnRoundabouts,
+		PlacesOnSingleCarriagewaySections,
+		PlacesOnSlipRoads,
+		PlacesOnUndergroundSections,
+		PlacesOnUnderpasses,
+		PlacesOnUpHillSections,
+		PlacesOverTheCrestOfHills,
+		PlacesOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // PollutantTypeEnum (d2:PollutantTypeEnum): Types of pollutant that can be measured in the
 // atmosphere.
 type PollutantTypeEnum string
@@ -3366,6 +5528,30 @@ const (
 	// Total hydrocarbons, i.e. including methane and non-methane.
 	PollutantTypeTotalHydrocarbons PollutantTypeEnum = "totalHydrocarbons"
 )
+
+// Valid reports whether v is a literal of PollutantTypeEnum.
+func (v PollutantTypeEnum) Valid() bool {
+	switch v {
+	case PollutantTypeBenzeneTolueneXylene,
+		PollutantTypeCarbonMonoxide,
+		PollutantTypeLead,
+		PollutantTypeMethane,
+		PollutantTypeNitricOxide,
+		PollutantTypeNitrogenDioxide,
+		PollutantTypeNitrogenMonoxide,
+		PollutantTypeNitrogenOxides,
+		PollutantTypeNonMethaneHydrocarbons,
+		PollutantTypeOzone,
+		PollutantTypeParticulates10,
+		PollutantTypePolycyclicAromaticHydrocarbons,
+		PollutantTypePrimaryParticulate,
+		PollutantTypeSulphurDioxide,
+		PollutantTypeTotalHydrocarbons:
+		return true
+	default:
+		return false
+	}
+}
 
 // PoorEnvironmentTypeEnum (d2:PoorEnvironmentTypeEnum): Types of poor environmental conditions.
 type PoorEnvironmentTypeEnum string
@@ -3474,6 +5660,64 @@ const (
 	PoorEnvironmentTypeWinterStorm PoorEnvironmentTypeEnum = "winterStorm"
 )
 
+// Valid reports whether v is a literal of PoorEnvironmentTypeEnum.
+func (v PoorEnvironmentTypeEnum) Valid() bool {
+	switch v {
+	case PoorEnvironmentTypeBadWeather,
+		PoorEnvironmentTypeBlizzard,
+		PoorEnvironmentTypeBlowingDust,
+		PoorEnvironmentTypeBlowingSnow,
+		PoorEnvironmentTypeCrosswinds,
+		PoorEnvironmentTypeDamagingHail,
+		PoorEnvironmentTypeDenseFog,
+		PoorEnvironmentTypeEclipse,
+		PoorEnvironmentTypeExtremeCold,
+		PoorEnvironmentTypeExtremeHeat,
+		PoorEnvironmentTypeFog,
+		PoorEnvironmentTypeFreezingFog,
+		PoorEnvironmentTypeFrost,
+		PoorEnvironmentTypeGales,
+		PoorEnvironmentTypeGustyWinds,
+		PoorEnvironmentTypeHail,
+		PoorEnvironmentTypeHeavyFrost,
+		PoorEnvironmentTypeHeavyRain,
+		PoorEnvironmentTypeHeavySnowfall,
+		PoorEnvironmentTypeHurricaneForceWinds,
+		PoorEnvironmentTypeLowSunGlare,
+		PoorEnvironmentTypeModerateFog,
+		PoorEnvironmentTypeOzonePollution,
+		PoorEnvironmentTypePollution,
+		PoorEnvironmentTypePatchyFog,
+		PoorEnvironmentTypePrecipitationInTheArea,
+		PoorEnvironmentTypeRain,
+		PoorEnvironmentTypeRainChangingToSnow,
+		PoorEnvironmentTypeSandStorms,
+		PoorEnvironmentTypeSevereExhaustPollution,
+		PoorEnvironmentTypeSevereSmog,
+		PoorEnvironmentTypeShowers,
+		PoorEnvironmentTypeSleet,
+		PoorEnvironmentTypeSmogAlert,
+		PoorEnvironmentTypeSmokeHazard,
+		PoorEnvironmentTypeSnowChangingToRain,
+		PoorEnvironmentTypeSnowfall,
+		PoorEnvironmentTypeSprayHazard,
+		PoorEnvironmentTypeStormForceWinds,
+		PoorEnvironmentTypeStrongGustsOfWind,
+		PoorEnvironmentTypeStrongWinds,
+		PoorEnvironmentTypeSwarmsOfInsects,
+		PoorEnvironmentTypeTemperatureFalling,
+		PoorEnvironmentTypeThunderstorms,
+		PoorEnvironmentTypeTornadoes,
+		PoorEnvironmentTypeVeryStrongGustsOfWind,
+		PoorEnvironmentTypeVisibilityReduced,
+		PoorEnvironmentTypeWhiteOut,
+		PoorEnvironmentTypeWinterStorm:
+		return true
+	default:
+		return false
+	}
+}
+
 // PositionAbsoluteEnum (d2:PositionAbsoluteEnum): Absolute positions of an item within an alloted
 // space.
 type PositionAbsoluteEnum string
@@ -3490,6 +5734,19 @@ const (
 	PositionAbsoluteAtBottom PositionAbsoluteEnum = "atBottom"
 )
 
+// Valid reports whether v is a literal of PositionAbsoluteEnum.
+func (v PositionAbsoluteEnum) Valid() bool {
+	switch v {
+	case PositionAbsoluteOnLeft,
+		PositionAbsoluteOnRight,
+		PositionAbsoluteAtTop,
+		PositionAbsoluteAtBottom:
+		return true
+	default:
+		return false
+	}
+}
+
 // PositionRelativeEnum (d2:PositionRelativeEnum): Relative positions of one item to another.
 type PositionRelativeEnum string
 
@@ -3504,6 +5761,19 @@ const (
 	// Positioned to the right of relative item.
 	PositionRelativeToTheRight PositionRelativeEnum = "toTheRight"
 )
+
+// Valid reports whether v is a literal of PositionRelativeEnum.
+func (v PositionRelativeEnum) Valid() bool {
+	switch v {
+	case PositionRelativeAbove,
+		PositionRelativeBelow,
+		PositionRelativeToTheLeft,
+		PositionRelativeToTheRight:
+		return true
+	default:
+		return false
+	}
+}
 
 // PrecipitationTypeEnum (d2:PrecipitationTypeEnum): Types of precipitation.
 type PrecipitationTypeEnum string
@@ -3524,6 +5794,21 @@ const (
 	PrecipitationTypeSnow PrecipitationTypeEnum = "snow"
 )
 
+// Valid reports whether v is a literal of PrecipitationTypeEnum.
+func (v PrecipitationTypeEnum) Valid() bool {
+	switch v {
+	case PrecipitationTypeDrizzle,
+		PrecipitationTypeFreezingRain,
+		PrecipitationTypeHail,
+		PrecipitationTypeRain,
+		PrecipitationTypeSleet,
+		PrecipitationTypeSnow:
+		return true
+	default:
+		return false
+	}
+}
+
 // ProbabilityOfOccurrenceEnum (d2:ProbabilityOfOccurrenceEnum): Levels of confidence that the
 // sender has in the information, ordered {certain, probable, risk of}.
 type ProbabilityOfOccurrenceEnum string
@@ -3539,6 +5824,18 @@ const (
 	// content.
 	ProbabilityOfOccurrenceRiskOf ProbabilityOfOccurrenceEnum = "riskOf"
 )
+
+// Valid reports whether v is a literal of ProbabilityOfOccurrenceEnum.
+func (v ProbabilityOfOccurrenceEnum) Valid() bool {
+	switch v {
+	case ProbabilityOfOccurrenceCertain,
+		ProbabilityOfOccurrenceProbable,
+		ProbabilityOfOccurrenceRiskOf:
+		return true
+	default:
+		return false
+	}
+}
 
 // PublicEventType2Enum (d2:PublicEventType2Enum): Additional types for a public event.
 type PublicEventType2Enum string
@@ -3572,6 +5869,28 @@ const (
 	// Some other kind of public event.
 	PublicEventType2Other PublicEventType2Enum = "other"
 )
+
+// Valid reports whether v is a literal of PublicEventType2Enum.
+func (v PublicEventType2Enum) Valid() bool {
+	switch v {
+	case PublicEventType2OpenAirConcert,
+		PublicEventType2SoundAndLightShow,
+		PublicEventType2ArtEvent,
+		PublicEventType2FlowerEvent,
+		PublicEventType2BeerFestival,
+		PublicEventType2FoodFestival,
+		PublicEventType2WineFestival,
+		PublicEventType2TheatricalEvent,
+		PublicEventType2FireworkDisplay,
+		PublicEventType2StreetFestival,
+		PublicEventType2FilmFestival,
+		PublicEventType2Unknown,
+		PublicEventType2Other:
+		return true
+	default:
+		return false
+	}
+}
 
 // PublicEventTypeEnum (d2:PublicEventTypeEnum): Types of public events.
 type PublicEventTypeEnum string
@@ -3681,6 +6000,63 @@ const (
 	PublicEventTypeOther PublicEventTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of PublicEventTypeEnum.
+func (v PublicEventTypeEnum) Valid() bool {
+	switch v {
+	case PublicEventTypeAgriculturalShow,
+		PublicEventTypeAirShow,
+		PublicEventTypeAthleticsMeeting,
+		PublicEventTypeCommercialEvent,
+		PublicEventTypeCulturalEvent,
+		PublicEventTypeBallGame,
+		PublicEventTypeBaseballGame,
+		PublicEventTypeBasketballGame,
+		PublicEventTypeBicycleRace,
+		PublicEventTypeBoatRace,
+		PublicEventTypeBoatShow,
+		PublicEventTypeBoxingTournament,
+		PublicEventTypeBullFight,
+		PublicEventTypeCeremonialEvent,
+		PublicEventTypeConcert,
+		PublicEventTypeCricketMatch,
+		PublicEventTypeExhibition,
+		PublicEventTypeFair,
+		PublicEventTypeFestival,
+		PublicEventTypeFilmTVMaking,
+		PublicEventTypeFootballMatch,
+		PublicEventTypeFunfair,
+		PublicEventTypeGardeningOrFlowerShow,
+		PublicEventTypeGolfTournament,
+		PublicEventTypeHockeyGame,
+		PublicEventTypeHorseRaceMeeting,
+		PublicEventTypeInternationalSportsMeeting,
+		PublicEventTypeMajorEvent,
+		PublicEventTypeMarathon,
+		PublicEventTypeMarket,
+		PublicEventTypeMatch,
+		PublicEventTypeMotorShow,
+		PublicEventTypeMotorSportRaceMeeting,
+		PublicEventTypeParade,
+		PublicEventTypeProcession,
+		PublicEventTypeRaceMeeting,
+		PublicEventTypeRugbyMatch,
+		PublicEventTypeSeveralMajorEvents,
+		PublicEventTypeShow,
+		PublicEventTypeShowJumping,
+		PublicEventTypeSportsMeeting,
+		PublicEventTypeStateOccasion,
+		PublicEventTypeTennisTournament,
+		PublicEventTypeTournament,
+		PublicEventTypeTradeFair,
+		PublicEventTypeWaterSportsMeeting,
+		PublicEventTypeWinterSportsMeeting,
+		PublicEventTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // PublicHolidayTypeEnum (d2:PublicHolidayTypeEnum): Types of public holiday.
 type PublicHolidayTypeEnum string
 
@@ -3731,6 +6107,36 @@ const (
 	PublicHolidayTypeOther PublicHolidayTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of PublicHolidayTypeEnum.
+func (v PublicHolidayTypeEnum) Valid() bool {
+	switch v {
+	case PublicHolidayTypeBetweenChristmasAndNewYear,
+		PublicHolidayTypeBoxingDay,
+		PublicHolidayTypeBridgeHoliday,
+		PublicHolidayTypeChristmasEve,
+		PublicHolidayTypeChristmasDayAndBoxingDay,
+		PublicHolidayTypeChristmasHolidayPeriod,
+		PublicHolidayTypeDayFollowingPublicHoliday,
+		PublicHolidayTypeEasterFridayHoliday,
+		PublicHolidayTypeEasterHolidayPeriod,
+		PublicHolidayTypeEasterMondayHoliday,
+		PublicHolidayTypeEasterSaturday,
+		PublicHolidayTypeEasterSunday,
+		PublicHolidayTypeEveOfPublicHoliday,
+		PublicHolidayTypeHolidayPeriod,
+		PublicHolidayTypeInLieuOfPublicHoliday,
+		PublicHolidayTypeJanuary2ndHoliday,
+		PublicHolidayTypeNewYearsDay,
+		PublicHolidayTypeNewYearsEve,
+		PublicHolidayTypeNotPublicHoliday,
+		PublicHolidayTypePublicHoliday,
+		PublicHolidayTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // ReferentTypeEnum (d2:ReferentTypeEnum): A set of types of known points along a linear object such
 // as a road.
 type ReferentTypeEnum string
@@ -3755,6 +6161,20 @@ const (
 	// representation of a road network.
 	ReferentTypeRoadNode ReferentTypeEnum = "roadNode"
 )
+
+// Valid reports whether v is a literal of ReferentTypeEnum.
+func (v ReferentTypeEnum) Valid() bool {
+	switch v {
+	case ReferentTypeBoundary,
+		ReferentTypeIntersection,
+		ReferentTypeReferenceMarker,
+		ReferentTypeLandmark,
+		ReferentTypeRoadNode:
+		return true
+	default:
+		return false
+	}
+}
 
 // RegulationEnum (d2:RegulationEnum): Regulation parameters for actions.
 type RegulationEnum string
@@ -3793,6 +6213,30 @@ const (
 	RegulationOther RegulationEnum = "other"
 )
 
+// Valid reports whether v is a literal of RegulationEnum.
+func (v RegulationEnum) Valid() bool {
+	switch v {
+	case RegulationPermitted,
+		RegulationProhibited,
+		RegulationPunishable,
+		RegulationSeasonalHeterogeneous,
+		RegulationPermittedOnlyAtParticularTimes,
+		RegulationPermittedOnlyOnParticularAreas,
+		RegulationProhibitedAtParticularTimes,
+		RegulationProhibitedOnParticularAreas,
+		RegulationOnlyOnRequest,
+		RegulationHeterogeneous,
+		RegulationOnlyOutsideBuildings,
+		RegulationOnlyInsideBuildings,
+		RegulationUnspecified,
+		RegulationUnknown,
+		RegulationOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // RelativeTrafficFlowEnum (d2:RelativeTrafficFlowEnum): Levels of assessment of the traffic flow
 // conditions relative to normally expected conditions at this date/time.
 type RelativeTrafficFlowEnum string
@@ -3811,6 +6255,20 @@ const (
 	RelativeTrafficFlowTrafficVeryMuchLighterThanNormal RelativeTrafficFlowEnum = "trafficVeryMuchLighterThanNormal"
 )
 
+// Valid reports whether v is a literal of RelativeTrafficFlowEnum.
+func (v RelativeTrafficFlowEnum) Valid() bool {
+	switch v {
+	case RelativeTrafficFlowTrafficVeryMuchHeavierThanNormal,
+		RelativeTrafficFlowTrafficHeavierThanNormal,
+		RelativeTrafficFlowTrafficFlowNormal,
+		RelativeTrafficFlowTrafficLighterThanNormal,
+		RelativeTrafficFlowTrafficVeryMuchLighterThanNormal:
+		return true
+	default:
+		return false
+	}
+}
+
 // RequestTypeEnum (d2:RequestTypeEnum): Types of requests that may be made by a client on a
 // supplier.
 type RequestTypeEnum string
@@ -3828,6 +6286,20 @@ const (
 	// A request for a client's subscription as currently held by a supplier.
 	RequestTypeSubscription RequestTypeEnum = "subscription"
 )
+
+// Valid reports whether v is a literal of RequestTypeEnum.
+func (v RequestTypeEnum) Valid() bool {
+	switch v {
+	case RequestTypeCatalogue,
+		RequestTypeFilter,
+		RequestTypeRequestData,
+		RequestTypeRequestHistoricalData,
+		RequestTypeSubscription:
+		return true
+	default:
+		return false
+	}
+}
 
 // ReroutingManagementTypeEnum (d2:ReroutingManagementTypeEnum): Management actions relating to
 // rerouting.
@@ -3862,6 +6334,25 @@ const (
 	ReroutingManagementTypeUseIntersectionOrJunction ReroutingManagementTypeEnum = "useIntersectionOrJunction"
 )
 
+// Valid reports whether v is a literal of ReroutingManagementTypeEnum.
+func (v ReroutingManagementTypeEnum) Valid() bool {
+	switch v {
+	case ReroutingManagementTypeDoNotFollowDiversionSigns,
+		ReroutingManagementTypeDoNotUseEntry,
+		ReroutingManagementTypeDoNotUseExit,
+		ReroutingManagementTypeDoNotUseIntersectionOrJunction,
+		ReroutingManagementTypeFollowDiversionSigns,
+		ReroutingManagementTypeFollowLocalDiversion,
+		ReroutingManagementTypeFollowSpecialMarkers,
+		ReroutingManagementTypeUseEntry,
+		ReroutingManagementTypeUseExit,
+		ReroutingManagementTypeUseIntersectionOrJunction:
+		return true
+	default:
+		return false
+	}
+}
+
 // ReservationTypeEnum (d2:ReservationTypeEnum): Reservation type enum.
 type ReservationTypeEnum string
 
@@ -3882,6 +6373,21 @@ const (
 	ReservationTypeUnspecified ReservationTypeEnum = "unspecified"
 )
 
+// Valid reports whether v is a literal of ReservationTypeEnum.
+func (v ReservationTypeEnum) Valid() bool {
+	switch v {
+	case ReservationTypeOptional,
+		ReservationTypeMandatory,
+		ReservationTypeNotAvailable,
+		ReservationTypePartly,
+		ReservationTypeUnknown,
+		ReservationTypeUnspecified:
+		return true
+	default:
+		return false
+	}
+}
+
 // ResponseEnum (d2:ResponseEnum): Types of response that a supplier can return to a requesting
 // client.
 type ResponseEnum string
@@ -3899,6 +6405,20 @@ const (
 	// A notification that the supplier has denied the client's request for a subscription.
 	ResponseSubscriptionRequestDenied ResponseEnum = "subscriptionRequestDenied"
 )
+
+// Valid reports whether v is a literal of ResponseEnum.
+func (v ResponseEnum) Valid() bool {
+	switch v {
+	case ResponseAcknowledge,
+		ResponseCatalogueRequestDenied,
+		ResponseFilterRequestDenied,
+		ResponseRequestDenied,
+		ResponseSubscriptionRequestDenied:
+		return true
+	default:
+		return false
+	}
+}
 
 // RestAreaActivityEnum (d2:RestAreaActivityEnum): Rest area activity enum.
 type RestAreaActivityEnum string
@@ -3922,6 +6442,23 @@ const (
 	// Other.
 	RestAreaActivityOther RestAreaActivityEnum = "other"
 )
+
+// Valid reports whether v is a literal of RestAreaActivityEnum.
+func (v RestAreaActivityEnum) Valid() bool {
+	switch v {
+	case RestAreaActivityOpenFire,
+		RestAreaActivityOvernightParking,
+		RestAreaActivityPicnic,
+		RestAreaActivitySmoking,
+		RestAreaActivityCamping,
+		RestAreaActivityHandlingHazardousMaterial,
+		RestAreaActivityBarbecue,
+		RestAreaActivityOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // RoadMaintenanceTypeEnum (d2:RoadMaintenanceTypeEnum): Types of road maintenance.
 type RoadMaintenanceTypeEnum string
@@ -3970,6 +6507,34 @@ const (
 	RoadMaintenanceTypeOther RoadMaintenanceTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of RoadMaintenanceTypeEnum.
+func (v RoadMaintenanceTypeEnum) Valid() bool {
+	switch v {
+	case RoadMaintenanceTypeClearanceWork,
+		RoadMaintenanceTypeControlledAvalanche,
+		RoadMaintenanceTypeInstallationWork,
+		RoadMaintenanceTypeGrassCuttingWork,
+		RoadMaintenanceTypeLitterClearance,
+		RoadMaintenanceTypeMaintenanceWork,
+		RoadMaintenanceTypeOverheadWorks,
+		RoadMaintenanceTypeRepairWork,
+		RoadMaintenanceTypeResurfacingWork,
+		RoadMaintenanceTypeRoadMarkingWork,
+		RoadMaintenanceTypeRoadsideWork,
+		RoadMaintenanceTypeRoadworksClearance,
+		RoadMaintenanceTypeRoadworks,
+		RoadMaintenanceTypeRockFallPreventativeMaintenance,
+		RoadMaintenanceTypeSaltingInProgress,
+		RoadMaintenanceTypeSnowploughsInUse,
+		RoadMaintenanceTypeSweepingOfRoad,
+		RoadMaintenanceTypeTreeAndVegetationCuttingWork,
+		RoadMaintenanceTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // RoadOperatorServiceDisruptionTypeEnum (d2:RoadOperatorServiceDisruptionTypeEnum): Types of
 // disruption to road operator services relevant to road users.
 type RoadOperatorServiceDisruptionTypeEnum string
@@ -3983,6 +6548,18 @@ const (
 	// No traffic officer patrol service is operating.
 	RoadOperatorServiceDisruptionTypeNoTrafficOfficerPatrolService RoadOperatorServiceDisruptionTypeEnum = "noTrafficOfficerPatrolService"
 )
+
+// Valid reports whether v is a literal of RoadOperatorServiceDisruptionTypeEnum.
+func (v RoadOperatorServiceDisruptionTypeEnum) Valid() bool {
+	switch v {
+	case RoadOperatorServiceDisruptionTypeEmergencyTelephoneNumberOutOfService,
+		RoadOperatorServiceDisruptionTypeInformationServiceTelephoneNumberOutOfService,
+		RoadOperatorServiceDisruptionTypeNoTrafficOfficerPatrolService:
+		return true
+	default:
+		return false
+	}
+}
 
 // RoadOrCarriagewayOrLaneManagementTypeEnum (d2:RoadOrCarriagewayOrLaneManagementTypeEnum):
 // Management actions relating to road, carriageway or lane usage.
@@ -4061,6 +6638,44 @@ const (
 	RoadOrCarriagewayOrLaneManagementTypeOther RoadOrCarriagewayOrLaneManagementTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of RoadOrCarriagewayOrLaneManagementTypeEnum.
+func (v RoadOrCarriagewayOrLaneManagementTypeEnum) Valid() bool {
+	switch v {
+	case RoadOrCarriagewayOrLaneManagementTypeCarPoolLaneInOperation,
+		RoadOrCarriagewayOrLaneManagementTypeCarriagewayClosures,
+		RoadOrCarriagewayOrLaneManagementTypeClearALaneForEmergencyVehicles,
+		RoadOrCarriagewayOrLaneManagementTypeClearALaneForSnowploughsAndGrittingVehicles,
+		RoadOrCarriagewayOrLaneManagementTypeClosedPermanentlyForTheWinter,
+		RoadOrCarriagewayOrLaneManagementTypeContraflow,
+		RoadOrCarriagewayOrLaneManagementTypeDoNotUseSpecifiedLanesOrCarriageways,
+		RoadOrCarriagewayOrLaneManagementTypeHardShoulderRunningInOperation,
+		RoadOrCarriagewayOrLaneManagementTypeHeightRestrictionInOperation,
+		RoadOrCarriagewayOrLaneManagementTypeIntermittentShortTermClosures,
+		RoadOrCarriagewayOrLaneManagementTypeKeepToTheLeft,
+		RoadOrCarriagewayOrLaneManagementTypeKeepToTheRight,
+		RoadOrCarriagewayOrLaneManagementTypeLaneClosures,
+		RoadOrCarriagewayOrLaneManagementTypeLanesDeviated,
+		RoadOrCarriagewayOrLaneManagementTypeNarrowLanes,
+		RoadOrCarriagewayOrLaneManagementTypeNewRoadworksLayout,
+		RoadOrCarriagewayOrLaneManagementTypeOvernightClosures,
+		RoadOrCarriagewayOrLaneManagementTypeRoadCleared,
+		RoadOrCarriagewayOrLaneManagementTypeRoadClosed,
+		RoadOrCarriagewayOrLaneManagementTypeRollingRoadBlock,
+		RoadOrCarriagewayOrLaneManagementTypeRushHourLaneInOperation,
+		RoadOrCarriagewayOrLaneManagementTypeSingleAlternateLineTraffic,
+		RoadOrCarriagewayOrLaneManagementTypeTidalFlowLaneInOperation,
+		RoadOrCarriagewayOrLaneManagementTypeTurnAroundInOperation,
+		RoadOrCarriagewayOrLaneManagementTypeUseOfSpecifiedLanesOrCarriagewaysAllowed,
+		RoadOrCarriagewayOrLaneManagementTypeUseSpecifiedLanesOrCarriageways,
+		RoadOrCarriagewayOrLaneManagementTypeVehicleStorageInOperation,
+		RoadOrCarriagewayOrLaneManagementTypeWeightRestrictionInOperation,
+		RoadOrCarriagewayOrLaneManagementTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // RoadTypeEnum (d2:RoadTypeEnum): Categorisation of the road type (motorway, main road, ...).
 type RoadTypeEnum string
 
@@ -4075,6 +6690,19 @@ const (
 	// Other.
 	RoadTypeOther RoadTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of RoadTypeEnum.
+func (v RoadTypeEnum) Valid() bool {
+	switch v {
+	case RoadTypeMotorway,
+		RoadTypeTrunkRoad,
+		RoadTypeMainRoad,
+		RoadTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // RoadsideAssistanceTypeEnum (d2:RoadsideAssistanceTypeEnum): Types of road side assistance.
 type RoadsideAssistanceTypeEnum string
@@ -4100,6 +6728,24 @@ const (
 	// Other than as defined in this enumeration.
 	RoadsideAssistanceTypeOther RoadsideAssistanceTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of RoadsideAssistanceTypeEnum.
+func (v RoadsideAssistanceTypeEnum) Valid() bool {
+	switch v {
+	case RoadsideAssistanceTypeAirAmbulance,
+		RoadsideAssistanceTypeBusPassengerAssistance,
+		RoadsideAssistanceTypeEmergencyServices,
+		RoadsideAssistanceTypeFirstAid,
+		RoadsideAssistanceTypeFoodDelivery,
+		RoadsideAssistanceTypeHelicopterRescue,
+		RoadsideAssistanceTypeVehicleRepair,
+		RoadsideAssistanceTypeVehicleRecovery,
+		RoadsideAssistanceTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // RoadsideServiceDisruptionTypeEnum (d2:RoadsideServiceDisruptionTypeEnum): Types of disruption to
 // roadside services relevant to road users.
@@ -4153,6 +6799,36 @@ const (
 	RoadsideServiceDisruptionTypeWaterShortage RoadsideServiceDisruptionTypeEnum = "waterShortage"
 )
 
+// Valid reports whether v is a literal of RoadsideServiceDisruptionTypeEnum.
+func (v RoadsideServiceDisruptionTypeEnum) Valid() bool {
+	switch v {
+	case RoadsideServiceDisruptionTypeBarClosed,
+		RoadsideServiceDisruptionTypeDieselShortage,
+		RoadsideServiceDisruptionTypeFuelShortage,
+		RoadsideServiceDisruptionTypeLpgShortage,
+		RoadsideServiceDisruptionTypeMethaneShortage,
+		RoadsideServiceDisruptionTypeNoDieselForHeavyVehicles,
+		RoadsideServiceDisruptionTypeNoDieselForLightVehicles,
+		RoadsideServiceDisruptionTypeNoPublicTelephones,
+		RoadsideServiceDisruptionTypeNoToiletFacilities,
+		RoadsideServiceDisruptionTypeNoVehicleRepairFacilities,
+		RoadsideServiceDisruptionTypePetrolShortage,
+		RoadsideServiceDisruptionTypeRestAreaBusy,
+		RoadsideServiceDisruptionTypeRestAreaClosed,
+		RoadsideServiceDisruptionTypeRestAreaOvercrowdedDriveToAnotherRestArea,
+		RoadsideServiceDisruptionTypeServiceAreaBusy,
+		RoadsideServiceDisruptionTypeServiceAreaClosed,
+		RoadsideServiceDisruptionTypeServiceAreaFuelStationClosed,
+		RoadsideServiceDisruptionTypeServiceAreaOvercrowdedDriveToAnotherServiceArea,
+		RoadsideServiceDisruptionTypeServiceAreaRestaurantClosed,
+		RoadsideServiceDisruptionTypeSomeCommercialServicesClosed,
+		RoadsideServiceDisruptionTypeWaterShortage:
+		return true
+	default:
+		return false
+	}
+}
+
 // RoadworksDurationEnum (d2:RoadworksDurationEnum): Expected durations of roadworks in general
 // terms.
 type RoadworksDurationEnum string
@@ -4167,6 +6843,18 @@ const (
 	RoadworksDurationShortTerm RoadworksDurationEnum = "shortTerm"
 )
 
+// Valid reports whether v is a literal of RoadworksDurationEnum.
+func (v RoadworksDurationEnum) Valid() bool {
+	switch v {
+	case RoadworksDurationLongTerm,
+		RoadworksDurationMediumTerm,
+		RoadworksDurationShortTerm:
+		return true
+	default:
+		return false
+	}
+}
+
 // RoadworksScaleEnum (d2:RoadworksScaleEnum): Coarse classifications of the scale of roadworks in
 // terms of the traffic disruption they are likely to cause.
 type RoadworksScaleEnum string
@@ -4180,6 +6868,18 @@ const (
 	// The roadworks are likely to cause minor traffic disruption.
 	RoadworksScaleMinor RoadworksScaleEnum = "minor"
 )
+
+// Valid reports whether v is a literal of RoadworksScaleEnum.
+func (v RoadworksScaleEnum) Valid() bool {
+	switch v {
+	case RoadworksScaleMajor,
+		RoadworksScaleMedium,
+		RoadworksScaleMinor:
+		return true
+	default:
+		return false
+	}
+}
 
 // ServiceFacilityTypeEnum (d2:ServiceFacilityTypeEnum): Service facilities available on the parking
 // site, parking space or group of parking spaces. In distinction to equipment, a service is mostly
@@ -4248,6 +6948,43 @@ const (
 	ServiceFacilityTypeOther ServiceFacilityTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of ServiceFacilityTypeEnum.
+func (v ServiceFacilityTypeEnum) Valid() bool {
+	switch v {
+	case ServiceFacilityTypeHotel,
+		ServiceFacilityTypeMotel,
+		ServiceFacilityTypeOvernightAccommodation,
+		ServiceFacilityTypeShop,
+		ServiceFacilityTypeKiosk,
+		ServiceFacilityTypeFoodShopping,
+		ServiceFacilityTypeCafe,
+		ServiceFacilityTypeRestaurant,
+		ServiceFacilityTypeRestaurantSelfService,
+		ServiceFacilityTypeMotorwayRestaurant,
+		ServiceFacilityTypeMotorwayRestaurantSmall,
+		ServiceFacilityTypeSparePartsShopping,
+		ServiceFacilityTypePetrolStation,
+		ServiceFacilityTypeVehicleMaintenance,
+		ServiceFacilityTypeTyreRepair,
+		ServiceFacilityTypeTruckRepair,
+		ServiceFacilityTypeTruckWash,
+		ServiceFacilityTypeCarWash,
+		ServiceFacilityTypePharmacy,
+		ServiceFacilityTypeMedicalFacility,
+		ServiceFacilityTypePolice,
+		ServiceFacilityTypeTouristInformation,
+		ServiceFacilityTypeBikeSharing,
+		ServiceFacilityTypeDocstop,
+		ServiceFacilityTypeLaundry,
+		ServiceFacilityTypeLeisureActivities,
+		ServiceFacilityTypeUnknown,
+		ServiceFacilityTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // SeverityEnum (d2:SeverityEnum): Levels of severity of a situation as whole assessed by the impact
 // that the situation may have on traffic flow as perceived by the supplier.
 type SeverityEnum string
@@ -4269,6 +7006,22 @@ const (
 	// Perceived by supplier as being of an unknown level.
 	SeverityUnknown SeverityEnum = "unknown"
 )
+
+// Valid reports whether v is a literal of SeverityEnum.
+func (v SeverityEnum) Valid() bool {
+	switch v {
+	case SeverityHighest,
+		SeverityHigh,
+		SeverityMedium,
+		SeverityLow,
+		SeverityLowest,
+		SeverityNone,
+		SeverityUnknown:
+		return true
+	default:
+		return false
+	}
+}
 
 // SourceTypeEnum (d2:SourceTypeEnum): Type of sources from which situation information may be
 // derived.
@@ -4326,6 +7079,37 @@ const (
 	SourceTypeVideoProcessingMonitoringStation SourceTypeEnum = "videoProcessingMonitoringStation"
 )
 
+// Valid reports whether v is a literal of SourceTypeEnum.
+func (v SourceTypeEnum) Valid() bool {
+	switch v {
+	case SourceTypeAutomobileClubPatrol,
+		SourceTypeCameraObservation,
+		SourceTypeFreightVehicleOperator,
+		SourceTypeInductionLoopMonitoringStation,
+		SourceTypeInfraredMonitoringStation,
+		SourceTypeMicrowaveMonitoringStation,
+		SourceTypeMobileTelephoneCaller,
+		SourceTypeNonPoliceEmergencyServicePatrol,
+		SourceTypeOtherInformation,
+		SourceTypeOtherOfficialVehicle,
+		SourceTypePolicePatrol,
+		SourceTypePrivateBreakdownService,
+		SourceTypePublicAndPrivateUtilities,
+		SourceTypeRegisteredMotoristObserver,
+		SourceTypeRoadAuthorities,
+		SourceTypeRoadOperatorPatrol,
+		SourceTypeRoadsideTelephoneCaller,
+		SourceTypeSpotterAircraft,
+		SourceTypeTrafficMonitoringStation,
+		SourceTypeTransitOperator,
+		SourceTypeVehicleProbeMeasurement,
+		SourceTypeVideoProcessingMonitoringStation:
+		return true
+	default:
+		return false
+	}
+}
+
 // SpecialDayTypeEnum (d2:SpecialDayTypeEnum): Collection of general types of days.
 type SpecialDayTypeEnum string
 
@@ -4381,6 +7165,39 @@ const (
 	SpecialDayTypeOther SpecialDayTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of SpecialDayTypeEnum.
+func (v SpecialDayTypeEnum) Valid() bool {
+	switch v {
+	case SpecialDayTypeBicycleRaceDay,
+		SpecialDayTypeBullFightDay,
+		SpecialDayTypeCarnivalDay,
+		SpecialDayTypeExhibitionDay,
+		SpecialDayTypeFestivalDay,
+		SpecialDayTypeGamesDay,
+		SpecialDayTypeHorseRaceMeetingDay,
+		SpecialDayTypeHuntMeetingDay,
+		SpecialDayTypeMarathonRaceDay,
+		SpecialDayTypeMarketDay,
+		SpecialDayTypeMotorSportRaceMeetingDay,
+		SpecialDayTypeNonWorkingDay,
+		SpecialDayTypeRaceMeetingDay,
+		SpecialDayTypeRegattaDay,
+		SpecialDayTypeShowDay,
+		SpecialDayTypeSportsMeetingDay,
+		SpecialDayTypeWorkingDay,
+		SpecialDayTypeSchoolDay,
+		SpecialDayTypeElectionDay,
+		SpecialDayTypePublicHoliday,
+		SpecialDayTypeHolidays,
+		SpecialDayTypeUndefinedDayType,
+		SpecialDayTypeUnknown,
+		SpecialDayTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // SpeedManagementTypeEnum (d2:SpeedManagementTypeEnum): Management actions relating to speed.
 type SpeedManagementTypeEnum string
 
@@ -4402,6 +7219,22 @@ const (
 	// Other than as defined in this enumeration.
 	SpeedManagementTypeOther SpeedManagementTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of SpeedManagementTypeEnum.
+func (v SpeedManagementTypeEnum) Valid() bool {
+	switch v {
+	case SpeedManagementTypeActiveSpeedControlInOperation,
+		SpeedManagementTypeDoNotSlowdownUnnecessarily,
+		SpeedManagementTypeObserveSpeedLimit,
+		SpeedManagementTypePoliceSpeedChecksInOperation,
+		SpeedManagementTypeReduceYourSpeed,
+		SpeedManagementTypeSpeedRestrictionInOperation,
+		SpeedManagementTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // SubjectTypeOfWorksEnum (d2:SubjectTypeOfWorksEnum): Subject types of construction or maintenance
 // work.
@@ -4457,6 +7290,38 @@ const (
 	SubjectTypeOfWorksOther SubjectTypeOfWorksEnum = "other"
 )
 
+// Valid reports whether v is a literal of SubjectTypeOfWorksEnum.
+func (v SubjectTypeOfWorksEnum) Valid() bool {
+	switch v {
+	case SubjectTypeOfWorksBridge,
+		SubjectTypeOfWorksBuriedCables,
+		SubjectTypeOfWorksBuriedServices,
+		SubjectTypeOfWorksCrashBarrier,
+		SubjectTypeOfWorksGallery,
+		SubjectTypeOfWorksGantry,
+		SubjectTypeOfWorksGasMainWork,
+		SubjectTypeOfWorksInterchange,
+		SubjectTypeOfWorksJunction,
+		SubjectTypeOfWorksLevelCrossing,
+		SubjectTypeOfWorksLightingSystem,
+		SubjectTypeOfWorksMeasurementEquipment,
+		SubjectTypeOfWorksNoiseProtection,
+		SubjectTypeOfWorksRoad,
+		SubjectTypeOfWorksRoadsideDrains,
+		SubjectTypeOfWorksRoadsideEmbankment,
+		SubjectTypeOfWorksRoadsideEquipment,
+		SubjectTypeOfWorksRoadSigns,
+		SubjectTypeOfWorksRoundabout,
+		SubjectTypeOfWorksTollGate,
+		SubjectTypeOfWorksTunnel,
+		SubjectTypeOfWorksWaterMain,
+		SubjectTypeOfWorksOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // SubscriptionStateEnum (d2:SubscriptionStateEnum): The state of a client's current subscription.
 type SubscriptionStateEnum string
 
@@ -4467,6 +7332,17 @@ const (
 	// The client's subscription as registered with a supplier is currently suspended.
 	SubscriptionStateSuspended SubscriptionStateEnum = "suspended"
 )
+
+// Valid reports whether v is a literal of SubscriptionStateEnum.
+func (v SubscriptionStateEnum) Valid() bool {
+	switch v {
+	case SubscriptionStateActive,
+		SubscriptionStateSuspended:
+		return true
+	default:
+		return false
+	}
+}
 
 // TimePrecisionEnum (d2:TimePrecisionEnum): List of precisions to which times can be given.
 type TimePrecisionEnum string
@@ -4487,6 +7363,21 @@ const (
 	TimePrecisionHour TimePrecisionEnum = "hour"
 )
 
+// Valid reports whether v is a literal of TimePrecisionEnum.
+func (v TimePrecisionEnum) Valid() bool {
+	switch v {
+	case TimePrecisionTenthsOfSecond,
+		TimePrecisionSecond,
+		TimePrecisionMinute,
+		TimePrecisionQuarterHour,
+		TimePrecisionHalfHour,
+		TimePrecisionHour:
+		return true
+	default:
+		return false
+	}
+}
+
 // TpegLoc01AreaLocationSubtypeEnum (d2:TpegLoc01AreaLocationSubtypeEnum): Types of area.
 type TpegLoc01AreaLocationSubtypeEnum string
 
@@ -4498,6 +7389,17 @@ const (
 	TpegLoc01AreaLocationSubtypeOther TpegLoc01AreaLocationSubtypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of TpegLoc01AreaLocationSubtypeEnum.
+func (v TpegLoc01AreaLocationSubtypeEnum) Valid() bool {
+	switch v {
+	case TpegLoc01AreaLocationSubtypeLargeArea,
+		TpegLoc01AreaLocationSubtypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // TpegLoc01FramedPointLocationSubtypeEnum (d2:TpegLoc01FramedPointLocationSubtypeEnum): Types of
 // points on the road network framed by two other points on the same road.
 type TpegLoc01FramedPointLocationSubtypeEnum string
@@ -4507,6 +7409,16 @@ const (
 	// A point on the road network framed by two other points on the same road.
 	TpegLoc01FramedPointLocationSubtypeFramedPoint TpegLoc01FramedPointLocationSubtypeEnum = "framedPoint"
 )
+
+// Valid reports whether v is a literal of TpegLoc01FramedPointLocationSubtypeEnum.
+func (v TpegLoc01FramedPointLocationSubtypeEnum) Valid() bool {
+	switch v {
+	case TpegLoc01FramedPointLocationSubtypeFramedPoint:
+		return true
+	default:
+		return false
+	}
+}
 
 // TpegLoc01LinearLocationSubtypeEnum (d2:TpegLoc01LinearLocationSubtypeEnum): Types of linear
 // location.
@@ -4519,6 +7431,16 @@ const (
 	TpegLoc01LinearLocationSubtypeSegment TpegLoc01LinearLocationSubtypeEnum = "segment"
 )
 
+// Valid reports whether v is a literal of TpegLoc01LinearLocationSubtypeEnum.
+func (v TpegLoc01LinearLocationSubtypeEnum) Valid() bool {
+	switch v {
+	case TpegLoc01LinearLocationSubtypeSegment:
+		return true
+	default:
+		return false
+	}
+}
+
 // TpegLoc01SimplePointLocationSubtypeEnum (d2:TpegLoc01SimplePointLocationSubtypeEnum): Types of
 // simple point.
 type TpegLoc01SimplePointLocationSubtypeEnum string
@@ -4530,6 +7452,17 @@ const (
 	// A point on the road network which is not at a junction or intersection.
 	TpegLoc01SimplePointLocationSubtypeNonLinkedPoint TpegLoc01SimplePointLocationSubtypeEnum = "nonLinkedPoint"
 )
+
+// Valid reports whether v is a literal of TpegLoc01SimplePointLocationSubtypeEnum.
+func (v TpegLoc01SimplePointLocationSubtypeEnum) Valid() bool {
+	switch v {
+	case TpegLoc01SimplePointLocationSubtypeIntersection,
+		TpegLoc01SimplePointLocationSubtypeNonLinkedPoint:
+		return true
+	default:
+		return false
+	}
+}
 
 // TpegLoc03AreaDescriptorSubtypeEnum (d2:TpegLoc03AreaDescriptorSubtypeEnum): Descriptors for
 // describing area locations.
@@ -4561,6 +7494,26 @@ const (
 	TpegLoc03AreaDescriptorSubtypeOther TpegLoc03AreaDescriptorSubtypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of TpegLoc03AreaDescriptorSubtypeEnum.
+func (v TpegLoc03AreaDescriptorSubtypeEnum) Valid() bool {
+	switch v {
+	case TpegLoc03AreaDescriptorSubtypeAdministrativeAreaName,
+		TpegLoc03AreaDescriptorSubtypeAdministrativeReferenceName,
+		TpegLoc03AreaDescriptorSubtypeAreaName,
+		TpegLoc03AreaDescriptorSubtypeCountyName,
+		TpegLoc03AreaDescriptorSubtypeLakeName,
+		TpegLoc03AreaDescriptorSubtypeNationName,
+		TpegLoc03AreaDescriptorSubtypePoliceForceControlAreaName,
+		TpegLoc03AreaDescriptorSubtypeRegionName,
+		TpegLoc03AreaDescriptorSubtypeSeaName,
+		TpegLoc03AreaDescriptorSubtypeTownName,
+		TpegLoc03AreaDescriptorSubtypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // TpegLoc03IlcPointDescriptorSubtypeEnum (d2:TpegLoc03IlcPointDescriptorSubtypeEnum): Descriptors
 // for describing a junction by identifying the intersecting roads at a road junction.
 type TpegLoc03IlcPointDescriptorSubtypeEnum string
@@ -4575,6 +7528,18 @@ const (
 	TpegLoc03IlcPointDescriptorSubtypeTpegIlcName3 TpegLoc03IlcPointDescriptorSubtypeEnum = "tpegIlcName3"
 )
 
+// Valid reports whether v is a literal of TpegLoc03IlcPointDescriptorSubtypeEnum.
+func (v TpegLoc03IlcPointDescriptorSubtypeEnum) Valid() bool {
+	switch v {
+	case TpegLoc03IlcPointDescriptorSubtypeTpegIlcName1,
+		TpegLoc03IlcPointDescriptorSubtypeTpegIlcName2,
+		TpegLoc03IlcPointDescriptorSubtypeTpegIlcName3:
+		return true
+	default:
+		return false
+	}
+}
+
 // TpegLoc03JunctionPointDescriptorSubtypeEnum (d2:TpegLoc03JunctionPointDescriptorSubtypeEnum):
 // Descriptors for describing a point at a road junction.
 type TpegLoc03JunctionPointDescriptorSubtypeEnum string
@@ -4584,6 +7549,16 @@ const (
 	// Name of a road network junction where two or more roads join.
 	TpegLoc03JunctionPointDescriptorSubtypeJunctionName TpegLoc03JunctionPointDescriptorSubtypeEnum = "junctionName"
 )
+
+// Valid reports whether v is a literal of TpegLoc03JunctionPointDescriptorSubtypeEnum.
+func (v TpegLoc03JunctionPointDescriptorSubtypeEnum) Valid() bool {
+	switch v {
+	case TpegLoc03JunctionPointDescriptorSubtypeJunctionName:
+		return true
+	default:
+		return false
+	}
+}
 
 // TpegLoc03OtherPointDescriptorSubtypeEnum (d2:TpegLoc03OtherPointDescriptorSubtypeEnum):
 // Descriptors other than junction names and road descriptors which can help to identify the
@@ -4650,6 +7625,43 @@ const (
 	TpegLoc03OtherPointDescriptorSubtypeOther TpegLoc03OtherPointDescriptorSubtypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of TpegLoc03OtherPointDescriptorSubtypeEnum.
+func (v TpegLoc03OtherPointDescriptorSubtypeEnum) Valid() bool {
+	switch v {
+	case TpegLoc03OtherPointDescriptorSubtypeAdministrativeAreaName,
+		TpegLoc03OtherPointDescriptorSubtypeAdministrativeReferenceName,
+		TpegLoc03OtherPointDescriptorSubtypeAirportName,
+		TpegLoc03OtherPointDescriptorSubtypeAreaName,
+		TpegLoc03OtherPointDescriptorSubtypeBuildingName,
+		TpegLoc03OtherPointDescriptorSubtypeBusStopIdentifier,
+		TpegLoc03OtherPointDescriptorSubtypeBusStopName,
+		TpegLoc03OtherPointDescriptorSubtypeCanalName,
+		TpegLoc03OtherPointDescriptorSubtypeCountyName,
+		TpegLoc03OtherPointDescriptorSubtypeFerryPortName,
+		TpegLoc03OtherPointDescriptorSubtypeIntersectionName,
+		TpegLoc03OtherPointDescriptorSubtypeLakeName,
+		TpegLoc03OtherPointDescriptorSubtypeLinkName,
+		TpegLoc03OtherPointDescriptorSubtypeLocalLinkName,
+		TpegLoc03OtherPointDescriptorSubtypeMetroStationName,
+		TpegLoc03OtherPointDescriptorSubtypeNationName,
+		TpegLoc03OtherPointDescriptorSubtypeNonLinkedPointName,
+		TpegLoc03OtherPointDescriptorSubtypeParkingFacilityName,
+		TpegLoc03OtherPointDescriptorSubtypePointName,
+		TpegLoc03OtherPointDescriptorSubtypePointOfInterestName,
+		TpegLoc03OtherPointDescriptorSubtypeRailwayStation,
+		TpegLoc03OtherPointDescriptorSubtypeRegionName,
+		TpegLoc03OtherPointDescriptorSubtypeRiverName,
+		TpegLoc03OtherPointDescriptorSubtypeSeaName,
+		TpegLoc03OtherPointDescriptorSubtypeServiceAreaName,
+		TpegLoc03OtherPointDescriptorSubtypeTidalRiverName,
+		TpegLoc03OtherPointDescriptorSubtypeTownName,
+		TpegLoc03OtherPointDescriptorSubtypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // TpegLoc04HeightTypeEnum (d2:TpegLoc04HeightTypeEnum): Types of height.
 type TpegLoc04HeightTypeEnum string
 
@@ -4681,6 +7693,27 @@ const (
 	TpegLoc04HeightTypeOther TpegLoc04HeightTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of TpegLoc04HeightTypeEnum.
+func (v TpegLoc04HeightTypeEnum) Valid() bool {
+	switch v {
+	case TpegLoc04HeightTypeAbove,
+		TpegLoc04HeightTypeAboveSeaLevel,
+		TpegLoc04HeightTypeAboveStreetLevel,
+		TpegLoc04HeightTypeAt,
+		TpegLoc04HeightTypeAtSeaLevel,
+		TpegLoc04HeightTypeAtStreetLevel,
+		TpegLoc04HeightTypeBelow,
+		TpegLoc04HeightTypeBelowSeaLevel,
+		TpegLoc04HeightTypeBelowStreetLevel,
+		TpegLoc04HeightTypeUndefined,
+		TpegLoc04HeightTypeUnknown,
+		TpegLoc04HeightTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // TrafficConstrictionTypeEnum (d2:TrafficConstrictionTypeEnum): Types of constriction to which
 // traffic is subjected as a result of an event.
 type TrafficConstrictionTypeEnum string
@@ -4701,6 +7734,21 @@ const (
 	TrafficConstrictionTypeRoadPartiallyObstructed TrafficConstrictionTypeEnum = "roadPartiallyObstructed"
 )
 
+// Valid reports whether v is a literal of TrafficConstrictionTypeEnum.
+func (v TrafficConstrictionTypeEnum) Valid() bool {
+	switch v {
+	case TrafficConstrictionTypeCarriagewayBlocked,
+		TrafficConstrictionTypeCarriagewayPartiallyObstructed,
+		TrafficConstrictionTypeLanesBlocked,
+		TrafficConstrictionTypeLanesPartiallyObstructed,
+		TrafficConstrictionTypeRoadBlocked,
+		TrafficConstrictionTypeRoadPartiallyObstructed:
+		return true
+	default:
+		return false
+	}
+}
+
 // TrafficFlowCharacteristicsEnum (d2:TrafficFlowCharacteristicsEnum): A collection of terms for
 // describing the characteristics of traffic flow.
 type TrafficFlowCharacteristicsEnum string
@@ -4718,6 +7766,19 @@ const (
 	// event.
 	TrafficFlowCharacteristicsTrafficBlocked TrafficFlowCharacteristicsEnum = "trafficBlocked"
 )
+
+// Valid reports whether v is a literal of TrafficFlowCharacteristicsEnum.
+func (v TrafficFlowCharacteristicsEnum) Valid() bool {
+	switch v {
+	case TrafficFlowCharacteristicsErraticFlow,
+		TrafficFlowCharacteristicsSmoothFlow,
+		TrafficFlowCharacteristicsStopAndGo,
+		TrafficFlowCharacteristicsTrafficBlocked:
+		return true
+	default:
+		return false
+	}
+}
 
 // TrafficStatusEnum (d2:TrafficStatusEnum): List of terms used to describe traffic conditions.
 type TrafficStatusEnum string
@@ -4738,6 +7799,20 @@ const (
 	TrafficStatusUnknown TrafficStatusEnum = "unknown"
 )
 
+// Valid reports whether v is a literal of TrafficStatusEnum.
+func (v TrafficStatusEnum) Valid() bool {
+	switch v {
+	case TrafficStatusImpossible,
+		TrafficStatusCongested,
+		TrafficStatusHeavy,
+		TrafficStatusFreeFlow,
+		TrafficStatusUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // TrafficTrendTypeEnum (d2:TrafficTrendTypeEnum): List of terms used to describe the trend in
 // traffic conditions.
 type TrafficTrendTypeEnum string
@@ -4754,6 +7829,19 @@ const (
 	// The trend of traffic conditions is currently unknown.
 	TrafficTrendTypeUnknown TrafficTrendTypeEnum = "unknown"
 )
+
+// Valid reports whether v is a literal of TrafficTrendTypeEnum.
+func (v TrafficTrendTypeEnum) Valid() bool {
+	switch v {
+	case TrafficTrendTypeTrafficBuildingUp,
+		TrafficTrendTypeTrafficEasing,
+		TrafficTrendTypeTrafficStable,
+		TrafficTrendTypeUnknown:
+		return true
+	default:
+		return false
+	}
+}
 
 // TrafficTypeEnum (d2:TrafficTypeEnum): Types of traffic, mostly classified by its destination
 // type.
@@ -4789,6 +7877,28 @@ const (
 	// Traffic heading towards local visitor attraction.
 	TrafficTypeVisitorTraffic TrafficTypeEnum = "visitorTraffic"
 )
+
+// Valid reports whether v is a literal of TrafficTypeEnum.
+func (v TrafficTypeEnum) Valid() bool {
+	switch v {
+	case TrafficTypeAccessOnlyTraffic,
+		TrafficTypeDestinedForAirport,
+		TrafficTypeDestinedForAirportArrivals,
+		TrafficTypeDestinedForAirportDepartures,
+		TrafficTypeDestinedForFerryService,
+		TrafficTypeDestinedForRailService,
+		TrafficTypeHolidayTraffic,
+		TrafficTypeLocalTraffic,
+		TrafficTypeLongDistanceTraffic,
+		TrafficTypeRegionalTraffic,
+		TrafficTypeResidentsOnlyTraffic,
+		TrafficTypeThroughTraffic,
+		TrafficTypeVisitorTraffic:
+		return true
+	default:
+		return false
+	}
+}
 
 // TransitServiceInformationEnum (d2:TransitServiceInformationEnum): Types of public transport
 // information.
@@ -4845,6 +7955,37 @@ const (
 	TransitServiceInformationOther TransitServiceInformationEnum = "other"
 )
 
+// Valid reports whether v is a literal of TransitServiceInformationEnum.
+func (v TransitServiceInformationEnum) Valid() bool {
+	switch v {
+	case TransitServiceInformationCancellations,
+		TransitServiceInformationDelayDueToBadWeather,
+		TransitServiceInformationDelayDueToRepairs,
+		TransitServiceInformationDelayedUntilFurtherNotice,
+		TransitServiceInformationDelaysDueToFlotsam,
+		TransitServiceInformationDepartureOnSchedule,
+		TransitServiceInformationFerryReplacedByIceRoad,
+		TransitServiceInformationFreeShuttleServiceOperating,
+		TransitServiceInformationInformationServiceNotAvailable,
+		TransitServiceInformationIrregularServiceDelays,
+		TransitServiceInformationLoadCapacityChanged,
+		TransitServiceInformationRestrictionsForLongerVehicles,
+		TransitServiceInformationServiceDelays,
+		TransitServiceInformationServiceDelaysOfUncertainDuration,
+		TransitServiceInformationServiceFullyBooked,
+		TransitServiceInformationServiceNotOperating,
+		TransitServiceInformationServiceNotOperatingSubstituteServiceAvailable,
+		TransitServiceInformationServiceSuspended,
+		TransitServiceInformationServiceWithdrawn,
+		TransitServiceInformationShuttleServiceOperating,
+		TransitServiceInformationTemporaryChangesToTimetables,
+		TransitServiceInformationOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // TransitServiceTypeEnum (d2:TransitServiceTypeEnum): Types of transport services available to the
 // general public.
 type TransitServiceTypeEnum string
@@ -4867,6 +8008,22 @@ const (
 	TransitServiceTypeUndergroundMetro TransitServiceTypeEnum = "undergroundMetro"
 )
 
+// Valid reports whether v is a literal of TransitServiceTypeEnum.
+func (v TransitServiceTypeEnum) Valid() bool {
+	switch v {
+	case TransitServiceTypeAir,
+		TransitServiceTypeBus,
+		TransitServiceTypeFerry,
+		TransitServiceTypeHydrofoil,
+		TransitServiceTypeRail,
+		TransitServiceTypeTram,
+		TransitServiceTypeUndergroundMetro:
+		return true
+	default:
+		return false
+	}
+}
+
 // TravelTimeTrendTypeEnum (d2:TravelTimeTrendTypeEnum): List of terms used to describe the trend in
 // travel times.
 type TravelTimeTrendTypeEnum string
@@ -4880,6 +8037,18 @@ const (
 	// Travel times are stable.
 	TravelTimeTrendTypeStable TravelTimeTrendTypeEnum = "stable"
 )
+
+// Valid reports whether v is a literal of TravelTimeTrendTypeEnum.
+func (v TravelTimeTrendTypeEnum) Valid() bool {
+	switch v {
+	case TravelTimeTrendTypeDecreasing,
+		TravelTimeTrendTypeIncreasing,
+		TravelTimeTrendTypeStable:
+		return true
+	default:
+		return false
+	}
+}
 
 // TravelTimeTypeEnum (d2:TravelTimeTypeEnum): List of ways in which travel times are derived.
 type TravelTimeTypeEnum string
@@ -4895,6 +8064,19 @@ const (
 	// Travel time is reconstituted from other measurements.
 	TravelTimeTypeReconstituted TravelTimeTypeEnum = "reconstituted"
 )
+
+// Valid reports whether v is a literal of TravelTimeTypeEnum.
+func (v TravelTimeTypeEnum) Valid() bool {
+	switch v {
+	case TravelTimeTypeBest,
+		TravelTimeTypeEstimated,
+		TravelTimeTypeInstantaneous,
+		TravelTimeTypeReconstituted:
+		return true
+	default:
+		return false
+	}
+}
 
 // TruckParkingDynamicManagementEnum (d2:TruckParkingDynamicManagementEnum): Dynamic parking mode
 // enum.
@@ -4914,6 +8096,19 @@ const (
 	TruckParkingDynamicManagementOther TruckParkingDynamicManagementEnum = "other"
 )
 
+// Valid reports whether v is a literal of TruckParkingDynamicManagementEnum.
+func (v TruckParkingDynamicManagementEnum) Valid() bool {
+	switch v {
+	case TruckParkingDynamicManagementCompactParking,
+		TruckParkingDynamicManagementQueueParking,
+		TruckParkingDynamicManagementNoDynamicParkingManagement,
+		TruckParkingDynamicManagementOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // UpdateMethodEnum (d2:UpdateMethodEnum): The types of updates of situations that may be requested
 // by a client.
 type UpdateMethodEnum string
@@ -4931,6 +8126,18 @@ const (
 	UpdateMethodSnapshot UpdateMethodEnum = "snapshot"
 )
 
+// Valid reports whether v is a literal of UpdateMethodEnum.
+func (v UpdateMethodEnum) Valid() bool {
+	switch v {
+	case UpdateMethodAllElementUpdate,
+		UpdateMethodSingleElementUpdate,
+		UpdateMethodSnapshot:
+		return true
+	default:
+		return false
+	}
+}
+
 // UrbanParkingSiteTypeEnum (d2:UrbanParkingSiteTypeEnum): The type of an urban parking site.
 type UrbanParkingSiteTypeEnum string
 
@@ -4945,6 +8152,18 @@ const (
 	UrbanParkingSiteTypeOther UrbanParkingSiteTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of UrbanParkingSiteTypeEnum.
+func (v UrbanParkingSiteTypeEnum) Valid() bool {
+	switch v {
+	case UrbanParkingSiteTypeOnStreetParking,
+		UrbanParkingSiteTypeOffStreetParking,
+		UrbanParkingSiteTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // UrgencyEnum (d2:UrgencyEnum): Degrees of urgency that a receiving client should associate with
 // the disseminate of the information contained in the publication.
 type UrgencyEnum string
@@ -4958,6 +8177,18 @@ const (
 	// Dissemination of the information is of normal urgency.
 	UrgencyNormalUrgency UrgencyEnum = "normalUrgency"
 )
+
+// Valid reports whether v is a literal of UrgencyEnum.
+func (v UrgencyEnum) Valid() bool {
+	switch v {
+	case UrgencyExtremelyUrgent,
+		UrgencyUrgent,
+		UrgencyNormalUrgency:
+		return true
+	default:
+		return false
+	}
+}
 
 // UrlLinkTypeEnum (d2:UrlLinkTypeEnum): Types of URL links.
 type UrlLinkTypeEnum string
@@ -4979,6 +8210,22 @@ const (
 	// Other than as defined in this enumeration.
 	UrlLinkTypeOther UrlLinkTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of UrlLinkTypeEnum.
+func (v UrlLinkTypeEnum) Valid() bool {
+	switch v {
+	case UrlLinkTypeDocumentPdf,
+		UrlLinkTypeHtml,
+		UrlLinkTypeImage,
+		UrlLinkTypeRss,
+		UrlLinkTypeVideoStream,
+		UrlLinkTypeVoiceStream,
+		UrlLinkTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // UserTypeEnum (d2:UserTypeEnum): Types of users; used for parking but also for usage of equipment
 // and services.
@@ -5060,6 +8307,51 @@ const (
 	UserTypeUnknown UserTypeEnum = "unknown"
 )
 
+// Valid reports whether v is a literal of UserTypeEnum.
+func (v UserTypeEnum) Valid() bool {
+	switch v {
+	case UserTypeAllUsers,
+		UserTypeShoppers,
+		UserTypeHotelGuests,
+		UserTypeSubscribers,
+		UserTypeReservationHolders,
+		UserTypeSeasonTicketHolders,
+		UserTypeRegisteredDisabledUsers,
+		UserTypeDisabled,
+		UserTypeHandicapped,
+		UserTypeHearingImpaired,
+		UserTypeVisuallyImpaired,
+		UserTypeWheelchairUsers,
+		UserTypeElderlyUsers,
+		UserTypeFamilies,
+		UserTypeMen,
+		UserTypeWomen,
+		UserTypePregnantWomen,
+		UserTypePensioners,
+		UserTypeStudents,
+		UserTypeStaff,
+		UserTypeEmployees,
+		UserTypeCustomers,
+		UserTypeVisitors,
+		UserTypeMembers,
+		UserTypeShortTermParker,
+		UserTypeLongTermParker,
+		UserTypeOvernightParker,
+		UserTypeSportEventAwaySupporters,
+		UserTypeSportEventHomeSupporters,
+		UserTypeResidents,
+		UserTypeCommuters,
+		UserTypeParkAndRideUsers,
+		UserTypeParkAndWalkUser,
+		UserTypeParkAndCycleUser,
+		UserTypeOther,
+		UserTypeUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // ValidityStatusEnum (d2:ValidityStatusEnum): Values of validity status that can be assigned to a
 // described event, action or item.
 type ValidityStatusEnum string
@@ -5076,6 +8368,18 @@ const (
 	// of the validity time specification.
 	ValidityStatusDefinedByValidityTimeSpec ValidityStatusEnum = "definedByValidityTimeSpec"
 )
+
+// Valid reports whether v is a literal of ValidityStatusEnum.
+func (v ValidityStatusEnum) Valid() bool {
+	switch v {
+	case ValidityStatusActive,
+		ValidityStatusSuspended,
+		ValidityStatusDefinedByValidityTimeSpec:
+		return true
+	default:
+		return false
+	}
+}
 
 // VehicleEquipmentEnum (d2:VehicleEquipmentEnum): Types of vehicle equipment in use or on board.
 type VehicleEquipmentEnum string
@@ -5095,6 +8399,21 @@ const (
 	// Vehicle which is not carrying on board snow tyres or chains.
 	VehicleEquipmentWithoutSnowTyresOrChainsOnBoard VehicleEquipmentEnum = "withoutSnowTyresOrChainsOnBoard"
 )
+
+// Valid reports whether v is a literal of VehicleEquipmentEnum.
+func (v VehicleEquipmentEnum) Valid() bool {
+	switch v {
+	case VehicleEquipmentNotUsingSnowChains,
+		VehicleEquipmentNotUsingSnowChainsOrTyres,
+		VehicleEquipmentSnowChainsInUse,
+		VehicleEquipmentSnowTyresInUse,
+		VehicleEquipmentSnowChainsOrTyresInUse,
+		VehicleEquipmentWithoutSnowTyresOrChainsOnBoard:
+		return true
+	default:
+		return false
+	}
+}
 
 // VehicleObstructionTypeEnum (d2:VehicleObstructionTypeEnum): Types of obstructions involving
 // vehicles.
@@ -5167,6 +8486,44 @@ const (
 	VehicleObstructionTypeOther VehicleObstructionTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of VehicleObstructionTypeEnum.
+func (v VehicleObstructionTypeEnum) Valid() bool {
+	switch v {
+	case VehicleObstructionTypeAbandonedVehicle,
+		VehicleObstructionTypeAbnormalLoad,
+		VehicleObstructionTypeBrokenDownBus,
+		VehicleObstructionTypeBrokenDownHeavyLorry,
+		VehicleObstructionTypeBrokenDownVehicle,
+		VehicleObstructionTypeConvoy,
+		VehicleObstructionTypeDamagedVehicle,
+		VehicleObstructionTypeDangerousSlowMovingVehicle,
+		VehicleObstructionTypeEmergencyVehicle,
+		VehicleObstructionTypeHighSpeedEmergencyVehicle,
+		VehicleObstructionTypeLongLoad,
+		VehicleObstructionTypeMilitaryConvoy,
+		VehicleObstructionTypeOverheightVehicle,
+		VehicleObstructionTypeProhibitedVehicleOnTheRoadway,
+		VehicleObstructionTypeSaltingOrGrittingVehicleInUse,
+		VehicleObstructionTypeSlowMovingMaintenanceVehicle,
+		VehicleObstructionTypeSlowVehicle,
+		VehicleObstructionTypeSnowplough,
+		VehicleObstructionTypeTrackLayingVehicle,
+		VehicleObstructionTypeUnlitVehicleOnTheRoad,
+		VehicleObstructionTypeVehicleOnFire,
+		VehicleObstructionTypeVehicleCarryingHazardousMaterials,
+		VehicleObstructionTypeVehicleInDifficulty,
+		VehicleObstructionTypeVehicleOnWrongCarriageway,
+		VehicleObstructionTypeVehicleStuck,
+		VehicleObstructionTypeVehicleStuckUnderBridge,
+		VehicleObstructionTypeVehicleWithOverheightLoad,
+		VehicleObstructionTypeVehicleWithOverwideLoad,
+		VehicleObstructionTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // VehicleStatusEnum (d2:VehicleStatusEnum): The status of a vehicle.
 type VehicleStatusEnum string
 
@@ -5187,6 +8544,21 @@ const (
 	// Vehicle is on fire.
 	VehicleStatusOnFire VehicleStatusEnum = "onFire"
 )
+
+// Valid reports whether v is a literal of VehicleStatusEnum.
+func (v VehicleStatusEnum) Valid() bool {
+	switch v {
+	case VehicleStatusAbandoned,
+		VehicleStatusBrokenDown,
+		VehicleStatusBurntOut,
+		VehicleStatusDamaged,
+		VehicleStatusDamagedAndImmobilized,
+		VehicleStatusOnFire:
+		return true
+	default:
+		return false
+	}
+}
 
 // VehicleType2Enum (d2:VehicleType2Enum): Vehicle types which are currently not supported in
 // vehicleType.
@@ -5217,6 +8589,26 @@ const (
 	// Unknown.
 	VehicleType2Unknown VehicleType2Enum = "unknown"
 )
+
+// Valid reports whether v is a literal of VehicleType2Enum.
+func (v VehicleType2Enum) Valid() bool {
+	switch v {
+	case VehicleType2Motorhome,
+		VehicleType2LightGoodsVehicle,
+		VehicleType2HeavyGoodsVehicle,
+		VehicleType2Minibus,
+		VehicleType2SmallCar,
+		VehicleType2LargeCar,
+		VehicleType2LightGoodsVehicleWithTrailer,
+		VehicleType2HeavyGoodsVehicleWithTrailer,
+		VehicleType2HeavyHaulageVehicle,
+		VehicleType2PassengerCar,
+		VehicleType2Unknown:
+		return true
+	default:
+		return false
+	}
+}
 
 // VehicleTypeEnum (d2:VehicleTypeEnum): Types of vehicle.
 type VehicleTypeEnum string
@@ -5290,6 +8682,46 @@ const (
 	VehicleTypeOther VehicleTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of VehicleTypeEnum.
+func (v VehicleTypeEnum) Valid() bool {
+	switch v {
+	case VehicleTypeAgriculturalVehicle,
+		VehicleTypeAnyVehicle,
+		VehicleTypeArticulatedVehicle,
+		VehicleTypeBicycle,
+		VehicleTypeBus,
+		VehicleTypeCar,
+		VehicleTypeCaravan,
+		VehicleTypeCarOrLightVehicle,
+		VehicleTypeCarWithCaravan,
+		VehicleTypeCarWithTrailer,
+		VehicleTypeConstructionOrMaintenanceVehicle,
+		VehicleTypeFourWheelDrive,
+		VehicleTypeHighSidedVehicle,
+		VehicleTypeLorry,
+		VehicleTypeMoped,
+		VehicleTypeMotorcycle,
+		VehicleTypeMotorcycleWithSideCar,
+		VehicleTypeMotorscooter,
+		VehicleTypeTanker,
+		VehicleTypeThreeWheeledVehicle,
+		VehicleTypeTrailer,
+		VehicleTypeTram,
+		VehicleTypeTwoWheeledVehicle,
+		VehicleTypeVan,
+		VehicleTypeVehicleWithCatalyticConverter,
+		VehicleTypeVehicleWithoutCatalyticConverter,
+		VehicleTypeVehicleWithCaravan,
+		VehicleTypeVehicleWithTrailer,
+		VehicleTypeWithEvenNumberedRegistrationPlates,
+		VehicleTypeWithOddNumberedRegistrationPlates,
+		VehicleTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // VehicleUsage2Enum (d2:VehicleUsage2Enum): Vehicle usage types which are currently not supported
 // in vehicleUsageType.
 type VehicleUsage2Enum string
@@ -5301,6 +8733,17 @@ const (
 	// Vehicles operated by a car-sharing company.
 	VehicleUsage2CarSharing VehicleUsage2Enum = "carSharing"
 )
+
+// Valid reports whether v is a literal of VehicleUsage2Enum.
+func (v VehicleUsage2Enum) Valid() bool {
+	switch v {
+	case VehicleUsage2CityLogistics,
+		VehicleUsage2CarSharing:
+		return true
+	default:
+		return false
+	}
+}
 
 // VehicleUsageEnum (d2:VehicleUsageEnum): Types of usage of a vehicle.
 type VehicleUsageEnum string
@@ -5329,6 +8772,25 @@ const (
 	// Vehicle used to provide an authorised taxi service.
 	VehicleUsageTaxi VehicleUsageEnum = "taxi"
 )
+
+// Valid reports whether v is a literal of VehicleUsageEnum.
+func (v VehicleUsageEnum) Valid() bool {
+	switch v {
+	case VehicleUsageAgricultural,
+		VehicleUsageCommercial,
+		VehicleUsageEmergencyServices,
+		VehicleUsageMilitary,
+		VehicleUsageNonCommercial,
+		VehicleUsagePatrol,
+		VehicleUsageRecoveryServices,
+		VehicleUsageRoadMaintenanceOrConstruction,
+		VehicleUsageRoadOperator,
+		VehicleUsageTaxi:
+		return true
+	default:
+		return false
+	}
+}
 
 // VmsDatexPictogramEnum (d2:VmsDatexPictogramEnum): Types of main pictograms.
 type VmsDatexPictogramEnum string
@@ -5541,6 +9003,110 @@ const (
 	VmsDatexPictogramOther VmsDatexPictogramEnum = "other"
 )
 
+// Valid reports whether v is a literal of VmsDatexPictogramEnum.
+func (v VmsDatexPictogramEnum) Valid() bool {
+	switch v {
+	case VmsDatexPictogramAccident,
+		VmsDatexPictogramAdvisorySpeed,
+		VmsDatexPictogramAnimalsOnRoad,
+		VmsDatexPictogramBlankVoid,
+		VmsDatexPictogramBridgeClosed,
+		VmsDatexPictogramBridgeSwingInOperation,
+		VmsDatexPictogramCarParkFull,
+		VmsDatexPictogramCarParkSpacesAvailable,
+		VmsDatexPictogramCarriagewayNarrows,
+		VmsDatexPictogramCarriagewayNarrowsOnTheLeft,
+		VmsDatexPictogramCarriagewayNarrowsOnTheRight,
+		VmsDatexPictogramCarriagewayReducedToOneLane,
+		VmsDatexPictogramCarriagewayReducedToTwoLanes,
+		VmsDatexPictogramCarriagewayReducedToThreeLanes,
+		VmsDatexPictogramChainsOrSnowTyresRecommended,
+		VmsDatexPictogramCompulsoryMinimumSpeed,
+		VmsDatexPictogramCrossWind,
+		VmsDatexPictogramDangerOfFire,
+		VmsDatexPictogramDrivingOfVehiclesLessThanXMetresApartProhibited,
+		VmsDatexPictogramEndOfAdvisorySpeed,
+		VmsDatexPictogramEndOfCompulsoryMinimumSpeed,
+		VmsDatexPictogramEndOfProhibitionOfOvertaking,
+		VmsDatexPictogramEndOfProhibitionOfOvertakingForGoodsVehicles,
+		VmsDatexPictogramEndOfSpeedLimit,
+		VmsDatexPictogramExitClosed,
+		VmsDatexPictogramFallingRocks,
+		VmsDatexPictogramFastenChildrensSeatBelts,
+		VmsDatexPictogramFastenYourSeatBelt,
+		VmsDatexPictogramFire,
+		VmsDatexPictogramFloodingOrFlashFloods,
+		VmsDatexPictogramFog,
+		VmsDatexPictogramFootballMatch,
+		VmsDatexPictogramHardShoulderNotRunning,
+		VmsDatexPictogramHardShoulderRunning,
+		VmsDatexPictogramKeepASafeDistance,
+		VmsDatexPictogramKeepLeft,
+		VmsDatexPictogramKeepRight,
+		VmsDatexPictogramLane1ClosedOf2,
+		VmsDatexPictogramLane2ClosedOf2,
+		VmsDatexPictogramLane1ClosedOf3,
+		VmsDatexPictogramLane3ClosedOf3,
+		VmsDatexPictogramLanes1And2ClosedOf3,
+		VmsDatexPictogramLanes2And3ClosedOf3,
+		VmsDatexPictogramLane1ClosedOf4,
+		VmsDatexPictogramLane4ClosedOf4,
+		VmsDatexPictogramLanes1And2ClosedOf4,
+		VmsDatexPictogramLanes3And4ClosedOf4,
+		VmsDatexPictogramLanes1And2And3ClosedOf4,
+		VmsDatexPictogramLanes2And3And4ClosedOf4,
+		VmsDatexPictogramLaneClosed,
+		VmsDatexPictogramLaneDeviationToLeft,
+		VmsDatexPictogramLaneDeviationToRight,
+		VmsDatexPictogramLaneOpen,
+		VmsDatexPictogramLeftHandLaneClosed,
+		VmsDatexPictogramLightSignals,
+		VmsDatexPictogramLooseGravel,
+		VmsDatexPictogramMaintenanceVehicleInAction,
+		VmsDatexPictogramMaximumSpeedLimitedToTheFigureIndicated,
+		VmsDatexPictogramNarrowLanesAead,
+		VmsDatexPictogramNoEntry,
+		VmsDatexPictogramNoEntryForAnyPowerDrivenVehicleDrawingATrailer,
+		VmsDatexPictogramNoEntryForAnyPowerDrivenVehicleDrawingATrailerOtherThanASemiTrailerOrASingleAxleTrailer,
+		VmsDatexPictogramNoEntryForGoodsVehicles,
+		VmsDatexPictogramNoEntryForVehiclesExceedingXTonnesLadenMass,
+		VmsDatexPictogramNoEntryForVehiclesHavingAMassExceedingXTonnesOnOneAxle,
+		VmsDatexPictogramNoEntryForVehiclesHavingAnOverallHeightExceedingXMetres,
+		VmsDatexPictogramNoEntryForVehiclesHavingAnOverallLengthExceedingXMetres,
+		VmsDatexPictogramNoEntryForVehiclesHavingAnOverallWidthExceedingXMetres,
+		VmsDatexPictogramNoEntryForVehiclesCarryingDangerousGoods,
+		VmsDatexPictogramOtherDangers,
+		VmsDatexPictogramOvertakingByGoodsVehiclesProhibited,
+		VmsDatexPictogramOvertakingProhibited,
+		VmsDatexPictogramPollutionOrSmogAlert,
+		VmsDatexPictogramQueue,
+		VmsDatexPictogramRain,
+		VmsDatexPictogramRightHandLaneClosed,
+		VmsDatexPictogramRoadClosedAhead,
+		VmsDatexPictogramRoadworks,
+		VmsDatexPictogramSlipperyRoad,
+		VmsDatexPictogramSmoke,
+		VmsDatexPictogramSnow,
+		VmsDatexPictogramSnowChainsCompulsory,
+		VmsDatexPictogramSnowTyresCompulsory,
+		VmsDatexPictogramSnowPloughInAction,
+		VmsDatexPictogramSpeedCamerasInAction,
+		VmsDatexPictogramTrafficCongestion,
+		VmsDatexPictogramTrafficDeviatedToOppositeCarriagewayAhead,
+		VmsDatexPictogramTrafficPartiallyDeviatedToOppositeCarriagewayAhead,
+		VmsDatexPictogramTunnelClosed,
+		VmsDatexPictogramTurnLeft,
+		VmsDatexPictogramTurnRight,
+		VmsDatexPictogramTwoWayTraffic,
+		VmsDatexPictogramUnevenRoad,
+		VmsDatexPictogramVehicleFire,
+		VmsDatexPictogramOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // VmsDatexSupplementalPictogramEnum (d2:VmsDatexSupplementalPictogramEnum): Types of pictograms
 // displayable in supplementary panels (normally below the main pictogram display which it
 // qualifies).
@@ -5586,6 +9152,31 @@ const (
 	VmsDatexSupplementalPictogramOther VmsDatexSupplementalPictogramEnum = "other"
 )
 
+// Valid reports whether v is a literal of VmsDatexSupplementalPictogramEnum.
+func (v VmsDatexSupplementalPictogramEnum) Valid() bool {
+	switch v {
+	case VmsDatexSupplementalPictogramDistanceToTheBeginningofTheApplicationZone,
+		VmsDatexSupplementalPictogramExceptAnyPowerDrivenVehicleDrawingTrailer,
+		VmsDatexSupplementalPictogramExceptBus,
+		VmsDatexSupplementalPictogramExceptGoodsVehicles,
+		VmsDatexSupplementalPictogramExceptSemiTrailer,
+		VmsDatexSupplementalPictogramExceptVehiclesCarryingDangerousGoods,
+		VmsDatexSupplementalPictogramInCaseOfIceOrSnow,
+		VmsDatexSupplementalPictogramLengthOfTheApplicationZone,
+		VmsDatexSupplementalPictogramRestrictedToAnyPowerDrivenVehicleDrawingTrailer,
+		VmsDatexSupplementalPictogramRestricetdToBus,
+		VmsDatexSupplementalPictogramRestrictedToGoodsVehicles,
+		VmsDatexSupplementalPictogramRestrictedToSemiTrailer,
+		VmsDatexSupplementalPictogramRestrictedToVehiclesCarryingDangerousGoods,
+		VmsDatexSupplementalPictogramMaintenanceVehicles,
+		VmsDatexSupplementalPictogramSnowPloughs,
+		VmsDatexSupplementalPictogramOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // VmsFaultEnum (d2:VmsFaultEnum): Types of variable message sign faults.
 type VmsFaultEnum string
 
@@ -5608,6 +9199,23 @@ const (
 	// Other than as defined in this enumeration.
 	VmsFaultOther VmsFaultEnum = "other"
 )
+
+// Valid reports whether v is a literal of VmsFaultEnum.
+func (v VmsFaultEnum) Valid() bool {
+	switch v {
+	case VmsFaultCommunicationsFailure,
+		VmsFaultIncorrectMessageDisplayed,
+		VmsFaultIncorrectPictogramDisplayed,
+		VmsFaultOutOfService,
+		VmsFaultPowerFailure,
+		VmsFaultUnableToClearDown,
+		VmsFaultUnknown,
+		VmsFaultOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // VmsLuminanceLevelEnum (d2:VmsLuminanceLevelEnum): Levels of luminance applicable to VMS.
 type VmsLuminanceLevelEnum string
@@ -5633,6 +9241,24 @@ const (
 	// Luminance is set at level defined for foggy night time conditions.
 	VmsLuminanceLevelFoggyNight VmsLuminanceLevelEnum = "foggyNight"
 )
+
+// Valid reports whether v is a literal of VmsLuminanceLevelEnum.
+func (v VmsLuminanceLevelEnum) Valid() bool {
+	switch v {
+	case VmsLuminanceLevelSwitchedOff,
+		VmsLuminanceLevelTesting,
+		VmsLuminanceLevelNight,
+		VmsLuminanceLevelOvercast,
+		VmsLuminanceLevelBroadDaylight,
+		VmsLuminanceLevelSunInEyes,
+		VmsLuminanceLevelSunOnBack,
+		VmsLuminanceLevelFoggyDay,
+		VmsLuminanceLevelFoggyNight:
+		return true
+	default:
+		return false
+	}
+}
 
 // VmsMessageInformationTypeEnum (d2:VmsMessageInformationTypeEnum): Types of information
 // displayable on a VMS.
@@ -5662,6 +9288,23 @@ const (
 	VmsMessageInformationTypeTravelTime VmsMessageInformationTypeEnum = "travelTime"
 )
 
+// Valid reports whether v is a literal of VmsMessageInformationTypeEnum.
+func (v VmsMessageInformationTypeEnum) Valid() bool {
+	switch v {
+	case VmsMessageInformationTypeCampaignMessage,
+		VmsMessageInformationTypeDateTime,
+		VmsMessageInformationTypeFutureInformation,
+		VmsMessageInformationTypeInstructionOrMessage,
+		VmsMessageInformationTypeSituationWarning,
+		VmsMessageInformationTypeTemperature,
+		VmsMessageInformationTypeTrafficManagement,
+		VmsMessageInformationTypeTravelTime:
+		return true
+	default:
+		return false
+	}
+}
+
 // VmsTypeEnum (d2:VmsTypeEnum): Type of variable message sign.
 type VmsTypeEnum string
 
@@ -5680,6 +9323,20 @@ const (
 	// Other than as defined in this enumeration.
 	VmsTypeOther VmsTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of VmsTypeEnum.
+func (v VmsTypeEnum) Valid() bool {
+	switch v {
+	case VmsTypeColourGraphic,
+		VmsTypeContinuousSign,
+		VmsTypeMonochromeGraphic,
+		VmsTypeMatrixSign,
+		VmsTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // WeatherRelatedRoadConditionTypeEnum (d2:WeatherRelatedRoadConditionTypeEnum): Types of road
 // surface conditions which are related to the weather.
@@ -5744,6 +9401,41 @@ const (
 	WeatherRelatedRoadConditionTypeOther WeatherRelatedRoadConditionTypeEnum = "other"
 )
 
+// Valid reports whether v is a literal of WeatherRelatedRoadConditionTypeEnum.
+func (v WeatherRelatedRoadConditionTypeEnum) Valid() bool {
+	switch v {
+	case WeatherRelatedRoadConditionTypeBlackIce,
+		WeatherRelatedRoadConditionTypeDeepSnow,
+		WeatherRelatedRoadConditionTypeDry,
+		WeatherRelatedRoadConditionTypeFreezingOfWetRoads,
+		WeatherRelatedRoadConditionTypeFreezingPavements,
+		WeatherRelatedRoadConditionTypeFreezingRain,
+		WeatherRelatedRoadConditionTypeFreshSnow,
+		WeatherRelatedRoadConditionTypeIce,
+		WeatherRelatedRoadConditionTypeIceBuildUp,
+		WeatherRelatedRoadConditionTypeIceWithWheelBarTracks,
+		WeatherRelatedRoadConditionTypeIcyPatches,
+		WeatherRelatedRoadConditionTypeLooseSnow,
+		WeatherRelatedRoadConditionTypeNormalWinterConditionsForPedestrians,
+		WeatherRelatedRoadConditionTypePackedSnow,
+		WeatherRelatedRoadConditionTypeRoadSurfaceMelting,
+		WeatherRelatedRoadConditionTypeSlipperyRoad,
+		WeatherRelatedRoadConditionTypeSlushOnRoad,
+		WeatherRelatedRoadConditionTypeSlushStrings,
+		WeatherRelatedRoadConditionTypeSnowDrifts,
+		WeatherRelatedRoadConditionTypeSnowOnPavement,
+		WeatherRelatedRoadConditionTypeSnowOnTheRoad,
+		WeatherRelatedRoadConditionTypeSurfaceWater,
+		WeatherRelatedRoadConditionTypeWet,
+		WeatherRelatedRoadConditionTypeWetAndIcyRoad,
+		WeatherRelatedRoadConditionTypeWetIcyPavement,
+		WeatherRelatedRoadConditionTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // WeekOfMonthEnum (d2:WeekOfMonthEnum): Weeks of the month.
 type WeekOfMonthEnum string
 
@@ -5760,6 +9452,20 @@ const (
 	// Fifth week of the month (at most only 3 days and non in February when not a leap year).
 	WeekOfMonthFifthWeekOfMonth WeekOfMonthEnum = "fifthWeekOfMonth"
 )
+
+// Valid reports whether v is a literal of WeekOfMonthEnum.
+func (v WeekOfMonthEnum) Valid() bool {
+	switch v {
+	case WeekOfMonthFirstWeekOfMonth,
+		WeekOfMonthSecondWeekOfMonth,
+		WeekOfMonthThirdWeekOfMonth,
+		WeekOfMonthFourthWeekOfMonth,
+		WeekOfMonthFifthWeekOfMonth:
+		return true
+	default:
+		return false
+	}
+}
 
 // WinterEquipmentManagementTypeEnum (d2:WinterEquipmentManagementTypeEnum): Instructions relating
 // to the use of winter equipment.
@@ -5780,6 +9486,21 @@ const (
 	// Other than as defined in this enumeration.
 	WinterEquipmentManagementTypeOther WinterEquipmentManagementTypeEnum = "other"
 )
+
+// Valid reports whether v is a literal of WinterEquipmentManagementTypeEnum.
+func (v WinterEquipmentManagementTypeEnum) Valid() bool {
+	switch v {
+	case WinterEquipmentManagementTypeDoNoUseStudTyres,
+		WinterEquipmentManagementTypeUseSnowChains,
+		WinterEquipmentManagementTypeUseSnowChainsOrTyres,
+		WinterEquipmentManagementTypeUseSnowTyres,
+		WinterEquipmentManagementTypeWinterEquipmentOnBoardRequired,
+		WinterEquipmentManagementTypeOther:
+		return true
+	default:
+		return false
+	}
+}
 
 // AbnormalTraffic (class d2:AbnormalTraffic): A traffic condition which is not normal.
 type AbnormalTraffic struct {

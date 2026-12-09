@@ -1,0 +1,7 @@
+{
+  "profile": "mdm-baustellen-04-00-00",
+  "flags": {
+    "source-crs": "EPSG:25832",
+    "point-coordinates-crs": "EPSG:25832"
+  }
+}

@@ -18,14 +18,25 @@ var schemaSets = []string{
 	"schemas/v3.7-model",
 }
 
+// fixtureDirs hold v3.7 documents: hand-written examples and the importer's golden outputs.
+var fixtureDirs = []string{"testdata/v3.7", "testdata/v2.3/golden"}
+
 func fixtures(t *testing.T, ext string) []string {
 	t.Helper()
-	files, err := filepath.Glob(filepath.Join(root, "testdata", "v3.7", "*"+ext))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(files) == 0 {
-		t.Fatalf("no %s files in testdata/v3.7", ext)
+	var files []string
+	for _, dir := range fixtureDirs {
+		found, err := filepath.Glob(filepath.Join(root, dir, "*"+ext))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(found) == 0 {
+			t.Fatalf("no %s files in %s", ext, dir)
+		}
+		for _, f := range found {
+			if !strings.HasSuffix(f, ".report.json") {
+				files = append(files, f)
+			}
+		}
 	}
 	return files
 }

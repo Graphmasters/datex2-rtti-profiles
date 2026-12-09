@@ -228,7 +228,8 @@ func TestDecodeJSONIssues(t *testing.T) {
 	for _, tc := range []struct{ name, rec, want string }{
 		{"valid", fmt.Sprintf(rec, ""), ""},
 		{"unknown property", fmt.Sprintf(rec, `,"bogus":1`), "error decode.unknown-property payload/sitSituationPublication/situation/0/situationRecord/0/sitMaintenanceWorks/bogus"},
-		{"two wrapper keys", `{"sitMaintenanceWorks":{},"sitConstructionWorks":{}}`, "error decode.wrapper payload/sitSituationPublication/situation/0/situationRecord/0"},
+		{"two wrapper keys", strings.Replace(fmt.Sprintf(rec, ""), `"roadMaintenanceType":[{"value":"roadworks"}]}}`, `"roadMaintenanceType":[{"value":"roadworks"}]},"sitSpeedManagement":{}}`, 1), "error decode.wrapper payload/sitSituationPublication/situation/0/situationRecord/0"},
+		{"missing member", strings.Replace(fmt.Sprintf(rec, ""), `"probabilityOfOccurrence":{"value":"certain"},`, "", 1), "error decode.missing payload/sitSituationPublication/situation/0/situationRecord/0/sitMaintenanceWorks"},
 		{"no wrapper key", `{}`, "error decode.wrapper payload/sitSituationPublication/situation/0/situationRecord/0"},
 		{"not an array", "", ""},
 	} {

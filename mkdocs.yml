@@ -22,9 +22,21 @@ nav:
   - English:
       - Overview: index.md
       - DATEX II v3.7 model: models-v3.7.md
+      - DATEX II v2.3 model: models-v2.3.md
+      - Mapping v2.3 to v3.7: mapping-v2.3.md
+      - Mapping MDM Baustellen: mapping-mdm.md
+      - Import flags: import-flags.md
+      - Command-line converter: cli.md
+      - Architecture: architecture.md
   - Deutsch:
       - Überblick: index_de.md
       - DATEX-II-v3.7-Modell: models-v3.7_de.md
+      - DATEX-II-v2.3-Modell: models-v2.3_de.md
+      - v2.3 auf v3.7 abbilden: mapping-v2.3_de.md
+      - MDM Baustellen abbilden: mapping-mdm_de.md
+      - Import-Flags: import-flags_de.md
+      - Kommandozeilen-Konverter: cli_de.md
+      - Architektur: architecture_de.md
 
 theme:
   # The built-in "mkdocs" theme. It ships its CSS, fonts and scripts with the site.

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example of the vanilla DATEX II v2.3 model. All ids, names and coordinates are made up. -->
+<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2">
+  <exchange>
+    <supplierIdentification><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="SituationPublication" lang="en">
+    <publicationTime>2026-12-01T09:00:00Z</publicationTime>
+    <publicationCreator><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></publicationCreator>
+    <situation id="V-1" version="3">
+      <headerInformation><confidentiality>noRestriction</confidentiality><informationStatus>real</informationStatus><urgency>normalUrgency</urgency></headerInformation>
+      <!-- Bridge works with one of two lanes closed. -->
+      <situationRecord xsi:type="MaintenanceWorks" id="V-1-a" version="2">
+        <situationRecordCreationTime>2026-11-25T09:00:00Z</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-28T09:00:00Z</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-02T06:00:00Z</overallStartTime>
+            <overallEndTime>2027-03-31T18:00:00Z</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <impact>
+          <numberOfLanesRestricted>1</numberOfLanesRestricted>
+          <numberOfOperationalLanes>1</numberOfOperationalLanes>
+          <originalNumberOfLanes>2</originalNumberOfLanes>
+          <trafficConstrictionType>carriagewayPartiallyObstructed</trafficConstrictionType>
+        </impact>
+        <generalPublicComment>
+          <comment><values><value lang="en">Repairs on the bridge over the river</value></values></comment>
+        </generalPublicComment>
+        <groupOfLocations xsi:type="Point">
+          <supplementaryPositionalDescription>
+            <locationDescriptor>onBridge</locationDescriptor>
+            <affectedCarriagewayAndLanes><carriageway>mainCarriageway</carriageway><lane>lane2</lane><lengthAffected>400</lengthAffected></affectedCarriagewayAndLanes>
+          </supplementaryPositionalDescription>
+          <pointByCoordinates><pointCoordinates><latitude>51.2001</latitude><longitude>10.4502</longitude></pointCoordinates></pointByCoordinates>
+        </groupOfLocations>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <roadworksDuration>longTerm</roadworksDuration>
+        <subjects><subjectTypeOfWorks>bridge</subjectTypeOfWorks></subjects>
+        <roadMaintenanceType>repairWork</roadMaintenanceType>
+      </situationRecord>
+      <!-- A night closure caused by the works. -->
+      <situationRecord xsi:type="RoadOrCarriagewayOrLaneManagement" id="V-1-b" version="1">
+        <situationRecordCreationTime>2026-11-25T09:00:00Z</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-25T09:00:00Z</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-05T20:00:00Z</overallStartTime>
+            <overallEndTime>2026-12-06T05:00:00Z</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <cause xsi:type="ManagedCause"><managedCause targetClass="SituationRecord" id="V-1-a" version="2"/></cause>
+        <groupOfLocations xsi:type="Point">
+          <pointByCoordinates><pointCoordinates><latitude>51.2001</latitude><longitude>10.4502</longitude></pointCoordinates></pointByCoordinates>
+        </groupOfLocations>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <complianceOption>mandatory</complianceOption>
+        <roadOrCarriagewayOrLaneManagementType>roadClosed</roadOrCarriagewayOrLaneManagementType>
+      </situationRecord>
+      <!-- The recommended alternative route during the closure. -->
+      <situationRecord xsi:type="ReroutingManagement" id="V-1-c" version="1">
+        <situationRecordCreationTime>2026-11-25T09:00:00Z</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-25T09:00:00Z</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-05T20:00:00Z</overallStartTime>
+            <overallEndTime>2026-12-06T05:00:00Z</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <cause xsi:type="ManagedCause"><managedCause targetClass="SituationRecord" id="V-1-b" version="1"/></cause>
+        <groupOfLocations xsi:type="Point">
+          <pointByCoordinates><pointCoordinates><latitude>51.1990</latitude><longitude>10.4480</longitude></pointCoordinates></pointByCoordinates>
+        </groupOfLocations>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <complianceOption>advisory</complianceOption>
+        <reroutingManagementType>followDiversionSigns</reroutingManagementType>
+        <reroutingItineraryDescription><values><value lang="en">Follow the signs via the ring road</value></values></reroutingItineraryDescription>
+        <signedRerouting>true</signedRerouting>
+      </situationRecord>
+      <!-- Ended: left out of the output. -->
+      <situationRecord xsi:type="MaintenanceWorks" id="V-1-d" version="4">
+        <situationRecordCreationTime>2026-10-01T09:00:00Z</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-30T09:00:00Z</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>suspended</validityStatus>
+          <validityTimeSpecification><overallStartTime>2026-10-02T06:00:00Z</overallStartTime></validityTimeSpecification>
+        </validity>
+        <groupOfLocations xsi:type="Point">
+          <pointByCoordinates><pointCoordinates><latitude>51.2001</latitude><longitude>10.4502</longitude></pointCoordinates></pointByCoordinates>
+        </groupOfLocations>
+        <management><lifeCycleManagement><end>true</end></lifeCycleManagement></management>
+        <operatorActionStatus>terminated</operatorActionStatus>
+        <roadMaintenanceType>roadworks</roadMaintenanceType>
+      </situationRecord>
+    </situation>
+    <situation id="V-2" version="1">
+      <headerInformation><confidentiality>noRestriction</confidentiality><informationStatus>real</informationStatus></headerInformation>
+      <!-- A plain OperatorAction: typed by flag operator-action-fallback. -->
+      <situationRecord xsi:type="OperatorAction" id="V-2-a" version="1">
+        <situationRecordCreationTime>2026-11-29T09:00:00Z</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-29T09:00:00Z</situationRecordVersionTime>
+        <probabilityOfOccurrence>probable</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification><overallStartTime>2027-01-10T06:00:00Z</overallStartTime></validityTimeSpecification>
+        </validity>
+        <groupOfLocations xsi:type="Point">
+          <pointByCoordinates><pointCoordinates><latitude>51.3100</latitude><longitude>10.5200</longitude></pointCoordinates></pointByCoordinates>
+        </groupOfLocations>
+        <operatorActionStatus>requested</operatorActionStatus>
+      </situationRecord>
+      <!-- An accident: part of the full v3.7 model, not of the RTTI profile. -->
+      <situationRecord xsi:type="Accident" id="V-2-b" version="1">
+        <situationRecordCreationTime>2026-12-01T08:40:00Z</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-12-01T08:40:00Z</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>active</validityStatus>
+          <validityTimeSpecification><overallStartTime>2026-12-01T08:30:00Z</overallStartTime></validityTimeSpecification>
+        </validity>
+        <groupOfLocations xsi:type="Point">
+          <pointByCoordinates><pointCoordinates><latitude>51.3150</latitude><longitude>10.5250</longitude></pointCoordinates></pointByCoordinates>
+        </groupOfLocations>
+        <accidentType>collision</accidentType>
+      </situationRecord>
+    </situation>
+  </payloadPublication>
+</d2LogicalModel>

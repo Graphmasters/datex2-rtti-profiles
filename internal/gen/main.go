@@ -27,10 +27,28 @@ func main() {
 	views := flag.String("views", "", "view list of the diagrams")
 	docs := flag.String("docs", "", "comma-separated Markdown pages whose generated blocks are updated")
 	v2Base := flag.String("v2", "", "generate a DATEX II v2 union from -model; the name of its base schema file")
+	v2Profile := flag.String("v2profile", "", "with -v2: generate the profile table of this schema file of -model instead")
+	v2Name := flag.String("name", "", "with -v2profile: the profile name")
+	variable := flag.String("var", "profile", "with -v2profile: the name of the table variable")
 	flag.Parse()
 	g := generator{modelDir: *modelDir, core: strings.Split(*core, ","), log: os.Stderr}
+	if *v2Base != "" && *docs != "" {
+		if err := g.writeDocs(*docs, func(pages map[string][]byte) (map[string][]byte, error) {
+			return g.docsV2(*v2Base, *views, pages)
+		}); err != nil {
+			fmt.Fprintln(os.Stderr, "gen:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if *v2Base != "" {
-		src, err := g.modelV2(*v2Base, *pkg)
+		var src []byte
+		var err error
+		if *v2Profile != "" {
+			src, err = g.profileV2(*v2Base, *v2Profile, profileTable{name: *v2Name, pkg: *pkg, variable: *variable, prefix: v2Prefix})
+		} else {
+			src, err = g.modelV2(*v2Base, *pkg)
+		}
 		if err == nil {
 			err = os.WriteFile(*out, src, 0o600)
 		}
@@ -55,24 +73,9 @@ type generator struct {
 func (g generator) run(out, pkg, profileDir, views, docs string) error {
 	switch {
 	case docs != "":
-		pages := map[string][]byte{}
-		for _, p := range strings.Split(docs, ",") {
-			b, err := os.ReadFile(p) // #nosec G304 -- generator input
-			if err != nil {
-				return err
-			}
-			pages[p] = b
-		}
-		updated, err := g.docs(profileDir, views, pages)
-		if err != nil {
-			return err
-		}
-		for p, b := range updated {
-			if err := os.WriteFile(p, b, 0o600); err != nil {
-				return err
-			}
-		}
-		return nil
+		return g.writeDocs(docs, func(pages map[string][]byte) (map[string][]byte, error) {
+			return g.docs(profileDir, views, pages)
+		})
 	case out == "":
 		return fmt.Errorf("-out or -docs is required")
 	}
@@ -148,7 +151,7 @@ func (g generator) profile(profileDir, pkg string) ([]byte, error) {
 		return nil, err
 	}
 	g.logf("profile: %d classes", len(classes))
-	return emitProfile(filepath.Base(filepath.Clean(profileDir)), pkg, classes)
+	return emitProfile(profileTable{name: filepath.Base(filepath.Clean(profileDir)), pkg: pkg, variable: "profile", prefix: "sit"}, classes)
 }
 
 // docs returns the pages with their generated diagram blocks updated.
@@ -157,6 +160,20 @@ func (g generator) docs(profileDir, viewsPath string, pages map[string][]byte) (
 	if err != nil {
 		return nil, err
 	}
+	return docsOf(p, viewsPath, pages)
+}
+
+// docsV2 returns the pages with their diagram blocks of the DATEX II v2 union updated.
+func (g generator) docsV2(base, viewsPath string, pages map[string][]byte) (map[string][]byte, error) {
+	m, _, err := loadModelV2(g.modelDir, base)
+	if err != nil {
+		return nil, err
+	}
+	return docsOf(m, viewsPath, pages)
+}
+
+// docsOf returns the pages with the diagrams of the views of a model.
+func docsOf(p *model, viewsPath string, pages map[string][]byte) (map[string][]byte, error) {
 	views, err := readViews(viewsPath)
 	if err != nil {
 		return nil, err
@@ -193,4 +210,45 @@ func (g generator) modelV2(base, pkg string) ([]byte, error) {
 	g.logf("v2: %d complex types", len(m.types))
 	e := &emitter{m: m, pkg: pkg, v2: true}
 	return e.emitGo()
+}
+
+// profileV2 returns the Go source of the profile table of one DATEX II v2 schema (the base schema
+// itself or a profile of it), compared with the union of all schemas in the model directory.
+func (g generator) profileV2(base, file string, t profileTable) ([]byte, error) {
+	m, _, err := loadModelV2(g.modelDir, base)
+	if err != nil {
+		return nil, err
+	}
+	p, _, err := loadModelV2(g.modelDir, file, file)
+	if err != nil {
+		return nil, err
+	}
+	classes, err := compareProfile(m, p, func(string, ...any) {})
+	if err != nil {
+		return nil, err
+	}
+	g.logf("profile %s: %d classes", t.name, len(classes))
+	return emitProfile(t, classes)
+}
+
+// writeDocs reads the comma-separated pages, updates them and writes them back.
+func (g generator) writeDocs(docs string, update func(map[string][]byte) (map[string][]byte, error)) error {
+	pages := map[string][]byte{}
+	for _, p := range strings.Split(docs, ",") {
+		b, err := os.ReadFile(p) // #nosec G304 -- generator input
+		if err != nil {
+			return err
+		}
+		pages[p] = b
+	}
+	updated, err := update(pages)
+	if err != nil {
+		return err
+	}
+	for p, b := range updated {
+		if err := os.WriteFile(p, b, 0o600); err != nil {
+			return err
+		}
+	}
+	return nil
 }

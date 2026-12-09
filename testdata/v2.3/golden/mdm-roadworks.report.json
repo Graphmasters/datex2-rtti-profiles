@@ -1,0 +1,123 @@
+{
+  "issues": [
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/version",
+      "situationId": "EX-2026-001",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/impactExtension/impactExtended/laneStatusCoded",
+      "situationId": "EX-2026-001",
+      "recordId": "1001",
+      "message": "laneStatusCoded \"sluuu2xoors\" decoded into lane counts and lane numbers; the code itself is dropped"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/impactExtension/impactExtended",
+      "situationId": "EX-2026-001",
+      "recordId": "1001",
+      "message": "derived record 1001_weightRestrictionInOperation"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/impactExtension/impactExtended",
+      "situationId": "EX-2026-001",
+      "recordId": "1001",
+      "message": "derived record 1001_heightRestrictionInOperation"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/operatorActionExtension/operatorActionExtended",
+      "situationId": "EX-2026-001",
+      "recordId": "1001",
+      "message": "derived record 1001_speedRestrictionInOperation"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[2]/impact/impactExtension/impactExtended/laneStatusCoded",
+      "situationId": "EX-2026-001",
+      "recordId": "1002",
+      "message": "laneStatusCoded \"w2\" decoded into lane counts and lane numbers; the code itself is dropped"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[2]",
+      "situationId": "EX-2026-001",
+      "recordId": "1002",
+      "message": "derived record 1002_singleAlternateLineTraffic"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "warning",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[2]/roadworksExtension/roadworksExtended/roadworksLayout",
+      "situationId": "EX-2026-001",
+      "recordId": "1002",
+      "message": "roadworksLayout \"B I/1\" (RSA plan) dropped: v3.7 has no member for it"
+    },
+    {
+      "code": "mdm.overall-situation",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationExtension/situationExtended/overallSituation",
+      "situationId": "EX-2026-001",
+      "recordId": "1000",
+      "message": "the location of the overall situation is built from the locations of 2 records"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/headerInformation/confidentiality",
+      "situationId": "EX-2026-001",
+      "message": "com:confidentiality is not allowed"
+    },
+    {
+      "code": "profile.class-demoted",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/locationReference",
+      "situationId": "EX-2026-001",
+      "recordId": "1001",
+      "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
+    },
+    {
+      "code": "profile.class-demoted",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/locationReference",
+      "situationId": "EX-2026-001",
+      "recordId": "1001_weightRestrictionInOperation",
+      "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
+    },
+    {
+      "code": "profile.class-demoted",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/locationReference",
+      "situationId": "EX-2026-001",
+      "recordId": "1001_heightRestrictionInOperation",
+      "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
+    },
+    {
+      "code": "profile.class-demoted",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/locationReference",
+      "situationId": "EX-2026-001",
+      "recordId": "1001_speedRestrictionInOperation",
+      "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
+    },
+    {
+      "code": "profile.class-demoted",
+      "severity": "warning",
+      "path": "payload/situation/situationSummary/locationReference/locationContainedInGroup",
+      "situationId": "EX-2026-001",
+      "recordId": "1000",
+      "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
+    }
+  ],
+  "dropped": []
+}

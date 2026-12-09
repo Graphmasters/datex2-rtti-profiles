@@ -284,6 +284,7 @@ func (d *xmlDecoder) structure(start xml.StartElement, v reflect.Value) error {
 	if err != nil {
 		return err
 	}
+	present := map[int]bool{} // members that occurred, by field index
 	for _, a := range start.Attr {
 		if a.Name.Space == "xmlns" || (a.Name.Space == "" && a.Name.Local == "xmlns") || a.Name.Space == XSINamespace {
 			continue
@@ -293,6 +294,7 @@ func (d *xmlDecoder) structure(start xml.StartElement, v reflect.Value) error {
 			d.p.add(CodeUnknownAttribute, diag.Warning, d.line(), "unknown attribute %s", a.Name.Local)
 			continue
 		}
+		present[i] = true
 		f := m.fields[i]
 		if f.kind == kFixed {
 			if a.Value != f.fixed && localPart(a.Value) != localPart(f.fixed) {
@@ -314,7 +316,6 @@ func (d *xmlDecoder) structure(start xml.StartElement, v reflect.Value) error {
 	}
 	var text strings.Builder
 	last := -1
-	seen := map[int]bool{}
 	for {
 		tok, err := d.d.Token()
 		if err != nil {
@@ -345,15 +346,16 @@ func (d *xmlDecoder) structure(start xml.StartElement, v reflect.Value) error {
 			if i < last {
 				d.p.add(CodeOrder, diag.Warning, d.line(), "element %s is out of order", t.Name.Local)
 			}
-			if seen[i] && !f.slice && f.inner.Local == "" {
+			if present[i] && !f.slice && f.inner.Local == "" {
 				d.p.add(CodeRepeated, diag.Error, d.line(), "element %s may occur once", t.Name.Local)
 			}
-			seen[i] = true
+			present[i] = true
 			last = i
 			if err := d.element(t, f, v.FieldByIndex(f.index)); err != nil {
 				return err
 			}
 		case xml.EndElement:
+			d.p.missing(m, present, d.line(), false)
 			s := text.String()
 			if m.text >= 0 {
 				f := m.fields[m.text]

@@ -1,0 +1,257 @@
+{
+  "payload": {
+    "modelBaseVersionG": "3",
+    "sitSituationPublication": {
+      "lang": "en",
+      "publicationTime": "2026-12-01T09:00:00Z",
+      "publicationCreator": {
+        "country": "de",
+        "nationalIdentifier": "EXAMPLE"
+      },
+      "situation": [
+        {
+          "idG": "V-1",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitMaintenanceWorks": {
+                "idG": "V-1-a",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-25T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-28T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "roadworksDurationClassification": {
+                  "value": "longTerm"
+                },
+                "roadMaintenanceType": [
+                  {
+                    "value": "repairWork"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-02T06:00:00Z",
+                    "overallEndTime": "2027-03-31T18:00:00Z"
+                  }
+                },
+                "impact": {
+                  "numberOfLanesRestricted": 1,
+                  "numberOfOperationalLanes": 1
+                },
+                "generalPublicComment": [
+                  {
+                    "comment": {
+                      "values": [
+                        {
+                          "value": "Repairs on the bridge over the river",
+                          "lang": "en"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "locationReference": {
+                  "locPointLocation": {
+                    "supplementaryPositionalDescription": {
+                      "lengthAffected": 400,
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 2,
+                          "lane": [
+                            {
+                              "laneNumber": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 51.2001,
+                        "longitude": 10.4502
+                      }
+                    }
+                  }
+                },
+                "subjects": {
+                  "subjectTypeOfWorks": {
+                    "value": "bridge"
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "V-1-b",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-25T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-25T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "roadClosed"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-05T20:00:00Z",
+                    "overallEndTime": "2026-12-06T05:00:00Z"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "V-1-a",
+                      "versionG": "2"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 51.2001,
+                        "longitude": 10.4502
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitReroutingManagement": {
+                "idG": "V-1-c",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-25T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-25T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "advisory"
+                },
+                "reroutingManagementType": [
+                  {
+                    "value": "followDiversionSigns"
+                  }
+                ],
+                "reroutingItineraryDescription": {
+                  "values": [
+                    {
+                      "value": "Follow the signs via the ring road",
+                      "lang": "en"
+                    }
+                  ]
+                },
+                "signedRerouting": true,
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-05T20:00:00Z",
+                    "overallEndTime": "2026-12-06T05:00:00Z"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "V-1-b",
+                      "versionG": "1"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 51.199,
+                        "longitude": 10.448
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "idG": "V-2",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitMaintenanceWorks": {
+                "idG": "V-2-a",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-29T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-29T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "probable"
+                },
+                "operatorActionStatus": {
+                  "value": "requested"
+                },
+                "roadMaintenanceType": [
+                  {
+                    "value": "roadworks"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2027-01-10T06:00:00Z"
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 51.31,
+                        "longitude": 10.52
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

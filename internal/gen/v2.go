@@ -12,12 +12,22 @@ const v2Prefix = "d2"
 
 // loadModelV2 reads a DATEX II v2 schema and profile schemas of the same namespace and merges
 // them into one model: the union of their types, members and literals. The file named base is
-// read first; the others are merged into it. It returns the model and a description of every
-// place where a profile differs from the base other than by leaving things out.
-func loadModelV2(dir, base string) (*model, []string, error) {
+// read first; the others are merged into it. If only names files, the other files of the
+// directory are ignored. It returns the model and a description of every place where a profile
+// differs from the base other than by leaving things out.
+func loadModelV2(dir, base string, only ...string) (*model, []string, error) {
 	files, err := readXSDs(dir)
 	if err != nil {
 		return nil, nil, err
+	}
+	if len(only) > 0 {
+		kept := files[:0]
+		for _, f := range files {
+			if contains(only, filepath.Base(f.Path)) {
+				kept = append(kept, f)
+			}
+		}
+		files = kept
 	}
 	sort.SliceStable(files, func(i, j int) bool {
 		return filepath.Base(files[i].Path) == base && filepath.Base(files[j].Path) != base

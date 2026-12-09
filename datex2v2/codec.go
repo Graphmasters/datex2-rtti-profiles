@@ -11,7 +11,10 @@ type document struct {
 	Model *D2LogicalModel `d2:"d2:d2LogicalModel,req"`
 }
 
-func init() { registry.Bind(reflect.TypeOf(document{})) }
+func init() {
+	registry.Bind(reflect.TypeOf(document{}))
+	registry.Bind(reflect.TypeOf(D2LogicalModel{}))
+}
 
 // DecodeXML reads a DATEX II v2.3 document (the d2LogicalModel element). Problems in the input
 // (unknown or misplaced elements, bad values, unknown classes) are returned as issues; err is set

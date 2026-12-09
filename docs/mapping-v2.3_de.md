@@ -1,0 +1,133 @@
+# DATEX II v2.3 auf v3.7 abbilden
+
+English: [Mapping DATEX II v2.3 to v3.7](mapping-v2.3.md)
+
+Diese Seite beschreibt die Kernregeln: Sie gelten für jede v2.3-Eingabe, gleich welches Profil sie
+hat. Das Profil `datex2-v2.3` (das Vanilla-Modell) wendet nur diese Regeln an. Die Regeln des
+MDM-Baustellenprofils kommen hinzu und stehen unter
+[MDM Baustellen 04-00-00 abbilden](mapping-mdm_de.md).
+
+## So funktioniert die Umwandlung
+
+Die meisten Klassen und Attribute von v2.3 haben in v3.7 ein Gegenstück mit demselben Namen. Der
+Importer kopiert sie über den Namen, mit einem allgemeinen Mapper. Für alles andere gibt es Regeln:
+eine Klasse, die zu einer anderen wird, ein Attribut, das umbenannt, verschoben, abgeleitet oder
+verworfen wird. Der Importer verwirft nie stillschweigend:
+
+- ein Attribut, das er absichtlich verwirft, steht im Bericht (`convert.dropped-member`, als Info
+  oder Warnung);
+- ein Attribut, das er weder kopiert noch per Regel behandelt, ist ein Fehler
+  (`convert.unmapped-member`);
+- ein Wert ohne Gegenstück in v3.7 ist ein Fehler (`convert.enum-value`).
+
+Der Importer wandelt zuerst in das vollständige v3.7-Modell um. Die Profilbeschränkung entfernt
+danach, was das RTTI-Profil nicht erlaubt, und meldet es (`profile.*`). Die Kommandozeilenoption
+`-full` und die Go-Option `importer.WithFullModel` lassen die Beschränkung weg.
+
+In den Diagrammen stehen links die Klassen von v2.3, rechts die von v3.7. Ein gestrichelter Pfeil
+ist eine Regel, beschriftet mit dem, was sie tut.
+
+## Publikation, Situationen und Meldungen
+
+```mermaid
+classDiagram
+  direction LR
+  namespace DATEX_II_v2_3 {
+    class v2Publication["SituationPublication"]
+    class v2Situation["Situation"]
+    class v2Record["SituationRecord"]
+    class v2OperatorAction["OperatorAction"]
+    class v2ManagedCause["ManagedCause"]
+    class v2NonManagedCause["NonManagedCause"]
+  }
+  namespace DATEX_II_v3_7 {
+    class v3Publication["SituationPublication"]
+    class v3Situation["Situation"]
+    class v3Record["SituationRecord"]
+    class v3MaintenanceWorks["MaintenanceWorks"]
+    class v3Cause["Cause"]
+  }
+  v2Publication ..> v3Publication : über den Namen
+  v2Situation ..> v3Situation : über den Namen, ohne version
+  v2Record ..> v3Record : groupOfLocations wird locationReference
+  v2OperatorAction ..> v3MaintenanceWorks : Flag operator-action-fallback
+  v2ManagedCause ..> v3Cause : Verweis managedCause
+  v2NonManagedCause ..> v3Cause : über den Namen
+```
+
+| v2.3 | v3.7 | Regel |
+|---|---|---|
+| `d2LogicalModel/exchange` | — | Nicht umgewandelt: Eine v3.7-Payload hat keinen Exchange-Kopf. |
+| `SituationPublication` `lang`, `publicationTime`, `publicationCreator` | dieselben | Kopiert. |
+| `Situation/@version` | — | Verworfen (Info): Eine Situation in v3.7 hat keine Version. |
+| `headerInformation/urgency`, `areaOfInterest` | — | Verworfen (Info): v3.7 hat beides nicht. |
+| `SituationRecord/groupOfLocations` | `locationReference` | Umbenannt; die Ortsklassen werden unten abgebildet. |
+| `SituationRecord/management/lifeCycleManagement` | — | Eine Meldung mit `end` oder `cancel` gleich true entfällt (`record.ended`). |
+| einfache `OperatorAction` | ein Meldungstyp | v3.7 hat keine einfache Betreibermaßnahme. Außerhalb von MDM entscheidet das Flag `operator-action-fallback`; ohne es schlägt die Meldung fehl (`mdm.action-plan`). |
+| `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Umbenannt. |
+| `ManagedCause`, `NonManagedCause` | `Cause` | Eine Klasse in v3.7. Eine `ManagedCause` behält ihren Verweis auf die Meldung. |
+| `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Verschoben auf die Hauptfahrbahn jedes Straßenorts. |
+| `Impact/trafficConstrictionType` | — | Verworfen (Warnung): v3.7 hat kein Attribut dafür. |
+| Meldungsarten außerhalb des RTTI-Profils (zum Beispiel `Accident`) | dieselben | Ins vollständige Modell umgewandelt; die Profilbeschränkung entfernt sie. |
+
+## Orte
+
+```mermaid
+classDiagram
+  direction LR
+  namespace DATEX_II_v2_3 {
+    class v2Linear["Linear"]
+    class v2Point["Point"]
+    class v2Area["Area"]
+    class v2Group["NonOrderedLocationGroupByList"]
+    class v2Spd["SupplementaryPositionalDescription"]
+  }
+  namespace DATEX_II_v3_7 {
+    class v3Linear["LinearLocation"]
+    class v3SingleRoad["SingleRoadLinearLocation"]
+    class v3Point["PointLocation"]
+    class v3Area["AreaLocation"]
+    class v3Group["LocationGroupByList"]
+    class v3Spd["SupplementaryPositionalDescription"]
+  }
+  v2Linear ..> v3Linear : nur Koordinaten
+  v2Linear ..> v3SingleRoad : mit linearWithinLinearElement
+  v2Point ..> v3Point
+  v2Area ..> v3Area
+  v2Group ..> v3Group
+  v2Spd ..> v3Spd : Fahrbahnen und Fahrstreifen
+```
+
+| v2.3 | v3.7 | Regel |
+|---|---|---|
+| `Linear` | `LinearLocation` | Mit `linearWithinLinearElement` wird daraus `SingleRoadLinearLocation`; das RTTI-Profil behält sie als `LinearLocation` ohne die lineare Referenzierung. |
+| `Point`, `Area` | `PointLocation`, `AreaLocation` | |
+| `NonOrderedLocationGroupByList` | `LocationGroupByList` | Aus `locationContainedInNonOrderedGroup` wird `locationContainedInGroup`. |
+| `Location/locationForDisplay` | `coordinatesForDisplay` | Umbenannt. |
+| `PointDestination/point`, `AreaDestination/area` | `pointLocation`, `areaLocation` | Umbenannt. |
+| `pointCoordinates` | `pointCoordinates` | Geprüft: Breite und Länge müssen im Wertebereich liegen. Projizierte Koordinaten brauchen das Flag `point-coordinates-crs` (siehe [Import-Flags](import-flags_de.md)). |
+| `alertCLinear`, `alertCPoint`, `alertCArea` | — | Verworfen (Warnung): ALERT-C wird nicht umgewandelt. |
+| `tpegLinearLocation`, `tpegPointLocation`, `tpegAreaLocation` | — | Verworfen (Warnung): TPEG wird nicht umgewandelt. |
+| `openlrExtendedLinear`, `openlrExtendedPoint` | — | Verworfen (Warnung): OpenLR wird noch nicht umgewandelt. |
+| `supplementaryPositionalDescription/locationDescriptor` | `infrastructureDescriptor` oder `geographicDescriptor` | Der erste Wert, der in das jeweilige Attribut passt; andere Werte werden verworfen (Warnung). |
+| `affectedCarriagewayAndLanes` | `carriageway` | Je eine Fahrbahn. `lane1`…`lane9` werden Fahrstreifennummern, andere Werte eine Fahrstreifennutzung; `allLanesCompleteCarriageway` ist die Fahrbahn ohne Fahrstreifen. `lengthAffected` wandert in die Lagebeschreibung; `footpath` wird verworfen (Info). |
+
+Eine Meldung, deren Ort keine Koordinaten hat (zum Beispiel nur ALERT-C oder Stationierung),
+bleibt im vollständigen Modell. Das RTTI-Profil verlangt Koordinaten, die Beschränkung entfernt
+die Meldung deshalb und meldet es. Ein Programm, das das Go-Modul nutzt, kann solche Orte mit einem
+Location-Resolver in Koordinaten umwandeln (`importer.WithLocationResolver`); das Modul selbst
+liefert keinen mit.
+
+## Mehrere Eingaben
+
+Der Importer kann mehrere Eingaben zu einer Publikation zusammenfassen (`importer.ImportAll` oder
+mehrere Dateien auf der Kommandozeile). Er wandelt jede Eingabe für sich um und führt sie dann
+zusammen:
+
+- der Kopf der Publikation kommt aus der ersten Eingabe, die Publikationszeit ist die späteste;
+- ein abweichendes `lang` ist eine Warnung, ein abweichender `publicationCreator` eine Info
+  (`merge.publication`);
+- Situations- und Meldungs-IDs müssen über alle Eingaben eindeutig sein. Eine doppelte ID ist ein
+  Fehler (`ids.duplicate`), außer das Flag `deduplicate-ids` ist gesetzt: Dann gewinnt die erste
+  Situation oder Meldung in der Reihenfolge der Eingaben, spätere mit derselben ID entfallen und
+  stehen im Bericht.

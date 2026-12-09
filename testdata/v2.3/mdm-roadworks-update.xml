@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic second MDM publication for the merge test: it repeats situation EX-2026-001 and record 1002
+     of mdm-roadworks.xml and adds situation EX-2026-002. All ids, names and coordinates are made up. -->
+<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    modelBaseVersion="2" extensionName="Baustellen" extensionVersion="04-00-00">
+  <exchange>
+    <supplierIdentification><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="SituationPublication" lang="de">
+    <publicationTime>2026-12-01T09:00:00+01:00</publicationTime>
+    <publicationCreator><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></publicationCreator>
+    <!-- Same id as in mdm-roadworks.xml: dropped by flag deduplicate-ids, although its version is newer. -->
+    <situation id="EX-2026-001" version="3">
+      <headerInformation><confidentiality>noRestriction</confidentiality><informationStatus>real</informationStatus></headerInformation>
+      <situationRecord xsi:type="MaintenanceWorks" id="1001" version="3">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-12-01T08:30:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification><overallStartTime>2026-12-08T07:00:00+01:00</overallStartTime></validityTimeSpecification>
+        </validity>
+        <groupOfLocations xsi:type="Linear">
+          <linearExtension>
+            <linearExtended>
+              <gmlLineString><srsName>EPSG:25832</srsName><posList>550000.00 5800000.00 550100.00 5800050.00</posList></gmlLineString>
+            </linearExtended>
+          </linearExtension>
+        </groupOfLocations>
+        <actionPlanIdentifier>F2</actionPlanIdentifier>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <roadMaintenanceType>resurfacingWork</roadMaintenanceType>
+      </situationRecord>
+    </situation>
+    <situation id="EX-2026-002" version="1">
+      <headerInformation><confidentiality>noRestriction</confidentiality><informationStatus>real</informationStatus></headerInformation>
+      <!-- Same record id as in mdm-roadworks.xml: dropped by flag deduplicate-ids. -->
+      <situationRecord xsi:type="ConstructionWorks" id="1002" version="2">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-12-01T08:30:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification><overallStartTime>2026-12-07T07:00:00+01:00</overallStartTime></validityTimeSpecification>
+        </validity>
+        <groupOfLocations xsi:type="Point">
+          <pointByCoordinates><pointCoordinates><latitude>5800200.0</latitude><longitude>550200.0</longitude></pointCoordinates></pointByCoordinates>
+        </groupOfLocations>
+        <actionPlanIdentifier>B1</actionPlanIdentifier>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <constructionWorkType>constructionWork</constructionWorkType>
+      </situationRecord>
+      <!-- A closure on a second road; a plain OperatorAction with action plan code AA7. -->
+      <situationRecord xsi:type="OperatorAction" id="2001" version="1">
+        <situationRecordCreationTime>2026-11-28T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-28T08:00:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-10T20:00:00+01:00</overallStartTime>
+            <overallEndTime>2026-12-11T05:00:00+01:00</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <impact>
+          <impactExtension><impactExtended><laneStatusCoded>ou2xx</laneStatusCoded></impactExtended></impactExtension>
+        </impact>
+        <groupOfLocations xsi:type="Linear">
+          <linearExtension>
+            <linearExtended>
+              <gmlLineString>
+                <srsName>EPSG:25832</srsName>
+                <posList>552000.00 5801000.00 552300.00 5801100.00</posList>
+                <roadInformation><directionRelativeOnLinearSection>opposite</directionRelativeOnLinearSection><roadNumber>B999</roadNumber></roadInformation>
+              </gmlLineString>
+            </linearExtended>
+          </linearExtension>
+        </groupOfLocations>
+        <actionPlanIdentifier>AA7</actionPlanIdentifier>
+        <operatorActionStatus>approved</operatorActionStatus>
+      </situationRecord>
+    </situation>
+  </payloadPublication>
+</d2LogicalModel>

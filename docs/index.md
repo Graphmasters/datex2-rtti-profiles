@@ -12,7 +12,7 @@ v2.3 model is mapped onto v3.7, with UML class diagrams.
 |---|---|
 | Profile `rtti-situation-v3.7` | Selection file, XML Schema and JSON Schema, generated with the [DATEX II webtool](https://webtool.datex2.eu/wizard). Free of licence restrictions. |
 | `datex2v3` | Go structs for DATEX II v3.7, XML encoder with namespace prefixes, JSON encoder. |
-| `datex2v2` | Go structs for DATEX II v2.3: the vanilla model and the German profiles MDM Baustellen 04-00-00, BaustellenInfo digital 04-03-00 and StrategicRouting. Decode only. |
+| `datex2v2` | Go structs for DATEX II v2.3: the vanilla model and the German roadworks profile MDM Baustellen 04-00-00. Decode only. |
 | `importer` | Strict v2.3 → v3.7 importer with per-feed flags. |
 | `datex2convert` | Command-line converter, XML or JSON output. |
 
@@ -20,6 +20,14 @@ v2.3 model is mapped onto v3.7, with UML class diagrams.
 
 - [DATEX II v3.7 model](models-v3.7.md): the classes and members of the profile as UML class
   diagrams.
+- [DATEX II v2.3 model](models-v2.3.md): the v2.3 classes the importer reads, and the MDM
+  extensions.
+- [Mapping v2.3 to v3.7](mapping-v2.3.md): the core rules for every v2.3 input.
+- [Mapping MDM Baustellen 04-00-00](mapping-mdm.md): action plan codes, lane codes, derived
+  records, coordinates.
+- [Import flags](import-flags.md): per-feed switches of the importer.
+- [Command-line converter](cli.md): `datex2convert`.
+- [Architecture](architecture.md): packages, import pipeline, using and extending the module.
 
 Source code: <https://github.com/Graphmasters/datex2-rtti-profiles> (Apache License 2.0).
 

@@ -262,6 +262,14 @@ func (e *emitter) emitGo() ([]byte, error) {
 			e.p("\t%s %s = %q\n", c, s.GoName, lit.Value)
 		}
 		e.p(")\n\n")
+		e.p("// Valid reports whether v is a literal of %s.\nfunc (v %s) Valid() bool {\n\tswitch v {\n\tcase ", s.GoName, s.GoName)
+		for i, lit := range s.Enum {
+			if i > 0 {
+				e.p(",\n\t\t")
+			}
+			e.p("%s", constName(s.GoName, lit.Value))
+		}
+		e.p(":\n\t\treturn true\n\tdefault:\n\t\treturn false\n\t}\n}\n\n")
 	}
 
 	// Classes and extension types.
