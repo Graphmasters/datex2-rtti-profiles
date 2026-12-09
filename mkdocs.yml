@@ -21,8 +21,10 @@ exclude_docs: |
 nav:
   - English:
       - Overview: index.md
+      - DATEX II v3.7 model: models-v3.7.md
   - Deutsch:
       - Überblick: index_de.md
+      - DATEX-II-v3.7-Modell: models-v3.7_de.md
 
 theme:
   # The built-in "mkdocs" theme. It ships its CSS, fonts and scripts with the site.

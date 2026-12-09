@@ -16,6 +16,11 @@ jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
 | `importer` | Strenger Importer von v2.3 nach v3.7 mit Flags pro Feed. |
 | `datex2convert` | Kommandozeilen-Konverter, Ausgabe als XML oder JSON. |
 
+## Seiten
+
+- [DATEX-II-v3.7-Modell](models-v3.7_de.md): Klassen und Attribute des Profils als
+  UML-Klassendiagramme.
+
 Quellcode: <https://github.com/Graphmasters/datex2-rtti-profiles> (Apache License 2.0).
 
 ## Von Claude erzeugt

@@ -18,6 +18,8 @@ linters:
       check-type-assertions: true # report `a := b.(MyStruct)` without an `ok`
       check-blank: true # report `num, _ := strconv.Atoi(numStr)`
     exhaustive:
+      # a `default:` case handles the rest explicitly, e.g. in switches over reflect.Kind
+      default-signifies-exhaustive: true
       ignore-constants:
         - .+(?i:Unset|Unknown|Unspecified)
     govet:

@@ -15,3 +15,7 @@ Jedes Beispiel gibt es als XML und als JSON mit gleichem Inhalt. `internal/schem
 gegen die Schemas des Profils und des Gesamtmodells; die CI prüft die JSON-Dateien zusätzlich mit
 dem Validator von [datex2-xml2json](https://github.com/datex2-tools/datex2-xml2json)
 (`scripts/validate-json-xml2json.sh testdata/v3.7`).
+
+Die Tests von `datex2v3` lesen jedes Beispiel aus XML und aus JSON und schreiben es in beiden
+Formaten zurück; alle vier Ergebnisse müssen den Dateien entsprechen. Zahlen stehen deshalb so da,
+wie der Encoder sie schreibt, ohne Nullen am Ende (`3`, nicht `3.0`).

@@ -1,0 +1,168 @@
+package rtti_test
+
+import (
+	"bytes"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"sort"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
+	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3/rtti"
+	"github.com/Graphmasters/datex2-rtti-profiles/diag"
+)
+
+func decode(t *testing.T, path string) *datex2v3.Payload {
+	t.Helper()
+	b, err := os.ReadFile(path) // #nosec G304 -- test data
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, issues, err := datex2v3.DecodeXML(bytes.NewReader(b))
+	if err != nil || len(issues) > 0 {
+		t.Fatalf("decode %s: %v %v", path, err, issues)
+	}
+	return p
+}
+
+func TestExamplesConform(t *testing.T) {
+	files, err := filepath.Glob("../../testdata/v3.7/*.xml")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("no examples: %v", err)
+	}
+	for _, f := range files {
+		for _, i := range rtti.Check(decode(t, f)) {
+			t.Errorf("%s: %s", filepath.Base(f), i)
+		}
+	}
+}
+
+func codes(issues []diag.Issue) []string {
+	var out []string
+	for _, i := range issues {
+		out = append(out, string(i.Code)+" "+i.SituationID+"/"+i.RecordID+" "+i.Path)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// nonConforming adds to the closure example what the profile does not allow: an Accident
+// record, a record located only by a location method outside the profile, and a member outside the profile.
+func nonConforming(t *testing.T) *datex2v3.Payload {
+	t.Helper()
+	p := decode(t, "../../testdata/v3.7/road-closure-alternative-route.xml")
+	pub, ok := p.Publication.(*datex2v3.SituationPublication)
+	if !ok {
+		t.Fatalf("publication is %T", p.Publication)
+	}
+	sit := &pub.Situation[0]
+	works, ok := sit.SituationRecord[0].(*datex2v3.ConstructionWorks)
+	if !ok {
+		t.Fatalf("first record is %T", sit.SituationRecord[0])
+	}
+	works.SituationRecordFirstSupplierVersionTime = &datex2v3.DateTime{Time: time.Date(2026, 11, 1, 0, 0, 0, 0, time.UTC)}
+
+	accident := &datex2v3.Accident{}
+	accident.ID, accident.Version = "accident-1", "1"
+	accident.SituationRecordCreationTime = works.SituationRecordCreationTime
+	accident.SituationRecordVersionTime = works.SituationRecordVersionTime
+	accident.ProbabilityOfOccurrence = works.ProbabilityOfOccurrence
+	accident.Validity = works.Validity
+	accident.LocationReference = works.LocationReference
+	accident.AccidentType = []datex2v3.Ext[datex2v3.AccidentTypeEnum]{datex2v3.E(datex2v3.AccidentTypeAccident)}
+
+	otherLoc := &datex2v3.MaintenanceWorks{}
+	otherLoc.ID, otherLoc.Version = "other-location-only", "1"
+	otherLoc.SituationRecordCreationTime = works.SituationRecordCreationTime
+	otherLoc.SituationRecordVersionTime = works.SituationRecordVersionTime
+	otherLoc.ProbabilityOfOccurrence = works.ProbabilityOfOccurrence
+	otherLoc.Validity = works.Validity
+	otherLoc.RoadMaintenanceType = []datex2v3.Ext[datex2v3.RoadMaintenanceTypeEnum]{datex2v3.E(datex2v3.RoadMaintenanceTypeRoadworks)}
+	otherLoc.LocationReference = &datex2v3.SingleRoadLinearLocation{} // stands for a location method outside the profile
+
+	sit.SituationRecord = append(sit.SituationRecord, accident, otherLoc)
+	// A second situation with only such a record: restricting drops the whole situation.
+	only := datex2v3.Situation{ID: "situation-other-location", HeaderInformation: sit.HeaderInformation}
+	copied := *otherLoc
+	only.SituationRecord = []datex2v3.SituationRecordG{&copied}
+	pub.Situation = append(pub.Situation, only)
+	return p
+}
+
+func TestCheckReportsViolations(t *testing.T) {
+	got := codes(rtti.Check(nonConforming(t)))
+	want := []string{
+		"profile.class-not-allowed example-2/accident-1 payload/situation/situationRecord",
+		"profile.class-not-allowed situation-other-location/other-location-only payload/situation/situationRecord/locationReference",
+		"profile.class-not-allowed example-2/other-location-only payload/situation/situationRecord/locationReference",
+		"profile.member-not-allowed example-2/example-2-works payload/situation/situationRecord/situationRecordFirstSupplierVersionTime",
+	}
+	sort.Strings(want)
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("issues:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+func TestRestrict(t *testing.T) {
+	p := nonConforming(t)
+	issues := rtti.Restrict(p)
+	for _, i := range issues {
+		if i.Severity != diag.Warning {
+			t.Errorf("not a warning: %s", i)
+		}
+	}
+	got := codes(issues)
+	want := []string{
+		"profile.class-not-allowed example-2/other-location-only payload/situation/situationRecord/locationReference",
+		"profile.class-not-allowed situation-other-location/other-location-only payload/situation/situationRecord/locationReference",
+		"profile.dropped-record example-2/accident-1 payload/situation/situationRecord",
+		"profile.dropped-record example-2/other-location-only payload/situation/situationRecord",
+		"profile.dropped-record situation-other-location/other-location-only payload/situation/situationRecord",
+		"profile.dropped-situation situation-other-location/ payload/situation",
+		"profile.member-not-allowed example-2/example-2-works payload/situation/situationRecord/situationRecordFirstSupplierVersionTime",
+	}
+	sort.Strings(want)
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("issues:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+	if after := rtti.Check(p); len(after) > 0 {
+		t.Errorf("restricted payload still violates the profile: %v", after)
+	}
+	// The restricted payload is the original example again.
+	var out bytes.Buffer
+	if _, err := datex2v3.EncodeXML(&out, p); err != nil {
+		t.Fatal(err)
+	}
+	var orig bytes.Buffer
+	if _, err := datex2v3.EncodeXML(&orig, decode(t, "../../testdata/v3.7/road-closure-alternative-route.xml")); err != nil {
+		t.Fatal(err)
+	}
+	if out.String() != orig.String() {
+		t.Errorf("restricted payload differs from the example:\n%s", out.String())
+	}
+	validateXML(t, out.Bytes())
+}
+
+// validateXML validates against the profile XSD with xmllint, if installed.
+func validateXML(t *testing.T, doc []byte) {
+	t.Helper()
+	xmllint, err := exec.LookPath("xmllint")
+	if err != nil {
+		if os.Getenv("DATEX2_REQUIRE_XMLLINT") != "" {
+			t.Fatal("xmllint is required")
+		}
+		t.Log("xmllint not installed; skipping schema validation")
+		return
+	}
+	f := filepath.Join(t.TempDir(), "out.xml")
+	if err := os.WriteFile(f, doc, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command(xmllint, "--noout", "--schema", "../../profile/rtti-situation-v3.7/xsd/DATEXII_3_D2Payload.xsd", f) // #nosec G204 -- fixed arguments
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Errorf("xmllint: %v\n%s", err, out)
+	}
+}

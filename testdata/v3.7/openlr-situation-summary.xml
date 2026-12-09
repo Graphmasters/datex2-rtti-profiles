@@ -29,7 +29,7 @@
         </com:validityTimeSpecification>
       </sit:validity>
       <sit:impact>
-        <sit:residualLaneWidth>3.0</sit:residualLaneWidth>
+        <sit:residualLaneWidth>3</sit:residualLaneWidth>
       </sit:impact>
       <sit:locationReference xsi:type="loc:LinearLocation">
         <loc:openlrLinear>
@@ -51,8 +51,8 @@
             </loc:openlrLocationReferencePoint>
             <loc:openlrLastLocationReferencePoint>
               <loc:openlrCoordinates>
-                <loc:latitude>51.5110</loc:latitude>
-                <loc:longitude>7.4740</loc:longitude>
+                <loc:latitude>51.511</loc:latitude>
+                <loc:longitude>7.474</loc:longitude>
               </loc:openlrCoordinates>
               <loc:openlrLineAttributes>
                 <loc:openlrFunctionalRoadClass>frc3</loc:openlrFunctionalRoadClass>

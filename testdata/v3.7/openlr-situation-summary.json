@@ -60,7 +60,7 @@
                   }
                 },
                 "impact": {
-                  "residualLaneWidth": 3.0
+                  "residualLaneWidth": 3
                 },
                 "locationReference": {
                   "locLinearLocation": {

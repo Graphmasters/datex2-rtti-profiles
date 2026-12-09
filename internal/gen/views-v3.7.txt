@@ -1,0 +1,38 @@
+# Views of the generated UML class diagrams in docs/models-v3.7(_de).md.
+# [name direction] starts a view (direction LR or TB, whichever draws it narrower); the lines after it list its classes as prefix:Class. Members are those of
+# the RTTI profile; extension slots are left out. Associations are drawn between classes of the
+# same view, other members are listed as attributes.
+
+[situation-records LR]
+sit:SituationPublication sit:Situation sit:SituationRecord sit:OperatorAction sit:Roadworks
+sit:MaintenanceWorks sit:ConstructionWorks sit:NetworkManagement
+sit:RoadOrCarriagewayOrLaneManagement sit:SpeedManagement sit:GeneralNetworkManagement
+sit:ReroutingManagement
+
+[record-details LR]
+sit:SituationRecord sit:Cause sit:Impact sit:Comment sit:Subjects com:Validity com:Source
+com:HeaderInformation sit:_SituationRecordVersionedReference
+
+[validity TB]
+com:Validity com:OverallPeriod com:Period com:DayWeekMonth com:TimePeriodOfDay
+
+[location-referencing TB]
+loc:LocationReference loc:Location loc:LinearLocation loc:PointLocation loc:AreaLocation
+loc:LocationGroup loc:LocationGroupByList loc:GmlLineString loc:PointByCoordinates
+loc:PointCoordinates loc:OpenlrLinear loc:OpenlrPointAlongLine loc:GmlMultiPolygon
+loc:SupplementaryPositionalDescription
+
+[carriageways-and-lanes TB]
+loc:SupplementaryPositionalDescription loc:Carriageway loc:Lane loc:RoadInformation sit:Impact
+
+[vehicle-characteristics LR]
+com:VehicleCharacteristics com:GrossWeightCharacteristic com:HeightCharacteristic
+com:WidthCharacteristic com:LengthCharacteristic com:HeaviestAxleWeightCharacteristic
+com:NumberOfAxlesCharacteristic com:Emissions
+
+[alternative-routes TB]
+sit:NetworkManagement sit:ReroutingManagement sit:_NetworkManagementExtensionType
+rer:ReroutingManagementEnhanced rer:RouteDescription rer:RouteAllocation rer:BasicAllocation
+rer:Condition rer:VehicleCondition loc:Itinerary loc:ItineraryByIndexedLocations
+loc:_LocationContainedInItinerary
+loc:Destination loc:PointDestination loc:AreaDestination
