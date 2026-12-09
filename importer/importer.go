@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v2"
@@ -90,8 +91,9 @@ type Run struct {
 	mc      *d2rt.MapCtx
 	derived []datex2v3.SituationRecordG // records derived while converting the current record
 	lang    string
-	source  string // name of the input document when there are several
-	summary bool   // converting an overall situation: no derived records
+	source  string         // name of the input document when there are several
+	summary bool           // converting an overall situation: no derived records
+	aliased map[string]int // uses of each alias of flag srs-name-aliases
 }
 
 // Config returns the importer's configuration.
@@ -183,6 +185,14 @@ func (im *Importer) ImportAll(ctx context.Context, sources ...Source) (*datex2v3
 	}
 	payload, pub := merge(parts)
 	run := &Run{ctx: ctx, im: im, report: rep}
+	for _, r := range runs {
+		for alias, n := range r.aliased {
+			if run.aliased == nil {
+				run.aliased = map[string]int{}
+			}
+			run.aliased[alias] += n
+		}
+	}
 	ids.uniqueDerived(run, pub)
 	im.waive(rep)
 	if im.cfg.OnError == OnErrorDropSituation {
@@ -223,7 +233,7 @@ func (im *Importer) checkDeclared(run *Run, doc *datex2v2.D2LogicalModel) {
 		return // the profiles make the declaration optional
 	}
 	want, ok := declaredExtension[im.cfg.Profile]
-	if !ok || name != want[0] || version != "" && version != want[1] {
+	if !ok || !slices.Contains(want.names, name) || version != "" && version != want.version {
 		run.Add(diag.Issue{Code: CodeConfig, Severity: diag.Warning, Path: "d2LogicalModel",
 			Message: fmt.Sprintf("the document declares extension %q %q, the configuration says %s", name, version, im.cfg.Profile)})
 	}

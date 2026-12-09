@@ -417,6 +417,38 @@ func (v AccidentTypeEnum) Valid() bool {
 	}
 }
 
+// AdditionalManagementTypeEnum (d2:AdditionalManagementTypeEnum): Defines type of addional capacity
+// increasing rerouting management
+type AdditionalManagementTypeEnum string
+
+// Values of AdditionalManagementTypeEnum.
+const (
+	// There are free capacities on a particular route. Use Object AbnormalTraffic 'lighterThanNormal'.
+	AdditionalManagementTypeCapacitiesAvailable AdditionalManagementTypeEnum = "capacitiesAvailable"
+	// Green period of traffic signals is extended. Use object TrafficSignalManagement.
+	AdditionalManagementTypeExtendedGreenPeriod AdditionalManagementTypeEnum = "extendedGreenPeriod"
+	// Opened one or more extra lanes. Use object RoadOrCarriagewayOrLaneManagement.
+	AdditionalManagementTypeOpenedExtraLane AdditionalManagementTypeEnum = "openedExtraLane"
+	// Traffic signals are in a green wave. Use Object TrafficSignalManagement.
+	AdditionalManagementTypeSynchronisedTrafficSignals AdditionalManagementTypeEnum = "synchronisedTrafficSignals"
+	// other
+	AdditionalManagementTypeOther AdditionalManagementTypeEnum = "other"
+)
+
+// Valid reports whether v is a literal of AdditionalManagementTypeEnum.
+func (v AdditionalManagementTypeEnum) Valid() bool {
+	switch v {
+	case AdditionalManagementTypeCapacitiesAvailable,
+		AdditionalManagementTypeExtendedGreenPeriod,
+		AdditionalManagementTypeOpenedExtraLane,
+		AdditionalManagementTypeSynchronisedTrafficSignals,
+		AdditionalManagementTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // AlertCDirectionEnum (d2:AlertCDirectionEnum): The direction of traffic flow concerned by a
 // situation or traffic data. In ALERT-C the positive (resp. negative) direction corresponds to the
 // positive offset direction within the RDS location table.
@@ -855,6 +887,34 @@ func (v CauseTypeEnum) Valid() bool {
 		CauseTypeToxicCloudAlert,
 		CauseTypeVandalism,
 		CauseTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
+// CauseTypeExtendedEnum (d2:CauseTypeExtendedEnum): (Additional ) cause types for non managed cause
+type CauseTypeExtendedEnum string
+
+// Values of CauseTypeExtendedEnum.
+const (
+	// completeClosure
+	CauseTypeExtendedCompleteClosure CauseTypeExtendedEnum = "completeClosure"
+	// event
+	CauseTypeExtendedEvent CauseTypeExtendedEnum = "event"
+	// Any environmental conditions which may be affecting the driving conditions on the road.
+	CauseTypeExtendedPoorEnvironmentConditions CauseTypeExtendedEnum = "poorEnvironmentConditions"
+	// roadWorks
+	CauseTypeExtendedRoadWorks CauseTypeExtendedEnum = "roadWorks"
+)
+
+// Valid reports whether v is a literal of CauseTypeExtendedEnum.
+func (v CauseTypeExtendedEnum) Valid() bool {
+	switch v {
+	case CauseTypeExtendedCompleteClosure,
+		CauseTypeExtendedEvent,
+		CauseTypeExtendedPoorEnvironmentConditions,
+		CauseTypeExtendedRoadWorks:
 		return true
 	default:
 		return false
@@ -7780,6 +7840,32 @@ func (v TrafficFlowCharacteristicsEnum) Valid() bool {
 	}
 }
 
+// TrafficSignalManagementTypeEnum (d2:TrafficSignalManagementTypeEnum): Type of traffic signal
+// management.
+type TrafficSignalManagementTypeEnum string
+
+// Values of TrafficSignalManagementTypeEnum.
+const (
+	// Green period of traffic signals is extended
+	TrafficSignalManagementTypeExtendedGreenPeriod TrafficSignalManagementTypeEnum = "extendedGreenPeriod"
+	// Green wave
+	TrafficSignalManagementTypeSynchronizedTrafficSignals TrafficSignalManagementTypeEnum = "synchronizedTrafficSignals"
+	// other
+	TrafficSignalManagementTypeOther TrafficSignalManagementTypeEnum = "other"
+)
+
+// Valid reports whether v is a literal of TrafficSignalManagementTypeEnum.
+func (v TrafficSignalManagementTypeEnum) Valid() bool {
+	switch v {
+	case TrafficSignalManagementTypeExtendedGreenPeriod,
+		TrafficSignalManagementTypeSynchronizedTrafficSignals,
+		TrafficSignalManagementTypeOther:
+		return true
+	default:
+		return false
+	}
+}
+
 // TrafficStatusEnum (d2:TrafficStatusEnum): List of terms used to describe traffic conditions.
 type TrafficStatusEnum string
 
@@ -9583,6 +9669,17 @@ type UnknownActivity struct {
 	Unknown
 }
 
+// AdditionalManagement (class d2:AdditionalManagement): Additional capacity increasing management
+// for a route. If no reference to a seperate SituationRecord is given, additionalManagement must
+// reflect to the selected route.
+type AdditionalManagement struct {
+	// Reference to a description of additional capacity increasing management
+	AdditionalManagementReference *SituationRecordVersionedReference `d2:"d2:additionalManagementReference"`
+	// Type of additional capacity increasing management
+	AdditionalManagementType      AdditionalManagementTypeEnum `d2:"d2:additionalManagementType,req"`
+	AdditionalManagementExtension *Extension                   `d2:"d2:additionalManagementExtension"`
+}
+
 // AdditonalLinearWithinLinearElement (class d2:AdditonalLinearWithinLinearElement): An addititional
 // Container for ISO19148 compliant Linear locations
 type AdditonalLinearWithinLinearElement struct {
@@ -10721,8 +10818,39 @@ type GeneralNetworkManagement struct {
 	GeneralNetworkManagementType GeneralNetworkManagementTypeEnum `d2:"d2:generalNetworkManagementType,req"`
 	// Type of person that is manually directing traffic (applicable if generalNetworkManagementType is
 	// set to "trafficBeingManuallyDirected").
-	TrafficManuallyDirectedBy         *PersonCategoryEnum `d2:"d2:trafficManuallyDirectedBy"`
-	GeneralNetworkManagementExtension *Extension          `d2:"d2:generalNetworkManagementExtension"`
+	TrafficManuallyDirectedBy         *PersonCategoryEnum                `d2:"d2:trafficManuallyDirectedBy"`
+	GeneralNetworkManagementExtension *GeneralNetworkManagementExtension `d2:"d2:generalNetworkManagementExtension"`
+}
+
+// GeneralNetworkManagementExtended (class d2:GeneralNetworkManagementExtended): Extension class
+// used for StrategicRouteManagement and TrafficSignalManagement
+type GeneralNetworkManagementExtended struct {
+}
+
+// GeneralNetworkManagementExtendedG is implemented by GeneralNetworkManagementExtended and its subclasses.
+type GeneralNetworkManagementExtendedG interface {
+	GeneralNetworkManagementExtendedBase() *GeneralNetworkManagementExtended
+}
+
+// GeneralNetworkManagementExtendedBase returns x; it makes *GeneralNetworkManagementExtended and its subclasses implement GeneralNetworkManagementExtendedG.
+func (x *GeneralNetworkManagementExtended) GeneralNetworkManagementExtendedBase() *GeneralNetworkManagementExtended {
+	return x
+}
+
+// UnknownGeneralNetworkManagementExtended holds a subclass of GeneralNetworkManagementExtended that this package does not know: the fields of
+// GeneralNetworkManagementExtended plus the rest as written.
+type UnknownGeneralNetworkManagementExtended struct {
+	GeneralNetworkManagementExtended
+	Unknown
+}
+
+// GeneralNetworkManagementExtension is the extension d2:_GeneralNetworkManagementExtensionType.
+type GeneralNetworkManagementExtension struct {
+	GeneralNetworkManagementExtended GeneralNetworkManagementExtendedG `d2:"d2:generalNetworkManagementExtended,json=generalNetworkManagementExtended"`
+	// Any holds XML extension elements this package does not know.
+	Any []RawElement `d2:",any"`
+	// AnyJSON holds JSON extension properties this package does not know.
+	AnyJSON map[string]json.RawMessage `d2:",anyjson"`
 }
 
 // GeneralObstruction (class d2:GeneralObstruction): Any stationary or moving obstacle of a physical
@@ -11713,8 +11841,23 @@ type NonManagedCause struct {
 	// cause).
 	CauseDescription *MultilingualString `d2:"d2:causeDescription"`
 	// Indicates an external influence that may be the causation of components of a situation.
-	CauseType                *CauseTypeEnum `d2:"d2:causeType"`
-	NonManagedCauseExtension *Extension     `d2:"d2:nonManagedCauseExtension"`
+	CauseType                *CauseTypeEnum            `d2:"d2:causeType"`
+	NonManagedCauseExtension *NonManagedCauseExtension `d2:"d2:nonManagedCauseExtension"`
+}
+
+// NonManagedCauseExtended (class d2:NonManagedCauseExtended): NonManagedCauseExtended
+type NonManagedCauseExtended struct {
+	// (Additional) cause types for non managed cause
+	CauseTypeExtended CauseTypeExtendedEnum `d2:"d2:causeTypeExtended,req"`
+}
+
+// NonManagedCauseExtension is the extension d2:_NonManagedCauseExtensionType.
+type NonManagedCauseExtension struct {
+	NonManagedCauseExtended *NonManagedCauseExtended `d2:"d2:nonManagedCauseExtended,json=nonManagedCauseExtended"`
+	// Any holds XML extension elements this package does not know.
+	Any []RawElement `d2:",any"`
+	// AnyJSON holds JSON extension properties this package does not know.
+	AnyJSON map[string]json.RawMessage `d2:",anyjson"`
 }
 
 // NonOrderedLocationGroupByList (class d2:NonOrderedLocationGroupByList): A group of (i.e. more
@@ -13761,6 +13904,26 @@ type RoadworksExtension struct {
 	AnyJSON map[string]json.RawMessage `d2:",anyjson"`
 }
 
+// Route (class d2:Route): Alternative Route(s)
+type Route struct {
+	// Naming possibility for better usability
+	NameOfRoute *MultilingualString `d2:"d2:nameOfRoute"`
+	// Indicates that this route was originaly selected, for example by navigation system (all others
+	// you would call alternatives). Note: True is only allowed for one of the routes.
+	OriginalRoute                     *bool                                         `d2:"d2:originalRoute"`
+	AdditionalManagement              []AdditionalManagement                        `d2:"d2:additionalManagement"`
+	WeightingAndVehicleClassification []RouteIndexWeightingAndVehicleClassification `d2:"d2:weightingAndVehicleClassification"`
+	Itinerary                         ItineraryG                                    `d2:"d2:itinerary,req"`
+	TravelTimeData                    []TravelTimeData                              `d2:"d2:travelTimeData"`
+	RouteExtension                    *Extension                                    `d2:"d2:routeExtension"`
+}
+
+// RouteIndexWeightingAndVehicleClassification is the class d2:_RouteIndexWeightingAndVehicleClassification.
+type RouteIndexWeightingAndVehicleClassification struct {
+	Index                             int                               `d2:"index,attr,req"`
+	WeightingAndVehicleClassification WeightingAndVehicleClassification `d2:"d2:weightingAndVehicleClassification,req"`
+}
+
 // ServiceFacility (class d2:ServiceFacility): One type of service facility that is available on the
 // parking site or located next to it. You can specify the number of this service facility type
 // (e.g. 5 restaurants) as well as the number of subitems (e.g. 200 restaurant places).
@@ -13826,10 +13989,10 @@ type Situation struct {
 	SituationExtension   *SituationExtension `d2:"d2:situationExtension"`
 }
 
-// SituationExtended (class d2:SituationExtended): Extension class for situation
+// SituationExtended (class d2:SituationExtended): Adds the role 'overallSituation'.
 type SituationExtended struct {
-	TmcEvent         *TMCEvent        `d2:"d2:tmcEvent"`
 	OverallSituation SituationRecordG `d2:"d2:overallSituation"`
+	TmcEvent         *TMCEvent        `d2:"d2:tmcEvent"`
 }
 
 // SituationExtension is the extension d2:_SituationExtensionType.
@@ -14012,6 +14175,22 @@ type SpeedValue struct {
 	// A value of speed expressed in kilometres per hour.
 	Speed               float64    `d2:"d2:speed,req"`
 	SpeedValueExtension *Extension `d2:"d2:speedValueExtension"`
+}
+
+// StrategicRouteManagement (class d2:StrategicRouteManagement): Alternative rerouting management
+// component
+type StrategicRouteManagement struct {
+	GeneralNetworkManagementExtended
+	// name for the route management
+	NameOfRouteManagement *MultilingualString `d2:"d2:nameOfRouteManagement"`
+	// A road user must pass at least one origin trigger and (if defined) at least one destination
+	// trigger to be considered for this route management.
+	TriggerOrigin []Trigger `d2:"d2:triggerOrigin,req"`
+	// A road user must pass at least one origin trigger and (if defined) at least one destination
+	// trigger to be considered for this route management.
+	TriggerDestination                []Trigger  `d2:"d2:triggerDestination"`
+	Route                             []Route    `d2:"d2:route,req"`
+	StrategicRouteManagementExtension *Extension `d2:"d2:strategicRouteManagementExtension"`
 }
 
 // Subjects (class d2:Subjects): The subjects with which the roadworks are associated.
@@ -14551,6 +14730,39 @@ type TrafficHeadway struct {
 	TrafficHeadwayExtension *Extension     `d2:"d2:trafficHeadwayExtension"`
 }
 
+// TrafficSignal (class d2:TrafficSignal): Traffic signal as part of a group of traffic signals with
+// extended green period or synchronized traffic signals. The point-location refers to the middle of
+// the junction (if there is no junction, it refers to the stop line)
+type TrafficSignal struct {
+	// Additional green time for this traffic signal. Overwrites the default value from component
+	// TrafficSignalManagement
+	AdditionalGreenTimeOverwrite *float64   `d2:"d2:additionalGreenTimeOverwrite"`
+	MidpointOfJunction           *Point     `d2:"d2:midpointOfJunction"`
+	TrafficSignalExtension       *Extension `d2:"d2:trafficSignalExtension"`
+}
+
+// TrafficSignalManagement (class d2:TrafficSignalManagement): Management which is done on traffic
+// signals: extended green periods or synchronizing traffic signals. There should be an Iterary
+// defined for the situationRecord to locate the referenced route.
+type TrafficSignalManagement struct {
+	GeneralNetworkManagementExtended
+	// Additional green time as standard valie for all traffic signals. Each traffic signal. can
+	// overwrite this value.
+	AdditionalGreenTime *float64 `d2:"d2:additionalGreenTime"`
+	// Optimal speed for the green wave.
+	RecommendedSpeed *float64 `d2:"d2:recommendedSpeed"`
+	// Type of traffic signal management.
+	TrafficSignalManagementType      TrafficSignalManagementTypeEnum             `d2:"d2:trafficSignalManagementType,req"`
+	TrafficSignal                    []TrafficSignalManagementIndexTrafficSignal `d2:"d2:trafficSignal"`
+	TrafficSignalManagementExtension *Extension                                  `d2:"d2:trafficSignalManagementExtension"`
+}
+
+// TrafficSignalManagementIndexTrafficSignal is the class d2:_TrafficSignalManagementIndexTrafficSignal.
+type TrafficSignalManagementIndexTrafficSignal struct {
+	Index         int           `d2:"index,attr,req"`
+	TrafficSignal TrafficSignal `d2:"d2:trafficSignal,req"`
+}
+
 // TrafficSpeed (class d2:TrafficSpeed): Averaged measurements or calculations of traffic speed.
 type TrafficSpeed struct {
 	TrafficData
@@ -14663,6 +14875,16 @@ type TravelTimeData struct {
 	// The free flow speed expected under ideal conditions, corresponding to the freeFlowTravelTime.
 	FreeFlowSpeed           *SpeedValue `d2:"d2:freeFlowSpeed"`
 	TravelTimeDataExtension *Extension  `d2:"d2:travelTimeDataExtension"`
+}
+
+// Trigger (class d2:Trigger): Geographic origin or destination trigger to decide to which road
+// users the Rerouting Management should apply
+type Trigger struct {
+	// Espacially when using a lot of triggers, some (internal) name, identification or short
+	// description can be given here.
+	TriggerDescription *string    `d2:"d2:triggerDescription"`
+	Location           LocationG  `d2:"d2:location,req"`
+	TriggerExtension   *Extension `d2:"d2:triggerExtension"`
 }
 
 // UrbanParkingSite (class d2:UrbanParkingSite): A parking site in an urban context.
@@ -15508,6 +15730,20 @@ type WeatherRelatedRoadConditions struct {
 	WeatherRelatedRoadConditionsExtension *Extension                            `d2:"d2:weatherRelatedRoadConditionsExtension"`
 }
 
+// WeightingAndVehicleClassification (class d2:WeightingAndVehicleClassification): Use weights for
+// the routes to favour them against each other. All possible routes for each set of vehicle
+// characteristics must add their weight up to 100%.
+type WeightingAndVehicleClassification struct {
+	// Use weights for the routes to favour them against each other. All possible routes for each set
+	// of vehicle characteristics must add their weight up to 100%.
+	Weight float64 `d2:"d2:weight,req"`
+	// Defining a valid set of vehicles by including some characteristics
+	ValidForVehiclesWithCharacteristics []VehicleCharacteristics `d2:"d2:validForVehiclesWithCharacteristics"`
+	// Defining a valid set of vehicles by excluding some characteristics
+	ValidForVehiclesWithoutCharacteristics     []VehicleCharacteristics `d2:"d2:validForVehiclesWithoutCharacteristics"`
+	WeightingAndVehicleClassificationExtension *Extension               `d2:"d2:weightingAndVehicleClassificationExtension"`
+}
+
 // WidthCharacteristic (class d2:WidthCharacteristic): Width characteristic of a vehicle.
 type WidthCharacteristic struct {
 	// The operator to be used in the vehicle characteristic comparison operation.
@@ -15555,6 +15791,7 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(AcceptedPaymentCards{}), Prefix: "d2", Name: xml.Name{Local: "AcceptedPaymentCards"}},
 	{Type: reflect.TypeOf(Accident{}), Prefix: "d2", Name: xml.Name{Local: "Accident"}},
 	{Type: reflect.TypeOf(Activity{}), Prefix: "d2", Name: xml.Name{Local: "Activity"}, Abstract: true},
+	{Type: reflect.TypeOf(AdditionalManagement{}), Prefix: "d2", Name: xml.Name{Local: "AdditionalManagement"}},
 	{Type: reflect.TypeOf(AdditonalLinearWithinLinearElement{}), Prefix: "d2", Name: xml.Name{Local: "AdditonalLinearWithinLinearElement"}},
 	{Type: reflect.TypeOf(AdditonalPointAlongLinearElement{}), Prefix: "d2", Name: xml.Name{Local: "AdditonalPointAlongLinearElement"}},
 	{Type: reflect.TypeOf(AffectedCarriagewayAndLanes{}), Prefix: "d2", Name: xml.Name{Local: "AffectedCarriagewayAndLanes"}},
@@ -15632,6 +15869,8 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(FloatingPointMetreDistanceValue{}), Prefix: "d2", Name: xml.Name{Local: "FloatingPointMetreDistanceValue"}},
 	{Type: reflect.TypeOf(GeneralInstructionOrMessageToRoadUsers{}), Prefix: "d2", Name: xml.Name{Local: "GeneralInstructionOrMessageToRoadUsers"}},
 	{Type: reflect.TypeOf(GeneralNetworkManagement{}), Prefix: "d2", Name: xml.Name{Local: "GeneralNetworkManagement"}},
+	{Type: reflect.TypeOf(GeneralNetworkManagementExtended{}), Prefix: "d2", Name: xml.Name{Local: "GeneralNetworkManagementExtended"}},
+	{Type: reflect.TypeOf(GeneralNetworkManagementExtension{}), Prefix: "d2", Name: xml.Name{Local: "_GeneralNetworkManagementExtensionType"}, Extension: true},
 	{Type: reflect.TypeOf(GeneralObstruction{}), Prefix: "d2", Name: xml.Name{Local: "GeneralObstruction"}},
 	{Type: reflect.TypeOf(GenericPublication{}), Prefix: "d2", Name: xml.Name{Local: "GenericPublication"}},
 	{Type: reflect.TypeOf(GenericPublicationExtension{}), Prefix: "d2", Name: xml.Name{Local: "_GenericPublicationExtensionType"}, Extension: true},
@@ -15703,6 +15942,8 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(NetworkLocation{}), Prefix: "d2", Name: xml.Name{Local: "NetworkLocation"}, Abstract: true},
 	{Type: reflect.TypeOf(NetworkManagement{}), Prefix: "d2", Name: xml.Name{Local: "NetworkManagement"}, Abstract: true},
 	{Type: reflect.TypeOf(NonManagedCause{}), Prefix: "d2", Name: xml.Name{Local: "NonManagedCause"}},
+	{Type: reflect.TypeOf(NonManagedCauseExtended{}), Prefix: "d2", Name: xml.Name{Local: "NonManagedCauseExtended"}},
+	{Type: reflect.TypeOf(NonManagedCauseExtension{}), Prefix: "d2", Name: xml.Name{Local: "_NonManagedCauseExtensionType"}, Extension: true},
 	{Type: reflect.TypeOf(NonOrderedLocationGroupByList{}), Prefix: "d2", Name: xml.Name{Local: "NonOrderedLocationGroupByList"}},
 	{Type: reflect.TypeOf(NonOrderedLocationGroupByReference{}), Prefix: "d2", Name: xml.Name{Local: "NonOrderedLocationGroupByReference"}},
 	{Type: reflect.TypeOf(NonOrderedLocations{}), Prefix: "d2", Name: xml.Name{Local: "NonOrderedLocations"}, Abstract: true},
@@ -15837,6 +16078,8 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(Roadworks{}), Prefix: "d2", Name: xml.Name{Local: "Roadworks"}, Abstract: true},
 	{Type: reflect.TypeOf(RoadworksExtended{}), Prefix: "d2", Name: xml.Name{Local: "RoadworksExtended"}},
 	{Type: reflect.TypeOf(RoadworksExtension{}), Prefix: "d2", Name: xml.Name{Local: "_RoadworksExtensionType"}, Extension: true},
+	{Type: reflect.TypeOf(Route{}), Prefix: "d2", Name: xml.Name{Local: "Route"}},
+	{Type: reflect.TypeOf(RouteIndexWeightingAndVehicleClassification{}), Prefix: "d2", Name: xml.Name{Local: "_RouteIndexWeightingAndVehicleClassification"}},
 	{Type: reflect.TypeOf(ServiceFacility{}), Prefix: "d2", Name: xml.Name{Local: "ServiceFacility"}},
 	{Type: reflect.TypeOf(SignSetting{}), Prefix: "d2", Name: xml.Name{Local: "SignSetting"}},
 	{Type: reflect.TypeOf(SiteMeasurements{}), Prefix: "d2", Name: xml.Name{Local: "SiteMeasurements"}},
@@ -15856,6 +16099,7 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(SpeedManagement{}), Prefix: "d2", Name: xml.Name{Local: "SpeedManagement"}},
 	{Type: reflect.TypeOf(SpeedPercentile{}), Prefix: "d2", Name: xml.Name{Local: "SpeedPercentile"}},
 	{Type: reflect.TypeOf(SpeedValue{}), Prefix: "d2", Name: xml.Name{Local: "SpeedValue"}},
+	{Type: reflect.TypeOf(StrategicRouteManagement{}), Prefix: "d2", Name: xml.Name{Local: "StrategicRouteManagement"}},
 	{Type: reflect.TypeOf(Subjects{}), Prefix: "d2", Name: xml.Name{Local: "Subjects"}},
 	{Type: reflect.TypeOf(Subscription{}), Prefix: "d2", Name: xml.Name{Local: "Subscription"}},
 	{Type: reflect.TypeOf(SupplementaryPositionalDescription{}), Prefix: "d2", Name: xml.Name{Local: "SupplementaryPositionalDescription"}},
@@ -15891,6 +16135,9 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(TrafficElement{}), Prefix: "d2", Name: xml.Name{Local: "TrafficElement"}, Abstract: true},
 	{Type: reflect.TypeOf(TrafficFlow{}), Prefix: "d2", Name: xml.Name{Local: "TrafficFlow"}},
 	{Type: reflect.TypeOf(TrafficHeadway{}), Prefix: "d2", Name: xml.Name{Local: "TrafficHeadway"}},
+	{Type: reflect.TypeOf(TrafficSignal{}), Prefix: "d2", Name: xml.Name{Local: "TrafficSignal"}},
+	{Type: reflect.TypeOf(TrafficSignalManagement{}), Prefix: "d2", Name: xml.Name{Local: "TrafficSignalManagement"}},
+	{Type: reflect.TypeOf(TrafficSignalManagementIndexTrafficSignal{}), Prefix: "d2", Name: xml.Name{Local: "_TrafficSignalManagementIndexTrafficSignal"}},
 	{Type: reflect.TypeOf(TrafficSpeed{}), Prefix: "d2", Name: xml.Name{Local: "TrafficSpeed"}},
 	{Type: reflect.TypeOf(TrafficStatus{}), Prefix: "d2", Name: xml.Name{Local: "TrafficStatus"}},
 	{Type: reflect.TypeOf(TrafficStatusValue{}), Prefix: "d2", Name: xml.Name{Local: "TrafficStatusValue"}},
@@ -15899,6 +16146,7 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(TrafficViewRecord{}), Prefix: "d2", Name: xml.Name{Local: "TrafficViewRecord"}},
 	{Type: reflect.TypeOf(TransitInformation{}), Prefix: "d2", Name: xml.Name{Local: "TransitInformation"}},
 	{Type: reflect.TypeOf(TravelTimeData{}), Prefix: "d2", Name: xml.Name{Local: "TravelTimeData"}},
+	{Type: reflect.TypeOf(Trigger{}), Prefix: "d2", Name: xml.Name{Local: "Trigger"}},
 	{Type: reflect.TypeOf(UrbanParkingSite{}), Prefix: "d2", Name: xml.Name{Local: "UrbanParkingSite"}},
 	{Type: reflect.TypeOf(UrlLink{}), Prefix: "d2", Name: xml.Name{Local: "UrlLink"}},
 	{Type: reflect.TypeOf(UsedPaymentCard{}), Prefix: "d2", Name: xml.Name{Local: "UsedPaymentCard"}},
@@ -15951,6 +16199,7 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(VmsUnitVmsIndexVms{}), Prefix: "d2", Name: xml.Name{Local: "_VmsUnitVmsIndexVms"}},
 	{Type: reflect.TypeOf(WeatherData{}), Prefix: "d2", Name: xml.Name{Local: "WeatherData"}, Abstract: true},
 	{Type: reflect.TypeOf(WeatherRelatedRoadConditions{}), Prefix: "d2", Name: xml.Name{Local: "WeatherRelatedRoadConditions"}},
+	{Type: reflect.TypeOf(WeightingAndVehicleClassification{}), Prefix: "d2", Name: xml.Name{Local: "WeightingAndVehicleClassification"}},
 	{Type: reflect.TypeOf(WidthCharacteristic{}), Prefix: "d2", Name: xml.Name{Local: "WidthCharacteristic"}},
 	{Type: reflect.TypeOf(Wind{}), Prefix: "d2", Name: xml.Name{Local: "Wind"}},
 	{Type: reflect.TypeOf(WindInformation{}), Prefix: "d2", Name: xml.Name{Local: "WindInformation"}},
@@ -15959,50 +16208,51 @@ var classes = []*d2rt.Class{
 
 var registry = d2rt.NewRegistry(prefixes, knownPrefixes, classes, []*d2rt.Iface{
 	{Type: reflect.TypeOf((*ActivityG)(nil)), Declared: classes[3], Unknown: reflect.TypeOf(UnknownActivity{})},
-	{Type: reflect.TypeOf((*AlertCLinearG)(nil)), Declared: classes[9], Unknown: reflect.TypeOf(UnknownAlertCLinear{})},
-	{Type: reflect.TypeOf((*AlertCPointG)(nil)), Declared: classes[20], Unknown: reflect.TypeOf(UnknownAlertCPoint{})},
-	{Type: reflect.TypeOf((*BasicDataG)(nil)), Declared: classes[31], Unknown: reflect.TypeOf(UnknownBasicData{})},
-	{Type: reflect.TypeOf((*CauseG)(nil)), Declared: classes[34], Unknown: reflect.TypeOf(UnknownCause{})},
-	{Type: reflect.TypeOf((*ConditionsG)(nil)), Declared: classes[43], Unknown: reflect.TypeOf(UnknownConditions{})},
-	{Type: reflect.TypeOf((*ContactG)(nil)), Declared: classes[45], Unknown: reflect.TypeOf(UnknownContact{})},
-	{Type: reflect.TypeOf((*DataValueG)(nil)), Declared: classes[50], Unknown: reflect.TypeOf(UnknownDataValue{})},
-	{Type: reflect.TypeOf((*DestinationG)(nil)), Declared: classes[55], Unknown: reflect.TypeOf(UnknownDestination{})},
-	{Type: reflect.TypeOf((*DistanceAlongLinearElementG)(nil)), Declared: classes[59], Unknown: reflect.TypeOf(UnknownDistanceAlongLinearElement{})},
-	{Type: reflect.TypeOf((*FaultG)(nil)), Declared: classes[75], Unknown: reflect.TypeOf(UnknownFault{})},
-	{Type: reflect.TypeOf((*GroupOfLocationsG)(nil)), Declared: classes[87], Unknown: reflect.TypeOf(UnknownGroupOfLocations{})},
-	{Type: reflect.TypeOf((*ItineraryG)(nil)), Declared: classes[112], Unknown: reflect.TypeOf(UnknownItinerary{})},
-	{Type: reflect.TypeOf((*LinearElementG)(nil)), Declared: classes[121], Unknown: reflect.TypeOf(UnknownLinearElement{})},
-	{Type: reflect.TypeOf((*LocationG)(nil)), Declared: classes[128], Unknown: reflect.TypeOf(UnknownLocation{})},
-	{Type: reflect.TypeOf((*NetworkLocationG)(nil)), Declared: classes[149], Unknown: reflect.TypeOf(UnknownNetworkLocation{})},
-	{Type: reflect.TypeOf((*NetworkManagementG)(nil)), Declared: classes[150], Unknown: reflect.TypeOf(UnknownNetworkManagement{})},
-	{Type: reflect.TypeOf((*NonOrderedLocationsG)(nil)), Declared: classes[154], Unknown: reflect.TypeOf(UnknownNonOrderedLocations{})},
-	{Type: reflect.TypeOf((*NonRoadEventInformationG)(nil)), Declared: classes[155], Unknown: reflect.TypeOf(UnknownNonRoadEventInformation{})},
-	{Type: reflect.TypeOf((*ObstructionG)(nil)), Declared: classes[158], Unknown: reflect.TypeOf(UnknownObstruction{})},
-	{Type: reflect.TypeOf((*OpenlrAreaLocationReferenceG)(nil)), Declared: classes[162], Unknown: reflect.TypeOf(UnknownOpenlrAreaLocationReference{})},
-	{Type: reflect.TypeOf((*OpenlrBaseLocationReferencePointG)(nil)), Declared: classes[163], Unknown: reflect.TypeOf(UnknownOpenlrBaseLocationReferencePoint{})},
-	{Type: reflect.TypeOf((*OpenlrBasePointLocationG)(nil)), Declared: classes[164], Unknown: reflect.TypeOf(UnknownOpenlrBasePointLocation{})},
-	{Type: reflect.TypeOf((*OperatorActionG)(nil)), Declared: classes[186], Unknown: reflect.TypeOf(UnknownOperatorAction{})},
-	{Type: reflect.TypeOf((*ParkingEquipmentOrServiceFacilityG)(nil)), Declared: classes[194], Unknown: reflect.TypeOf(UnknownParkingEquipmentOrServiceFacility{})},
-	{Type: reflect.TypeOf((*ParkingOccupancyG)(nil)), Declared: classes[196], Unknown: reflect.TypeOf(UnknownParkingOccupancy{})},
-	{Type: reflect.TypeOf((*ParkingRecordG)(nil)), Declared: classes[198], Unknown: reflect.TypeOf(UnknownParkingRecord{})},
-	{Type: reflect.TypeOf((*ParkingRecordStatusG)(nil)), Declared: classes[200], Unknown: reflect.TypeOf(UnknownParkingRecordStatus{})},
-	{Type: reflect.TypeOf((*ParkingRouteG)(nil)), Declared: classes[206], Unknown: reflect.TypeOf(UnknownParkingRoute{})},
-	{Type: reflect.TypeOf((*ParkingSiteG)(nil)), Declared: classes[211], Unknown: reflect.TypeOf(UnknownParkingSite{})},
-	{Type: reflect.TypeOf((*ParkingSpaceBasicsG)(nil)), Declared: classes[215], Unknown: reflect.TypeOf(UnknownParkingSpaceBasics{})},
-	{Type: reflect.TypeOf((*PayloadPublicationG)(nil)), Declared: classes[233], Unknown: reflect.TypeOf(UnknownPayloadPublication{})},
-	{Type: reflect.TypeOf((*PredefinedLocationContainerG)(nil)), Declared: classes[261], Unknown: reflect.TypeOf(UnknownPredefinedLocationContainer{})},
-	{Type: reflect.TypeOf((*RoadG)(nil)), Declared: classes[273], Unknown: reflect.TypeOf(UnknownRoad{})},
-	{Type: reflect.TypeOf((*RoadConditionsG)(nil)), Declared: classes[274], Unknown: reflect.TypeOf(UnknownRoadConditions{})},
-	{Type: reflect.TypeOf((*RoadworksG)(nil)), Declared: classes[283], Unknown: reflect.TypeOf(UnknownRoadworks{})},
-	{Type: reflect.TypeOf((*SituationRecordG)(nil)), Declared: classes[294], Unknown: reflect.TypeOf(UnknownSituationRecord{})},
-	{Type: reflect.TypeOf((*TimePeriodOfDayG)(nil)), Declared: classes[317], Unknown: reflect.TypeOf(UnknownTimePeriodOfDay{})},
-	{Type: reflect.TypeOf((*TpegAreaLocationG)(nil)), Declared: classes[319], Unknown: reflect.TypeOf(UnknownTpegAreaLocation{})},
-	{Type: reflect.TypeOf((*TpegDescriptorG)(nil)), Declared: classes[320], Unknown: reflect.TypeOf(UnknownTpegDescriptor{})},
-	{Type: reflect.TypeOf((*TpegPointG)(nil)), Declared: classes[331], Unknown: reflect.TypeOf(UnknownTpegPoint{})},
-	{Type: reflect.TypeOf((*TpegPointDescriptorG)(nil)), Declared: classes[332], Unknown: reflect.TypeOf(UnknownTpegPointDescriptor{})},
-	{Type: reflect.TypeOf((*TpegPointLocationG)(nil)), Declared: classes[333], Unknown: reflect.TypeOf(UnknownTpegPointLocation{})},
-	{Type: reflect.TypeOf((*TrafficDataG)(nil)), Declared: classes[336], Unknown: reflect.TypeOf(UnknownTrafficData{})},
-	{Type: reflect.TypeOf((*TrafficElementG)(nil)), Declared: classes[337], Unknown: reflect.TypeOf(UnknownTrafficElement{})},
-	{Type: reflect.TypeOf((*VmsSettingG)(nil)), Declared: classes[381], Unknown: reflect.TypeOf(UnknownVmsSetting{})},
-	{Type: reflect.TypeOf((*WeatherDataG)(nil)), Declared: classes[398], Unknown: reflect.TypeOf(UnknownWeatherData{})},
+	{Type: reflect.TypeOf((*AlertCLinearG)(nil)), Declared: classes[10], Unknown: reflect.TypeOf(UnknownAlertCLinear{})},
+	{Type: reflect.TypeOf((*AlertCPointG)(nil)), Declared: classes[21], Unknown: reflect.TypeOf(UnknownAlertCPoint{})},
+	{Type: reflect.TypeOf((*BasicDataG)(nil)), Declared: classes[32], Unknown: reflect.TypeOf(UnknownBasicData{})},
+	{Type: reflect.TypeOf((*CauseG)(nil)), Declared: classes[35], Unknown: reflect.TypeOf(UnknownCause{})},
+	{Type: reflect.TypeOf((*ConditionsG)(nil)), Declared: classes[44], Unknown: reflect.TypeOf(UnknownConditions{})},
+	{Type: reflect.TypeOf((*ContactG)(nil)), Declared: classes[46], Unknown: reflect.TypeOf(UnknownContact{})},
+	{Type: reflect.TypeOf((*DataValueG)(nil)), Declared: classes[51], Unknown: reflect.TypeOf(UnknownDataValue{})},
+	{Type: reflect.TypeOf((*DestinationG)(nil)), Declared: classes[56], Unknown: reflect.TypeOf(UnknownDestination{})},
+	{Type: reflect.TypeOf((*DistanceAlongLinearElementG)(nil)), Declared: classes[60], Unknown: reflect.TypeOf(UnknownDistanceAlongLinearElement{})},
+	{Type: reflect.TypeOf((*FaultG)(nil)), Declared: classes[76], Unknown: reflect.TypeOf(UnknownFault{})},
+	{Type: reflect.TypeOf((*GeneralNetworkManagementExtendedG)(nil)), Declared: classes[82], Unknown: reflect.TypeOf(UnknownGeneralNetworkManagementExtended{})},
+	{Type: reflect.TypeOf((*GroupOfLocationsG)(nil)), Declared: classes[90], Unknown: reflect.TypeOf(UnknownGroupOfLocations{})},
+	{Type: reflect.TypeOf((*ItineraryG)(nil)), Declared: classes[115], Unknown: reflect.TypeOf(UnknownItinerary{})},
+	{Type: reflect.TypeOf((*LinearElementG)(nil)), Declared: classes[124], Unknown: reflect.TypeOf(UnknownLinearElement{})},
+	{Type: reflect.TypeOf((*LocationG)(nil)), Declared: classes[131], Unknown: reflect.TypeOf(UnknownLocation{})},
+	{Type: reflect.TypeOf((*NetworkLocationG)(nil)), Declared: classes[152], Unknown: reflect.TypeOf(UnknownNetworkLocation{})},
+	{Type: reflect.TypeOf((*NetworkManagementG)(nil)), Declared: classes[153], Unknown: reflect.TypeOf(UnknownNetworkManagement{})},
+	{Type: reflect.TypeOf((*NonOrderedLocationsG)(nil)), Declared: classes[159], Unknown: reflect.TypeOf(UnknownNonOrderedLocations{})},
+	{Type: reflect.TypeOf((*NonRoadEventInformationG)(nil)), Declared: classes[160], Unknown: reflect.TypeOf(UnknownNonRoadEventInformation{})},
+	{Type: reflect.TypeOf((*ObstructionG)(nil)), Declared: classes[163], Unknown: reflect.TypeOf(UnknownObstruction{})},
+	{Type: reflect.TypeOf((*OpenlrAreaLocationReferenceG)(nil)), Declared: classes[167], Unknown: reflect.TypeOf(UnknownOpenlrAreaLocationReference{})},
+	{Type: reflect.TypeOf((*OpenlrBaseLocationReferencePointG)(nil)), Declared: classes[168], Unknown: reflect.TypeOf(UnknownOpenlrBaseLocationReferencePoint{})},
+	{Type: reflect.TypeOf((*OpenlrBasePointLocationG)(nil)), Declared: classes[169], Unknown: reflect.TypeOf(UnknownOpenlrBasePointLocation{})},
+	{Type: reflect.TypeOf((*OperatorActionG)(nil)), Declared: classes[191], Unknown: reflect.TypeOf(UnknownOperatorAction{})},
+	{Type: reflect.TypeOf((*ParkingEquipmentOrServiceFacilityG)(nil)), Declared: classes[199], Unknown: reflect.TypeOf(UnknownParkingEquipmentOrServiceFacility{})},
+	{Type: reflect.TypeOf((*ParkingOccupancyG)(nil)), Declared: classes[201], Unknown: reflect.TypeOf(UnknownParkingOccupancy{})},
+	{Type: reflect.TypeOf((*ParkingRecordG)(nil)), Declared: classes[203], Unknown: reflect.TypeOf(UnknownParkingRecord{})},
+	{Type: reflect.TypeOf((*ParkingRecordStatusG)(nil)), Declared: classes[205], Unknown: reflect.TypeOf(UnknownParkingRecordStatus{})},
+	{Type: reflect.TypeOf((*ParkingRouteG)(nil)), Declared: classes[211], Unknown: reflect.TypeOf(UnknownParkingRoute{})},
+	{Type: reflect.TypeOf((*ParkingSiteG)(nil)), Declared: classes[216], Unknown: reflect.TypeOf(UnknownParkingSite{})},
+	{Type: reflect.TypeOf((*ParkingSpaceBasicsG)(nil)), Declared: classes[220], Unknown: reflect.TypeOf(UnknownParkingSpaceBasics{})},
+	{Type: reflect.TypeOf((*PayloadPublicationG)(nil)), Declared: classes[238], Unknown: reflect.TypeOf(UnknownPayloadPublication{})},
+	{Type: reflect.TypeOf((*PredefinedLocationContainerG)(nil)), Declared: classes[266], Unknown: reflect.TypeOf(UnknownPredefinedLocationContainer{})},
+	{Type: reflect.TypeOf((*RoadG)(nil)), Declared: classes[278], Unknown: reflect.TypeOf(UnknownRoad{})},
+	{Type: reflect.TypeOf((*RoadConditionsG)(nil)), Declared: classes[279], Unknown: reflect.TypeOf(UnknownRoadConditions{})},
+	{Type: reflect.TypeOf((*RoadworksG)(nil)), Declared: classes[288], Unknown: reflect.TypeOf(UnknownRoadworks{})},
+	{Type: reflect.TypeOf((*SituationRecordG)(nil)), Declared: classes[301], Unknown: reflect.TypeOf(UnknownSituationRecord{})},
+	{Type: reflect.TypeOf((*TimePeriodOfDayG)(nil)), Declared: classes[325], Unknown: reflect.TypeOf(UnknownTimePeriodOfDay{})},
+	{Type: reflect.TypeOf((*TpegAreaLocationG)(nil)), Declared: classes[327], Unknown: reflect.TypeOf(UnknownTpegAreaLocation{})},
+	{Type: reflect.TypeOf((*TpegDescriptorG)(nil)), Declared: classes[328], Unknown: reflect.TypeOf(UnknownTpegDescriptor{})},
+	{Type: reflect.TypeOf((*TpegPointG)(nil)), Declared: classes[339], Unknown: reflect.TypeOf(UnknownTpegPoint{})},
+	{Type: reflect.TypeOf((*TpegPointDescriptorG)(nil)), Declared: classes[340], Unknown: reflect.TypeOf(UnknownTpegPointDescriptor{})},
+	{Type: reflect.TypeOf((*TpegPointLocationG)(nil)), Declared: classes[341], Unknown: reflect.TypeOf(UnknownTpegPointLocation{})},
+	{Type: reflect.TypeOf((*TrafficDataG)(nil)), Declared: classes[344], Unknown: reflect.TypeOf(UnknownTrafficData{})},
+	{Type: reflect.TypeOf((*TrafficElementG)(nil)), Declared: classes[345], Unknown: reflect.TypeOf(UnknownTrafficElement{})},
+	{Type: reflect.TypeOf((*VmsSettingG)(nil)), Declared: classes[393], Unknown: reflect.TypeOf(UnknownVmsSetting{})},
+	{Type: reflect.TypeOf((*WeatherDataG)(nil)), Declared: classes[410], Unknown: reflect.TypeOf(UnknownWeatherData{})},
 })

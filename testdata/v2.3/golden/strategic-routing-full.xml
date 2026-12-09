@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:com="http://datex2.eu/schema/3/common" xmlns:comx="http://datex2.eu/schema/3/commonExtension" xmlns:sit="http://datex2.eu/schema/3/situation" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:locx="http://datex2.eu/schema/3/locationExtension" xmlns:rer="http://datex2.eu/schema/3/reroutingManagementEnhanced" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sit:SituationPublication" lang="de" modelBaseVersion="3">
+  <com:publicationTime>2026-12-01T08:00:00+01:00</com:publicationTime>
+  <com:publicationCreator>
+    <com:country>de</com:country>
+    <com:nationalIdentifier>EXAMPLE</com:nationalIdentifier>
+  </com:publicationCreator>
+  <sit:situation id="SR-1">
+    <sit:situationVersionTime>2026-11-30T08:00:00+01:00</sit:situationVersionTime>
+    <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:GeneralNetworkManagement" id="SR-1-a" version="2">
+      <sit:situationRecordCreationTime>2026-11-20T08:00:00+01:00</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-30T08:00:00+01:00</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-07T00:00:00+01:00</com:overallStartTime>
+          <com:overallEndTime>2027-01-31T23:59:00+01:00</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:causeDescription>
+          <com:values>
+            <com:value lang="de">Erneuerung der Beispielbrücke</com:value>
+          </com:values>
+        </sit:causeDescription>
+        <sit:causeType>roadMaintenance</sit:causeType>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:AreaLocation">
+        <loc:gmlMultiPolygon>
+          <loc:gmlAreaName>
+            <com:values>
+              <com:value lang="de">Beispielbrücke</com:value>
+            </com:values>
+          </loc:gmlAreaName>
+          <loc:gmlPolygon>
+            <loc:exterior srsName="EPSG:4326">
+              <loc:posList>54.299 9.604 54.299 9.606 54.301 9.606 54.301 9.604 54.299 9.604</loc:posList>
+            </loc:exterior>
+          </loc:gmlPolygon>
+        </loc:gmlMultiPolygon>
+      </sit:locationReference>
+      <sit:complianceOption>advisory</sit:complianceOption>
+      <sit:_networkManagementExtension>
+        <sit:reroutingManagementEnhanced>
+          <rer:name>
+            <com:values>
+              <com:value lang="de">Umleitungsstrategie Beispielbrücke</com:value>
+            </com:values>
+          </rer:name>
+          <rer:routingOrigin xsi:type="loc:AreaLocation">
+            <loc:gmlMultiPolygon>
+              <loc:gmlAreaName>
+                <com:values>
+                  <com:value lang="de">Beispielstadt West</com:value>
+                </com:values>
+              </loc:gmlAreaName>
+              <loc:gmlPolygon>
+                <loc:exterior srsName="EPSG:4326">
+                  <loc:posList>54.299 9.599 54.299 9.601 54.301 9.601 54.301 9.599 54.299 9.599</loc:posList>
+                </loc:exterior>
+              </loc:gmlPolygon>
+            </loc:gmlMultiPolygon>
+          </rer:routingOrigin>
+          <rer:routingDestination xsi:type="loc:AreaLocation">
+            <loc:gmlMultiPolygon>
+              <loc:gmlAreaName>
+                <com:values>
+                  <com:value lang="de">Beispielstadt Ost</com:value>
+                </com:values>
+              </loc:gmlAreaName>
+              <loc:gmlPolygon>
+                <loc:exterior srsName="EPSG:4326">
+                  <loc:posList>54.304 9.609 54.304 9.611 54.306 9.611 54.306 9.609 54.304 9.609</loc:posList>
+                </loc:exterior>
+              </loc:gmlPolygon>
+            </loc:gmlMultiPolygon>
+          </rer:routingDestination>
+          <rer:originalRoute>
+            <rer:nameOfRoute>
+              <com:values>
+                <com:value lang="de">Originalroute</com:value>
+              </com:values>
+            </rer:nameOfRoute>
+            <rer:itinerary xsi:type="loc:ItineraryByIndexedLocations">
+              <loc:locationContainedInItinerary index="0">
+                <loc:location xsi:type="loc:SingleRoadLinearLocation">
+                  <loc:gmlLineString srsName="EPSG:4326">
+                    <loc:posList>54.3 9.6 54.3 9.61 54.305 9.61</loc:posList>
+                  </loc:gmlLineString>
+                  <loc:linearWithinLinearElement>
+                    <loc:linearElement xsi:type="loc:LinearElementByPoints">
+                      <loc:startPointOfLinearElement>
+                        <loc:referentIdentifier>EX-1</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.3</loc:latitude>
+                          <loc:longitude>9.6</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:startPointOfLinearElement>
+                      <loc:intermediatePointOnLinearElement index="0">
+                        <loc:referent>
+                          <loc:referentIdentifier>EX-2</loc:referentIdentifier>
+                          <loc:referentType>roadNode</loc:referentType>
+                          <loc:pointCoordinates>
+                            <loc:latitude>54.3</loc:latitude>
+                            <loc:longitude>9.61</loc:longitude>
+                          </loc:pointCoordinates>
+                        </loc:referent>
+                      </loc:intermediatePointOnLinearElement>
+                      <loc:endPointOfLinearElement>
+                        <loc:referentIdentifier>EX-3</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.305</loc:latitude>
+                          <loc:longitude>9.61</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:endPointOfLinearElement>
+                    </loc:linearElement>
+                    <loc:fromPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>0</loc:distanceAlong>
+                    </loc:fromPoint>
+                    <loc:toPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>0</loc:distanceAlong>
+                    </loc:toPoint>
+                  </loc:linearWithinLinearElement>
+                </loc:location>
+              </loc:locationContainedInItinerary>
+            </rer:itinerary>
+            <rer:routeAllocation xsi:type="rer:BasicAllocation">
+              <rer:routeProportion>20</rer:routeProportion>
+              <rer:condition xsi:type="rer:VehicleCondition">
+                <rer:vehicleCharacteristics>
+                  <com:vehicleType>car</com:vehicleType>
+                </rer:vehicleCharacteristics>
+              </rer:condition>
+            </rer:routeAllocation>
+            <rer:routeAllocation xsi:type="rer:BasicAllocation">
+              <rer:routeProportion>0</rer:routeProportion>
+              <rer:condition xsi:type="rer:VehicleCondition">
+                <rer:vehicleCharacteristics>
+                  <com:vehicleType>lorry</com:vehicleType>
+                </rer:vehicleCharacteristics>
+              </rer:condition>
+            </rer:routeAllocation>
+          </rer:originalRoute>
+          <rer:alternativeRoute>
+            <rer:nameOfRoute>
+              <com:values>
+                <com:value lang="de">U1 Richtung Beispieldorf</com:value>
+              </com:values>
+            </rer:nameOfRoute>
+            <rer:itinerary xsi:type="loc:ItineraryByIndexedLocations">
+              <loc:locationContainedInItinerary index="0">
+                <loc:location xsi:type="loc:SingleRoadLinearLocation">
+                  <loc:gmlLineString srsName="EPSG:4326">
+                    <loc:posList>54.3 9.6 54.295 9.6 54.295 9.6049931 54.295 9.605 54.295 9.615 54.305 9.615 54.305 9.61</loc:posList>
+                  </loc:gmlLineString>
+                  <loc:linearWithinLinearElement>
+                    <loc:linearElement xsi:type="loc:LinearElementByPoints">
+                      <loc:startPointOfLinearElement>
+                        <loc:referentIdentifier>EX-1</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.3</loc:latitude>
+                          <loc:longitude>9.6</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:startPointOfLinearElement>
+                      <loc:intermediatePointOnLinearElement index="0">
+                        <loc:referent>
+                          <loc:referentIdentifier>EX-4</loc:referentIdentifier>
+                          <loc:referentType>roadNode</loc:referentType>
+                          <loc:pointCoordinates>
+                            <loc:latitude>54.295</loc:latitude>
+                            <loc:longitude>9.6</loc:longitude>
+                          </loc:pointCoordinates>
+                        </loc:referent>
+                      </loc:intermediatePointOnLinearElement>
+                      <loc:endPointOfLinearElement>
+                        <loc:referentIdentifier>EX-5</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.295</loc:latitude>
+                          <loc:longitude>9.605</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:endPointOfLinearElement>
+                    </loc:linearElement>
+                    <loc:fromPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>0</loc:distanceAlong>
+                    </loc:fromPoint>
+                    <loc:toPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>880</loc:distanceAlong>
+                    </loc:toPoint>
+                  </loc:linearWithinLinearElement>
+                  <loc:linearWithinLinearElement>
+                    <loc:linearElement xsi:type="loc:LinearElementByPoints">
+                      <loc:startPointOfLinearElement>
+                        <loc:referentIdentifier>EX-5</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.295</loc:latitude>
+                          <loc:longitude>9.605</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:startPointOfLinearElement>
+                      <loc:intermediatePointOnLinearElement index="0">
+                        <loc:referent>
+                          <loc:referentIdentifier>EX-6</loc:referentIdentifier>
+                          <loc:referentType>roadNode</loc:referentType>
+                          <loc:pointCoordinates>
+                            <loc:latitude>54.295</loc:latitude>
+                            <loc:longitude>9.615</loc:longitude>
+                          </loc:pointCoordinates>
+                        </loc:referent>
+                      </loc:intermediatePointOnLinearElement>
+                      <loc:intermediatePointOnLinearElement index="1">
+                        <loc:referent>
+                          <loc:referentIdentifier>EX-7</loc:referentIdentifier>
+                          <loc:referentType>roadNode</loc:referentType>
+                          <loc:pointCoordinates>
+                            <loc:latitude>54.305</loc:latitude>
+                            <loc:longitude>9.615</loc:longitude>
+                          </loc:pointCoordinates>
+                        </loc:referent>
+                      </loc:intermediatePointOnLinearElement>
+                      <loc:endPointOfLinearElement>
+                        <loc:referentIdentifier>EX-3</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.305</loc:latitude>
+                          <loc:longitude>9.61</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:endPointOfLinearElement>
+                    </loc:linearElement>
+                    <loc:fromPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>0</loc:distanceAlong>
+                    </loc:fromPoint>
+                    <loc:toPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>0</loc:distanceAlong>
+                    </loc:toPoint>
+                  </loc:linearWithinLinearElement>
+                </loc:location>
+              </loc:locationContainedInItinerary>
+            </rer:itinerary>
+            <rer:routeAllocation xsi:type="rer:BasicAllocation">
+              <rer:routeProportion>50</rer:routeProportion>
+              <rer:condition xsi:type="rer:VehicleCondition">
+                <rer:vehicleCharacteristics>
+                  <com:vehicleType>car</com:vehicleType>
+                </rer:vehicleCharacteristics>
+              </rer:condition>
+            </rer:routeAllocation>
+            <rer:routeAllocation xsi:type="rer:BasicAllocation">
+              <rer:routeProportion>100</rer:routeProportion>
+              <rer:condition xsi:type="rer:VehicleCondition">
+                <rer:vehicleCharacteristics>
+                  <com:vehicleType>lorry</com:vehicleType>
+                </rer:vehicleCharacteristics>
+              </rer:condition>
+            </rer:routeAllocation>
+          </rer:alternativeRoute>
+          <rer:alternativeRoute>
+            <rer:nameOfRoute>
+              <com:values>
+                <com:value lang="de">U2 Richtung Musterhof</com:value>
+              </com:values>
+            </rer:nameOfRoute>
+            <rer:itinerary xsi:type="loc:ItineraryByIndexedLocations">
+              <loc:locationContainedInItinerary index="0">
+                <loc:location xsi:type="loc:SingleRoadLinearLocation">
+                  <loc:gmlLineString srsName="EPSG:4326">
+                    <loc:posList>54.3 9.6 54.31 9.6</loc:posList>
+                  </loc:gmlLineString>
+                  <loc:linearWithinLinearElement>
+                    <loc:linearElement xsi:type="loc:LinearElementByPoints">
+                      <loc:startPointOfLinearElement>
+                        <loc:referentIdentifier>EX-1</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.3</loc:latitude>
+                          <loc:longitude>9.6</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:startPointOfLinearElement>
+                      <loc:endPointOfLinearElement>
+                        <loc:referentIdentifier>EX-8</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.31</loc:latitude>
+                          <loc:longitude>9.6</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:endPointOfLinearElement>
+                    </loc:linearElement>
+                    <loc:fromPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>0</loc:distanceAlong>
+                    </loc:fromPoint>
+                    <loc:toPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>0</loc:distanceAlong>
+                    </loc:toPoint>
+                  </loc:linearWithinLinearElement>
+                  <loc:linearWithinLinearElement>
+                    <loc:linearElement xsi:type="loc:LinearElementByPoints">
+                      <loc:startPointOfLinearElement>
+                        <loc:referentIdentifier>EX-8</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.31</loc:latitude>
+                          <loc:longitude>9.6</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:startPointOfLinearElement>
+                      <loc:endPointOfLinearElement>
+                        <loc:referentIdentifier>EX-8</loc:referentIdentifier>
+                        <loc:referentType>roadNode</loc:referentType>
+                        <loc:pointCoordinates>
+                          <loc:latitude>54.31</loc:latitude>
+                          <loc:longitude>9.6</loc:longitude>
+                        </loc:pointCoordinates>
+                      </loc:endPointOfLinearElement>
+                    </loc:linearElement>
+                    <loc:fromPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>0</loc:distanceAlong>
+                    </loc:fromPoint>
+                    <loc:toPoint xsi:type="loc:DistanceFromLinearElementStart">
+                      <loc:distanceAlong>0</loc:distanceAlong>
+                    </loc:toPoint>
+                  </loc:linearWithinLinearElement>
+                </loc:location>
+              </loc:locationContainedInItinerary>
+            </rer:itinerary>
+            <rer:routeAllocation xsi:type="rer:BasicAllocation">
+              <rer:routeProportion>30</rer:routeProportion>
+              <rer:condition xsi:type="rer:VehicleCondition">
+                <rer:vehicleCharacteristics>
+                  <com:vehicleType>car</com:vehicleType>
+                </rer:vehicleCharacteristics>
+              </rer:condition>
+            </rer:routeAllocation>
+          </rer:alternativeRoute>
+        </sit:reroutingManagementEnhanced>
+      </sit:_networkManagementExtension>
+      <sit:generalNetworkManagementType>other</sit:generalNetworkManagementType>
+    </sit:situationRecord>
+  </sit:situation>
+</d2:payload>

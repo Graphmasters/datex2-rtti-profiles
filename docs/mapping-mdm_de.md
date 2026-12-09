@@ -218,5 +218,7 @@ Eine MDM-Situation kann eine Gesamtsituation tragen (`situationExtension/situati
 overallSituation`): eine Meldung, die die ganze Baustelle beschreibt, neben den Meldungen ihrer
 Bauabschnitte. Sie wird zur `situationSummary` der Situation in v3.7. Hat sie keine eigenen
 Koordinaten, bildet der Importer ihren Ort aus den Orten der Meldungen der Situation (ohne die
-abgeleiteten), ohne Fahrstreifen, und ergänzt Straßenname und -nummer. Haben auch die Meldungen
-keine Koordinaten, ist das eine Warnung (`mdm.overall-situation`).
+abgeleiteten und ohne Alternativrouten), ohne Fahrstreifen, und ergänzt Straßenname und -nummer.
+Meldungen am selben Ort zählen einmal: Orte, die sich nur in ihrer Lagebeschreibung (Fahrbahn,
+Fahrstreifen, Straßeninformation) unterscheiden, sind ein Ort. Haben auch die Meldungen keine
+Koordinaten, ist das eine Warnung (`mdm.overall-situation`).

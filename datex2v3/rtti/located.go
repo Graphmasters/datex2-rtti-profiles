@@ -18,7 +18,8 @@ const recordPath = "payload/situation/situationRecord"
 // location class is optional. When restricting, it removes the members of a location group that
 // have none (a group left with one member becomes that location), then every record whose
 // location is left without one and every situation left without records; a situation summary
-// without one is removed from its situation.
+// without one is removed from its situation. The locations of routes and routing areas are
+// checked the same way (routes).
 func located(p *datex2v3.Payload, restrict bool) []diag.Issue {
 	pub, ok := p.Publication.(*datex2v3.SituationPublication)
 	if !ok {
@@ -32,6 +33,7 @@ func located(p *datex2v3.Payload, restrict bool) []diag.Issue {
 		records := s.SituationRecord[:0]
 		for _, r := range s.SituationRecord {
 			if l.record(r, recordPath) {
+				l.routes(r, recordPath)
 				records = append(records, r)
 			}
 		}
@@ -112,6 +114,97 @@ func (l *locator) record(r datex2v3.SituationRecordG, path string) bool {
 		l.add(CodeNoGeometry, path+"/locationReference", b.ID, "the location has no location method of the profile")
 	}
 	return false
+}
+
+// routes checks the locations of the routes of a rerouting record: the alternative routes of a
+// ReroutingManagement, and the routing areas and routes of the enhanced rerouting of any network
+// management record. When restricting, it removes a location without a location method, and a
+// route's itinerary left without locations.
+func (l *locator) routes(r datex2v3.SituationRecordG, path string) {
+	id := r.SituationRecordBase().ID
+	if rm, ok := r.(*datex2v3.ReroutingManagement); ok {
+		kept := rm.AlternativeRoute[:0:0]
+		for _, it := range rm.AlternativeRoute {
+			if l.itinerary(it, path+"/alternativeRoute", id) {
+				kept = append(kept, it)
+			}
+		}
+		if l.restrict {
+			rm.AlternativeRoute = kept
+		}
+	}
+	nm, ok := r.(datex2v3.NetworkManagementG)
+	if !ok || nm.NetworkManagementBase().NetworkManagementExtension == nil {
+		return
+	}
+	e := nm.NetworkManagementBase().NetworkManagementExtension.ReroutingManagementEnhanced
+	if e == nil {
+		return
+	}
+	path += "/_networkManagementExtension/reroutingManagementEnhanced"
+	e.RoutingOrigin = l.areas(e.RoutingOrigin, path+"/routingOrigin", id)
+	e.RoutingThrough = l.areas(e.RoutingThrough, path+"/routingThrough", id)
+	e.RoutingDestination = l.areas(e.RoutingDestination, path+"/routingDestination", id)
+	route := func(rd *datex2v3.RouteDescription, path string) {
+		if rd.Itinerary != nil && !l.itinerary(rd.Itinerary, path+"/itinerary", id) && l.restrict {
+			rd.Itinerary = nil
+		}
+	}
+	if e.OriginalRoute != nil {
+		route(e.OriginalRoute, path+"/originalRoute")
+	}
+	for i := range e.AlternativeRoute {
+		route(&e.AlternativeRoute[i], path+"/alternativeRoute")
+	}
+}
+
+// areas checks routing origins, destinations or through areas; when restricting it returns those
+// with a location method.
+func (l *locator) areas(locs []datex2v3.LocationG, path, record string) []datex2v3.LocationG {
+	kept := locs[:0:0]
+	for _, loc := range locs {
+		if hasMethod(loc) {
+			kept = append(kept, loc)
+			continue
+		}
+		l.add(CodeNoGeometry, path, record, l.removed("a routing location has no location method of the profile"))
+	}
+	if !l.restrict {
+		return locs
+	}
+	return kept
+}
+
+// itinerary checks the locations of an itinerary and reports whether any is left with a location
+// method. When restricting, it removes the others.
+func (l *locator) itinerary(it datex2v3.ItineraryG, path, record string) bool {
+	ix, ok := it.(*datex2v3.ItineraryByIndexedLocations)
+	if !ok {
+		return true // other itineraries are judged by the profile check
+	}
+	kept := ix.LocationContainedInItinerary[:0:0]
+	for _, x := range ix.LocationContainedInItinerary {
+		if hasMethod(x.Location) {
+			kept = append(kept, x)
+			continue
+		}
+		l.add(CodeNoGeometry, path+"/locationContainedInItinerary", record, l.removed("a location of the itinerary has no location method of the profile"))
+	}
+	if l.restrict {
+		ix.LocationContainedInItinerary = kept
+		if len(kept) == 0 {
+			l.add(CodeNoGeometry, path, record, "removed: the itinerary has no location left")
+		}
+	}
+	return len(kept) > 0
+}
+
+// removed prefixes a message with "removed: " when restricting.
+func (l *locator) removed(msg string) string {
+	if l.restrict {
+		return "removed: " + msg
+	}
+	return msg
 }
 
 // hasMethod reports whether a location has a location method of the profile.

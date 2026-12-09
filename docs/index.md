@@ -12,7 +12,7 @@ v2.3 model is mapped onto v3.7, with UML class diagrams.
 |---|---|
 | Profile `rtti-situation-v3.7` | Selection file, XML Schema and JSON Schema, generated with the [DATEX II webtool](https://webtool.datex2.eu/wizard). Free of licence restrictions. |
 | `datex2v3` | Go structs for DATEX II v3.7, XML encoder with namespace prefixes, JSON encoder. |
-| `datex2v2` | Go structs for DATEX II v2.3: the vanilla model and the German profiles MDM Baustellen 04-00-00 (roadworks) and MDM Verkehrsmeldungen 01-00-00 (traffic messages). Decode only. |
+| `datex2v2` | Go structs for DATEX II v2.3: the vanilla model and the German profiles MDM Baustellen 04-00-00 (roadworks), MDM Verkehrsmeldungen 01-00-00 (traffic messages), BaustellenInfo digital 04-03-00 (roadworks) and StrategicRouting 01-00-00 (strategies of alternative routes). Decode only. |
 | `importer` | Strict v2.3 → v3.7 importer with per-feed flags. |
 | `datex2convert` | Command-line converter, XML or JSON output. |
 
@@ -27,6 +27,10 @@ v2.3 model is mapped onto v3.7, with UML class diagrams.
   records, coordinates.
 - [Mapping MDM Verkehrsmeldungen 01-00-00](mapping-traffic-messages.md): message types, linear
   referencing, OpenLR, TMC event, a known issue of the schema.
+- [Mapping BaustellenInfo digital 04-03-00](mapping-bid.md): differences from MDM Baustellen,
+  alternative routes, `srsName` aliases.
+- [Mapping StrategicRouting 01-00-00](mapping-strategic-routing.md): route management, route shares
+  per set of vehicles, causes.
 - [Import flags](import-flags.md): per-feed switches of the importer.
 - [Command-line converter](cli.md): `datex2convert`.
 - [Architecture](architecture.md): packages, import pipeline, using and extending the module.

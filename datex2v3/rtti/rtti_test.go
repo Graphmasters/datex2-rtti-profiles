@@ -291,3 +291,77 @@ func isLinear(l datex2v3.LocationReferenceG) bool {
 	_, ok := l.(datex2v3.LinearLocationG)
 	return ok
 }
+
+// Locations of routes and routing areas need a location method too: Check reports those without
+// one, Restrict removes them and an itinerary left without locations.
+func TestRouteLocationsWithoutMethod(t *testing.T) {
+	unlocated := func(t *testing.T) (*datex2v3.Payload, *datex2v3.ReroutingManagement) {
+		t.Helper()
+		p := decode(t, "../../testdata/v3.7/road-closure-alternative-route.xml")
+		pub, ok := p.Publication.(*datex2v3.SituationPublication)
+		if !ok {
+			t.Fatalf("publication is %T", p.Publication)
+		}
+		var rm *datex2v3.ReroutingManagement
+		for _, r := range pub.Situation[0].SituationRecord {
+			if x, isRM := r.(*datex2v3.ReroutingManagement); isRM {
+				rm = x
+			}
+		}
+		if rm == nil || rm.NetworkManagementExtension == nil || rm.NetworkManagementExtension.ReroutingManagementEnhanced == nil {
+			t.Fatal("the example has no rerouting record with enhanced rerouting")
+		}
+		it, ok := rm.AlternativeRoute[0].(*datex2v3.ItineraryByIndexedLocations)
+		if !ok {
+			t.Fatalf("alternative route is %T", rm.AlternativeRoute[0])
+		}
+		it.LocationContainedInItinerary = append(it.LocationContainedInItinerary,
+			datex2v3.LocationContainedInItinerary{Index: 9, Location: &datex2v3.LinearLocation{}})
+		rm.AlternativeRoute = append(rm.AlternativeRoute, &datex2v3.ItineraryByIndexedLocations{
+			LocationContainedInItinerary: []datex2v3.LocationContainedInItinerary{{Index: 1, Location: &datex2v3.PointLocation{}}},
+		})
+		e := rm.NetworkManagementExtension.ReroutingManagementEnhanced
+		e.RoutingDestination = append(e.RoutingDestination, &datex2v3.AreaLocation{})
+		e.AlternativeRoute[0].Itinerary = &datex2v3.ItineraryByIndexedLocations{
+			LocationContainedInItinerary: []datex2v3.LocationContainedInItinerary{{Index: 1, Location: &datex2v3.LinearLocation{}}},
+		}
+		return p, rm
+	}
+	const rec = "example-2/example-2-works_alternativeRoute payload/situation/situationRecord"
+	const enh = rec + "/_networkManagementExtension/reroutingManagementEnhanced"
+
+	p, _ := unlocated(t)
+	got := codes(rtti.Check(p))
+	want := []string{
+		"profile.no-geometry " + rec + "/alternativeRoute/locationContainedInItinerary",
+		"profile.no-geometry " + rec + "/alternativeRoute/locationContainedInItinerary",
+		"profile.no-geometry " + enh + "/alternativeRoute/itinerary/locationContainedInItinerary",
+		"profile.no-geometry " + enh + "/routingDestination",
+	}
+	sort.Strings(want)
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("check:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+
+	p, rm := unlocated(t)
+	got = codes(rtti.Restrict(p))
+	want = append(want,
+		"profile.no-geometry "+rec+"/alternativeRoute",
+		"profile.no-geometry "+enh+"/alternativeRoute/itinerary",
+	)
+	sort.Strings(want)
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("restrict:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+	if after := rtti.Check(p); len(after) > 0 {
+		t.Errorf("restricted payload still violates the profile: %v", after)
+	}
+	e := rm.NetworkManagementExtension.ReroutingManagementEnhanced
+	if len(rm.AlternativeRoute) != 1 || len(e.RoutingDestination) != 0 || e.AlternativeRoute[0].Itinerary != nil {
+		t.Errorf("after restrict: %d alternative routes (want 1), %d routing destinations (want 0), route itinerary %v (want none)",
+			len(rm.AlternativeRoute), len(e.RoutingDestination), e.AlternativeRoute[0].Itinerary)
+	}
+	if it, ok := rm.AlternativeRoute[0].(*datex2v3.ItineraryByIndexedLocations); !ok || len(it.LocationContainedInItinerary) != 1 {
+		t.Errorf("the first alternative route keeps %v, want its one located line", rm.AlternativeRoute[0])
+	}
+}

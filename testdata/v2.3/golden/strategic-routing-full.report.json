@@ -1,0 +1,106 @@
+{
+  "issues": [
+    {
+      "code": "text.language",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication",
+      "message": "language \"DE\" written as \"de\""
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/version",
+      "situationId": "SR-1",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/cause/nonManagedCauseExtension/nonManagedCauseExtended/causeTypeExtended",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "causeTypeExtended roadWorks read as causeType roadMaintenance"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/triggerOrigin[1]",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "triggerDescription \"Zufahrt West\" dropped: a v3.7 routing origin or destination has no description"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[1]/itinerary/locationContainedInItinerary/location/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "location.points-line",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[1]/itinerary/locationContainedInItinerary/location/linearWithinLinearElement",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "the line is drawn through the points of 1 linear elements"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[2]/itinerary/locationContainedInItinerary/location/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[2]/itinerary/locationContainedInItinerary/location/linearExtension/extendedLinear/additonalLinearWithinLinearElement[2]",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "location.points-line",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[2]/itinerary/locationContainedInItinerary/location/linearWithinLinearElement",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "the line is drawn through the points of 2 linear elements"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[3]/itinerary/locationContainedInItinerary/location/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[3]/itinerary/locationContainedInItinerary/location/linearExtension/extendedLinear/additonalLinearWithinLinearElement[2]",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "location.points-line",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[3]/itinerary/locationContainedInItinerary/location/linearWithinLinearElement",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "section 2 is skipped: all points of its linear element lie in one place"
+    },
+    {
+      "code": "location.points-line",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[3]/itinerary/locationContainedInItinerary/location/linearWithinLinearElement",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "the line is drawn through the points of 1 linear elements"
+    }
+  ],
+  "dropped": []
+}

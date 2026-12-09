@@ -100,10 +100,15 @@ classDiagram
 | `linearExtension/openlrExtendedLinear/openlrLineLocationReference` | `LinearLocation/openlrLinear/firstDirection` | The older OpenLR shape; see [OpenLR](mapping-v2.3.md#openlr). |
 | `pointExtension/openlrExtendedPoint` | `PointLocation/openlrPointLocationReference` | See [OpenLR](mapping-v2.3.md#openlr). |
 
+When the linear elements are given by points with coordinates, the importer draws the GML line of
+the location through them (see [Line through the points](mapping-v2.3.md#line-through-the-points)).
 The RTTI profile does not include linear referencing. It keeps a `SingleRoadLinearLocation` with
-OpenLR as a `LinearLocation` with the same OpenLR line (`profile.class-demoted`) and removes the
-`pointAlongLinearElement` of a point. A record located only by linear referencing has no location
-method of the profile; the restriction removes it.
+OpenLR or a GML line as a `LinearLocation` with the same line (`profile.class-demoted`) and removes
+the `pointAlongLinearElement` of a point. A record located only by linear referencing without
+coordinates has no location method of the profile; the restriction removes it.
+
+An `Area` may be described by polygons (`areaExtension/areaExtended/polygonArea`); they become a
+GML multipolygon (see [Polygons](mapping-v2.3.md#polygons)).
 
 ## TMC event
 

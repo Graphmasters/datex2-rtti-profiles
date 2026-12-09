@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"reflect"
+	"slices"
+	"strings"
 
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v2"
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
@@ -27,6 +29,13 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 		Drop:    map[string]d2rt.Drop{"version": info("a v3.7 situation has no version")},
 		After:   records,
 	})
+	// Language codes: v3.7 JSON allows only lower case.
+	m.Rule(datex2v2.PayloadPublication{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) {
+		lowerLang(c, &as[datex2v3.PayloadPublicationG](dst).PayloadPublicationBase().Lang)
+	}})
+	m.Rule(datex2v2.MultilingualStringValue{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) {
+		lowerLang(c, &as[*datex2v3.MultilingualStringValue](dst).Lang)
+	}})
 	m.Rule(datex2v2.HeaderInformation{}, d2rt.MapRule{Drop: map[string]d2rt.Drop{
 		"urgency":        info("v3.7 has no urgency"),
 		"areaOfInterest": info("v3.7 has no area of interest"),
@@ -59,7 +68,7 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 	m.Rule(datex2v2.Linear{}, d2rt.MapRule{
 		Target: func(_ *d2rt.MapCtx, src reflect.Value) reflect.Type {
 			l := as[*datex2v2.Linear](src)
-			if l.LinearWithinLinearElement != nil || p == ProfileTrafficMessages && len(additionalLinear(l)) > 0 {
+			if l.LinearWithinLinearElement != nil || iso19148Family(p) && len(additionalLinear(l)) > 0 {
 				return reflect.TypeOf(datex2v3.SingleRoadLinearLocation{})
 			}
 			return reflect.TypeOf(datex2v3.LinearLocation{})
@@ -94,37 +103,45 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 		After:   positionalDescription,
 	})
 	m.Rule(datex2v2.PointCoordinates{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) {
-		pointCoordinates(c, p, as[*datex2v2.PointCoordinates](src), as[*datex2v3.PointCoordinates](dst))
+		if lat, lon, ok := pointCoordinates(c, p, as[*datex2v2.PointCoordinates](src)); ok {
+			d := as[*datex2v3.PointCoordinates](dst)
+			d.Latitude, d.Longitude = lat, lon
+		}
 	}})
+	m.Rule(datex2v2.AreaExtension{}, d2rt.MapRule{Members: map[string]string{"areaExtended": ""}})
+	m.Rule(datex2v2.Area{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) { areaExtended(c, p, src, dst) }})
 	openlrRules(m)
 	extensionRules(m, p)
 }
 
 // profileExtensions are the typed extension members of the national profiles: the extension
-// type, its member and the profile whose rules convert it. The union decoder reads all of them;
+// type, its member and the profiles whose rules convert it. The union decoder reads all of them;
 // under another profile a member is foreign extension content and dropped with a warning.
 var profileExtensions = []struct {
-	v       any
-	member  string
-	profile Profile
+	v        any
+	member   string
+	profiles []Profile
 }{
-	{datex2v2.ImpactExtension{}, "impactExtended", ProfileMDM},
-	{datex2v2.OperatorActionExtension{}, "operatorActionExtended", ProfileMDM},
-	{datex2v2.RoadworksExtension{}, "roadworksExtended", ProfileMDM},
-	{datex2v2.CommentExtension{}, "commentExtended", ProfileMDM},
-	{datex2v2.LinearExtension{}, "linearExtended", ProfileMDM},
-	{datex2v2.LinearExtension{}, "extendedLinear", ProfileTrafficMessages},
-	{datex2v2.PointExtension{}, "extendedPoint", ProfileTrafficMessages},
+	{datex2v2.ImpactExtension{}, "impactExtended", []Profile{ProfileMDM, ProfileBID}},
+	{datex2v2.OperatorActionExtension{}, "operatorActionExtended", []Profile{ProfileMDM, ProfileBID}},
+	{datex2v2.RoadworksExtension{}, "roadworksExtended", []Profile{ProfileMDM, ProfileBID}},
+	{datex2v2.CommentExtension{}, "commentExtended", []Profile{ProfileMDM, ProfileBID}},
+	{datex2v2.LinearExtension{}, "linearExtended", []Profile{ProfileMDM, ProfileBID}},
+	{datex2v2.LinearExtension{}, "extendedLinear", []Profile{ProfileTrafficMessages, ProfileStrategicRouting}},
+	{datex2v2.PointExtension{}, "extendedPoint", []Profile{ProfileTrafficMessages, ProfileStrategicRouting}},
+	{datex2v2.GeneralNetworkManagementExtension{}, "generalNetworkManagementExtended", []Profile{ProfileStrategicRouting}},
+	{datex2v2.NonManagedCauseExtension{}, "nonManagedCauseExtended", []Profile{ProfileStrategicRouting}},
+	{datex2v2.AreaExtension{}, "areaExtended", []Profile{ProfileStrategicRouting}},
 }
 
 // extensionRules handles the typed extension members of the national profiles under profile p.
 func extensionRules(m *d2rt.Mapper, p Profile) {
 	for _, x := range profileExtensions {
-		if x.profile == p {
+		if slices.Contains(x.profiles, p) {
 			m.Rule(x.v, d2rt.MapRule{Members: map[string]string{x.member: ""}}) // the profile's rules convert it
 			continue
 		}
-		m.Rule(x.v, d2rt.MapRule{Drop: map[string]d2rt.Drop{x.member: foreign(x.profile, p)}})
+		m.Rule(x.v, d2rt.MapRule{Drop: map[string]d2rt.Drop{x.member: foreign(x.profiles[0], p)}})
 	}
 	// SituationExtended holds members of two profiles: MDM's overall situation and the TMC event
 	// of the traffic messages profile.
@@ -137,7 +154,7 @@ func extensionRules(m *d2rt.Mapper, p Profile) {
 		e := s.SituationExtension.SituationExtended
 		c.Push("situationExtension/situationExtended")
 		defer c.Pop()
-		if e.OverallSituation != nil && p != ProfileMDM {
+		if e.OverallSituation != nil && !mdmFamily(p) {
 			dropped(c, "overallSituation", foreign(ProfileMDM, p))
 		}
 		switch {
@@ -148,6 +165,15 @@ func extensionRules(m *d2rt.Mapper, p Profile) {
 			dropped(c, "tmcEvent", foreign(ProfileTrafficMessages, p))
 		}
 	}})
+}
+
+// lowerLang writes a language code in lower case, as the JSON schema of v3.7 requires; language
+// codes do not depend on case.
+func lowerLang(c *d2rt.MapCtx, lang *string) {
+	if l := strings.ToLower(*lang); l != *lang {
+		issuef(c, CodeLanguage, diag.Info, "language %q written as %q", *lang, l)
+		*lang = l
+	}
 }
 
 // foreign is the drop of typed extension content of profile owner under profile p.
@@ -325,29 +351,31 @@ func laneNumber(s string) (int, bool) {
 	return 0, false
 }
 
-// pointCoordinates checks coordinates and, with flag point-coordinates-crs, reads latitude as
-// northing and longitude as easting of a projected system.
-func pointCoordinates(c *d2rt.MapCtx, p Profile, s *datex2v2.PointCoordinates, d *datex2v3.PointCoordinates) {
+// pointCoordinates checks coordinates and returns their latitude and longitude. With flag
+// point-coordinates-crs it reads latitude as northing and longitude as easting of a projected
+// system.
+func pointCoordinates(c *d2rt.MapCtx, p Profile, s *datex2v2.PointCoordinates) (lat, lon float64, ok bool) {
 	if crs, ok := crsFlag(runOf(c), FlagPointCoordinatesCRS); ok {
 		if s.Latitude >= -90 && s.Latitude <= 90 && s.Longitude >= -180 && s.Longitude <= 180 {
 			issuef(c, CodeCoordinates, diag.Error, "%s %s look geographic, but flag %s says %s", formatCoord(s.Latitude), formatCoord(s.Longitude), FlagPointCoordinatesCRS, crs)
-			return
+			return 0, 0, false
 		}
 		lat, lon, err := crs.ToLatLon(s.Longitude, s.Latitude)
 		if err != nil {
 			issuef(c, CodeCoordinates, diag.Error, "%v", err)
-			return
+			return 0, 0, false
 		}
-		d.Latitude, d.Longitude = round7(lat), round7(lon)
-		return
+		return round7(lat), round7(lon), true
 	}
 	if s.Latitude < -90 || s.Latitude > 90 || s.Longitude < -180 || s.Longitude > 180 {
 		issuef(c, CodeCoordinates, diag.Error, "latitude %s, longitude %s are out of range; projected coordinates need flag %s", formatCoord(s.Latitude), formatCoord(s.Longitude), FlagPointCoordinatesCRS)
-		return
+		return 0, 0, false
 	}
 	if german(p) && !geo.InGermanyArea(s.Latitude, s.Longitude) && geo.InGermanyArea(s.Longitude, s.Latitude) {
 		issuef(c, CodeAxisOrder, diag.Error, "latitude %s and longitude %s look swapped", formatCoord(s.Latitude), formatCoord(s.Longitude))
+		return 0, 0, false
 	}
+	return s.Latitude, s.Longitude, true
 }
 
 // plainOperatorAction types a plain OperatorAction, which is abstract in v3.7, by an action plan

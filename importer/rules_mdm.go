@@ -3,6 +3,7 @@ package importer
 import (
 	"errors"
 	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -195,6 +196,9 @@ func sourceCRS(c *d2rt.MapCtx, srsName *string) (geo.CRS, bool) {
 		return geo.WGS84, true
 	}
 	crs, err := geo.ParseSRSName(*srsName)
+	if a, ok := srsAlias(runOf(c), *srsName); ok {
+		crs, err = a, nil
+	}
 	switch {
 	case err != nil:
 		issuef(c, CodeCRS, diag.Error, "%v", err)
@@ -431,16 +435,18 @@ func overallSituation(c *d2rt.MapCtx, src, dst reflect.Value) {
 	if !hasGeometry(rb.LocationReference) {
 		var locs []datex2v3.LocationG
 		var first datex2v3.LocationReferenceG
+		records := 0
 		for _, r := range d.SituationRecord {
-			if derivedFrom(r) != "" {
-				continue // a derived record repeats its source's location
+			if _, ok := r.(*datex2v3.ReroutingManagement); ok || derivedFrom(r) != "" {
+				continue // a derived record repeats its source's location; a rerouting record's is the route or the others'
 			}
 			ref := withoutLanes(r.SituationRecordBase().LocationReference)
 			if l, ok := ref.(datex2v3.LocationG); ok && hasGeometry(l) {
+				records++
 				if first == nil {
 					first = ref
 				}
-				locs = append(locs, l)
+				locs = appendDistinct(locs, l)
 			}
 		}
 		switch len(locs) {
@@ -452,7 +458,7 @@ func overallSituation(c *d2rt.MapCtx, src, dst reflect.Value) {
 			rb.LocationReference = &datex2v3.LocationGroupByList{LocationContainedInGroup: locs}
 		}
 		if len(locs) > 0 {
-			issuef(c, CodeSummary, diag.Info, "the location of the overall situation is built from the locations of %d records", len(locs))
+			issuef(c, CodeSummary, diag.Info, "the location of the overall situation is built from the locations of %d records", records)
 			if name, number := roadOf(run, o); name != "" || number != "" {
 				for _, nl := range networkLocations(rb.LocationReference) {
 					if nl.SupplementaryPositionalDescription == nil {
@@ -494,6 +500,27 @@ func roadOf(run *Run, r datex2v2.SituationRecordG) (name, number string) {
 
 // withoutLanes returns a copy of a location without the lanes of its carriageways: a record
 // derived from another one, and the situation summary, apply to the whole carriageway.
+// appendDistinct appends the locations whose place locs does not hold yet: records of one
+// situation often share a location. Two locations are in the same place when they differ at most
+// in their supplementary positional description (carriageway, lanes, road information); the first
+// is kept.
+func appendDistinct(locs []datex2v3.LocationG, add ...datex2v3.LocationG) []datex2v3.LocationG {
+	place := func(l datex2v3.LocationG) datex2v3.LocationG {
+		l = clone(l)
+		for _, nl := range networkLocations(l) {
+			nl.SupplementaryPositionalDescription = nil
+		}
+		return l
+	}
+	for _, l := range add {
+		p := place(l)
+		if !slices.ContainsFunc(locs, func(x datex2v3.LocationG) bool { return reflect.DeepEqual(place(x), p) }) {
+			locs = append(locs, l)
+		}
+	}
+	return locs
+}
+
 func withoutLanes(l datex2v3.LocationReferenceG) datex2v3.LocationReferenceG {
 	l = clone(l)
 	for _, nl := range networkLocations(l) {

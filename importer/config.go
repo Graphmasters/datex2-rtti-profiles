@@ -28,21 +28,49 @@ const (
 	// ProfileTrafficMessages is the German traffic messages profile "MDM Datenmodell
 	// Verkehrsmeldungen" 01-00-00 (schema MDM-Profile_TrafficMessages.xsd).
 	ProfileTrafficMessages Profile = "mdm-verkehrsmeldungen-01-00-00"
+	// ProfileBID is the German roadworks profile "BaustellenInfo digital" 04-03-00 (schema
+	// BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd).
+	ProfileBID Profile = "bid-roadworks-04-03-00"
+	// ProfileStrategicRouting is the German profile "StrategicRouting" 01-00-00: alternative
+	// routes with route shares per vehicle class (schema StrategicRouting.xsd).
+	ProfileStrategicRouting Profile = "strategic-routing-01-00-00"
 )
 
 // Profiles returns the supported profiles.
-func Profiles() []Profile { return []Profile{ProfileV23, ProfileMDM, ProfileTrafficMessages} }
+func Profiles() []Profile {
+	return []Profile{ProfileV23, ProfileMDM, ProfileTrafficMessages, ProfileBID, ProfileStrategicRouting}
+}
 
-// declaredExtension is the extensionName and extensionVersion a document of a profile declares on
-// its root element, as the profile's schema gives them.
-var declaredExtension = map[Profile][2]string{
-	ProfileMDM:             {"Baustellen", "04-00-00"},
-	ProfileTrafficMessages: {"MDM_Verkehrsmeldungen", "01-00-00"},
+// declaration is the extensionName and extensionVersion a document of a profile declares on its
+// root element.
+type declaration struct {
+	names   []string // the schema's default first; others are accepted spellings
+	version string
+}
+
+// declaredExtension holds the declarations of the national profiles, as their schemas give them.
+// The schema of BaustellenInfo digital spells its name "Raodworks"; the corrected spelling is
+// accepted too.
+var declaredExtension = map[Profile]declaration{
+	ProfileMDM:              {[]string{"Baustellen"}, "04-00-00"},
+	ProfileTrafficMessages:  {[]string{"MDM_Verkehrsmeldungen"}, "01-00-00"},
+	ProfileBID:              {[]string{"BaustellenInfo digital Raodworks", "BaustellenInfo digital Roadworks"}, "04-03-00"},
+	ProfileStrategicRouting: {[]string{"StrategicRouting"}, "01-00-00"},
 }
 
 // german reports whether a profile is one of the German national profiles, whose coordinates lie
 // in and around Germany.
-func german(p Profile) bool { return p == ProfileMDM || p == ProfileTrafficMessages }
+func german(p Profile) bool { return p != ProfileV23 }
+
+// mdmFamily reports whether a profile is the MDM roadworks profile or BaustellenInfo digital,
+// which shares its typed extensions.
+func mdmFamily(p Profile) bool { return p == ProfileMDM || p == ProfileBID }
+
+// iso19148Family reports whether a profile carries ISO 19148 linear referencing in the extensions
+// extendedLinear and extendedPoint: the traffic messages profile and StrategicRouting.
+func iso19148Family(p Profile) bool {
+	return p == ProfileTrafficMessages || p == ProfileStrategicRouting
+}
 
 // ErrorPolicy says what an unwaived error does.
 type ErrorPolicy string

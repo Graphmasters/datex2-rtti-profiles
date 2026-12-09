@@ -32,6 +32,14 @@
       "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
     },
     {
+      "code": "location.points-line",
+      "severity": "warning",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/groupOfLocations/linearWithinLinearElement",
+      "situationId": "TM-1",
+      "recordId": "TM-1-a",
+      "message": "no line drawn: 1 of 2 sections have a linear element without coordinates on its points"
+    },
+    {
       "code": "convert.dropped-member",
       "severity": "info",
       "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[2]/groupOfLocations/pointExtension/extendedPoint/additonalPointAlongLinearElement[1]",

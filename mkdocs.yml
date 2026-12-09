@@ -26,6 +26,8 @@ nav:
       - Mapping v2.3 to v3.7: mapping-v2.3.md
       - Mapping MDM Baustellen: mapping-mdm.md
       - Mapping MDM Verkehrsmeldungen: mapping-traffic-messages.md
+      - Mapping BaustellenInfo digital: mapping-bid.md
+      - Mapping StrategicRouting: mapping-strategic-routing.md
       - Import flags: import-flags.md
       - Command-line converter: cli.md
       - Architecture: architecture.md
@@ -36,6 +38,8 @@ nav:
       - v2.3 auf v3.7 abbilden: mapping-v2.3_de.md
       - MDM Baustellen abbilden: mapping-mdm_de.md
       - MDM Verkehrsmeldungen abbilden: mapping-traffic-messages_de.md
+      - BaustellenInfo digital abbilden: mapping-bid_de.md
+      - StrategicRouting abbilden: mapping-strategic-routing_de.md
       - Import-Flags: import-flags_de.md
       - Kommandozeilen-Konverter: cli_de.md
       - Architektur: architecture_de.md

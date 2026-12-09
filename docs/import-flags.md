@@ -25,8 +25,12 @@ add their own flags (see [Architecture](architecture.md#custom-flags)).
 |---|---|---|
 | [`source-crs`](#source-crs) | coordinate system, e.g. `"EPSG:25832"` | System of GML coordinates |
 | [`point-coordinates-crs`](#point-coordinates-crs) | projected system, e.g. `"EPSG:25832"` | Point coordinates hold northing and easting |
+| [`srs-name-aliases`](#srs-name-aliases) | object, e.g. `{"ETRS89 EPSG 25832": "EPSG:25832"}` | Reads `srsName` values that are not EPSG names |
 | [`linear-extension-pos-list`](#linear-extension-pos-list) | element name, e.g. `"{http://www.w3.org/2001/XMLSchema}any"` | Reads a line from a raw coordinate list in `linearExtension` |
+| [`zero-section-whole-element`](#zero-section-whole-element) | `true` or `false` | A section from 0 m to 0 m covers its whole linear element |
 | [`operator-action-fallback`](#operator-action-fallback) | `"fail"` or `"maintenance-works"` | Type of a plain OperatorAction without a known code |
+| [`keep-rerouting-location`](#keep-rerouting-location) | `true` or `false` | BaustellenInfo digital: the alternative route stays the location of its record |
+| [`route-weight-scale`](#route-weight-scale) | `"percent"` or `"fraction"` | StrategicRouting: scale of the route weights |
 | [`validity-status`](#validity-status) | a v3.7 `validityStatus`, e.g. `"planned"` | Sets the validity status of every record |
 | [`roadworks-duration`](#roadworks-duration) | a v3.7 roadworks duration, e.g. `"longTerm"` | Duration of roadworks that have none |
 | [`deduplicate-ids`](#deduplicate-ids) | `true` or `false` | Keeps the first of several situations or records with the same id |
@@ -57,6 +61,28 @@ Some feeds write projected coordinates into `pointCoordinates`: the northing int
 the easting into `longitude`. This flag says so and names the projected system; the importer
 transforms the values into latitude and longitude. Values that look geographic are then an error,
 so a feed that mixes both is noticed. A geographic system is not accepted as value.
+
+### srs-name-aliases
+
+Some feeds write an `srsName` that names the system in words of their own instead of one of the
+forms above, for example `ETRS89 EPSG 25832`. Without this flag such an `srsName` is an error
+(`coords.crs`). The flag maps each such value, exactly as the feed writes it, to the system it
+means:
+
+```json
+{
+  "profile": "bid-roadworks-04-03-00",
+  "flags": {
+    "source-crs": "EPSG:25832",
+    "srs-name-aliases": {"ETRS89 EPSG 25832": "EPSG:25832"}
+  }
+}
+```
+
+An alias counts as if the `srsName` named the system itself, so a projected system still needs
+[`source-crs`](#source-crs) to confirm it. After the conversion the report says how often each
+alias was read (info `flag.applied`). An empty object, an empty alias or a system that is not
+supported is an error when the importer is built.
 
 ## linear-extension-pos-list
 
@@ -92,6 +118,20 @@ of the schema (MDM Baustellen), that line wins and the list is dropped with a wa
 extension holds several such elements, the first is read (warning `convert.cardinality`). Other raw
 content of the extension is still reported as dropped.
 
+## zero-section-whole-element
+
+The traffic messages profile and StrategicRouting locate by sections of linear elements. A linear
+element given by points with coordinates (`LinearElementByPoints`) is a line through those points,
+and a section runs from one distance from the start of its element to another
+(`DistanceFromLinearElementStart`). The importer draws the GML line of the location through the
+points and cuts it to the sections (see
+[Line through the points](mapping-v2.3.md#line-through-the-points)).
+
+Some feeds write every section from 0 m to 0 m and mean the whole linear element. Read as written,
+such a section has no length: without this flag the importer draws no line and warns
+(`location.points-line`). With `true`, it reads such a section as the whole linear element. `false`
+is the same as not setting the flag.
+
 ## operator-action-fallback
 
 In v2.3 a record can be a plain `OperatorAction`; in v3.7 that class is abstract. Under the MDM
@@ -105,6 +145,28 @@ with every plain operator action under the vanilla profile:
 - `"fail"` (the default): the record is an error (`mdm.action-plan`);
 - `"maintenance-works"`: it becomes `MaintenanceWorks` with `roadMaintenanceType` `roadworks`
   (info `operator-action.fallback`).
+
+## keep-rerouting-location
+
+Under the BaustellenInfo digital profile, the location of a `ReroutingManagement` record is the
+alternative route itself. The importer moves it to `alternativeRoute` and locates the record by the
+other records of its situation (see
+[BaustellenInfo digital](mapping-bid.md#alternative-routes)). With `true`, the importer leaves the
+location as it is and adds no `alternativeRoute`, for a feed that locates its rerouting records by
+the closure. `false` is the same as not setting the flag.
+
+## route-weight-scale
+
+StrategicRouting gives the share of a route for a set of vehicles as `weight`, a percentage: over
+the routes of one route management, the shares of a set of vehicles add up to 100. Some feeds write
+fractions that add up to 1. The flag names the scale:
+
+- `"percent"`, the same as not setting the flag: the weights are shares in percent;
+- `"fraction"`: the weights are fractions, and the importer multiplies them by 100.
+
+Without the flag, shares that add up to 1 instead of 100 are an error (`routes.allocation`), so a
+feed that writes fractions is noticed (see
+[StrategicRouting](mapping-strategic-routing.md#route-shares)).
 
 ## validity-status
 

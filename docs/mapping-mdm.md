@@ -214,5 +214,7 @@ An MDM situation can carry an overall situation (`situationExtension/situationEx
 overallSituation`): one record that describes the whole roadworks, next to the records of its
 phases. It becomes the v3.7 `situationSummary` of the situation. If it has no coordinates of its
 own, the importer builds its location from the locations of the situation's records (not the
-derived ones), without lanes, and adds the road name and number. If no record has coordinates
+derived ones, and not alternative routes), without lanes, and adds the road name and number.
+Records in the same place count once: locations that differ only in their supplementary positional
+description (carriageway, lanes, road information) are one place. If no record has coordinates
 either, that is a warning (`mdm.overall-situation`).

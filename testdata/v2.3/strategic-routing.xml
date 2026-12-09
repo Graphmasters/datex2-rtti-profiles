@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example of the StrategicRouting profile 01-00-00. All ids, names and coordinates are made up.
+     Generated; the route shares are fractions and the sections run from 0 m to 0 m, so convert it with
+     flags route-weight-scale=fraction and zero-section-whole-element. -->
+<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2" extensionName="StrategicRouting" extensionVersion="01-00-00">
+  <exchange>
+    <supplierIdentification><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></supplierIdentification>
+  </exchange>
+  <!-- An upper-case language code: v3.7 JSON allows lower case only. -->
+  <payloadPublication xsi:type="SituationPublication" lang="DE">
+    <publicationTime>2026-12-01T08:00:00+01:00</publicationTime>
+    <publicationCreator><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></publicationCreator>
+    <situation id="SR-1" version="2">
+      <situationVersionTime>2026-11-30T08:00:00+01:00</situationVersionTime>
+      <headerInformation><confidentiality>noRestriction</confidentiality><informationStatus>real</informationStatus></headerInformation>
+      <situationRecord xsi:type="GeneralNetworkManagement" id="SR-1-a" version="2">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-30T08:00:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-07T00:00:00+01:00</overallStartTime>
+            <overallEndTime>2027-01-31T23:59:00+01:00</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <cause xsi:type="NonManagedCause">
+          <causeDescription><values><value lang="de">Erneuerung der Beispielbrücke</value></values></causeDescription>
+          <nonManagedCauseExtension><nonManagedCauseExtended><causeTypeExtended>roadWorks</causeTypeExtended></nonManagedCauseExtended></nonManagedCauseExtension>
+        </cause>
+        <groupOfLocations xsi:type="Area">
+          <areaExtension>
+            <areaExtended>
+              <polygonArea>
+                <sectionName><values><value lang="de">Beispielbrücke</value></values></sectionName>
+                <pointCoordinates index="0"><pointCoordinates><latitude>54.299</latitude><longitude>9.604</longitude></pointCoordinates></pointCoordinates>
+                <pointCoordinates index="1"><pointCoordinates><latitude>54.299</latitude><longitude>9.606</longitude></pointCoordinates></pointCoordinates>
+                <pointCoordinates index="2"><pointCoordinates><latitude>54.301</latitude><longitude>9.606</longitude></pointCoordinates></pointCoordinates>
+                <pointCoordinates index="3"><pointCoordinates><latitude>54.301</latitude><longitude>9.604</longitude></pointCoordinates></pointCoordinates>
+              </polygonArea>
+            </areaExtended>
+          </areaExtension>
+        </groupOfLocations>
+        <complianceOption>advisory</complianceOption>
+        <generalNetworkManagementType>other</generalNetworkManagementType>
+        <generalNetworkManagementExtension>
+          <generalNetworkManagementExtended xsi:type="StrategicRouteManagement">
+            <nameOfRouteManagement><values><value lang="de">Umleitungsstrategie Beispielbrücke</value></values></nameOfRouteManagement>
+            <triggerOrigin>
+              <triggerDescription>Zufahrt West</triggerDescription>
+              <location xsi:type="Area">
+                <areaExtension>
+                  <areaExtended>
+                    <polygonArea>
+                      <sectionName><values><value lang="de">Beispielstadt West</value></values></sectionName>
+                      <pointCoordinates index="0"><pointCoordinates><latitude>54.299</latitude><longitude>9.599</longitude></pointCoordinates></pointCoordinates>
+                      <pointCoordinates index="1"><pointCoordinates><latitude>54.299</latitude><longitude>9.601</longitude></pointCoordinates></pointCoordinates>
+                      <pointCoordinates index="2"><pointCoordinates><latitude>54.301</latitude><longitude>9.601</longitude></pointCoordinates></pointCoordinates>
+                      <pointCoordinates index="3"><pointCoordinates><latitude>54.301</latitude><longitude>9.599</longitude></pointCoordinates></pointCoordinates>
+                    </polygonArea>
+                  </areaExtended>
+                </areaExtension>
+              </location>
+            </triggerOrigin>
+            <triggerDestination>
+              <location xsi:type="Area">
+                <areaExtension>
+                  <areaExtended>
+                    <polygonArea>
+                      <sectionName><values><value lang="de">Beispielstadt Ost</value></values></sectionName>
+                      <pointCoordinates index="0"><pointCoordinates><latitude>54.304</latitude><longitude>9.609</longitude></pointCoordinates></pointCoordinates>
+                      <pointCoordinates index="1"><pointCoordinates><latitude>54.304</latitude><longitude>9.611</longitude></pointCoordinates></pointCoordinates>
+                      <pointCoordinates index="2"><pointCoordinates><latitude>54.306</latitude><longitude>9.611</longitude></pointCoordinates></pointCoordinates>
+                      <pointCoordinates index="3"><pointCoordinates><latitude>54.306</latitude><longitude>9.609</longitude></pointCoordinates></pointCoordinates>
+                    </polygonArea>
+                  </areaExtended>
+                </areaExtension>
+              </location>
+            </triggerDestination>
+            <route>
+              <nameOfRoute><values><value lang="de">Originalroute</value></values></nameOfRoute>
+              <originalRoute>true</originalRoute>
+              <weightingAndVehicleClassification index="0"><weightingAndVehicleClassification><weight>0.2</weight><validForVehiclesWithCharacteristics><vehicleType>car</vehicleType></validForVehiclesWithCharacteristics></weightingAndVehicleClassification></weightingAndVehicleClassification>
+              <weightingAndVehicleClassification index="1"><weightingAndVehicleClassification><weight>0.0</weight><validForVehiclesWithCharacteristics><vehicleType>lorry</vehicleType></validForVehiclesWithCharacteristics></weightingAndVehicleClassification></weightingAndVehicleClassification>
+              <itinerary xsi:type="ItineraryByIndexedLocations">
+                <locationContainedInItinerary index="0">
+                  <location xsi:type="Linear">
+                    <linearExtension>
+                      <extendedLinear>
+                        <!-- A section from 0 m to 0 m: flag zero-section-whole-element reads it as the whole linear element. -->
+                        <additonalLinearWithinLinearElement>
+                          <methodName>ByPoints</methodName>
+                          <linearWithinLinearElement>
+                            <linearElement xsi:type="LinearElementByPoints">
+                              <startPointOfLinearElement><referentIdentifier>EX-1</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.3</latitude><longitude>9.6</longitude></pointCoordinates></startPointOfLinearElement>
+                              <intermediatePointOnLinearElement index="0"><referent><referentIdentifier>EX-2</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.3</latitude><longitude>9.61</longitude></pointCoordinates></referent></intermediatePointOnLinearElement>
+                              <endPointOfLinearElement><referentIdentifier>EX-3</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.305</latitude><longitude>9.61</longitude></pointCoordinates></endPointOfLinearElement>
+                            </linearElement>
+                            <fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0.0</distanceAlong></fromPoint>
+                            <toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0.0</distanceAlong></toPoint>
+                          </linearWithinLinearElement>
+                        </additonalLinearWithinLinearElement>
+                      </extendedLinear>
+                    </linearExtension>
+                  </location>
+                </locationContainedInItinerary>
+              </itinerary>
+            </route>
+            <route>
+              <nameOfRoute><values><value lang="de">U1 Richtung Beispieldorf</value></values></nameOfRoute>
+              <originalRoute>false</originalRoute>
+              <weightingAndVehicleClassification index="0"><weightingAndVehicleClassification><weight>0.5</weight><validForVehiclesWithCharacteristics><vehicleType>car</vehicleType></validForVehiclesWithCharacteristics></weightingAndVehicleClassification></weightingAndVehicleClassification>
+              <weightingAndVehicleClassification index="1"><weightingAndVehicleClassification><weight>1.0</weight><validForVehiclesWithCharacteristics><vehicleType>lorry</vehicleType></validForVehiclesWithCharacteristics></weightingAndVehicleClassification></weightingAndVehicleClassification>
+              <itinerary xsi:type="ItineraryByIndexedLocations">
+                <locationContainedInItinerary index="0">
+                  <location xsi:type="Linear">
+                    <linearExtension>
+                      <extendedLinear>
+                        <!-- Two linear elements; the first section ends less than a metre before the end of its element, where the second begins. -->
+                        <additonalLinearWithinLinearElement>
+                          <methodName>ByPoints</methodName>
+                          <linearWithinLinearElement>
+                            <linearElement xsi:type="LinearElementByPoints">
+                              <startPointOfLinearElement><referentIdentifier>EX-1</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.3</latitude><longitude>9.6</longitude></pointCoordinates></startPointOfLinearElement>
+                              <intermediatePointOnLinearElement index="0"><referent><referentIdentifier>EX-4</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.295</latitude><longitude>9.6</longitude></pointCoordinates></referent></intermediatePointOnLinearElement>
+                              <endPointOfLinearElement><referentIdentifier>EX-5</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.295</latitude><longitude>9.605</longitude></pointCoordinates></endPointOfLinearElement>
+                            </linearElement>
+                            <fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0.0</distanceAlong></fromPoint>
+                            <toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>880.0</distanceAlong></toPoint>
+                          </linearWithinLinearElement>
+                        </additonalLinearWithinLinearElement>
+                        <additonalLinearWithinLinearElement>
+                          <methodName>ByPoints</methodName>
+                          <linearWithinLinearElement>
+                            <linearElement xsi:type="LinearElementByPoints">
+                              <startPointOfLinearElement><referentIdentifier>EX-5</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.295</latitude><longitude>9.605</longitude></pointCoordinates></startPointOfLinearElement>
+                              <intermediatePointOnLinearElement index="0"><referent><referentIdentifier>EX-6</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.295</latitude><longitude>9.615</longitude></pointCoordinates></referent></intermediatePointOnLinearElement>
+                              <intermediatePointOnLinearElement index="1"><referent><referentIdentifier>EX-7</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.305</latitude><longitude>9.615</longitude></pointCoordinates></referent></intermediatePointOnLinearElement>
+                              <endPointOfLinearElement><referentIdentifier>EX-3</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.305</latitude><longitude>9.61</longitude></pointCoordinates></endPointOfLinearElement>
+                            </linearElement>
+                            <fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0.0</distanceAlong></fromPoint>
+                            <toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0.0</distanceAlong></toPoint>
+                          </linearWithinLinearElement>
+                        </additonalLinearWithinLinearElement>
+                      </extendedLinear>
+                    </linearExtension>
+                  </location>
+                </locationContainedInItinerary>
+              </itinerary>
+            </route>
+            <route>
+              <nameOfRoute><values><value lang="de">U2 Richtung Musterhof</value></values></nameOfRoute>
+              <originalRoute>false</originalRoute>
+              <weightingAndVehicleClassification index="0"><weightingAndVehicleClassification><weight>0.3</weight><validForVehiclesWithCharacteristics><vehicleType>car</vehicleType></validForVehiclesWithCharacteristics></weightingAndVehicleClassification></weightingAndVehicleClassification>
+              <itinerary xsi:type="ItineraryByIndexedLocations">
+                <locationContainedInItinerary index="0">
+                  <location xsi:type="Linear">
+                    <linearExtension>
+                      <extendedLinear>
+                        <!-- The second linear element has all its points in one place; it adds nothing to the line. -->
+                        <additonalLinearWithinLinearElement>
+                          <methodName>ByPoints</methodName>
+                          <linearWithinLinearElement>
+                            <linearElement xsi:type="LinearElementByPoints">
+                              <startPointOfLinearElement><referentIdentifier>EX-1</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.3</latitude><longitude>9.6</longitude></pointCoordinates></startPointOfLinearElement>
+                              <endPointOfLinearElement><referentIdentifier>EX-8</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.31</latitude><longitude>9.6</longitude></pointCoordinates></endPointOfLinearElement>
+                            </linearElement>
+                            <fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0.0</distanceAlong></fromPoint>
+                            <toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0.0</distanceAlong></toPoint>
+                          </linearWithinLinearElement>
+                        </additonalLinearWithinLinearElement>
+                        <additonalLinearWithinLinearElement>
+                          <methodName>ByPoints</methodName>
+                          <linearWithinLinearElement>
+                            <linearElement xsi:type="LinearElementByPoints">
+                              <startPointOfLinearElement><referentIdentifier>EX-8</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.31</latitude><longitude>9.6</longitude></pointCoordinates></startPointOfLinearElement>
+                              <endPointOfLinearElement><referentIdentifier>EX-8</referentIdentifier><referentType>roadNode</referentType><pointCoordinates><latitude>54.31</latitude><longitude>9.6</longitude></pointCoordinates></endPointOfLinearElement>
+                            </linearElement>
+                            <fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0.0</distanceAlong></fromPoint>
+                            <toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0.0</distanceAlong></toPoint>
+                          </linearWithinLinearElement>
+                        </additonalLinearWithinLinearElement>
+                      </extendedLinear>
+                    </linearExtension>
+                  </location>
+                </locationContainedInItinerary>
+              </itinerary>
+            </route>
+          </generalNetworkManagementExtended>
+        </generalNetworkManagementExtension>
+      </situationRecord>
+    </situation>
+  </payloadPublication>
+</d2LogicalModel>

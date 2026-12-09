@@ -12,7 +12,7 @@ jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
 |---|---|
 | Profil `rtti-situation-v3.7` | Auswahldatei, XML Schema und JSON Schema, erzeugt mit dem [DATEX II Webtool](https://webtool.datex2.eu/wizard). Frei von Lizenzbeschränkungen. |
 | `datex2v3` | Go-Structs für DATEX II v3.7, XML-Encoder mit Namespace-Präfixen, JSON-Encoder. |
-| `datex2v2` | Go-Structs für DATEX II v2.3: das Grundmodell und die deutschen Profile MDM Baustellen 04-00-00 (Baustellen) und MDM Verkehrsmeldungen 01-00-00. Nur Dekodieren. |
+| `datex2v2` | Go-Structs für DATEX II v2.3: das Grundmodell und die deutschen Profile MDM Baustellen 04-00-00 (Baustellen), MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 (Baustellen) und StrategicRouting 01-00-00 (Strategien für Alternativrouten). Nur Dekodieren. |
 | `importer` | Strenger Importer von v2.3 nach v3.7 mit Flags pro Feed. |
 | `datex2convert` | Kommandozeilen-Konverter, Ausgabe als XML oder JSON. |
 
@@ -27,6 +27,10 @@ jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
   abgeleitete Meldungen, Koordinaten.
 - [MDM Verkehrsmeldungen 01-00-00 abbilden](mapping-traffic-messages_de.md): Meldungstypen, lineare
   Referenzierung, OpenLR, TMC-Ereignis, ein bekanntes Problem des Schemas.
+- [BaustellenInfo digital 04-03-00 abbilden](mapping-bid_de.md): Unterschiede zu MDM Baustellen,
+  Alternativrouten, Aliasse für `srsName`.
+- [StrategicRouting 01-00-00 abbilden](mapping-strategic-routing_de.md): Routenstrategie,
+  Routenanteile je Fahrzeugmenge, Ursachen.
 - [Import-Flags](import-flags_de.md): Schalter des Importers je Feed.
 - [Kommandozeilen-Konverter](cli_de.md): `datex2convert`.
 - [Architektur](architecture_de.md): Pakete, Ablauf eines Imports, das Modul nutzen und erweitern.

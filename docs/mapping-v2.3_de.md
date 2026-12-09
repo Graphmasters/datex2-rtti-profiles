@@ -59,6 +59,7 @@ classDiagram
 |---|---|---|
 | `d2LogicalModel/exchange` | — | Nicht umgewandelt: Eine v3.7-Payload hat keinen Exchange-Kopf. |
 | `SituationPublication` `lang`, `publicationTime`, `publicationCreator` | dieselben | Kopiert. |
+| `lang` der Publikation und jedes Textwerts | dasselbe | In Kleinbuchstaben geschrieben (Info `text.language`): Das JSON-Schema von v3.7 erlaubt nur Sprachcodes in Kleinbuchstaben, und Sprachcodes hängen nicht von der Schreibung ab. |
 | `Situation/@version` | — | Verworfen (Info): Eine Situation in v3.7 hat keine Version. |
 | `headerInformation/urgency`, `areaOfInterest` | — | Verworfen (Info): v3.7 hat beides nicht. |
 | `SituationRecord/groupOfLocations` | `locationReference` | Umbenannt; die Ortsklassen werden unten abgebildet. |
@@ -110,6 +111,9 @@ classDiagram
 | `tpegLinearLocation`, `tpegPointLocation`, `tpegAreaLocation` | — | Verworfen (Warnung): TPEG wird nicht umgewandelt. |
 | `linearExtension/openlrExtendedLinear`, `pointExtension/openlrExtendedPoint` | `openlrLinear`, `openlrPointLocationReference` | Siehe [OpenLR](#openlr). |
 | `areaExtension/openlrExtendedArea` | — | Verworfen (Warnung): OpenLR-Flächen werden nicht umgewandelt. |
+| `areaExtension/areaExtended/polygonArea` | `AreaLocation/gmlMultiPolygon` | Siehe [Polygone](#polygone). |
+| `areaExtension/areaExtended/namedArea` | — | Verworfen (Warnung): Benannte Gebiete werden nicht umgewandelt. |
+| lineare Elemente aus Punkten mit Koordinaten | `gmlLineString` | Siehe [Linie durch die Punkte](#linie-durch-die-punkte). |
 | `supplementaryPositionalDescription/locationDescriptor` | `infrastructureDescriptor` oder `geographicDescriptor` | Der erste Wert, der in das jeweilige Attribut passt; andere Werte werden verworfen (Warnung). |
 | `affectedCarriagewayAndLanes` | `carriageway` | Je eine Fahrbahn. `lane1`…`lane9` werden Fahrstreifennummern, andere Werte eine Fahrstreifennutzung; `allLanesCompleteCarriageway` ist die Fahrbahn ohne Fahrstreifen. `lengthAffected` wandert in die Lagebeschreibung; `footpath` wird verworfen (Info). |
 
@@ -122,6 +126,48 @@ der seine Linien als rohe Koordinatenliste in `linearExtension` schreibt, brauch
 Go-Modul nutzt, kann solche Orte mit einem
 Location-Resolver in Koordinaten umwandeln (`importer.WithLocationResolver`); das Modul selbst
 liefert keinen mit.
+
+### Linie durch die Punkte
+
+Lineare Referenzierung nennt ein lineares Element und einen Abschnitt davon
+(`linearWithinLinearElement`, im Verkehrsmeldungsprofil und in StrategicRouting weitere Abschnitte
+in `linearExtension`). Ist jedes lineare Element eines Orts durch Punkte mit Koordinaten gegeben
+(`LinearElementByPoints`, jeder Punkt mit `pointCoordinates`), zeichnet der Importer zusätzlich die
+GML-Linie des v3.7-Orts, die das RTTI-Profil behält:
+
+1. Die Linie eines linearen Elements führt durch seine Punkte: den Anfangspunkt, die
+   Zwischenpunkte in Index-Reihenfolge, den Endpunkt.
+2. Der Abschnitt schneidet sie bei seinen Abständen vom Anfang des Elements
+   (`DistanceFromLinearElementStart`), in Metern entlang der Linie. Ein Abschnitt, der hinter der
+   Linie endet, endet an ihrem letzten Punkt (Info). Mit `directionRelativeOnLinearSection`
+   `opposite` läuft das Stück rückwärts.
+3. Die Stücke werden in der Reihenfolge der Abschnitte verbunden, das von
+   `linearWithinLinearElement` zuerst. Eine Lücke von bis zu 10 m zwischen zwei Stücken wird
+   überbrückt.
+4. Ein lineares Element, dessen Punkte alle an einer Stelle liegen, trägt nichts bei (Info).
+
+Die Linie wird in WGS84 geschrieben (`srsName` `EPSG:4326`); jede gezeichnete Linie ist eine Info
+(`location.points-line`). Keine Linie wird gezeichnet, mit einer Warnung, wenn nur manche Abschnitte
+Koordinaten an ihren Punkten haben, wenn ein Abschnitt über Abstände von einem Bezugspunkt gegeben
+ist, rückwärts läuft oder von 0 m bis 0 m reicht (siehe das Flag
+[`zero-section-whole-element`](import-flags_de.md#zero-section-whole-element)), wenn zwei Stücke
+mehr als 10 m auseinanderliegen oder wenn die Abschnitte keine Länge abdecken. Eine Linie des Schemas
+oder eine, die das Flag `linear-extension-pos-list` liest, gewinnt. Lineare Elemente, die nur über
+Bezugspunkte gegeben sind, haben keine Koordinaten: Sie zeichnen keine Linie und ergeben keinen
+Befund.
+
+### Polygone
+
+`areaExtension/areaExtended/polygonArea` beschreibt ein Gebiet durch Polygone; das
+Verkehrsmeldungsprofil und StrategicRouting nutzen es. Jedes Polygon wird ein `gmlPolygon` des
+`gmlMultiPolygon` des Gebiets, in WGS84:
+
+- die Punkte werden in Index-Reihenfolge genommen; ein Punkt, der den vorigen wiederholt, entfällt;
+- der Ring wird geschlossen: Er endet mit seinem ersten Punkt, den ein Polygon, das ihn schon
+  wiederholt, nicht doppelt bekommt;
+- ein Polygon mit weniger als drei verschiedenen Punkten ist ein Fehler (`coords.invalid`);
+- der `sectionName` eines einzelnen Polygons wird der `gmlAreaName`; bei mehreren Polygonen werden
+  die Namen verworfen (Info), da ein Polygon eines v3.7-Multipolygons keinen Namen hat.
 
 ### OpenLR
 
