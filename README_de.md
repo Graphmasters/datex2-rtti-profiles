@@ -1,6 +1,8 @@
 # datex2-rtti-profiles
 
 English: [README.md](README.md) · Dokumentation: <https://graphmasters.github.io/datex2-rtti-profiles/>
+· PDF: [Deutsch](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-de.pdf),
+[Englisch](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-en.pdf)
 
 Ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen und Alternativrouten** und ein Go-Modul, das
 DATEX-II-v2.3-Daten liest und sie als v3.7-XML oder -JSON nach diesem Profil schreibt.

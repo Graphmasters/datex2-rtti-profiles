@@ -24,7 +24,15 @@ jobs:
           cache: pip
           cache-dependency-path: docs/requirements.txt
       - run: pip install -r docs/requirements.txt
+      # Chromium prints the English and German PDFs during the build (mkdocs-exporter).
+      - run: playwright install --with-deps chromium-headless-shell
       - run: mkdocs build --strict
+      # Lets reviewers read the PDFs of a pull request before they are published.
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdf
+          path: _site/pdf/
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:

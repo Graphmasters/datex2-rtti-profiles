@@ -1,6 +1,8 @@
 # datex2-rtti-profiles
 
 German: [README_de.md](README_de.md) · Documentation: <https://graphmasters.github.io/datex2-rtti-profiles/>
+· PDF: [English](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-en.pdf),
+[German](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-de.pdf)
 
 A DATEX II v3.7 profile for **roadworks, closures and alternative routes**, and a Go module that
 reads DATEX II v2.3 data and writes it as v3.7 XML or JSON that follows this profile.

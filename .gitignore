@@ -1,4 +1,6 @@
 /_site/
+# Documents cached by mkdocs-exporter between builds.
+/.cache/
 /.venv/
 /dist/
 *.test

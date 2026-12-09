@@ -1,0 +1,20 @@
+{#- Front cover of the PDFs. mkdocs-exporter renders it for every page; each book keeps the
+    cover of its first page (covers: limits in mkdocs.yml). -#}
+{%- set de = page.file.src_uri.endswith("_de.md") -%}
+<div class="pdf-cover">
+  <p class="pdf-cover-title">{{ config.site_name }}</p>
+  <p class="pdf-cover-subtitle">
+    {%- if de -%}
+    DATEX-II-v3.7-Profil für Baustellen, Sperrungen und Alternativrouten und ein Go-Modul, das
+    DATEX II v2.3 dorthin umwandelt
+    {%- else -%}
+    DATEX II v3.7 profile for roadworks, closures and alternative routes, and a Go module that
+    converts DATEX II v2.3 into it
+    {%- endif -%}
+  </p>
+  <p class="pdf-cover-links">
+    {{ "Webseite" if de else "Website" }}: <a href="{{ config.site_url }}">{{ config.site_url }}</a><br>
+    {{ "Quellcode" if de else "Source code" }}: <a href="{{ config.repo_url }}">{{ config.repo_url }}</a>
+  </p>
+  <p class="pdf-cover-publisher">{{ config.site_author }} · Apache License 2.0</p>
+</div>

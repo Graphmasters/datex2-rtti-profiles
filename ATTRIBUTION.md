@@ -18,10 +18,17 @@ The source code of datex2-rtti-profiles is licensed under the Apache License 2.0
 | Component | Version | Licence | Use |
 |---|---|---|---|
 | [Mermaid](https://github.com/mermaid-js/mermaid) | 12.4.1, `docs/assets/js/mermaid.min.js`, SHA-256 `9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820` | MIT | Renders the UML diagrams in the browser. Bundled so that the site makes no third-party requests. |
+| [highlight.js](https://github.com/highlightjs/highlight.js) | 11.12.0, `docs/assets/js/highlight.min.js`, SHA-256 `8ab71eb09c51f501e5e25157d9cff100e46cc29bcbfc744d0b746d451fca7f53`, and its GitHub style `docs/assets/css/highlight-github.min.css`, SHA-256 `3a9a5def8b9c311e5ae43abde85c63133185eed4f0d9f67fea4b00a8308cf066` (from the npm package `@highlightjs/cdn-assets`) | BSD-3-Clause | Highlights the code examples in the browser. Bundled so that the site makes no third-party requests. |
 
-Build tools of the site (not bundled): [MkDocs](https://www.mkdocs.org/) (BSD-2-Clause),
-[PyMdown Extensions](https://facelessuser.github.io/pymdown-extensions/) (MIT),
-[Pygments](https://pygments.org/) (BSD-2-Clause).
+The site also carries the CSS, fonts (Lato, Roboto Slab, Font Awesome) and scripts (jQuery) of the
+"readthedocs" theme, which ship with MkDocs under their own licences. The PDFs embed subsets of
+these fonts.
+
+Build tools of the site and its PDFs (not bundled): [MkDocs](https://www.mkdocs.org/)
+(BSD-2-Clause), [PyMdown Extensions](https://facelessuser.github.io/pymdown-extensions/) (MIT),
+[mkdocs-exporter](https://github.com/adrienbrignon/mkdocs-exporter) (MIT),
+[Playwright](https://playwright.dev/python/) (Apache-2.0) and the Chromium it installs, which prints
+the PDFs.
 
 ## Go dependencies
 

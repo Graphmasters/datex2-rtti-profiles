@@ -22,11 +22,15 @@ function renderDiagrams() {
   nodes.forEach((node) => {
     node.textContent = node.textContent;
   });
-  mermaid.run({ nodes: nodes }).then(() => naturalSize(nodes));
+  return mermaid.run({ nodes: nodes }).then(() => naturalSize(nodes));
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", renderDiagrams);
-} else {
-  renderDiagrams();
-}
+// Settles once every diagram is drawn. The PDF build waits for it before it paginates
+// (docs/exporter/pdf.js).
+window.mermaidRendered = new Promise((resolve) => {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => resolve(renderDiagrams()));
+  } else {
+    resolve(renderDiagrams());
+  }
+});

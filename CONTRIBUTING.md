@@ -19,7 +19,9 @@ test -z "$(gofmt -l .)" && go test --race ./... && golangci-lint run
 - Test inputs are hand-written. Do not add DATEX II data from a publisher.
 - Every Markdown file has a German twin with the suffix `_de` (`README.md` and `README_de.md`). A
   test fails when one is missing.
-- The documentation site builds with `mkdocs build --strict` (see `docs/requirements.txt`).
+- The documentation site builds with `mkdocs build --strict` (see `docs/requirements.txt`). The
+  build also prints the English and German PDFs with Chromium: install it once with
+  `playwright install chromium-headless-shell`, or skip the PDFs with `MKDOCS_EXPORTER_PDF=false`.
 
 ## Licence
 

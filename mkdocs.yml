@@ -1,5 +1,7 @@
 # Documentation site, published at https://graphmasters.github.io/datex2-rtti-profiles/.
 # Preview: python3 -m venv .venv && .venv/bin/pip install -r docs/requirements.txt && .venv/bin/mkdocs serve
+# Build with the PDFs: .venv/bin/playwright install chromium-headless-shell && .venv/bin/mkdocs build
+# Build without them: MKDOCS_EXPORTER_PDF=false .venv/bin/mkdocs build
 site_name: DATEX II RTTI Profiles
 site_description: >-
   DATEX II v3.7 profile for roadworks, closures and alternative routes, and a Go module that
@@ -17,6 +19,7 @@ docs_dir: docs
 site_dir: _site
 exclude_docs: |
   requirements.txt
+  /exporter/
 
 nav:
   - English:
@@ -49,26 +52,72 @@ nav:
       - Architektur: architecture_de.md
 
 theme:
-  # The built-in "mkdocs" theme. It ships its CSS, fonts and scripts with the site.
-  name: mkdocs
+  # The "readthedocs" theme of MkDocs. It ships its CSS, fonts and scripts with the site.
+  name: readthedocs
   locale: en
   navigation_depth: 3
-  # Code is highlighted at build time with Pygments (docs/css/pygments.css);
-  # highlight.js would be loaded from a CDN, so it stays off.
+  # The theme would load highlight.js from cdnjs. It is bundled instead (see extra_javascript).
   highlightjs: false
 
 extra_css:
-  - css/pygments.css
+  - assets/css/highlight-github.min.css
   - css/site.css
 
-# Mermaid is bundled (see ATTRIBUTION.md), so the site makes no third-party requests.
+# highlight.js and Mermaid are bundled (see ATTRIBUTION.md), so the site makes no third-party
+# requests.
 extra_javascript:
+  - assets/js/highlight.min.js
+  - assets/js/highlight-init.js
   - assets/js/mermaid.min.js
   - assets/js/mermaid-init.js
 
 plugins:
   - search:
       lang: [en, de]
+  # Prints the pages with Chromium (through Playwright) and combines them into one PDF per
+  # language. Chromium runs the page scripts, so the PDFs carry the rendered UML diagrams and the
+  # highlighted code.
+  - exporter:
+      formats:
+        pdf:
+          enabled: !ENV [MKDOCS_EXPORTER_PDF, true]
+          stylesheets:
+            - docs/exporter/pdf.css
+          scripts:
+            - docs/exporter/pdf.js
+          covers:
+            front: docs/exporter/cover.html.j2
+          header:
+            left: "{page_title}"
+          footer:
+            left: "{site_name}"
+            right: "{page} / {pages}"
+          books:
+            - output: pdf/datex2-rtti-profiles-en.pdf
+              exclude: ["*_de.md"]
+              covers: limits
+              metadata:
+                title: DATEX II RTTI Profiles
+              toc:
+                enabled: true
+                title: Contents
+                template: docs/exporter/toc.html.j2
+            - output: pdf/datex2-rtti-profiles-de.pdf
+              include: ["*_de.md"]
+              covers: limits
+              metadata:
+                title: DATEX II RTTI Profiles (Deutsch)
+                subject: >-
+                  DATEX-II-v3.7-Profil für Baustellen, Sperrungen und Alternativrouten und ein
+                  Go-Modul, das DATEX II v2.3 dorthin umwandelt.
+              toc:
+                enabled: true
+                title: Inhalt
+                template: docs/exporter/toc.html.j2
+      # Every page links to the PDF of its language.
+      buttons:
+        - preset: view-book
+          title: PDF
 
 markdown_extensions:
   - admonition
@@ -78,8 +127,9 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+  # Code is highlighted in the browser by highlight.js (assets/js/highlight-init.js).
   - pymdownx.highlight:
-      use_pygments: true
+      use_pygments: false
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
