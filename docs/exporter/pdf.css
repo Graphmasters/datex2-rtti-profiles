@@ -54,6 +54,13 @@ pre code {
 .wy-table-responsive {
   overflow: visible !important;
 }
+/* The theme keeps inline code on one line, which pushed tables past the edge of the page. It
+   wraps after a "/" and between camelCase words (pdf.js), inside a word only as a last resort
+   (break-word, unlike anywhere, does not let tables squeeze code columns to a few letters). */
+:not(pre) > code {
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
 .rst-content table.docutils td,
 .rst-content table.docutils th,
 .wy-table-responsive table td,
