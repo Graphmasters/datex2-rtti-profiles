@@ -37,5 +37,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      # setup-uv publishes no floating major tags, so the release is pinned.
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: scripts/validate-json-xml2json.sh testdata/v3.7
