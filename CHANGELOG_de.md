@@ -4,8 +4,33 @@ English: [CHANGELOG.md](CHANGELOG.md)
 
 ## Unveröffentlicht
 
-- DATEX-II-v3.7-Profil für Baustellen, Sperrungen und Alternativrouten, kompatibel mit den RTTI
-  Recommended Reference Profiles und dem TISA RTTI 5-Star Rating.
-- Go-Modul: Structs für DATEX II v3.7 und v2.3, XML- und JSON-Encoder, ein Importer von v2.3 nach
-  v3.7 mit Flags pro Feed und das CLI `datex2convert`.
-- Dokumentationsseite auf Englisch und Deutsch mit UML-Diagrammen der Modelle und ihrer Abbildungen.
+### Profil
+
+- DATEX-II-v3.7-Profil `rtti-situation-v3.7` für Baustellen, Sperrungen und Alternativrouten,
+  erstellt mit dem DATEX II Webtool aus den RTTI Recommended Reference Profiles und der erweiterten
+  Umleitung aus Teil 8. Ortsangaben sind Koordinaten, GML-Linestrings, OpenLR und, für
+  Routing-Gebiete, GML-Multipolygone. Ausgerichtet auf das TISA RTTI 5-Star Rating; frei von
+  Lizenzbeschränkungen.
+
+### Go-Modul
+
+- `datex2v3`: Structs für DATEX II v3.7, XML-Decoder und -Encoder mit festen Namespace-Präfixen,
+  JSON-Decoder und -Encoder; `datex2v3/rtti` schränkt eine Payload auf das Profil ein und prüft
+  sie.
+- `datex2v2`: Structs für DATEX II v2.3, nur zum Dekodieren, für das Grundmodell und die deutschen
+  Profile MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00
+  und StrategicRouting 01-00-00; `datex2v2/profile` prüft ein Dokument gegen sein Profil.
+- `importer`: ein strenger Importer von v2.3 nach v3.7 mit einem Profil je Feed und Flags je Feed,
+  die Dritte erweitern können. Flags: `source-crs`, `point-coordinates-crs`, `srs-name-aliases`,
+  `operator-action-fallback`, `validity-status`, `roadworks-duration`,
+  `linear-extension-pos-list`, `zero-section-whole-element`, `keep-rerouting-location`,
+  `route-weight-scale`, `deduplicate-ids`.
+- `geo`: Lesen von `srsName` und Umrechnung von UTM-Koordinaten in Breite und Länge.
+- `diag`: der Importbericht.
+- `cmd/datex2convert`: Kommandozeilen-Konverter von v2.3-XML nach v3.7-XML oder -JSON.
+
+### Dokumentation
+
+- Dokumentationsseite auf Englisch und Deutsch: das Profil, die TISA-Kriterien, die es abdeckt,
+  UML-Klassendiagramme beider Modelle, die Abbildung jedes v2.3-Profils auf v3.7, die Import-Flags,
+  der Kommandozeilen-Konverter und die Architektur des Moduls.

@@ -18,6 +18,10 @@ jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
 
 ## Seiten
 
+- [Das Profil](profile_de.md): warum das Profil so aussieht, wie es mit dem Webtool entstand, seine
+  Klassen und seine JSON-Form.
+- [TISA RTTI 5-Star Rating](tisa_de.md): welche Qualitätskriterien Profil und Importer abdecken und
+  welche beim Herausgeber bleiben.
 - [DATEX-II-v3.7-Modell](models-v3.7_de.md): Klassen und Attribute des Profils als
   UML-Klassendiagramme.
 - [DATEX-II-v2.3-Modell](models-v2.3_de.md): die Klassen von v2.3, die der Importer liest, und die
