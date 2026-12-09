@@ -119,6 +119,10 @@ plugins:
         - preset: view-book
           title: PDF
 
+# Deletes the PDF the exporter writes for each page once the books are combined.
+hooks:
+  - docs/exporter/hooks.py
+
 markdown_extensions:
   - admonition
   - attr_list
