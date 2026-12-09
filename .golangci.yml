@@ -33,7 +33,7 @@ linters:
     rules:
       - linters:
           - gosec
-        text: G(104|304) # G104: same as errcheck; G304: reading files from paths given by the caller is the purpose of the CLI and the tests
+        text: G(104|304|703) # G104: same as errcheck; G304, G703: reading files from paths given by the caller is the purpose of the CLI and the tests
 formatters:
   # gofmt makes `golangci-lint run` fail on unformatted code.
   enable:

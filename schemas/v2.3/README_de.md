@@ -1,0 +1,27 @@
+# DATEX-II-v2.3-Schemas (Eingabe des Codegenerators)
+
+English: [README.md](README.md)
+
+`internal/gen` liest diese Schemas und erzeugt daraus das Go-Paket `datex2v2`: eine Vereinigung
+des DATEX-II-v2.3-Grundmodells und der typisierten Erweiterungen der deutschen Profile, nur zum
+Dekodieren. Die Dateien sind unveränderte Kopien der veröffentlichten Schemas, bis auf die
+genannten Ausnahmen.
+
+| Datei | Inhalt | Quelle | Heruntergeladen |
+|---|---|---|---|
+| `DATEXIISchema_2_2_3_with_definitions.xsd` | DATEX II v2.3, das Grundmodell, mit den Definitionen als Annotationen | `DATEXIISchema_2_2_3 with definitions.xsd` aus dem Archiv <https://docs.datex2.eu/_static/data/v2.3/DATEXIISchema_2_2_3_0.zip>, verlinkt als „DATEXII XML Schema 2.3“ auf <https://docs.datex2.eu/downloads/modelv23/> | 2026-12-09 |
+| `MDM_Datenmodell_Baustellen_04-00-00.xsd` | Deutsches Baustellenprofil „MDM Datenmodell für Baustellen“, Version 04-00-00 | <https://mobilithek.info/mdp-api/files/aux/schemas/DATEX_2/Profile_Road_Works/MDM_Datenmodell_Baustellen_04-00-00.xsd> | 2026-12-09 |
+
+Änderungen: Im Dateinamen des Grundmodells ist das Leerzeichen durch `_` ersetzt, und seine
+CRLF-Zeilenenden sind in LF umgewandelt.
+
+SHA-256:
+
+| Datei | SHA-256 |
+|---|---|
+| `DATEXIISchema_2_2_3_0.zip` (wie heruntergeladen) | `9ce14a4eb29a456ea82885486386c1e707e8408d14c13f442525fe4de31cba5c` |
+| `DATEXIISchema_2_2_3 with definitions.xsd` (im Archiv, CRLF) | `f85ed71b7ce65564bfa6ccab1e6a43451febd5fa0869883dc5da025b08d324b7` |
+| `DATEXIISchema_2_2_3_with_definitions.xsd` (eingecheckt, LF) | `3bdd242ea4d22357761cc9c91114577306d3721059c58a8b379c566cb94599e6` |
+| `MDM_Datenmodell_Baustellen_04-00-00.xsd` (wie heruntergeladen und eingecheckt) | `7aceaf1f88402b9f6bca3e89347b4f71999835780b3dbc0a0369c8ac1d3eab3d` |
+
+Prüfen mit `shasum -a 256 schemas/v2.3/*.xsd`.

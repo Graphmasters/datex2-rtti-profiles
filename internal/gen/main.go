@@ -6,6 +6,7 @@
 //	gen -model DIR -out model_gen.go                              the datex2v3 package
 //	gen -model DIR -profile DIR -out profile_gen.go -pkg rtti     the profile table
 //	gen -model DIR -profile DIR -views FILE -docs PAGE,PAGE       the diagrams in the pages
+//	gen -v2 BASE.xsd -model DIR -out model_gen.go -pkg datex2v2   the DATEX II v2 union
 package main
 
 import (
@@ -25,8 +26,20 @@ func main() {
 	profileDir := flag.String("profile", "", "profile directory (xsd/ and json/)")
 	views := flag.String("views", "", "view list of the diagrams")
 	docs := flag.String("docs", "", "comma-separated Markdown pages whose generated blocks are updated")
+	v2Base := flag.String("v2", "", "generate a DATEX II v2 union from -model; the name of its base schema file")
 	flag.Parse()
 	g := generator{modelDir: *modelDir, core: strings.Split(*core, ","), log: os.Stderr}
+	if *v2Base != "" {
+		src, err := g.modelV2(*v2Base, *pkg)
+		if err == nil {
+			err = os.WriteFile(*out, src, 0o600)
+		}
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "gen:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if err := g.run(*out, *pkg, *profileDir, *views, *docs); err != nil {
 		fmt.Fprintln(os.Stderr, "gen:", err)
 		os.Exit(1)
@@ -165,4 +178,19 @@ func (g generator) docs(profileDir, viewsPath string, pages map[string][]byte) (
 		out[name] = b
 	}
 	return out, nil
+}
+
+// modelV2 returns the Go source of the DATEX II v2 union of the schemas in the model directory.
+func (g generator) modelV2(base, pkg string) ([]byte, error) {
+	m, notes, err := loadModelV2(g.modelDir, base)
+	if err != nil {
+		return nil, err
+	}
+	for _, n := range notes {
+		g.logf("v2: %s", n)
+	}
+	m.selectTypes()
+	g.logf("v2: %d complex types", len(m.types))
+	e := &emitter{m: m, pkg: pkg, v2: true}
+	return e.emitGo()
 }

@@ -37,7 +37,7 @@ var prefixes = []d2rt.Prefix{
 	{Prefix: "xsi", URI: d2rt.XSINamespace},
 }
 
-// knownPrefixes covers every namespace of the v3.7 model, for unknown classes.
+// knownPrefixes covers every namespace of the model, for unknown classes.
 var knownPrefixes = []d2rt.Prefix{
 	{Prefix: "aegi", URI: "http://datex2.eu/schema/3/afirEnergyInfrastructure"},
 	{Prefix: "afac", URI: "http://datex2.eu/schema/3/afirFacilities"},

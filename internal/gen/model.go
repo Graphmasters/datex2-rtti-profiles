@@ -94,16 +94,21 @@ type jsonProp struct {
 	Default json.RawMessage `json:"default"`
 }
 
-func loadModel(dir string, core []string) (*model, error) {
-	files, err := readXSDs(filepath.Join(dir, "xsd"))
-	if err != nil {
-		return nil, err
-	}
+func newModel(files []*xsdFile, core []string) *model {
 	m := &model{files: files, byNS: map[string]string{}, nsURI: map[string]string{}, nsFile: map[string]string{},
 		types: map[qname]*ctype{}, simples: map[qname]*stype{}, core: map[string]bool{}, json: map[string]map[string]jsonDef{}}
 	for _, p := range core {
 		m.core[p] = true
 	}
+	return m
+}
+
+func loadModel(dir string, core []string) (*model, error) {
+	files, err := readXSDs(filepath.Join(dir, "xsd"))
+	if err != nil {
+		return nil, err
+	}
+	m := newModel(files, core)
 	for _, f := range files {
 		m.byNS[f.Namespace] = f.Prefix
 		m.nsURI[f.Prefix] = f.Namespace
@@ -182,9 +187,14 @@ func (m *model) addFile(f *xsdFile) error {
 			if t.Kind == kindEnumValue {
 				break
 			}
-			typ, err := f.resolve(a.Type, m.byNS)
-			if err != nil {
-				return err
+			// An attribute without type is a string (XSD: anySimpleType); v2 schemas declare
+			// targetClass and the profile's extensionName that way.
+			typ := qname{"xs", "string"}
+			if a.Type != "" {
+				var err error
+				if typ, err = f.resolve(a.Type, m.byNS); err != nil {
+					return err
+				}
 			}
 			min := 0
 			if a.Use == "required" {
@@ -207,10 +217,10 @@ func (m *model) addFile(f *xsdFile) error {
 				if e.ComplexType != nil {
 					// Only MultilingualString.values has an anonymous type; it maps to a
 					// hand-written Go type, so the inner structure is not modelled.
-					if t.Name != (qname{"com", "MultilingualString"}) {
+					if t.Name.Local != "MultilingualString" {
 						return fmt.Errorf("anonymous complex type in %s.%s", t.Name, e.Name)
 					}
-					fd.Type = qname{"com", "MultilingualStringValue"}
+					fd.Type = qname{t.Name.Prefix, "MultilingualStringValue"}
 				} else {
 					typ, err := f.resolve(e.Type, m.byNS)
 					if err != nil {
@@ -420,6 +430,12 @@ func (m *model) name() {
 	}
 	for _, t := range m.types {
 		t.GoName = pick(t.Name, true)
+		// An indexed helper type _X next to a class X (v2: _GroupOfParkingSpaces) is XIndexed.
+		if strings.HasPrefix(t.Name.Local, "_") && !strings.HasSuffix(t.Name.Local, "Type") {
+			if _, ok := m.types[qname{t.Name.Prefix, t.Name.Local[1:]}]; ok {
+				t.GoName += "Indexed"
+			}
+		}
 	}
 	for _, s := range m.simples {
 		if len(s.Enum) > 0 {

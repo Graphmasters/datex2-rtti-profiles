@@ -10,6 +10,8 @@ import (
 
 var testGen = generator{modelDir: "../../schemas/v3.7-model", core: strings.Split("com,comx,sit,loc,locx,rer", ","), log: io.Discard}
 
+var testGenV2 = generator{modelDir: "../../schemas/v2.3", log: io.Discard}
+
 const profileDir = "../../profile/rtti-situation-v3.7"
 
 func checkCurrent(t *testing.T, path string, got []byte) {
@@ -30,6 +32,12 @@ func TestGeneratedFilesAreCurrent(t *testing.T) {
 		t.Fatal(err)
 	}
 	checkCurrent(t, "../../datex2v3/model_gen.go", src)
+
+	src, err = testGenV2.modelV2("DATEXIISchema_2_2_3_with_definitions.xsd", "datex2v2")
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkCurrent(t, "../../datex2v2/model_gen.go", src)
 
 	src, err = testGen.profile(profileDir, "rtti")
 	if err != nil {
