@@ -87,7 +87,7 @@
         <loc:pointByCoordinates>
           <loc:pointCoordinates>
             <loc:latitude>52.2588</loc:latitude>
-            <loc:longitude>10.5150</loc:longitude>
+            <loc:longitude>10.515</loc:longitude>
           </loc:pointCoordinates>
         </loc:pointByCoordinates>
       </sit:locationReference>
@@ -188,7 +188,7 @@
           <loc:pointByCoordinates>
             <loc:pointCoordinates>
               <loc:latitude>52.2551</loc:latitude>
-              <loc:longitude>10.5290</loc:longitude>
+              <loc:longitude>10.529</loc:longitude>
             </loc:pointCoordinates>
           </loc:pointByCoordinates>
         </loc:pointLocation>

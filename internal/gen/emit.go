@@ -1,0 +1,391 @@
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"go/format"
+	"sort"
+	"strings"
+	"unicode"
+)
+
+type emitter struct {
+	m      *model
+	pkg    string
+	b      bytes.Buffer
+	idents map[string]string // identifier -> what declared it
+	errs   []string
+}
+
+func (e *emitter) p(format string, args ...any) { fmt.Fprintf(&e.b, format, args...) }
+
+func (e *emitter) declare(id, what string) {
+	if prev, ok := e.idents[id]; ok {
+		e.errs = append(e.errs, fmt.Sprintf("identifier %s declared by %s and %s", id, prev, what))
+	}
+	e.idents[id] = what
+}
+
+// reserved are identifiers of the hand-written part of the package.
+var reserved = []string{"Payload", "Ext", "E", "DateTime", "NewDateTime", "Ptr", "Extension", "Unknown",
+	"RawElement", "RawValue", "MultilingualString", "MultilingualStringValue", "DecodeXML", "EncodeXML",
+	"DecodeJSON", "EncodeJSON", "Registry", "SchemaVersion", "NewMultilingualString"}
+
+// goField returns the Go field name for an XML name.
+func goField(xmlName string) string {
+	n := strings.TrimPrefix(xmlName, "_")
+	if n == "id" {
+		return "ID"
+	}
+	return upperFirst(n)
+}
+
+// constName builds an enum constant name: SeverityEnum + "high" -> SeverityHigh.
+func constName(enum, lit string) string {
+	base := strings.TrimSuffix(enum, "Enum")
+	if lit == "_extended" {
+		return base + "Extended"
+	}
+	var b strings.Builder
+	up := true
+	for _, r := range lit {
+		if !unicode.IsLetter(r) && !unicode.IsDigit(r) {
+			up = true
+			continue
+		}
+		if up {
+			r = unicode.ToUpper(r)
+			up = false
+		}
+		b.WriteRune(r)
+	}
+	return base + b.String()
+}
+
+// comment writes doc as a Go comment, wrapped at about 100 columns.
+func (e *emitter) comment(indent, doc string) {
+	words := strings.Fields(doc)
+	line := indent + "//"
+	for _, w := range words {
+		if len(line)+1+len(w) > 100 && line != indent+"//" {
+			e.p("%s\n", line)
+			line = indent + "//"
+		}
+		line += " " + w
+	}
+	if line != indent+"//" {
+		e.p("%s\n", line)
+	}
+}
+
+// fieldType returns the Go type of a field and whether it is a polymorphic interface.
+func (e *emitter) fieldType(f *field) string {
+	m := e.m
+	base := ""
+	optionalByZero := false // types whose zero value means "absent"
+	switch {
+	case f.Type.Prefix == "xs" || m.simples[f.Type] != nil:
+		prim, st := m.primitive(f.Type)
+		if st != nil && len(st.Enum) > 0 && m.core[st.Name.Prefix] {
+			base = st.GoName
+			break
+		}
+		switch prim {
+		case "dateTime":
+			base = "DateTime"
+		case "boolean":
+			base = "bool"
+		case "float", "double", "decimal":
+			base = "float64"
+		case "integer", "nonNegativeInteger", "int", "long":
+			base = "int"
+		default:
+			base = "string"
+		}
+	default:
+		if hw := handWritten[f.Type]; hw != "" {
+			base = hw
+			break
+		}
+		t := m.types[f.Type]
+		switch {
+		case t.Skip != "":
+			base = "RawValue"
+		case t.Kind == kindEnumValue:
+			st := m.simples[*t.Text]
+			if st == nil || !m.core[st.Name.Prefix] || len(st.Enum) == 0 {
+				base = "RawValue"
+				break
+			}
+			base = "Ext[" + st.GoName + "]"
+			optionalByZero = true
+		case t.Kind == kindExtension:
+			base = t.GoName
+			if !e.typedExtension(t) {
+				base = "Extension"
+			}
+		case t.Kind == kindClass && t.polymorphic():
+			base = t.GoName + "G"
+			optionalByZero = true
+		default:
+			base = t.GoName
+		}
+	}
+	switch {
+	case f.Max != 1:
+		return "[]" + base
+	case f.Min == 0 && !optionalByZero:
+		return "*" + base
+	}
+	return base
+}
+
+// typedExtension reports whether an extension type has elements of generated types.
+func (e *emitter) typedExtension(t *ctype) bool {
+	for _, f := range t.Fields {
+		if !f.Attr && e.m.generated(f.Type) {
+			return true
+		}
+	}
+	return false
+}
+
+func (e *emitter) tag(f *field, owner *ctype) string {
+	var parts []string
+	if f.Attr {
+		parts = append(parts, f.XMLName, "attr")
+	} else {
+		parts = append(parts, owner.Name.Prefix+":"+f.XMLName)
+	}
+	if f.JSONName != f.XMLName {
+		parts = append(parts, "json="+f.JSONName)
+	}
+	if f.Min > 0 {
+		parts = append(parts, "req")
+	}
+	if f.Fixed != "" {
+		parts = append(parts, "fixed="+f.Fixed)
+		if jf := e.jsonFixed(f); jf != "" && jf != f.Fixed {
+			parts = append(parts, "jfixed="+jf)
+		}
+	}
+	if f.Wrapper {
+		parts = append(parts, "wrap")
+	}
+	return "`d2:\"" + strings.Join(parts, ",") + "\"`"
+}
+
+// jsonFixed returns the default the JSON Schema gives a fixed attribute.
+func (e *emitter) jsonFixed(f *field) string {
+	for _, c := range f.Owner.concrete() {
+		if d, ok := e.m.json[c.Name.Prefix][jsonDefName(c)]; ok {
+			if v := defaultOf(d, f.JSONName); v != "" {
+				return v
+			}
+		}
+		for b := c; b != nil; b = b.Base {
+			if w, ok := e.m.json[b.Name.Prefix][b.Name.Local+"G"]; ok {
+				if v := defaultOf(w, f.JSONName); v != "" {
+					return v
+				}
+			}
+		}
+	}
+	return ""
+}
+
+func (e *emitter) emitGo() ([]byte, error) {
+	m := e.m
+	e.idents = map[string]string{}
+	for _, r := range reserved {
+		e.declare(r, "hand-written code")
+	}
+	e.p("// Code generated by internal/gen from the DATEX II v3.7 model; DO NOT EDIT.\n\n")
+	e.p("package %s\n\n", e.pkg)
+	e.p("import (\n\t\"encoding/json\"\n\t\"encoding/xml\"\n\t\"reflect\"\n\n\t\"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt\"\n)\n\n")
+	e.p("var (\n\t_ json.RawMessage\n\t_ xml.Name\n)\n\n")
+
+	// Namespaces.
+	prefixes := append([]string{"d2"}, sortedKeys(m.core)...)
+	sort.SliceStable(prefixes, func(i, j int) bool { return nsRank(prefixes[i]) < nsRank(prefixes[j]) })
+	e.p("// Namespace URIs of the generated DATEX II v3.7 namespaces.\nconst (\n")
+	for _, p := range prefixes {
+		name := "Namespace" + m.nsFile[p]
+		e.declare(name, "namespace")
+		e.p("\t%s = %q\n", name, m.nsURI[p])
+	}
+	e.p(")\n\n")
+	e.p("var prefixes = []d2rt.Prefix{\n")
+	for _, p := range prefixes {
+		e.p("\t{Prefix: %q, URI: Namespace%s},\n", p, m.nsFile[p])
+	}
+	e.p("\t{Prefix: \"xsi\", URI: d2rt.XSINamespace},\n}\n\n")
+	e.p("// knownPrefixes covers every namespace of the v3.7 model, for unknown classes.\nvar knownPrefixes = []d2rt.Prefix{\n")
+	for _, p := range sortedKeys(m.nsURI) {
+		e.p("\t{Prefix: %q, URI: %q},\n", p, m.nsURI[p])
+	}
+	e.p("}\n\n")
+
+	// Enums.
+	var enums []*stype
+	for _, s := range m.simples {
+		if len(s.Enum) > 0 && m.core[s.Name.Prefix] && !strings.HasPrefix(s.Name.Local, "_") {
+			enums = append(enums, s)
+		}
+	}
+	sort.Slice(enums, func(i, j int) bool { return enums[i].GoName < enums[j].GoName })
+	for _, s := range enums {
+		e.declare(s.GoName, "enum "+s.Name.String())
+		if s.Doc != "" {
+			e.comment("", s.GoName+" ("+s.Name.String()+"): "+s.Doc)
+		} else {
+			e.p("// %s is the enumeration %s.\n", s.GoName, s.Name)
+		}
+		e.p("type %s string\n\n", s.GoName)
+		e.p("// Values of %s.\nconst (\n", s.GoName)
+		for _, lit := range s.Enum {
+			c := constName(s.GoName, lit.Value)
+			e.declare(c, "literal "+s.Name.String()+"."+lit.Value)
+			if lit.Doc != "" {
+				e.comment("\t", lit.Doc)
+			}
+			e.p("\t%s %s = %q\n", c, s.GoName, lit.Value)
+		}
+		e.p(")\n\n")
+	}
+
+	// Classes and extension types.
+	var classes []*ctype
+	for _, n := range m.order {
+		t := m.types[n]
+		if t.Skip != "" || t.Kind == kindEnumValue || t.Kind == kindText {
+			continue
+		}
+		if t.Kind == kindExtension && !e.typedExtension(t) {
+			continue
+		}
+		classes = append(classes, t)
+	}
+	sort.SliceStable(classes, func(i, j int) bool { return classes[i].GoName < classes[j].GoName })
+	for _, t := range classes {
+		e.emitType(t)
+	}
+
+	// Registry.
+	index := map[*ctype]int{}
+	e.p("var classes = []*d2rt.Class{\n")
+	i := 0
+	for _, t := range classes {
+		index[t] = i
+		i++
+		if t.Kind == kindExtension {
+			e.p("\t{Type: reflect.TypeOf(%s{}), Prefix: %q, Name: xml.Name{Local: %q}, Extension: true},\n", t.GoName, t.Name.Prefix, t.Name.Local)
+			continue
+		}
+		e.p("\t{Type: reflect.TypeOf(%s{}), Prefix: %q, Name: xml.Name{Local: %q}", t.GoName, t.Name.Prefix, t.Name.Local)
+		if t.Abstract {
+			e.p(", Abstract: true")
+		}
+		if len(t.JSONOrd) > 0 {
+			e.p(", JSONOrder: []string{%s}", quoteList(t.JSONOrd))
+		}
+		e.p("},\n")
+	}
+	e.p("}\n\n")
+	e.p("var registry = d2rt.NewRegistry(prefixes, knownPrefixes, classes, []*d2rt.Iface{\n")
+	for _, t := range classes {
+		if t.Kind == kindClass && t.polymorphic() {
+			e.p("\t{Type: reflect.TypeOf((*%sG)(nil)), Declared: classes[%d], Unknown: reflect.TypeOf(Unknown%s{})},\n", t.GoName, index[t], t.GoName)
+		}
+	}
+	e.p("})\n")
+	if len(e.errs) > 0 {
+		sort.Strings(e.errs)
+		return nil, fmt.Errorf("naming conflicts:\n  %s", strings.Join(e.errs, "\n  "))
+	}
+	src, err := format.Source(e.b.Bytes())
+	if err != nil {
+		return nil, fmt.Errorf("gofmt: %w", err)
+	}
+	return src, nil
+}
+
+func nsRank(p string) int {
+	for i, x := range []string{"d2", "com", "comx", "sit", "loc", "locx", "rer"} {
+		if x == p {
+			return i
+		}
+	}
+	return 99
+}
+
+func quoteList(l []string) string {
+	q := make([]string, len(l))
+	for i, s := range l {
+		q[i] = fmt.Sprintf("%q", s)
+	}
+	return strings.Join(q, ", ")
+}
+
+func (e *emitter) emitType(t *ctype) {
+	e.declare(t.GoName, "type "+t.Name.String())
+	what := "class " + t.Name.String()
+	if t.Kind == kindExtension {
+		what = "extension " + t.Name.String()
+	}
+	if t.Doc != "" {
+		e.comment("", t.GoName+" ("+what+"): "+t.Doc)
+	} else {
+		e.p("// %s is the %s.\n", t.GoName, what)
+	}
+	if t.Abstract {
+		e.p("//\n// Abstract: use one of its subclasses.\n")
+	}
+	e.p("type %s struct {\n", t.GoName)
+	embedded := map[string]bool{}
+	if t.Base != nil {
+		e.p("\t%s\n", t.Base.GoName)
+		for b := t.Base; b != nil; b = b.Base {
+			embedded[b.GoName] = true
+		}
+	}
+	for _, f := range t.Fields {
+		if t.Kind == kindExtension && !f.Attr && !e.m.generated(f.Type) {
+			continue // elements of namespaces that are not generated stay in Any
+		}
+		if f.Fixed != "" {
+			e.p("\t_ struct{} %s // fixed %s=%q\n", e.tag(f, t), f.XMLName, f.Fixed)
+			continue
+		}
+		name := goField(f.XMLName)
+		if embedded[name] {
+			e.errs = append(e.errs, fmt.Sprintf("%s.%s collides with an embedded type", t.Name, f.XMLName))
+		}
+		if f.Doc != "" {
+			e.comment("\t", f.Doc)
+		}
+		if t.Kind == kindExtension {
+			e.p("\t%s %s `d2:\"%s:%s,json=%s\"`\n", name, e.fieldType(f), t.Name.Prefix, f.XMLName, f.JSONName)
+			continue
+		}
+		e.p("\t%s %s %s\n", name, e.fieldType(f), e.tag(f, t))
+	}
+	if t.Kind == kindExtension {
+		e.p("\t// Any holds XML extension elements this package does not know.\n")
+		e.p("\tAny []RawElement `d2:\",any\"`\n")
+		e.p("\t// AnyJSON holds JSON extension properties this package does not know.\n")
+		e.p("\tAnyJSON map[string]json.RawMessage `d2:\",anyjson\"`\n")
+	}
+	e.p("}\n\n")
+	if t.Kind == kindClass && t.polymorphic() {
+		iface := t.GoName + "G"
+		e.declare(iface, "interface of "+t.Name.String())
+		e.declare("Unknown"+t.GoName, "unknown subclass of "+t.Name.String())
+		e.p("// %s is implemented by %s and its subclasses.\n", iface, t.GoName)
+		e.p("type %s interface {\n\t%sBase() *%s\n}\n\n", iface, t.GoName, t.GoName)
+		e.p("// %sBase returns x; it makes *%s and its subclasses implement %s.\n", t.GoName, t.GoName, iface)
+		e.p("func (x *%s) %sBase() *%s { return x }\n\n", t.GoName, t.GoName, t.GoName)
+		e.p("// Unknown%s holds a subclass of %s that this package does not know: the fields of\n// %s plus the rest as written.\n", t.GoName, t.GoName, t.GoName)
+		e.p("type Unknown%s struct {\n\t%s\n\tUnknown\n}\n\n", t.GoName, t.GoName)
+	}
+}
