@@ -20,6 +20,10 @@ var (
 	tSituationRecord    = reflect.TypeOf((*datex2v3.SituationRecordG)(nil)).Elem()
 	tGmlLineString      = reflect.TypeOf((*datex2v3.GmlLineStringG)(nil)).Elem()
 	tRoadInformation    = reflect.TypeOf((*datex2v3.RoadInformationG)(nil)).Elem()
+	tOpenlrLinear       = reflect.TypeOf(datex2v3.OpenlrLinear{})
+	tOpenlrPoint        = reflect.TypeOf((*datex2v3.OpenlrPointLocationReferenceG)(nil)).Elem()
+	tLinearWithin       = reflect.TypeOf(datex2v3.LinearWithinLinearElement{})
+	tPointAlong         = reflect.TypeOf(datex2v3.PointAlongLinearElement{})
 )
 
 // newMapper builds the rules of a profile. Every profile starts from the shared core rules.
@@ -27,8 +31,12 @@ func newMapper(p Profile) *d2rt.Mapper {
 	m := d2rt.NewMapper(d2rt.RegistryOf(&datex2v2.D2LogicalModel{}), d2rt.RegistryOf(&datex2v3.Payload{}),
 		[]string{"sit", "loc", "com", "rer", "locx", "comx"})
 	coreRules(m, p)
-	if p == ProfileMDM {
+	switch p {
+	case ProfileMDM:
 		mdmRules(m)
+	case ProfileTrafficMessages:
+		trafficMessagesRules(m)
+	default:
 	}
 	return m
 }

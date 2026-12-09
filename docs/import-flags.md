@@ -61,9 +61,11 @@ so a feed that mixes both is noticed. A geographic system is not accepted as val
 
 In v2.3 a record can be a plain `OperatorAction`; in v3.7 that class is abstract. Under the MDM
 profile, the action plan code gives the record type (see
-[MDM mapping](mapping-mdm.md#plain-operatoraction-abbildung-20)). This flag decides what happens
-with a plain operator action without a known code, and with every plain operator action under the
-vanilla profile:
+[MDM mapping](mapping-mdm.md#plain-operatoraction-abbildung-20)); under the traffic messages
+profile, an empty one is an "other" message (see
+[MDM Verkehrsmeldungen](mapping-traffic-messages.md#message-types)) and the flag does not apply.
+This flag decides what happens with a plain operator action without a known code under MDM, and
+with every plain operator action under the vanilla profile:
 
 - `"fail"` (the default): the record is an error (`mdm.action-plan`);
 - `"maintenance-works"`: it becomes `MaintenanceWorks` with `roadMaintenanceType` `roadworks`

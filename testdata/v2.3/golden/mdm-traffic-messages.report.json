@@ -1,0 +1,119 @@
+{
+  "issues": [
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/version",
+      "situationId": "TM-1",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/groupOfLocations/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
+      "situationId": "TM-1",
+      "recordId": "TM-1-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "warning",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/groupOfLocations/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
+      "situationId": "TM-1",
+      "recordId": "TM-1-a",
+      "message": "methodReference example-network-2026 dropped: v3.7 has no member for it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/groupOfLocations/linearExtension/extendedLinear/additonalLinearWithinLinearElement[2]",
+      "situationId": "TM-1",
+      "recordId": "TM-1-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[2]/groupOfLocations/pointExtension/extendedPoint/additonalPointAlongLinearElement[1]",
+      "situationId": "TM-1",
+      "recordId": "TM-1-b",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationExtension/situationExtended/tmcEvent",
+      "situationId": "TM-1",
+      "message": "tmcEvent dropped: v3.7 has no TMC event; the profile requires the records to carry its information"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[2]/version",
+      "situationId": "TM-2",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[2]/situationRecord[1]/groupOfLocations/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
+      "situationId": "TM-2",
+      "recordId": "TM-2-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/headerInformation/confidentiality",
+      "situationId": "TM-1",
+      "message": "com:confidentiality is not allowed"
+    },
+    {
+      "code": "profile.class-demoted",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/locationReference",
+      "situationId": "TM-1",
+      "recordId": "TM-1-a",
+      "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/locationReference/pointAlongLinearElement",
+      "situationId": "TM-1",
+      "recordId": "TM-1-b",
+      "message": "loc:pointAlongLinearElement is not allowed"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/headerInformation/confidentiality",
+      "situationId": "TM-2",
+      "message": "com:confidentiality is not allowed"
+    },
+    {
+      "code": "profile.class-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/locationReference",
+      "situationId": "TM-2",
+      "recordId": "TM-2-a",
+      "message": "removed: class loc:SingleRoadLinearLocation is not allowed"
+    },
+    {
+      "code": "profile.dropped-record",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord",
+      "situationId": "TM-2",
+      "recordId": "TM-2-a",
+      "message": "removed: it lacks content the profile requires"
+    },
+    {
+      "code": "profile.dropped-situation",
+      "severity": "warning",
+      "path": "payload/situation",
+      "situationId": "TM-2",
+      "message": "removed: it lacks content the profile requires"
+    }
+  ],
+  "dropped": []
+}

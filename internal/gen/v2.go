@@ -109,7 +109,13 @@ func (m *model) merge(p *model, source string) []string {
 			note("type %s: different base class, kept the base schema's", n.Local)
 		}
 		mt.HasAny = mt.HasAny || pt.HasAny
-		for _, pf := range pt.Fields {
+		for _, mf := range mt.Fields {
+			if mf.Min > 0 && !hasField(pt, mf) {
+				mf.Min = 0 // the profile's class has no such member, so the union cannot require it
+				note("makes %s.%s optional: the profile's %s has no such member", n.Local, mf.XMLName, n.Local)
+			}
+		}
+		for k, pf := range pt.Fields {
 			var mf *field
 			for _, f := range mt.Fields {
 				if f.XMLName == pf.XMLName && f.Attr == pf.Attr {
@@ -119,8 +125,13 @@ func (m *model) merge(p *model, source string) []string {
 			if mf == nil {
 				c := *pf
 				c.Owner = mt
-				mt.Fields = append(mt.Fields, &c)
-				note("adds %s.%s", n.Local, pf.XMLName)
+				if c.Min > 0 {
+					c.Min = 0 // the class as known so far has no such member
+					note("adds %s.%s, optional: the class as known so far has no such member", n.Local, pf.XMLName)
+				} else {
+					note("adds %s.%s", n.Local, pf.XMLName)
+				}
+				mt.Fields = insertField(mt.Fields, &c, pt.Fields[k+1:])
 				continue
 			}
 			if pf.Min < mf.Min {
@@ -141,6 +152,31 @@ func (m *model) merge(p *model, source string) []string {
 		}
 	}
 	return notes
+}
+
+// insertField inserts f into fields before the first of the members that follow it in a
+// profile's class (next) that fields already has, so the union keeps the element order of every
+// schema it merges as long as they do not contradict each other; without such a member f is
+// appended.
+func insertField(fields []*field, f *field, next []*field) []*field {
+	for _, nf := range next {
+		for i, g := range fields {
+			if g.XMLName == nf.XMLName && g.Attr == nf.Attr {
+				return append(fields[:i], append([]*field{f}, fields[i:]...)...)
+			}
+		}
+	}
+	return append(fields, f)
+}
+
+// hasField reports whether a type has a member of the same name and kind as f.
+func hasField(t *ctype, f *field) bool {
+	for _, g := range t.Fields {
+		if g.XMLName == f.XMLName && g.Attr == f.Attr {
+			return true
+		}
+	}
+	return false
 }
 
 func hasLiteral(l []enumLit, v string) bool {

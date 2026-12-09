@@ -64,9 +64,11 @@ erlaubt.
 
 In v2.3 kann eine Meldung eine einfache `OperatorAction` sein; in v3.7 ist diese Klasse abstrakt.
 Im MDM-Profil gibt der Maßnahmencode den Meldungstyp vor (siehe
-[MDM-Abbildung](mapping-mdm_de.md#einfache-operatoraction-abbildung-20)). Dieses Flag entscheidet,
-was mit einer einfachen Betreibermaßnahme ohne bekannten Code geschieht, und mit jeder einfachen
-Betreibermaßnahme im Vanilla-Profil:
+[MDM-Abbildung](mapping-mdm_de.md#einfache-operatoraction-abbildung-20)); im
+Verkehrsmeldungsprofil ist eine leere eine Meldung „Sonstiges“ (siehe
+[MDM Verkehrsmeldungen](mapping-traffic-messages_de.md#meldungstypen)), und das Flag gilt nicht.
+Dieses Flag entscheidet, was mit einer einfachen Betreibermaßnahme ohne bekannten Code im
+MDM-Profil geschieht, und mit jeder einfachen Betreibermaßnahme im Vanilla-Profil:
 
 - `"fail"` (Standard): Die Meldung ist ein Fehler (`mdm.action-plan`);
 - `"maintenance-works"`: Sie wird `MaintenanceWorks` mit `roadMaintenanceType` `roadworks`

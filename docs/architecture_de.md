@@ -41,7 +41,7 @@ flowchart LR
 | `datex2v3` | Go-Structs für das Situationsmodell von DATEX II v3.7 (Namensräume `com`, `comx`, `sit`, `loc`, `locx`, `rer`), XML-Decoder und -Encoder mit festen Namensraumpräfixen, JSON-Decoder und -Encoder. Erzeugt aus dem vollständigen v3.7-Modell, exportiert aus dem Webtool. |
 | `datex2v3/rtti` | Das Profil `rtti-situation-v3.7` als Tabelle: `Restrict` entfernt, was das Profil nicht erlaubt, `Check` meldet es. |
 | `datex2v2` | Go-Structs für DATEX II v2.3: das Vanilla-Modell plus die typisierten Erweiterungen der deutschen Profile, als eine Vereinigung. Nur ein XML-Decoder. |
-| `datex2v2/profile` | Eine Tabelle je v2.3-Profil (`datex2-v2.3`, `mdm-baustellen-04-00-00`): `Check` meldet, was ein Dokument über sein Profil hinaus enthält. |
+| `datex2v2/profile` | Eine Tabelle je v2.3-Profil (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`): `Check` meldet, was ein Dokument über sein Profil hinaus enthält. |
 | `importer` | Der Import von v2.3 nach v3.7: Konfiguration, Flag-Registry, Umwandlungsregeln, Ablauf. |
 | `diag` | `Issue` (Code, Schwere, Pfad, Situations- und Meldungs-ID, Text), `Report`. |
 | `geo` | Liest GML-`srsName`-Werte und rechnet UTM-Koordinaten (Zonen auf ETRS89 und WGS84) in Breite und Länge um. |
@@ -101,7 +101,7 @@ seine eigene Feed-Konfiguration ein:
 | Feld | Werte |
 |---|---|
 | `format` | `datex2-v2.3-xml` (Standard) |
-| `profile` | `datex2-v2.3`, `mdm-baustellen-04-00-00` |
+| `profile` | `datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00` |
 | `flags` | Flag-Name auf JSON-Wert; ein String-Flag darf als einfacher String angegeben werden |
 | `on-error` | `fail` (Standard) oder `drop-situation` |
 

@@ -3,8 +3,10 @@
 // closures, temporary traffic management and alternative routes, located by GML line strings,
 // OpenLR or points by coordinates.
 //
-// The profile allows a subset of the classes and members of the v3.7 model; it adds no
-// constraints of its own except that VehicleCharacteristics.vehicleType is required.
+// The profile allows a subset of the classes and members of the v3.7 model. It adds two
+// constraints of its own: VehicleCharacteristics.vehicleType is required, and the location of
+// every situation record and situation summary must have a location method of the profile (a GML
+// line string or OpenLR line, coordinates or an OpenLR point, a GML multipolygon).
 package rtti
 
 import (
@@ -20,7 +22,7 @@ const ProfileName = "rtti-situation-v3.7"
 
 // Check reports every part of p that the profile does not allow, as errors.
 func Check(p *datex2v3.Payload) []diag.Issue {
-	return d2rt.RegistryOf(p).CheckProfile(p, profile)
+	return append(d2rt.RegistryOf(p).CheckProfile(p, profile), located(p, false)...)
 }
 
 // Restrict changes p in place so that it conforms to the profile and returns what it removed:
@@ -30,10 +32,18 @@ func Check(p *datex2v3.Payload) []diag.Issue {
 //   - an element that then lacks a member the profile requires is removed as well, up to the
 //     nearest repeated element: a situation record without a location the profile allows is
 //     dropped (profile.dropped-record), a situation without records is dropped
-//     (profile.dropped-situation).
+//     (profile.dropped-situation);
+//   - a record whose location has no location method of the profile is dropped as well, and a
+//     situation summary without one is removed.
 //
 // The removals are warnings. If the payload itself cannot be made to conform, an error is
 // returned among the issues.
 func Restrict(p *datex2v3.Payload) []diag.Issue {
-	return d2rt.RegistryOf(p).RestrictProfile(p, profile)
+	issues := d2rt.RegistryOf(p).RestrictProfile(p, profile)
+	for _, i := range issues {
+		if i.Severity == diag.Error {
+			return issues // the payload itself does not conform
+		}
+	}
+	return append(issues, located(p, true)...)
 }

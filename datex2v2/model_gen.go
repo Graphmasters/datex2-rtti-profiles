@@ -9583,6 +9583,28 @@ type UnknownActivity struct {
 	Unknown
 }
 
+// AdditonalLinearWithinLinearElement (class d2:AdditonalLinearWithinLinearElement): An addititional
+// Container for ISO19148 compliant Linear locations
+type AdditonalLinearWithinLinearElement struct {
+	// A name or short identifier for the used georeference method
+	MethodName string `d2:"d2:methodName,req"`
+	// A reference, for instance to the used GIS system
+	MethodReference                             *string                   `d2:"d2:methodReference"`
+	LinearWithinLinearElement                   LinearWithinLinearElement `d2:"d2:linearWithinLinearElement,req"`
+	AdditonalLinearWithinLinearElementExtension *Extension                `d2:"d2:additonalLinearWithinLinearElementExtension"`
+}
+
+// AdditonalPointAlongLinearElement (class d2:AdditonalPointAlongLinearElement): An addititional
+// Container for ISO19148 compliant Point locations
+type AdditonalPointAlongLinearElement struct {
+	// A name or short identifier for the used georeference method
+	MethodName string `d2:"d2:methodName,req"`
+	// A reference, for instance to the used GIS system
+	MethodReference                           *string                 `d2:"d2:methodReference"`
+	PointAlongLinearElement                   PointAlongLinearElement `d2:"d2:pointAlongLinearElement,req"`
+	AdditonalPointAlongLinearElementExtension *Extension              `d2:"d2:additonalPointAlongLinearElementExtension"`
+}
+
 // AffectedCarriagewayAndLanes (class d2:AffectedCarriagewayAndLanes): Supplementary positional
 // information which details carriageway and lane locations. Several instances may exist where the
 // element being described extends over more than one carriageway.
@@ -10220,11 +10242,11 @@ type ContactDetailsVersionedReference struct {
 // payload and management sub-models.
 type D2LogicalModel struct {
 	_                       struct{}            `d2:"modelBaseVersion,attr,req,fixed=2"` // fixed modelBaseVersion="2"
+	ExtensionName           *string             `d2:"extensionName,attr"`
+	ExtensionVersion        *string             `d2:"extensionVersion,attr"`
 	Exchange                Exchange            `d2:"d2:exchange,req"`
 	PayloadPublication      PayloadPublicationG `d2:"d2:payloadPublication"`
 	D2LogicalModelExtension *Extension          `d2:"d2:d2LogicalModelExtension"`
-	ExtensionName           *string             `d2:"extensionName,attr"`
-	ExtensionVersion        *string             `d2:"extensionVersion,attr"`
 }
 
 // DataValue (class d2:DataValue): A data value of something that can be measured or calculated. Any
@@ -10590,6 +10612,16 @@ type Exchange struct {
 	FilterReference        []FilterReference       `d2:"d2:filterReference"`
 	CatalogueReference     []CatalogueReference    `d2:"d2:catalogueReference"`
 	ExchangeExtension      *Extension              `d2:"d2:exchangeExtension"`
+}
+
+// ExtendedLinear (class d2:ExtendedLinear): Extension point for linear Locations
+type ExtendedLinear struct {
+	AdditonalLinearWithinLinearElement []AdditonalLinearWithinLinearElement `d2:"d2:additonalLinearWithinLinearElement"`
+}
+
+// ExtendedPoint (class d2:ExtendedPoint): Extension point for Point Locations
+type ExtendedPoint struct {
+	AdditonalPointAlongLinearElement []AdditonalPointAlongLinearElement `d2:"d2:additonalPointAlongLinearElement"`
 }
 
 // ExternalReferencing (class d2:ExternalReferencing): A location defined by reference to an
@@ -11304,6 +11336,7 @@ type LinearExtended struct {
 
 // LinearExtension is the extension d2:_LinearExtensionType.
 type LinearExtension struct {
+	ExtendedLinear       *ExtendedLinear       `d2:"d2:extendedLinear,json=extendedLinear"`
 	OpenlrExtendedLinear *OpenlrExtendedLinear `d2:"d2:openlrExtendedLinear,json=openlrExtendedLinear"`
 	LinearExtended       *LinearExtended       `d2:"d2:linearExtended,json=linearExtended"`
 	// Any holds XML extension elements this package does not know.
@@ -11955,13 +11988,14 @@ type OpenlrExtendedArea struct {
 // OpenlrExtendedLinear (class d2:OpenlrExtendedLinear): Extension class for OpenLR Line location
 // reference
 type OpenlrExtendedLinear struct {
-	// First OpenLR reference in first/main direction.
-	FirstDirection OpenlrLineLocationReference `d2:"d2:firstDirection,req"`
-	// If both direction, this is tha reference in the opposite direction against firstDirection.
-	OppositeDirection *OpenlrLineLocationReference `d2:"d2:oppositeDirection"`
 	// The direction of traffic flow on the linear section relative to the direction in which the
 	// linear element is defined.
 	DirectionRelativeOnLinearSection *LinearReferencingDirectionEnum `d2:"d2:directionRelativeOnLinearSection"`
+	// First OpenLR reference in first/main direction.
+	FirstDirection *OpenlrLineLocationReference `d2:"d2:firstDirection"`
+	// If both direction, this is tha reference in the opposite direction against firstDirection.
+	OppositeDirection           *OpenlrLineLocationReference `d2:"d2:oppositeDirection"`
+	OpenlrLineLocationReference *OpenlrLineLocationReference `d2:"d2:openlrLineLocationReference"`
 }
 
 // OpenlrExtendedPoint (class d2:OpenlrExtendedPoint): Extension class for OpenLR point.
@@ -13251,6 +13285,7 @@ type PointExtended struct {
 type PointExtension struct {
 	OpenlrExtendedPoint *OpenlrExtendedPoint `d2:"d2:openlrExtendedPoint,json=openlrExtendedPoint"`
 	PointExtended       *PointExtended       `d2:"d2:pointExtended,json=pointExtended"`
+	ExtendedPoint       *ExtendedPoint       `d2:"d2:extendedPoint,json=extendedPoint"`
 	// Any holds XML extension elements this package does not know.
 	Any []RawElement `d2:",any"`
 	// AnyJSON holds JSON extension properties this package does not know.
@@ -13791,9 +13826,10 @@ type Situation struct {
 	SituationExtension   *SituationExtension `d2:"d2:situationExtension"`
 }
 
-// SituationExtended (class d2:SituationExtended): Adds the role 'overallSituation'.
+// SituationExtended (class d2:SituationExtended): Extension class for situation
 type SituationExtended struct {
-	OverallSituation SituationRecordG `d2:"d2:overallSituation,req"`
+	TmcEvent         *TMCEvent        `d2:"d2:tmcEvent"`
+	OverallSituation SituationRecordG `d2:"d2:overallSituation"`
 }
 
 // SituationExtension is the extension d2:_SituationExtensionType.
@@ -14024,6 +14060,15 @@ type SupplementaryPositionalDescription struct {
 	SequentialRampNumber                        *int                          `d2:"d2:sequentialRampNumber"`
 	AffectedCarriagewayAndLanes                 []AffectedCarriagewayAndLanes `d2:"d2:affectedCarriagewayAndLanes"`
 	SupplementaryPositionalDescriptionExtension *Extension                    `d2:"d2:supplementaryPositionalDescriptionExtension"`
+}
+
+// TMCEvent (class d2:TMCEvent): Supplementary information about ALERT-C (TMC)-Events accordig to EN
+// ISO 14819-2
+type TMCEvent struct {
+	// TMC event code(s)
+	EventCode []int `d2:"d2:eventCode,req"`
+	// supplementary codes
+	SupplementaryCode []int `d2:"d2:supplementaryCode"`
 }
 
 // Target (class d2:Target): The details of a DATEX II target client.
@@ -15510,6 +15555,8 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(AcceptedPaymentCards{}), Prefix: "d2", Name: xml.Name{Local: "AcceptedPaymentCards"}},
 	{Type: reflect.TypeOf(Accident{}), Prefix: "d2", Name: xml.Name{Local: "Accident"}},
 	{Type: reflect.TypeOf(Activity{}), Prefix: "d2", Name: xml.Name{Local: "Activity"}, Abstract: true},
+	{Type: reflect.TypeOf(AdditonalLinearWithinLinearElement{}), Prefix: "d2", Name: xml.Name{Local: "AdditonalLinearWithinLinearElement"}},
+	{Type: reflect.TypeOf(AdditonalPointAlongLinearElement{}), Prefix: "d2", Name: xml.Name{Local: "AdditonalPointAlongLinearElement"}},
 	{Type: reflect.TypeOf(AffectedCarriagewayAndLanes{}), Prefix: "d2", Name: xml.Name{Local: "AffectedCarriagewayAndLanes"}},
 	{Type: reflect.TypeOf(AlertCArea{}), Prefix: "d2", Name: xml.Name{Local: "AlertCArea"}},
 	{Type: reflect.TypeOf(AlertCDirection{}), Prefix: "d2", Name: xml.Name{Local: "AlertCDirection"}},
@@ -15576,6 +15623,8 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(Equipment{}), Prefix: "d2", Name: xml.Name{Local: "Equipment"}},
 	{Type: reflect.TypeOf(EquipmentOrSystemFault{}), Prefix: "d2", Name: xml.Name{Local: "EquipmentOrSystemFault"}},
 	{Type: reflect.TypeOf(Exchange{}), Prefix: "d2", Name: xml.Name{Local: "Exchange"}},
+	{Type: reflect.TypeOf(ExtendedLinear{}), Prefix: "d2", Name: xml.Name{Local: "ExtendedLinear"}},
+	{Type: reflect.TypeOf(ExtendedPoint{}), Prefix: "d2", Name: xml.Name{Local: "ExtendedPoint"}},
 	{Type: reflect.TypeOf(ExternalReferencing{}), Prefix: "d2", Name: xml.Name{Local: "ExternalReferencing"}},
 	{Type: reflect.TypeOf(Fault{}), Prefix: "d2", Name: xml.Name{Local: "Fault"}},
 	{Type: reflect.TypeOf(FilterExitManagement{}), Prefix: "d2", Name: xml.Name{Local: "FilterExitManagement"}},
@@ -15810,6 +15859,7 @@ var classes = []*d2rt.Class{
 	{Type: reflect.TypeOf(Subjects{}), Prefix: "d2", Name: xml.Name{Local: "Subjects"}},
 	{Type: reflect.TypeOf(Subscription{}), Prefix: "d2", Name: xml.Name{Local: "Subscription"}},
 	{Type: reflect.TypeOf(SupplementaryPositionalDescription{}), Prefix: "d2", Name: xml.Name{Local: "SupplementaryPositionalDescription"}},
+	{Type: reflect.TypeOf(TMCEvent{}), Prefix: "d2", Name: xml.Name{Local: "TMCEvent"}},
 	{Type: reflect.TypeOf(Target{}), Prefix: "d2", Name: xml.Name{Local: "Target"}},
 	{Type: reflect.TypeOf(TariffsAndPayment{}), Prefix: "d2", Name: xml.Name{Local: "TariffsAndPayment"}},
 	{Type: reflect.TypeOf(Temperature{}), Prefix: "d2", Name: xml.Name{Local: "Temperature"}},
@@ -15909,50 +15959,50 @@ var classes = []*d2rt.Class{
 
 var registry = d2rt.NewRegistry(prefixes, knownPrefixes, classes, []*d2rt.Iface{
 	{Type: reflect.TypeOf((*ActivityG)(nil)), Declared: classes[3], Unknown: reflect.TypeOf(UnknownActivity{})},
-	{Type: reflect.TypeOf((*AlertCLinearG)(nil)), Declared: classes[7], Unknown: reflect.TypeOf(UnknownAlertCLinear{})},
-	{Type: reflect.TypeOf((*AlertCPointG)(nil)), Declared: classes[18], Unknown: reflect.TypeOf(UnknownAlertCPoint{})},
-	{Type: reflect.TypeOf((*BasicDataG)(nil)), Declared: classes[29], Unknown: reflect.TypeOf(UnknownBasicData{})},
-	{Type: reflect.TypeOf((*CauseG)(nil)), Declared: classes[32], Unknown: reflect.TypeOf(UnknownCause{})},
-	{Type: reflect.TypeOf((*ConditionsG)(nil)), Declared: classes[41], Unknown: reflect.TypeOf(UnknownConditions{})},
-	{Type: reflect.TypeOf((*ContactG)(nil)), Declared: classes[43], Unknown: reflect.TypeOf(UnknownContact{})},
-	{Type: reflect.TypeOf((*DataValueG)(nil)), Declared: classes[48], Unknown: reflect.TypeOf(UnknownDataValue{})},
-	{Type: reflect.TypeOf((*DestinationG)(nil)), Declared: classes[53], Unknown: reflect.TypeOf(UnknownDestination{})},
-	{Type: reflect.TypeOf((*DistanceAlongLinearElementG)(nil)), Declared: classes[57], Unknown: reflect.TypeOf(UnknownDistanceAlongLinearElement{})},
-	{Type: reflect.TypeOf((*FaultG)(nil)), Declared: classes[71], Unknown: reflect.TypeOf(UnknownFault{})},
-	{Type: reflect.TypeOf((*GroupOfLocationsG)(nil)), Declared: classes[83], Unknown: reflect.TypeOf(UnknownGroupOfLocations{})},
-	{Type: reflect.TypeOf((*ItineraryG)(nil)), Declared: classes[108], Unknown: reflect.TypeOf(UnknownItinerary{})},
-	{Type: reflect.TypeOf((*LinearElementG)(nil)), Declared: classes[117], Unknown: reflect.TypeOf(UnknownLinearElement{})},
-	{Type: reflect.TypeOf((*LocationG)(nil)), Declared: classes[124], Unknown: reflect.TypeOf(UnknownLocation{})},
-	{Type: reflect.TypeOf((*NetworkLocationG)(nil)), Declared: classes[145], Unknown: reflect.TypeOf(UnknownNetworkLocation{})},
-	{Type: reflect.TypeOf((*NetworkManagementG)(nil)), Declared: classes[146], Unknown: reflect.TypeOf(UnknownNetworkManagement{})},
-	{Type: reflect.TypeOf((*NonOrderedLocationsG)(nil)), Declared: classes[150], Unknown: reflect.TypeOf(UnknownNonOrderedLocations{})},
-	{Type: reflect.TypeOf((*NonRoadEventInformationG)(nil)), Declared: classes[151], Unknown: reflect.TypeOf(UnknownNonRoadEventInformation{})},
-	{Type: reflect.TypeOf((*ObstructionG)(nil)), Declared: classes[154], Unknown: reflect.TypeOf(UnknownObstruction{})},
-	{Type: reflect.TypeOf((*OpenlrAreaLocationReferenceG)(nil)), Declared: classes[158], Unknown: reflect.TypeOf(UnknownOpenlrAreaLocationReference{})},
-	{Type: reflect.TypeOf((*OpenlrBaseLocationReferencePointG)(nil)), Declared: classes[159], Unknown: reflect.TypeOf(UnknownOpenlrBaseLocationReferencePoint{})},
-	{Type: reflect.TypeOf((*OpenlrBasePointLocationG)(nil)), Declared: classes[160], Unknown: reflect.TypeOf(UnknownOpenlrBasePointLocation{})},
-	{Type: reflect.TypeOf((*OperatorActionG)(nil)), Declared: classes[182], Unknown: reflect.TypeOf(UnknownOperatorAction{})},
-	{Type: reflect.TypeOf((*ParkingEquipmentOrServiceFacilityG)(nil)), Declared: classes[190], Unknown: reflect.TypeOf(UnknownParkingEquipmentOrServiceFacility{})},
-	{Type: reflect.TypeOf((*ParkingOccupancyG)(nil)), Declared: classes[192], Unknown: reflect.TypeOf(UnknownParkingOccupancy{})},
-	{Type: reflect.TypeOf((*ParkingRecordG)(nil)), Declared: classes[194], Unknown: reflect.TypeOf(UnknownParkingRecord{})},
-	{Type: reflect.TypeOf((*ParkingRecordStatusG)(nil)), Declared: classes[196], Unknown: reflect.TypeOf(UnknownParkingRecordStatus{})},
-	{Type: reflect.TypeOf((*ParkingRouteG)(nil)), Declared: classes[202], Unknown: reflect.TypeOf(UnknownParkingRoute{})},
-	{Type: reflect.TypeOf((*ParkingSiteG)(nil)), Declared: classes[207], Unknown: reflect.TypeOf(UnknownParkingSite{})},
-	{Type: reflect.TypeOf((*ParkingSpaceBasicsG)(nil)), Declared: classes[211], Unknown: reflect.TypeOf(UnknownParkingSpaceBasics{})},
-	{Type: reflect.TypeOf((*PayloadPublicationG)(nil)), Declared: classes[229], Unknown: reflect.TypeOf(UnknownPayloadPublication{})},
-	{Type: reflect.TypeOf((*PredefinedLocationContainerG)(nil)), Declared: classes[257], Unknown: reflect.TypeOf(UnknownPredefinedLocationContainer{})},
-	{Type: reflect.TypeOf((*RoadG)(nil)), Declared: classes[269], Unknown: reflect.TypeOf(UnknownRoad{})},
-	{Type: reflect.TypeOf((*RoadConditionsG)(nil)), Declared: classes[270], Unknown: reflect.TypeOf(UnknownRoadConditions{})},
-	{Type: reflect.TypeOf((*RoadworksG)(nil)), Declared: classes[279], Unknown: reflect.TypeOf(UnknownRoadworks{})},
-	{Type: reflect.TypeOf((*SituationRecordG)(nil)), Declared: classes[290], Unknown: reflect.TypeOf(UnknownSituationRecord{})},
-	{Type: reflect.TypeOf((*TimePeriodOfDayG)(nil)), Declared: classes[312], Unknown: reflect.TypeOf(UnknownTimePeriodOfDay{})},
-	{Type: reflect.TypeOf((*TpegAreaLocationG)(nil)), Declared: classes[314], Unknown: reflect.TypeOf(UnknownTpegAreaLocation{})},
-	{Type: reflect.TypeOf((*TpegDescriptorG)(nil)), Declared: classes[315], Unknown: reflect.TypeOf(UnknownTpegDescriptor{})},
-	{Type: reflect.TypeOf((*TpegPointG)(nil)), Declared: classes[326], Unknown: reflect.TypeOf(UnknownTpegPoint{})},
-	{Type: reflect.TypeOf((*TpegPointDescriptorG)(nil)), Declared: classes[327], Unknown: reflect.TypeOf(UnknownTpegPointDescriptor{})},
-	{Type: reflect.TypeOf((*TpegPointLocationG)(nil)), Declared: classes[328], Unknown: reflect.TypeOf(UnknownTpegPointLocation{})},
-	{Type: reflect.TypeOf((*TrafficDataG)(nil)), Declared: classes[331], Unknown: reflect.TypeOf(UnknownTrafficData{})},
-	{Type: reflect.TypeOf((*TrafficElementG)(nil)), Declared: classes[332], Unknown: reflect.TypeOf(UnknownTrafficElement{})},
-	{Type: reflect.TypeOf((*VmsSettingG)(nil)), Declared: classes[376], Unknown: reflect.TypeOf(UnknownVmsSetting{})},
-	{Type: reflect.TypeOf((*WeatherDataG)(nil)), Declared: classes[393], Unknown: reflect.TypeOf(UnknownWeatherData{})},
+	{Type: reflect.TypeOf((*AlertCLinearG)(nil)), Declared: classes[9], Unknown: reflect.TypeOf(UnknownAlertCLinear{})},
+	{Type: reflect.TypeOf((*AlertCPointG)(nil)), Declared: classes[20], Unknown: reflect.TypeOf(UnknownAlertCPoint{})},
+	{Type: reflect.TypeOf((*BasicDataG)(nil)), Declared: classes[31], Unknown: reflect.TypeOf(UnknownBasicData{})},
+	{Type: reflect.TypeOf((*CauseG)(nil)), Declared: classes[34], Unknown: reflect.TypeOf(UnknownCause{})},
+	{Type: reflect.TypeOf((*ConditionsG)(nil)), Declared: classes[43], Unknown: reflect.TypeOf(UnknownConditions{})},
+	{Type: reflect.TypeOf((*ContactG)(nil)), Declared: classes[45], Unknown: reflect.TypeOf(UnknownContact{})},
+	{Type: reflect.TypeOf((*DataValueG)(nil)), Declared: classes[50], Unknown: reflect.TypeOf(UnknownDataValue{})},
+	{Type: reflect.TypeOf((*DestinationG)(nil)), Declared: classes[55], Unknown: reflect.TypeOf(UnknownDestination{})},
+	{Type: reflect.TypeOf((*DistanceAlongLinearElementG)(nil)), Declared: classes[59], Unknown: reflect.TypeOf(UnknownDistanceAlongLinearElement{})},
+	{Type: reflect.TypeOf((*FaultG)(nil)), Declared: classes[75], Unknown: reflect.TypeOf(UnknownFault{})},
+	{Type: reflect.TypeOf((*GroupOfLocationsG)(nil)), Declared: classes[87], Unknown: reflect.TypeOf(UnknownGroupOfLocations{})},
+	{Type: reflect.TypeOf((*ItineraryG)(nil)), Declared: classes[112], Unknown: reflect.TypeOf(UnknownItinerary{})},
+	{Type: reflect.TypeOf((*LinearElementG)(nil)), Declared: classes[121], Unknown: reflect.TypeOf(UnknownLinearElement{})},
+	{Type: reflect.TypeOf((*LocationG)(nil)), Declared: classes[128], Unknown: reflect.TypeOf(UnknownLocation{})},
+	{Type: reflect.TypeOf((*NetworkLocationG)(nil)), Declared: classes[149], Unknown: reflect.TypeOf(UnknownNetworkLocation{})},
+	{Type: reflect.TypeOf((*NetworkManagementG)(nil)), Declared: classes[150], Unknown: reflect.TypeOf(UnknownNetworkManagement{})},
+	{Type: reflect.TypeOf((*NonOrderedLocationsG)(nil)), Declared: classes[154], Unknown: reflect.TypeOf(UnknownNonOrderedLocations{})},
+	{Type: reflect.TypeOf((*NonRoadEventInformationG)(nil)), Declared: classes[155], Unknown: reflect.TypeOf(UnknownNonRoadEventInformation{})},
+	{Type: reflect.TypeOf((*ObstructionG)(nil)), Declared: classes[158], Unknown: reflect.TypeOf(UnknownObstruction{})},
+	{Type: reflect.TypeOf((*OpenlrAreaLocationReferenceG)(nil)), Declared: classes[162], Unknown: reflect.TypeOf(UnknownOpenlrAreaLocationReference{})},
+	{Type: reflect.TypeOf((*OpenlrBaseLocationReferencePointG)(nil)), Declared: classes[163], Unknown: reflect.TypeOf(UnknownOpenlrBaseLocationReferencePoint{})},
+	{Type: reflect.TypeOf((*OpenlrBasePointLocationG)(nil)), Declared: classes[164], Unknown: reflect.TypeOf(UnknownOpenlrBasePointLocation{})},
+	{Type: reflect.TypeOf((*OperatorActionG)(nil)), Declared: classes[186], Unknown: reflect.TypeOf(UnknownOperatorAction{})},
+	{Type: reflect.TypeOf((*ParkingEquipmentOrServiceFacilityG)(nil)), Declared: classes[194], Unknown: reflect.TypeOf(UnknownParkingEquipmentOrServiceFacility{})},
+	{Type: reflect.TypeOf((*ParkingOccupancyG)(nil)), Declared: classes[196], Unknown: reflect.TypeOf(UnknownParkingOccupancy{})},
+	{Type: reflect.TypeOf((*ParkingRecordG)(nil)), Declared: classes[198], Unknown: reflect.TypeOf(UnknownParkingRecord{})},
+	{Type: reflect.TypeOf((*ParkingRecordStatusG)(nil)), Declared: classes[200], Unknown: reflect.TypeOf(UnknownParkingRecordStatus{})},
+	{Type: reflect.TypeOf((*ParkingRouteG)(nil)), Declared: classes[206], Unknown: reflect.TypeOf(UnknownParkingRoute{})},
+	{Type: reflect.TypeOf((*ParkingSiteG)(nil)), Declared: classes[211], Unknown: reflect.TypeOf(UnknownParkingSite{})},
+	{Type: reflect.TypeOf((*ParkingSpaceBasicsG)(nil)), Declared: classes[215], Unknown: reflect.TypeOf(UnknownParkingSpaceBasics{})},
+	{Type: reflect.TypeOf((*PayloadPublicationG)(nil)), Declared: classes[233], Unknown: reflect.TypeOf(UnknownPayloadPublication{})},
+	{Type: reflect.TypeOf((*PredefinedLocationContainerG)(nil)), Declared: classes[261], Unknown: reflect.TypeOf(UnknownPredefinedLocationContainer{})},
+	{Type: reflect.TypeOf((*RoadG)(nil)), Declared: classes[273], Unknown: reflect.TypeOf(UnknownRoad{})},
+	{Type: reflect.TypeOf((*RoadConditionsG)(nil)), Declared: classes[274], Unknown: reflect.TypeOf(UnknownRoadConditions{})},
+	{Type: reflect.TypeOf((*RoadworksG)(nil)), Declared: classes[283], Unknown: reflect.TypeOf(UnknownRoadworks{})},
+	{Type: reflect.TypeOf((*SituationRecordG)(nil)), Declared: classes[294], Unknown: reflect.TypeOf(UnknownSituationRecord{})},
+	{Type: reflect.TypeOf((*TimePeriodOfDayG)(nil)), Declared: classes[317], Unknown: reflect.TypeOf(UnknownTimePeriodOfDay{})},
+	{Type: reflect.TypeOf((*TpegAreaLocationG)(nil)), Declared: classes[319], Unknown: reflect.TypeOf(UnknownTpegAreaLocation{})},
+	{Type: reflect.TypeOf((*TpegDescriptorG)(nil)), Declared: classes[320], Unknown: reflect.TypeOf(UnknownTpegDescriptor{})},
+	{Type: reflect.TypeOf((*TpegPointG)(nil)), Declared: classes[331], Unknown: reflect.TypeOf(UnknownTpegPoint{})},
+	{Type: reflect.TypeOf((*TpegPointDescriptorG)(nil)), Declared: classes[332], Unknown: reflect.TypeOf(UnknownTpegPointDescriptor{})},
+	{Type: reflect.TypeOf((*TpegPointLocationG)(nil)), Declared: classes[333], Unknown: reflect.TypeOf(UnknownTpegPointLocation{})},
+	{Type: reflect.TypeOf((*TrafficDataG)(nil)), Declared: classes[336], Unknown: reflect.TypeOf(UnknownTrafficData{})},
+	{Type: reflect.TypeOf((*TrafficElementG)(nil)), Declared: classes[337], Unknown: reflect.TypeOf(UnknownTrafficElement{})},
+	{Type: reflect.TypeOf((*VmsSettingG)(nil)), Declared: classes[381], Unknown: reflect.TypeOf(UnknownVmsSetting{})},
+	{Type: reflect.TypeOf((*WeatherDataG)(nil)), Declared: classes[398], Unknown: reflect.TypeOf(UnknownWeatherData{})},
 })

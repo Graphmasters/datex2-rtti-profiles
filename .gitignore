@@ -4,3 +4,6 @@
 *.test
 *.out
 .DS_Store
+
+# Binary of "go build ./internal/gen" run from the repository root.
+/gen

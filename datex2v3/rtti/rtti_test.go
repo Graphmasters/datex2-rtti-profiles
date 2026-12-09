@@ -99,10 +99,87 @@ func TestCheckReportsViolations(t *testing.T) {
 		"profile.class-not-allowed situation-other-location/other-location-only payload/situation/situationRecord/locationReference",
 		"profile.class-not-allowed example-2/other-location-only payload/situation/situationRecord/locationReference",
 		"profile.member-not-allowed example-2/example-2-works payload/situation/situationRecord/situationRecordFirstSupplierVersionTime",
+		"profile.no-geometry example-2/other-location-only payload/situation/situationRecord/locationReference",
+		"profile.no-geometry situation-other-location/other-location-only payload/situation/situationRecord/locationReference",
 	}
 	sort.Strings(want)
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("issues:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+// A location of an allowed class without a location method of the profile: the schemas accept
+// it, the profile does not.
+func TestLocationWithoutMethod(t *testing.T) {
+	unlocated := func(t *testing.T) *datex2v3.Payload {
+		t.Helper()
+		p := decode(t, "../../testdata/v3.7/road-closure-alternative-route.xml")
+		pub, ok := p.Publication.(*datex2v3.SituationPublication)
+		if !ok {
+			t.Fatalf("publication is %T", p.Publication)
+		}
+		sit := &pub.Situation[0]
+		works, ok := sit.SituationRecord[0].(*datex2v3.ConstructionWorks)
+		if !ok {
+			t.Fatalf("first record is %T", sit.SituationRecord[0])
+		}
+		line, ok := works.LocationReference.(datex2v3.LocationG)
+		if !ok {
+			t.Fatalf("first record is located by %T", works.LocationReference)
+		}
+		record := func(id string, loc datex2v3.LocationReferenceG) *datex2v3.MaintenanceWorks {
+			r := &datex2v3.MaintenanceWorks{}
+			r.ID, r.Version = id, "1"
+			r.SituationRecordCreationTime = works.SituationRecordCreationTime
+			r.SituationRecordVersionTime = works.SituationRecordVersionTime
+			r.ProbabilityOfOccurrence = works.ProbabilityOfOccurrence
+			r.Validity = works.Validity
+			r.RoadMaintenanceType = []datex2v3.Ext[datex2v3.RoadMaintenanceTypeEnum]{datex2v3.E(datex2v3.RoadMaintenanceTypeRoadworks)}
+			r.LocationReference = loc
+			return r
+		}
+		sit.SituationRecord = append(sit.SituationRecord,
+			record("empty-line", &datex2v3.LinearLocation{}),
+			record("group", &datex2v3.LocationGroupByList{LocationContainedInGroup: []datex2v3.LocationG{line, &datex2v3.PointLocation{}}}),
+		)
+		sit.SituationSummary = record("summary", &datex2v3.PointLocation{})
+		return p
+	}
+
+	got := codes(rtti.Check(unlocated(t)))
+	want := []string{
+		"profile.no-geometry example-2/empty-line payload/situation/situationRecord/locationReference",
+		"profile.no-geometry example-2/group payload/situation/situationRecord/locationReference/locationContainedInGroup",
+		"profile.no-geometry example-2/summary payload/situation/situationSummary/locationReference",
+	}
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("check:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+
+	p := unlocated(t)
+	got = codes(rtti.Restrict(p))
+	want = []string{
+		"profile.dropped-record example-2/empty-line payload/situation/situationRecord",
+		"profile.dropped-record example-2/summary payload/situation/situationSummary",
+		"profile.no-geometry example-2/group payload/situation/situationRecord/locationReference/locationContainedInGroup",
+	}
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("restrict:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+	if after := rtti.Check(p); len(after) > 0 {
+		t.Errorf("restricted payload still violates the profile: %v", after)
+	}
+	pub, ok := p.Publication.(*datex2v3.SituationPublication)
+	orig, ok2 := decode(t, "../../testdata/v3.7/road-closure-alternative-route.xml").Publication.(*datex2v3.SituationPublication)
+	if !ok || !ok2 {
+		t.Fatal("not a situation publication")
+	}
+	s := pub.Situation[0]
+	if want := len(orig.Situation[0].SituationRecord) + 1; s.SituationSummary != nil || len(s.SituationRecord) != want {
+		t.Errorf("situation keeps summary %v and %d records, want none and %d", s.SituationSummary, len(s.SituationRecord), want)
+	}
+	if loc := s.SituationRecord[len(s.SituationRecord)-1].SituationRecordBase().LocationReference; !isLinear(loc) {
+		t.Errorf("the group left with one line is %T, want the line itself", loc)
 	}
 }
 
@@ -208,4 +285,9 @@ func TestRestrictDemotesClasses(t *testing.T) {
 	if out.String() != orig.String() {
 		t.Errorf("demoted payload differs from the example:\n%s", out.String())
 	}
+}
+
+func isLinear(l datex2v3.LocationReferenceG) bool {
+	_, ok := l.(datex2v3.LinearLocationG)
+	return ok
 }

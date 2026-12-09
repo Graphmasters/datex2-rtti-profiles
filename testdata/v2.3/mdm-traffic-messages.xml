@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example of the profile "MDM Datenmodell Verkehrsmeldungen" 01-00-00. All ids, names, codes and coordinates are made up. -->
+<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2" extensionName="MDM_Verkehrsmeldungen" extensionVersion="01-00-00">
+  <exchange>
+    <supplierIdentification><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="SituationPublication" lang="de">
+    <publicationTime>2026-12-01T09:00:00Z</publicationTime>
+    <publicationCreator><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></publicationCreator>
+    <situation id="TM-1" version="2">
+      <headerInformation><confidentiality>noRestriction</confidentiality><informationStatus>real</informationStatus></headerInformation>
+      <!-- A road closure located by OpenLR and by two ISO 19148 linear references of the profile. -->
+      <situationRecord xsi:type="RoadOrCarriagewayOrLaneManagement" id="TM-1-a" version="2">
+        <situationRecordCreationTime>2026-11-25T09:00:00Z</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-28T09:00:00Z</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-02T06:00:00Z</overallStartTime>
+            <overallEndTime>2026-12-20T18:00:00Z</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <generalPublicComment>
+          <comment><values><value lang="de">Vollsperrung wegen Kanalarbeiten</value></values></comment>
+        </generalPublicComment>
+        <groupOfLocations xsi:type="Linear">
+          <linearExtension>
+            <extendedLinear>
+              <additonalLinearWithinLinearElement>
+                <methodName>ByPoints</methodName>
+                <methodReference>example-network-2026</methodReference>
+                <linearWithinLinearElement>
+                  <linearElement xsi:type="LinearElementByPoints">
+                    <roadName><values><value lang="de">Beispielstraße</value></values></roadName>
+                    <startPointOfLinearElement>
+                      <referentIdentifier>N-100</referentIdentifier>
+                      <referentType>referenceMarker</referentType>
+                      <pointCoordinates><latitude>52.37010</latitude><longitude>9.73020</longitude></pointCoordinates>
+                    </startPointOfLinearElement>
+                    <endPointOfLinearElement>
+                      <referentIdentifier>N-101</referentIdentifier>
+                      <referentType>referenceMarker</referentType>
+                      <pointCoordinates><latitude>52.37190</latitude><longitude>9.73050</longitude></pointCoordinates>
+                    </endPointOfLinearElement>
+                  </linearElement>
+                  <fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0</distanceAlong></fromPoint>
+                  <toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>200</distanceAlong></toPoint>
+                </linearWithinLinearElement>
+              </additonalLinearWithinLinearElement>
+              <additonalLinearWithinLinearElement>
+                <methodName>ByPoints</methodName>
+                <linearWithinLinearElement>
+                  <linearElement xsi:type="LinearElementByPoints">
+                    <roadName><values><value lang="de">Beispielstraße</value></values></roadName>
+                    <startPointOfLinearElement>
+                      <referentIdentifier>N-101</referentIdentifier>
+                      <referentType>referenceMarker</referentType>
+                    </startPointOfLinearElement>
+                    <endPointOfLinearElement>
+                      <referentIdentifier>N-102</referentIdentifier>
+                      <referentType>referenceMarker</referentType>
+                    </endPointOfLinearElement>
+                  </linearElement>
+                  <fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0</distanceAlong></fromPoint>
+                  <toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>80</distanceAlong></toPoint>
+                </linearWithinLinearElement>
+              </additonalLinearWithinLinearElement>
+            </extendedLinear>
+            <openlrExtendedLinear>
+              <openlrLineLocationReference>
+                <openlrLocationReferencePoint>
+                  <openlrCoordinate><latitude>52.37010</latitude><longitude>9.73020</longitude></openlrCoordinate>
+                  <openlrLineAttributes><openlrFunctionalRoadClass>FRC4</openlrFunctionalRoadClass><openlrFormOfWay>singleCarriageway</openlrFormOfWay><openlrBearing>0</openlrBearing></openlrLineAttributes>
+                  <openlrPathAttributes><openlrLowestFRCToNextLRPoint>FRC4</openlrLowestFRCToNextLRPoint><openlrDistanceToNextLRPoint>290</openlrDistanceToNextLRPoint></openlrPathAttributes>
+                </openlrLocationReferencePoint>
+                <openlrLastLocationReferencePoint>
+                  <openlrCoordinate><latitude>52.37270</latitude><longitude>9.73060</longitude></openlrCoordinate>
+                  <openlrLineAttributes><openlrFunctionalRoadClass>FRC4</openlrFunctionalRoadClass><openlrFormOfWay>singleCarriageway</openlrFormOfWay><openlrBearing>181</openlrBearing></openlrLineAttributes>
+                </openlrLastLocationReferencePoint>
+                <openlrOffsets><openlrPositiveOffset>0</openlrPositiveOffset><openlrNegativeOffset>10</openlrNegativeOffset></openlrOffsets>
+              </openlrLineLocationReference>
+            </openlrExtendedLinear>
+          </linearExtension>
+        </groupOfLocations>
+        <complianceOption>mandatory</complianceOption>
+        <roadOrCarriagewayOrLaneManagementType>roadClosed</roadOrCarriagewayOrLaneManagementType>
+      </situationRecord>
+      <!-- The works at a point, located by an OpenLR point along a line and by an ISO 19148 point. -->
+      <situationRecord xsi:type="ConstructionWorks" id="TM-1-b" version="1">
+        <situationRecordCreationTime>2026-11-25T09:00:00Z</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-25T09:00:00Z</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-02T06:00:00Z</overallStartTime>
+            <overallEndTime>2026-12-20T18:00:00Z</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <groupOfLocations xsi:type="Point">
+          <pointExtension>
+            <openlrExtendedPoint>
+              <openlrPointLocationReference>
+                <openlrPointAlongLine>
+                  <openlrSideOfRoad>right</openlrSideOfRoad>
+                  <openlrOrientation>withLineDirection</openlrOrientation>
+                  <openlrPositiveOffset>120</openlrPositiveOffset>
+                  <openlrLocationReferencePoint>
+                    <openlrCoordinate><latitude>52.37010</latitude><longitude>9.73020</longitude></openlrCoordinate>
+                    <openlrLineAttributes><openlrFunctionalRoadClass>FRC4</openlrFunctionalRoadClass><openlrFormOfWay>singleCarriageway</openlrFormOfWay><openlrBearing>2</openlrBearing></openlrLineAttributes>
+                    <openlrPathAttributes><openlrLowestFRCToNextLRPoint>FRC4</openlrLowestFRCToNextLRPoint><openlrDistanceToNextLRPoint>290</openlrDistanceToNextLRPoint></openlrPathAttributes>
+                  </openlrLocationReferencePoint>
+                  <openlrLastLocationReferencePoint>
+                    <openlrCoordinate><latitude>52.37270</latitude><longitude>9.73060</longitude></openlrCoordinate>
+                    <openlrLineAttributes><openlrFunctionalRoadClass>FRC4</openlrFunctionalRoadClass><openlrFormOfWay>singleCarriageway</openlrFormOfWay><openlrBearing>181</openlrBearing></openlrLineAttributes>
+                  </openlrLastLocationReferencePoint>
+                </openlrPointAlongLine>
+              </openlrPointLocationReference>
+            </openlrExtendedPoint>
+            <extendedPoint>
+              <additonalPointAlongLinearElement>
+                <methodName>ByPoints</methodName>
+                <pointAlongLinearElement>
+                  <linearElement xsi:type="LinearElementByPoints">
+                    <startPointOfLinearElement><referentIdentifier>N-100</referentIdentifier><referentType>referenceMarker</referentType></startPointOfLinearElement>
+                    <endPointOfLinearElement><referentIdentifier>N-101</referentIdentifier><referentType>referenceMarker</referentType></endPointOfLinearElement>
+                  </linearElement>
+                  <distanceAlongLinearElement xsi:type="DistanceFromLinearElementStart"><distanceAlong>120</distanceAlong></distanceAlongLinearElement>
+                </pointAlongLinearElement>
+              </additonalPointAlongLinearElement>
+            </extendedPoint>
+          </pointExtension>
+        </groupOfLocations>
+        <constructionWorkType>constructionWork</constructionWorkType>
+      </situationRecord>
+      <situationExtension>
+        <situationExtended>
+          <!-- The TMC event of the profile; v3.7 has no place for it. -->
+          <tmcEvent><eventCode>401</eventCode><supplementaryCode>13</supplementaryCode></tmcEvent>
+        </situationExtended>
+      </situationExtension>
+    </situation>
+    <situation id="TM-2" version="1">
+      <headerInformation><confidentiality>noRestriction</confidentiality><informationStatus>real</informationStatus></headerInformation>
+      <!-- Located only by an ISO 19148 linear reference: kept in the full v3.7 model, removed under the RTTI profile. -->
+      <situationRecord xsi:type="ConstructionWorks" id="TM-2-a" version="1">
+        <situationRecordCreationTime>2026-11-26T09:00:00Z</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-26T09:00:00Z</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-03T06:00:00Z</overallStartTime>
+          </validityTimeSpecification>
+        </validity>
+        <groupOfLocations xsi:type="Linear">
+          <linearExtension>
+            <extendedLinear>
+              <additonalLinearWithinLinearElement>
+                <methodName>ByPoints</methodName>
+                <linearWithinLinearElement>
+                  <linearElement xsi:type="LinearElementByPoints">
+                    <startPointOfLinearElement><referentIdentifier>N-200</referentIdentifier><referentType>referenceMarker</referentType></startPointOfLinearElement>
+                    <endPointOfLinearElement><referentIdentifier>N-201</referentIdentifier><referentType>referenceMarker</referentType></endPointOfLinearElement>
+                  </linearElement>
+                  <fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>10</distanceAlong></fromPoint>
+                  <toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>60</distanceAlong></toPoint>
+                </linearWithinLinearElement>
+              </additonalLinearWithinLinearElement>
+            </extendedLinear>
+          </linearExtension>
+        </groupOfLocations>
+        <constructionWorkType>constructionWork</constructionWorkType>
+      </situationRecord>
+    </situation>
+  </payloadPublication>
+</d2LogicalModel>

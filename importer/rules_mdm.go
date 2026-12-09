@@ -31,19 +31,6 @@ func actionPlanOf(c *d2rt.MapCtx, s *datex2v2.OperatorAction) *actionPlan {
 // mdmRules are the rules of the MDM roadworks profile 04-00-00. The typed extension members are
 // read by the rules of their owning classes.
 func mdmRules(m *d2rt.Mapper) {
-	for _, x := range []struct {
-		v      any
-		member string
-	}{
-		{datex2v2.ImpactExtension{}, "impactExtended"},
-		{datex2v2.OperatorActionExtension{}, "operatorActionExtended"},
-		{datex2v2.RoadworksExtension{}, "roadworksExtended"},
-		{datex2v2.SituationExtension{}, "situationExtended"},
-		{datex2v2.CommentExtension{}, "commentExtended"},
-		{datex2v2.LinearExtension{}, "linearExtended"},
-	} {
-		m.Rule(x.v, d2rt.MapRule{Members: map[string]string{x.member: ""}})
-	}
 	m.Rule(datex2v2.Comment{}, d2rt.MapRule{After: commentType2})
 	m.Rule(datex2v2.Roadworks{}, d2rt.MapRule{After: roadworksExtended})
 	m.Rule(datex2v2.Linear{}, d2rt.MapRule{After: linearExtended})

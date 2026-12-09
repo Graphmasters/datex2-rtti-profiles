@@ -63,7 +63,7 @@ classDiagram
 | `headerInformation/urgency`, `areaOfInterest` | — | Verworfen (Info): v3.7 hat beides nicht. |
 | `SituationRecord/groupOfLocations` | `locationReference` | Umbenannt; die Ortsklassen werden unten abgebildet. |
 | `SituationRecord/management/lifeCycleManagement` | — | Eine Meldung mit `end` oder `cancel` gleich true entfällt (`record.ended`). |
-| einfache `OperatorAction` | ein Meldungstyp | v3.7 hat keine einfache Betreibermaßnahme. Außerhalb von MDM entscheidet das Flag `operator-action-fallback`; ohne es schlägt die Meldung fehl (`mdm.action-plan`). |
+| einfache `OperatorAction` | ein Meldungstyp | v3.7 hat keine einfache Betreibermaßnahme. MDM Baustellen bestimmt den Typ über den Maßnahmencode, MDM Verkehrsmeldungen als Meldung „Sonstiges“ ([GenericSituationRecord](mapping-traffic-messages_de.md#meldungstypen)). Sonst entscheidet das Flag `operator-action-fallback`; ohne es schlägt die Meldung fehl (`mdm.action-plan`). |
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Umbenannt. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | Eine Klasse in v3.7. Eine `ManagedCause` behält ihren Verweis auf die Meldung. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Verschoben auf die Hauptfahrbahn jedes Straßenorts. |
@@ -108,15 +108,59 @@ classDiagram
 | `pointCoordinates` | `pointCoordinates` | Geprüft: Breite und Länge müssen im Wertebereich liegen. Projizierte Koordinaten brauchen das Flag `point-coordinates-crs` (siehe [Import-Flags](import-flags_de.md)). |
 | `alertCLinear`, `alertCPoint`, `alertCArea` | — | Verworfen (Warnung): ALERT-C wird nicht umgewandelt. |
 | `tpegLinearLocation`, `tpegPointLocation`, `tpegAreaLocation` | — | Verworfen (Warnung): TPEG wird nicht umgewandelt. |
-| `openlrExtendedLinear`, `openlrExtendedPoint` | — | Verworfen (Warnung): OpenLR wird noch nicht umgewandelt. |
+| `linearExtension/openlrExtendedLinear`, `pointExtension/openlrExtendedPoint` | `openlrLinear`, `openlrPointLocationReference` | Siehe [OpenLR](#openlr). |
+| `areaExtension/openlrExtendedArea` | — | Verworfen (Warnung): OpenLR-Flächen werden nicht umgewandelt. |
 | `supplementaryPositionalDescription/locationDescriptor` | `infrastructureDescriptor` oder `geographicDescriptor` | Der erste Wert, der in das jeweilige Attribut passt; andere Werte werden verworfen (Warnung). |
 | `affectedCarriagewayAndLanes` | `carriageway` | Je eine Fahrbahn. `lane1`…`lane9` werden Fahrstreifennummern, andere Werte eine Fahrstreifennutzung; `allLanesCompleteCarriageway` ist die Fahrbahn ohne Fahrstreifen. `lengthAffected` wandert in die Lagebeschreibung; `footpath` wird verworfen (Info). |
 
 Eine Meldung, deren Ort keine Koordinaten hat (zum Beispiel nur ALERT-C oder Stationierung),
-bleibt im vollständigen Modell. Das RTTI-Profil verlangt Koordinaten, die Beschränkung entfernt
-die Meldung deshalb und meldet es. Ein Programm, das das Go-Modul nutzt, kann solche Orte mit einem
+bleibt im vollständigen Modell. Das RTTI-Profil verlangt eine Ortsangabe des Profils (einen
+GML-Linienzug oder eine OpenLR-Linie, Koordinaten oder einen OpenLR-Punkt, ein GML-Multipolygon);
+die Beschränkung entfernt die Meldung deshalb und meldet es (`profile.dropped-record`). Ein Programm, das das Go-Modul nutzt, kann solche Orte mit einem
 Location-Resolver in Koordinaten umwandeln (`importer.WithLocationResolver`); das Modul selbst
 liefert keinen mit.
+
+### OpenLR
+
+```mermaid
+classDiagram
+  direction LR
+  namespace DATEX_II_v2_3 {
+    class v2Ext["OpenlrExtendedLinear"]
+    class v2Ref["OpenlrLineLocationReference"]
+    class v2Point["OpenlrPointLocationReference"]
+    class v2Along["OpenlrPointAlongLine"]
+  }
+  namespace DATEX_II_v3_7 {
+    class v3Linear["OpenlrLinear"]
+    class v3Ref["OpenlrLineLocationReference"]
+    class v3Along["OpenlrPointAlongLine"]
+    class v3Geo["OpenlrGeoCoordinate"]
+  }
+  v2Ext ..> v3Linear
+  v2Ref ..> v3Ref : firstDirection, oppositeDirection
+  v2Point ..> v3Along : die enthaltene Klasse
+  v2Point ..> v3Geo : die enthaltene Klasse
+  v2Along ..> v3Along : Versatz in openlrOffsets
+```
+
+v2.3 legt OpenLR in den Erweiterungsplätzen `linearExtension/openlrExtendedLinear` und
+`pointExtension/openlrExtendedPoint` ab; in v3.7 steht es im Ort selbst.
+
+| v2.3 | v3.7 | Regel |
+|---|---|---|
+| `openlrExtendedLinear` | `LinearLocation/openlrLinear` | |
+| `firstDirection`, `oppositeDirection` | `firstDirection`, `oppositeDirection` | |
+| `openlrLineLocationReference` | `firstDirection` | Die ältere Form, die [MDM Verkehrsmeldungen](mapping-traffic-messages_de.md) nutzt. Hat die Erweiterung auch eine `firstDirection`, wird sie verworfen (Warnung). |
+| `directionRelativeOnLinearSection` (MDM Baustellen) | — | `aligned` wird still verworfen, jeder andere Wert mit Warnung: Eine OpenLR-Referenz hat in v3.7 keine Richtung relativ zum Ereignis. |
+| `openlrCoordinate` | `openlrCoordinates` | Umbenannt, in jeder Klasse, die es hat. |
+| `openlrLowestFRCToNextLRPoint` | `openlrLowestFrcToNextLRPoint` | Umbenannt. |
+| `FRC0` … `FRC7` | `frc0` … `frc7` | Straßenklassen sind in v3.7 kleingeschrieben. |
+| `openlrBearing` | `openlrBearing` | v3.7 erlaubt 0 bis 359 Grad, v2.3 jeden Wert ab 0. 360 ist die Richtung von 0 und wird 0 (Warnung `location.openlr`); ein größerer Wert ist ein Fehler. |
+| `openlrPointLocationReference` | `PointLocation/openlrPointLocationReference` | v2.3 hat einen Behälter mit einer von `openlrPointAlongLine`, `openlrGeoCoordinate` und `openlrPoiWithAccessPoint`; v3.7 hat die Klasse selbst. Enthält der Behälter mehr als eine, bleibt die erste (Warnung). |
+| `OpenlrBasePointLocation/openlrPositiveOffset` | `openlrOffsets/openlrPositiveOffset` | Verschoben. |
+
+Das RTTI-Profil erlaubt OpenLR-Linien und alle drei OpenLR-Punktklassen.
 
 ## Mehrere Eingaben
 
