@@ -19,7 +19,22 @@ genannten Ausnahmen.
 CRLF-Zeilenenden des Grundmodells, von `MDM-Profile_TrafficMessages.xsd` und von
 `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` sind in LF umgewandelt.
 
-SHA-256:
+## Nutzungsbedingungen
+
+Was der jeweilige Herausgeber zur Weiterverwendung angibt, geprüft am 09.12.2026:
+
+| Datei | Bedingungen | Quellenvermerk |
+|---|---|---|
+| `DATEXIISchema_2_2_3_with_definitions.xsd` | Öffentlicher Download auf der Dokumentationsseite von DATEX II; die Download-Seite nennt keine Lizenz. | — |
+| `MDM_Datenmodell_Baustellen_04-00-00.xsd` | Öffentlicher Download auf der Mobilithek (Hilfe, Download, Datenprofile); dort und in der Datei ist keine Lizenz genannt. | — |
+| `MDM-Profile_TrafficMessages.xsd` | Öffentlicher Download auf der Mobilithek (Hilfe, Download, Datenprofile); dort und in der Datei ist keine Lizenz genannt. | — |
+| `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | Veröffentlicht mit dem Datenangebot [110000000002861000](https://mobilithek.info/offers/110000000002861000) der Mobilithek, dessen Nutzungsbedingungen „lizenzfrei“ lauten. | Verkehrsbehörden in Rheinland-Pfalz |
+| `StrategicRouting.xsd` | Veröffentlicht mit dem Datenangebot [110000000003387000](https://mobilithek.info/offers/110000000003387000) der Mobilithek, dessen Nutzungsbedingungen „lizenzfrei“ lauten. | Landesbetrieb Straßenbau und Verkehr Schleswig-Holstein |
+
+Die Quellenvermerke sind die, um die die Datenangebote bitten.
+
+## SHA-256
+
 
 | Datei | SHA-256 |
 |---|---|

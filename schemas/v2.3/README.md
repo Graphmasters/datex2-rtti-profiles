@@ -18,7 +18,22 @@ Changes: the space in the vanilla schema's file name is replaced by `_`. The CRL
 the vanilla schema, of `MDM-Profile_TrafficMessages.xsd` and of
 `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` are converted to LF.
 
-SHA-256:
+## Terms
+
+What each publisher states about reuse, checked on 2026-12-09:
+
+| File | Terms | Source credit |
+|---|---|---|
+| `DATEXIISchema_2_2_3_with_definitions.xsd` | Public download on the DATEX II documentation site; the download page states no licence. | — |
+| `MDM_Datenmodell_Baustellen_04-00-00.xsd` | Public download on the Mobilithek (help, downloads, data profiles); no licence is stated there or in the file. | — |
+| `MDM-Profile_TrafficMessages.xsd` | Public download on the Mobilithek (help, downloads, data profiles); no licence is stated there or in the file. | — |
+| `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | Published with the Mobilithek data offer [110000000002861000](https://mobilithek.info/offers/110000000002861000), whose terms of use say "lizenzfrei" (licence-free). | Verkehrsbehörden in Rheinland-Pfalz |
+| `StrategicRouting.xsd` | Published with the Mobilithek data offer [110000000003387000](https://mobilithek.info/offers/110000000003387000), whose terms of use say "lizenzfrei" (licence-free). | Landesbetrieb Straßenbau und Verkehr Schleswig-Holstein |
+
+The source credits are the ones the data offers ask for ("Quellenvermerk").
+
+## SHA-256
+
 
 | File | SHA-256 |
 |---|---|
