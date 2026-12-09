@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:com="http://datex2.eu/schema/3/common" xmlns:comx="http://datex2.eu/schema/3/commonExtension" xmlns:sit="http://datex2.eu/schema/3/situation" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:locx="http://datex2.eu/schema/3/locationExtension" xmlns:rer="http://datex2.eu/schema/3/reroutingManagementEnhanced" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sit:SituationPublication" lang="de" modelBaseVersion="3">
+  <com:publicationTime>2026-12-01T09:00:00Z</com:publicationTime>
+  <com:publicationCreator>
+    <com:country>de</com:country>
+    <com:nationalIdentifier>EXAMPLE</com:nationalIdentifier>
+  </com:publicationCreator>
+  <sit:situation id="TM-1">
+    <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="TM-1-a" version="2">
+      <sit:situationRecordCreationTime>2026-11-25T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-28T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-02T06:00:00Z</com:overallStartTime>
+          <com:overallEndTime>2026-12-20T18:00:00Z</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:generalPublicComment>
+        <sit:comment>
+          <com:values>
+            <com:value lang="de">Vollsperrung wegen Kanalarbeiten</com:value>
+          </com:values>
+        </sit:comment>
+      </sit:generalPublicComment>
+      <sit:locationReference xsi:type="loc:SingleRoadLinearLocation">
+        <loc:openlrLinear>
+          <loc:firstDirection>
+            <loc:openlrLocationReferencePoint>
+              <loc:openlrCoordinates>
+                <loc:latitude>52.3701</loc:latitude>
+                <loc:longitude>9.7302</loc:longitude>
+              </loc:openlrCoordinates>
+              <loc:openlrLineAttributes>
+                <loc:openlrFunctionalRoadClass>frc4</loc:openlrFunctionalRoadClass>
+                <loc:openlrFormOfWay>singleCarriageway</loc:openlrFormOfWay>
+                <loc:openlrBearing>0</loc:openlrBearing>
+              </loc:openlrLineAttributes>
+              <loc:openlrPathAttributes>
+                <loc:openlrLowestFrcToNextLRPoint>frc4</loc:openlrLowestFrcToNextLRPoint>
+                <loc:openlrDistanceToNextLRPoint>290</loc:openlrDistanceToNextLRPoint>
+              </loc:openlrPathAttributes>
+            </loc:openlrLocationReferencePoint>
+            <loc:openlrLastLocationReferencePoint>
+              <loc:openlrCoordinates>
+                <loc:latitude>52.3727</loc:latitude>
+                <loc:longitude>9.7306</loc:longitude>
+              </loc:openlrCoordinates>
+              <loc:openlrLineAttributes>
+                <loc:openlrFunctionalRoadClass>frc4</loc:openlrFunctionalRoadClass>
+                <loc:openlrFormOfWay>singleCarriageway</loc:openlrFormOfWay>
+                <loc:openlrBearing>181</loc:openlrBearing>
+              </loc:openlrLineAttributes>
+            </loc:openlrLastLocationReferencePoint>
+            <loc:openlrOffsets>
+              <loc:openlrPositiveOffset>0</loc:openlrPositiveOffset>
+              <loc:openlrNegativeOffset>10</loc:openlrNegativeOffset>
+            </loc:openlrOffsets>
+          </loc:firstDirection>
+        </loc:openlrLinear>
+        <loc:linearWithinLinearElement>
+          <loc:linearElement xsi:type="loc:LinearElementByPoints">
+            <loc:roadName>
+              <com:values>
+                <com:value lang="de">Beispielstraße</com:value>
+              </com:values>
+            </loc:roadName>
+            <loc:startPointOfLinearElement>
+              <loc:referentIdentifier>N-100</loc:referentIdentifier>
+              <loc:referentType>referenceMarker</loc:referentType>
+              <loc:pointCoordinates>
+                <loc:latitude>52.3701</loc:latitude>
+                <loc:longitude>9.7302</loc:longitude>
+              </loc:pointCoordinates>
+            </loc:startPointOfLinearElement>
+            <loc:endPointOfLinearElement>
+              <loc:referentIdentifier>N-101</loc:referentIdentifier>
+              <loc:referentType>referenceMarker</loc:referentType>
+              <loc:pointCoordinates>
+                <loc:latitude>52.3719</loc:latitude>
+                <loc:longitude>9.7305</loc:longitude>
+              </loc:pointCoordinates>
+            </loc:endPointOfLinearElement>
+          </loc:linearElement>
+          <loc:fromPoint xsi:type="loc:DistanceFromLinearElementStart">
+            <loc:distanceAlong>0</loc:distanceAlong>
+          </loc:fromPoint>
+          <loc:toPoint xsi:type="loc:DistanceFromLinearElementStart">
+            <loc:distanceAlong>200</loc:distanceAlong>
+          </loc:toPoint>
+        </loc:linearWithinLinearElement>
+        <loc:linearWithinLinearElement>
+          <loc:linearElement xsi:type="loc:LinearElementByPoints">
+            <loc:roadName>
+              <com:values>
+                <com:value lang="de">Beispielstraße</com:value>
+              </com:values>
+            </loc:roadName>
+            <loc:startPointOfLinearElement>
+              <loc:referentIdentifier>N-101</loc:referentIdentifier>
+              <loc:referentType>referenceMarker</loc:referentType>
+            </loc:startPointOfLinearElement>
+            <loc:endPointOfLinearElement>
+              <loc:referentIdentifier>N-102</loc:referentIdentifier>
+              <loc:referentType>referenceMarker</loc:referentType>
+            </loc:endPointOfLinearElement>
+          </loc:linearElement>
+          <loc:fromPoint xsi:type="loc:DistanceFromLinearElementStart">
+            <loc:distanceAlong>0</loc:distanceAlong>
+          </loc:fromPoint>
+          <loc:toPoint xsi:type="loc:DistanceFromLinearElementStart">
+            <loc:distanceAlong>80</loc:distanceAlong>
+          </loc:toPoint>
+        </loc:linearWithinLinearElement>
+      </sit:locationReference>
+      <sit:complianceOption>mandatory</sit:complianceOption>
+      <sit:roadOrCarriagewayOrLaneManagementType>roadClosed</sit:roadOrCarriagewayOrLaneManagementType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:ConstructionWorks" id="TM-1-b" version="1">
+      <sit:situationRecordCreationTime>2026-11-25T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-25T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-02T06:00:00Z</com:overallStartTime>
+          <com:overallEndTime>2026-12-20T18:00:00Z</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointAlongLinearElement>
+          <loc:linearElement xsi:type="loc:LinearElementByPoints">
+            <loc:startPointOfLinearElement>
+              <loc:referentIdentifier>N-100</loc:referentIdentifier>
+              <loc:referentType>referenceMarker</loc:referentType>
+            </loc:startPointOfLinearElement>
+            <loc:endPointOfLinearElement>
+              <loc:referentIdentifier>N-101</loc:referentIdentifier>
+              <loc:referentType>referenceMarker</loc:referentType>
+            </loc:endPointOfLinearElement>
+          </loc:linearElement>
+          <loc:distanceAlongLinearElement xsi:type="loc:DistanceFromLinearElementStart">
+            <loc:distanceAlong>120</loc:distanceAlong>
+          </loc:distanceAlongLinearElement>
+        </loc:pointAlongLinearElement>
+        <loc:openlrPointLocationReference xsi:type="loc:OpenlrPointAlongLine">
+          <loc:openlrSideOfRoad>right</loc:openlrSideOfRoad>
+          <loc:openlrOrientation>withLineDirection</loc:openlrOrientation>
+          <loc:openlrLocationReferencePoint>
+            <loc:openlrCoordinates>
+              <loc:latitude>52.3701</loc:latitude>
+              <loc:longitude>9.7302</loc:longitude>
+            </loc:openlrCoordinates>
+            <loc:openlrLineAttributes>
+              <loc:openlrFunctionalRoadClass>frc4</loc:openlrFunctionalRoadClass>
+              <loc:openlrFormOfWay>singleCarriageway</loc:openlrFormOfWay>
+              <loc:openlrBearing>2</loc:openlrBearing>
+            </loc:openlrLineAttributes>
+            <loc:openlrPathAttributes>
+              <loc:openlrLowestFrcToNextLRPoint>frc4</loc:openlrLowestFrcToNextLRPoint>
+              <loc:openlrDistanceToNextLRPoint>290</loc:openlrDistanceToNextLRPoint>
+            </loc:openlrPathAttributes>
+          </loc:openlrLocationReferencePoint>
+          <loc:openlrLastLocationReferencePoint>
+            <loc:openlrCoordinates>
+              <loc:latitude>52.3727</loc:latitude>
+              <loc:longitude>9.7306</loc:longitude>
+            </loc:openlrCoordinates>
+            <loc:openlrLineAttributes>
+              <loc:openlrFunctionalRoadClass>frc4</loc:openlrFunctionalRoadClass>
+              <loc:openlrFormOfWay>singleCarriageway</loc:openlrFormOfWay>
+              <loc:openlrBearing>181</loc:openlrBearing>
+            </loc:openlrLineAttributes>
+          </loc:openlrLastLocationReferencePoint>
+          <loc:openlrOffsets>
+            <loc:openlrPositiveOffset>120</loc:openlrPositiveOffset>
+          </loc:openlrOffsets>
+        </loc:openlrPointLocationReference>
+      </sit:locationReference>
+      <sit:constructionWorkType>constructionWork</sit:constructionWorkType>
+    </sit:situationRecord>
+  </sit:situation>
+  <sit:situation id="TM-2">
+    <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:ConstructionWorks" id="TM-2-a" version="1">
+      <sit:situationRecordCreationTime>2026-11-26T09:00:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-11-26T09:00:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>definedByValidityTimeSpec</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-03T06:00:00Z</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:SingleRoadLinearLocation">
+        <loc:linearWithinLinearElement>
+          <loc:linearElement xsi:type="loc:LinearElementByPoints">
+            <loc:startPointOfLinearElement>
+              <loc:referentIdentifier>N-200</loc:referentIdentifier>
+              <loc:referentType>referenceMarker</loc:referentType>
+            </loc:startPointOfLinearElement>
+            <loc:endPointOfLinearElement>
+              <loc:referentIdentifier>N-201</loc:referentIdentifier>
+              <loc:referentType>referenceMarker</loc:referentType>
+            </loc:endPointOfLinearElement>
+          </loc:linearElement>
+          <loc:fromPoint xsi:type="loc:DistanceFromLinearElementStart">
+            <loc:distanceAlong>10</loc:distanceAlong>
+          </loc:fromPoint>
+          <loc:toPoint xsi:type="loc:DistanceFromLinearElementStart">
+            <loc:distanceAlong>60</loc:distanceAlong>
+          </loc:toPoint>
+        </loc:linearWithinLinearElement>
+      </sit:locationReference>
+      <sit:constructionWorkType>constructionWork</sit:constructionWorkType>
+    </sit:situationRecord>
+  </sit:situation>
+</d2:payload>

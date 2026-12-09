@@ -219,11 +219,11 @@ func (im *Importer) checkDeclared(run *Run, doc *datex2v2.D2LogicalModel) {
 	if doc.ExtensionVersion != nil {
 		version = *doc.ExtensionVersion
 	}
-	switch {
-	case im.cfg.Profile == ProfileMDM && name != "" && (name != "Baustellen" || version != "" && version != "04-00-00"):
-		run.Add(diag.Issue{Code: CodeConfig, Severity: diag.Warning, Path: "d2LogicalModel",
-			Message: fmt.Sprintf("the document declares extension %q %q, the configuration says %s", name, version, im.cfg.Profile)})
-	case im.cfg.Profile == ProfileV23 && name != "":
+	if name == "" {
+		return // the profiles make the declaration optional
+	}
+	want, ok := declaredExtension[im.cfg.Profile]
+	if !ok || name != want[0] || version != "" && version != want[1] {
 		run.Add(diag.Issue{Code: CodeConfig, Severity: diag.Warning, Path: "d2LogicalModel",
 			Message: fmt.Sprintf("the document declares extension %q %q, the configuration says %s", name, version, im.cfg.Profile)})
 	}

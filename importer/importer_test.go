@@ -18,6 +18,7 @@ import (
 type pub struct {
 	time, lang, creator string
 	mdm                 bool
+	extension           string // attributes extensionName and extensionVersion, overriding mdm
 	situations          []string
 }
 
@@ -31,8 +32,8 @@ func (p pub) String() string {
 	if p.creator == "" {
 		p.creator = "EXAMPLE"
 	}
-	ext := ""
-	if p.mdm {
+	ext := p.extension
+	if p.mdm && ext == "" {
 		ext = ` extensionName="Baustellen" extensionVersion="04-00-00"`
 	}
 	return fmt.Sprintf(`<?xml version="1.0" encoding="UTF-8"?>

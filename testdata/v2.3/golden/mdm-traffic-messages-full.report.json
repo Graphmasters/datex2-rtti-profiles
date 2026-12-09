@@ -1,0 +1,66 @@
+{
+  "issues": [
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/version",
+      "situationId": "TM-1",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/groupOfLocations/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
+      "situationId": "TM-1",
+      "recordId": "TM-1-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "warning",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/groupOfLocations/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
+      "situationId": "TM-1",
+      "recordId": "TM-1-a",
+      "message": "methodReference example-network-2026 dropped: v3.7 has no member for it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/groupOfLocations/linearExtension/extendedLinear/additonalLinearWithinLinearElement[2]",
+      "situationId": "TM-1",
+      "recordId": "TM-1-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[2]/groupOfLocations/pointExtension/extendedPoint/additonalPointAlongLinearElement[1]",
+      "situationId": "TM-1",
+      "recordId": "TM-1-b",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationExtension/situationExtended/tmcEvent",
+      "situationId": "TM-1",
+      "message": "tmcEvent dropped: v3.7 has no TMC event; the profile requires the records to carry its information"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[2]/version",
+      "situationId": "TM-2",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[2]/situationRecord[1]/groupOfLocations/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
+      "situationId": "TM-2",
+      "recordId": "TM-2-a",
+      "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
+    }
+  ],
+  "dropped": []
+}

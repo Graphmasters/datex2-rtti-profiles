@@ -45,16 +45,16 @@ func TestGeneratedFilesAreCurrent(t *testing.T) {
 	}
 	checkCurrent(t, "../../datex2v3/rtti/profile_gen.go", src)
 
-	for _, tc := range []struct{ name, file string }{
-		{"datex2-v2.3", "DATEXIISchema_2_2_3_with_definitions.xsd"},
-		{"mdm-baustellen-04-00-00", "MDM_Datenmodell_Baustellen_04-00-00.xsd"},
+	for _, tc := range []struct{ name, file, variable, out string }{
+		{"datex2-v2.3", "DATEXIISchema_2_2_3_with_definitions.xsd", "vanilla", "vanilla_gen.go"},
+		{"mdm-baustellen-04-00-00", "MDM_Datenmodell_Baustellen_04-00-00.xsd", "mdm", "mdm_gen.go"},
+		{"mdm-verkehrsmeldungen-01-00-00", "MDM-Profile_TrafficMessages.xsd", "trafficMessages", "traffic_messages_gen.go"},
 	} {
-		variable := map[string]string{"datex2-v2.3": "vanilla", "mdm-baustellen-04-00-00": "mdm"}[tc.name]
-		src, err = testGenV2.profileV2(v2Base, tc.file, profileTable{name: tc.name, pkg: "profile", variable: variable, prefix: v2Prefix})
+		src, err = testGenV2.profileV2(v2Base, tc.file, profileTable{name: tc.name, pkg: "profile", variable: tc.variable, prefix: v2Prefix})
 		if err != nil {
 			t.Fatal(err)
 		}
-		checkCurrent(t, "../../datex2v2/profile/"+variable+"_gen.go", src)
+		checkCurrent(t, "../../datex2v2/profile/"+tc.out, src)
 	}
 
 	checkDocs(t, []string{"../../docs/models-v3.7.md", "../../docs/models-v3.7_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {

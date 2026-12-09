@@ -1,8 +1,8 @@
 # Views of the generated UML class diagrams in docs/models-v2.3(_de).md: the classes of the
-# DATEX II v2.3 model that the importer converts, and the typed extensions of the MDM roadworks
-# profile 04-00-00. [name direction] starts a view; the lines after it list its classes as
-# d2:Class. Members are those of the union of the vanilla model and the MDM profile; extension
-# slots are drawn only where their type is part of the view.
+# DATEX II v2.3 model that the importer converts, and the typed extensions of the German profiles
+# MDM Baustellen 04-00-00 and MDM Verkehrsmeldungen 01-00-00. [name direction] starts a view; the
+# lines after it list its classes as d2:Class. Members are those of the union of the vanilla model
+# and the profiles; extension slots are drawn only where their type is part of the view.
 
 [situation-records LR]
 d2:SituationPublication d2:Situation d2:SituationRecord d2:OperatorAction d2:Roadworks
@@ -26,3 +26,16 @@ d2:RoadworksExtended d2:Comment d2:_CommentExtensionType d2:CommentExtended
 [mdm-locations-and-summary TB]
 d2:Situation d2:_SituationExtensionType d2:SituationExtended d2:SituationRecord d2:Linear
 d2:_LinearExtensionType d2:LinearExtended d2:GmlLineString d2:RoadInformation
+
+[openlr TB]
+d2:Linear d2:_LinearExtensionType d2:OpenlrExtendedLinear d2:OpenlrLineLocationReference
+d2:OpenlrLocationReferencePoint d2:OpenlrLastLocationReferencePoint
+d2:OpenlrBaseLocationReferencePoint d2:OpenlrLineAttributes d2:OpenlrPathAttributes d2:OpenlrOffsets
+d2:Point d2:_PointExtensionType d2:OpenlrExtendedPoint d2:OpenlrPointLocationReference
+d2:OpenlrPointAlongLine d2:OpenlrBasePointLocation d2:OpenlrGeoCoordinate
+
+[traffic-messages-extensions LR]
+d2:Situation d2:_SituationExtensionType d2:SituationExtended d2:TMCEvent d2:Linear
+d2:_LinearExtensionType d2:ExtendedLinear d2:AdditonalLinearWithinLinearElement
+d2:LinearWithinLinearElement d2:Point d2:_PointExtensionType d2:ExtendedPoint
+d2:AdditonalPointAlongLinearElement d2:PointAlongLinearElement

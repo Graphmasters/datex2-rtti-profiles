@@ -60,7 +60,7 @@ classDiagram
 | `headerInformation/urgency`, `areaOfInterest` | — | Dropped (info): v3.7 has neither. |
 | `SituationRecord/groupOfLocations` | `locationReference` | Renamed; the location classes are mapped below. |
 | `SituationRecord/management/lifeCycleManagement` | — | A record with `end` or `cancel` set to true is left out (`record.ended`). |
-| plain `OperatorAction` | a record type | v3.7 has no plain operator action. Outside MDM, flag `operator-action-fallback` decides; without it the record fails (`mdm.action-plan`). |
+| plain `OperatorAction` | a record type | v3.7 has no plain operator action. MDM Baustellen types it by its action plan code, MDM Verkehrsmeldungen as an "other" message ([GenericSituationRecord](mapping-traffic-messages.md#message-types)). Otherwise flag `operator-action-fallback` decides; without it the record fails (`mdm.action-plan`). |
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Renamed. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | One v3.7 class. A managed cause keeps its reference to the record. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Moved to the main carriageway of each road location. |
@@ -105,14 +105,61 @@ classDiagram
 | `pointCoordinates` | `pointCoordinates` | Checked: latitude and longitude must be in range. Projected coordinates need flag `point-coordinates-crs` (see [Import flags](import-flags.md)). |
 | `alertCLinear`, `alertCPoint`, `alertCArea` | — | Dropped (warning): ALERT-C is not converted. |
 | `tpegLinearLocation`, `tpegPointLocation`, `tpegAreaLocation` | — | Dropped (warning): TPEG is not converted. |
-| `openlrExtendedLinear`, `openlrExtendedPoint` | — | Dropped (warning): OpenLR is not converted yet. |
+| `linearExtension/openlrExtendedLinear`, `pointExtension/openlrExtendedPoint` | `openlrLinear`, `openlrPointLocationReference` | See [OpenLR](#openlr). |
+| `areaExtension/openlrExtendedArea` | — | Dropped (warning): OpenLR areas are not converted. |
 | `supplementaryPositionalDescription/locationDescriptor` | `infrastructureDescriptor` or `geographicDescriptor` | The first value that fits each v3.7 member; other values are dropped (warning). |
 | `affectedCarriagewayAndLanes` | `carriageway` | One carriageway each. `lane1`…`lane9` become lane numbers, other lane values a lane usage; `allLanesCompleteCarriageway` is the carriageway without lanes. `lengthAffected` moves to the positional description; `footpath` is dropped (info). |
 
 A record whose location has no coordinates (for example only ALERT-C or reference markers) stays in
-the full model. The RTTI profile requires coordinates, so the restriction removes it and reports it.
+the full model. The RTTI profile requires a location method of the profile (a GML line string or
+OpenLR line, coordinates or an OpenLR point, a GML multipolygon), so the restriction removes the
+record and reports it (`profile.dropped-record`). A feed that writes its lines as a raw coordinate
+list into `linearExtension` needs flag
+[`linear-extension-pos-list`](import-flags.md#linear-extension-pos-list).
 A program that uses the Go module can turn such locations into coordinates with a location resolver
 (`importer.WithLocationResolver`); the module itself ships none.
+
+### OpenLR
+
+```mermaid
+classDiagram
+  direction LR
+  namespace DATEX_II_v2_3 {
+    class v2Ext["OpenlrExtendedLinear"]
+    class v2Ref["OpenlrLineLocationReference"]
+    class v2Point["OpenlrPointLocationReference"]
+    class v2Along["OpenlrPointAlongLine"]
+  }
+  namespace DATEX_II_v3_7 {
+    class v3Linear["OpenlrLinear"]
+    class v3Ref["OpenlrLineLocationReference"]
+    class v3Along["OpenlrPointAlongLine"]
+    class v3Geo["OpenlrGeoCoordinate"]
+  }
+  v2Ext ..> v3Linear
+  v2Ref ..> v3Ref : firstDirection, oppositeDirection
+  v2Point ..> v3Along : the class it holds
+  v2Point ..> v3Geo : the class it holds
+  v2Along ..> v3Along : offset into openlrOffsets
+```
+
+v2.3 holds OpenLR in the extension slots `linearExtension/openlrExtendedLinear` and
+`pointExtension/openlrExtendedPoint`; v3.7 has it in the location itself.
+
+| v2.3 | v3.7 | Rule |
+|---|---|---|
+| `openlrExtendedLinear` | `LinearLocation/openlrLinear` | |
+| `firstDirection`, `oppositeDirection` | `firstDirection`, `oppositeDirection` | |
+| `openlrLineLocationReference` | `firstDirection` | The older shape, used by [MDM Verkehrsmeldungen](mapping-traffic-messages.md). If the extension has a `firstDirection` too, it is dropped (warning). |
+| `directionRelativeOnLinearSection` (MDM Baustellen) | — | `aligned` is dropped silently; any other value is dropped with a warning: an OpenLR reference in v3.7 has no direction relative to the event. |
+| `openlrCoordinate` | `openlrCoordinates` | Renamed, in every class that has it. |
+| `openlrLowestFRCToNextLRPoint` | `openlrLowestFrcToNextLRPoint` | Renamed. |
+| `FRC0` … `FRC7` | `frc0` … `frc7` | Functional road classes are lower case in v3.7. |
+| `openlrBearing` | `openlrBearing` | v3.7 allows 0 to 359 degrees, v2.3 any value from 0. 360 is the direction of 0 and becomes 0 (warning `location.openlr`); a larger value is an error. |
+| `openlrPointLocationReference` | `PointLocation/openlrPointLocationReference` | v2.3 holds a container with one of `openlrPointAlongLine`, `openlrGeoCoordinate` and `openlrPoiWithAccessPoint`; v3.7 holds that class itself. If the container holds more than one, the first is kept (warning). |
+| `OpenlrBasePointLocation/openlrPositiveOffset` | `openlrOffsets/openlrPositiveOffset` | Moved. |
+
+The RTTI profile allows OpenLR lines and all three OpenLR point classes.
 
 ## Several inputs
 

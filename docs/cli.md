@@ -20,7 +20,7 @@ datex2convert [options] [in.xml ... | -]
 | Option | Meaning |
 |---|---|
 | `-config file` | Importer configuration as JSON, the same shape a feed configuration embeds (see [Architecture](architecture.md#configuration)). |
-| `-profile name` | Input profile, overrides the configuration: `datex2-v2.3` or `mdm-baustellen-04-00-00`. |
+| `-profile name` | Input profile, overrides the configuration: `datex2-v2.3`, `mdm-baustellen-04-00-00` or `mdm-verkehrsmeldungen-01-00-00`. |
 | `-flag name=value` | Import flag, overrides the configuration; repeatable. A value that is not valid JSON is taken as a string; a bare name means `true`. See [Import flags](import-flags.md). |
 | `-output xml\|json` | Output format, default `xml`. |
 | `-full` | Keep the full DATEX II v3.7 model instead of restricting it to the RTTI profile. |

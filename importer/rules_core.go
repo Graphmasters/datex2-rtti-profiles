@@ -58,7 +58,8 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 	m.Rule(datex2v2.Location{}, d2rt.MapRule{Members: map[string]string{"locationForDisplay": "coordinatesForDisplay"}})
 	m.Rule(datex2v2.Linear{}, d2rt.MapRule{
 		Target: func(_ *d2rt.MapCtx, src reflect.Value) reflect.Type {
-			if as[*datex2v2.Linear](src).LinearWithinLinearElement != nil {
+			l := as[*datex2v2.Linear](src)
+			if l.LinearWithinLinearElement != nil || p == ProfileTrafficMessages && len(additionalLinear(l)) > 0 {
 				return reflect.TypeOf(datex2v3.SingleRoadLinearLocation{})
 			}
 			return reflect.TypeOf(datex2v3.LinearLocation{})
@@ -95,30 +96,70 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 	m.Rule(datex2v2.PointCoordinates{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) {
 		pointCoordinates(c, p, as[*datex2v2.PointCoordinates](src), as[*datex2v3.PointCoordinates](dst))
 	}})
-	m.Rule(datex2v2.LinearExtension{}, d2rt.MapRule{Drop: map[string]d2rt.Drop{
-		"openlrExtendedLinear": warning("OpenLR locations are not converted yet"),
-	}})
-	m.Rule(datex2v2.PointExtension{}, d2rt.MapRule{Drop: map[string]d2rt.Drop{
-		"openlrExtendedPoint": warning("OpenLR locations are not converted yet"),
-	}})
+	openlrRules(m)
+	extensionRules(m, p)
+}
 
-	if p != ProfileMDM {
-		// Typed content of the MDM profile under another profile is extension content.
-		mdmOnly := warning("content of the MDM profile, ignored under " + string(p))
-		for _, x := range []struct {
-			v      any
-			member string
-		}{
-			{datex2v2.ImpactExtension{}, "impactExtended"},
-			{datex2v2.OperatorActionExtension{}, "operatorActionExtended"},
-			{datex2v2.RoadworksExtension{}, "roadworksExtended"},
-			{datex2v2.SituationExtension{}, "situationExtended"},
-			{datex2v2.CommentExtension{}, "commentExtended"},
-			{datex2v2.LinearExtension{}, "linearExtended"},
-		} {
-			m.Rule(x.v, d2rt.MapRule{Drop: map[string]d2rt.Drop{x.member: mdmOnly}})
+// profileExtensions are the typed extension members of the national profiles: the extension
+// type, its member and the profile whose rules convert it. The union decoder reads all of them;
+// under another profile a member is foreign extension content and dropped with a warning.
+var profileExtensions = []struct {
+	v       any
+	member  string
+	profile Profile
+}{
+	{datex2v2.ImpactExtension{}, "impactExtended", ProfileMDM},
+	{datex2v2.OperatorActionExtension{}, "operatorActionExtended", ProfileMDM},
+	{datex2v2.RoadworksExtension{}, "roadworksExtended", ProfileMDM},
+	{datex2v2.CommentExtension{}, "commentExtended", ProfileMDM},
+	{datex2v2.LinearExtension{}, "linearExtended", ProfileMDM},
+	{datex2v2.LinearExtension{}, "extendedLinear", ProfileTrafficMessages},
+	{datex2v2.PointExtension{}, "extendedPoint", ProfileTrafficMessages},
+}
+
+// extensionRules handles the typed extension members of the national profiles under profile p.
+func extensionRules(m *d2rt.Mapper, p Profile) {
+	for _, x := range profileExtensions {
+		if x.profile == p {
+			m.Rule(x.v, d2rt.MapRule{Members: map[string]string{x.member: ""}}) // the profile's rules convert it
+			continue
 		}
+		m.Rule(x.v, d2rt.MapRule{Drop: map[string]d2rt.Drop{x.member: foreign(x.profile, p)}})
 	}
+	// SituationExtended holds members of two profiles: MDM's overall situation and the TMC event
+	// of the traffic messages profile.
+	m.Rule(datex2v2.SituationExtension{}, d2rt.MapRule{Members: map[string]string{"situationExtended": ""}})
+	m.Rule(datex2v2.Situation{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, _ reflect.Value) {
+		s := as[*datex2v2.Situation](src)
+		if s.SituationExtension == nil || s.SituationExtension.SituationExtended == nil {
+			return
+		}
+		e := s.SituationExtension.SituationExtended
+		c.Push("situationExtension/situationExtended")
+		defer c.Pop()
+		if e.OverallSituation != nil && p != ProfileMDM {
+			dropped(c, "overallSituation", foreign(ProfileMDM, p))
+		}
+		switch {
+		case e.TmcEvent == nil:
+		case p == ProfileTrafficMessages:
+			dropped(c, "tmcEvent", info("v3.7 has no TMC event; the profile requires the records to carry its information"))
+		default:
+			dropped(c, "tmcEvent", foreign(ProfileTrafficMessages, p))
+		}
+	}})
+}
+
+// foreign is the drop of typed extension content of profile owner under profile p.
+func foreign(owner, p Profile) d2rt.Drop {
+	return warning(fmt.Sprintf("content of profile %s, ignored under %s", owner, p))
+}
+
+// dropped reports a member dropped by a rule that handles it itself.
+func dropped(c *d2rt.MapCtx, member string, d d2rt.Drop) {
+	c.Push(member)
+	issuef(c, d2rt.CodeDroppedMember, d.Severity, "%s dropped: %s", member, d.Reason)
+	c.Pop()
 }
 
 // situations converts the situations of a publication one by one.
@@ -304,16 +345,22 @@ func pointCoordinates(c *d2rt.MapCtx, p Profile, s *datex2v2.PointCoordinates, d
 		issuef(c, CodeCoordinates, diag.Error, "latitude %s, longitude %s are out of range; projected coordinates need flag %s", formatCoord(s.Latitude), formatCoord(s.Longitude), FlagPointCoordinatesCRS)
 		return
 	}
-	if p == ProfileMDM && !geo.InGermanyArea(s.Latitude, s.Longitude) && geo.InGermanyArea(s.Longitude, s.Latitude) {
+	if german(p) && !geo.InGermanyArea(s.Latitude, s.Longitude) && geo.InGermanyArea(s.Longitude, s.Latitude) {
 		issuef(c, CodeAxisOrder, diag.Error, "latitude %s and longitude %s look swapped", formatCoord(s.Latitude), formatCoord(s.Longitude))
 	}
 }
 
 // plainOperatorAction types a plain OperatorAction, which is abstract in v3.7, by an action plan
-// or, without one, by flag operator-action-fallback.
+// or, without one, by flag operator-action-fallback. The traffic messages profile uses an empty
+// OperatorAction for messages of type "other" (Sonstiges) that are not about traffic; it becomes
+// a GenericSituationRecord named other.
 func plainOperatorAction(c *d2rt.MapCtx, src reflect.Value) reflect.Type {
 	if src.Type().Elem() != reflect.TypeOf(datex2v2.OperatorAction{}) {
 		return nil
+	}
+	if runOf(c).im.cfg.Profile == ProfileTrafficMessages {
+		issuef(c, CodeOperatorOther, diag.Info, "plain OperatorAction typed as GenericSituationRecord other: the profile uses it for other messages")
+		return reflect.TypeOf(datex2v3.GenericSituationRecord{})
 	}
 	if plan := actionPlanOf(c, as[*datex2v2.OperatorAction](src)); plan != nil {
 		switch plan.class {
@@ -343,6 +390,9 @@ func plainOperatorActionAfter(c *d2rt.MapCtx, src, dst reflect.Value) {
 		plan = &actionPlan{class: classMaintenanceWorks, value: "roadworks"} // the fallback
 	}
 	switch d := dst.Interface().(type) {
+	case *datex2v3.GenericSituationRecord:
+		d.GenericSituationRecordName = "other"
+		return
 	case *datex2v3.ConstructionWorks:
 		d.ConstructionWorkType = datex2v3.E(datex2v3.ConstructionWorkTypeEnum(plan.value))
 	case *datex2v3.MaintenanceWorks:

@@ -13,7 +13,7 @@ reads DATEX II v2.3 data and writes it as v3.7 XML or JSON that follows this pro
 - **Go module** (`github.com/Graphmasters/datex2-rtti-profiles`):
   - `datex2v3`: DATEX II v3.7 structs with an XML encoder (namespace prefixes) and a JSON encoder;
   - `datex2v2`: DATEX II v2.3 structs for the vanilla model and the German profiles MDM Baustellen
-    04-00-00, BaustellenInfo digital 04-03-00 and StrategicRouting;
+    04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and StrategicRouting;
   - `importer`: a strict v2.3 → v3.7 importer that rejects non-standard input unless a per-feed flag
     allows it (for example UTM coordinates instead of WGS84);
   - `cmd/datex2convert`: a command-line converter.

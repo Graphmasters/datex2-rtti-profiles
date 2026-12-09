@@ -26,6 +26,7 @@ werden. Programme, die das Go-Modul nutzen, können eigene Flags ergänzen (sieh
 |---|---|---|
 | [`source-crs`](#source-crs) | Koordinatensystem, z. B. `"EPSG:25832"` | System der GML-Koordinaten |
 | [`point-coordinates-crs`](#point-coordinates-crs) | projiziertes System, z. B. `"EPSG:25832"` | Punktkoordinaten enthalten Hoch- und Rechtswert |
+| [`linear-extension-pos-list`](#linear-extension-pos-list) | Elementname, z. B. `"{http://www.w3.org/2001/XMLSchema}any"` | Liest eine Linie aus einer rohen Koordinatenliste in `linearExtension` |
 | [`operator-action-fallback`](#operator-action-fallback) | `"fail"` oder `"maintenance-works"` | Typ einer einfachen OperatorAction ohne bekannten Code |
 | [`validity-status`](#validity-status) | ein `validityStatus` von v3.7, z. B. `"planned"` | Setzt den Gültigkeitsstatus jeder Meldung |
 | [`roadworks-duration`](#roadworks-duration) | eine Baustellendauer von v3.7, z. B. `"longTerm"` | Dauer von Baustellen, die keine haben |
@@ -60,13 +61,51 @@ Importer rechnet die Werte in Breite und Länge um. Werte, die geografisch ausse
 Fehler, damit ein Feed auffällt, der beides mischt. Ein geografisches System ist als Wert nicht
 erlaubt.
 
+## linear-extension-pos-list
+
+Manche Feeds legen die Linie einer Ortsangabe außerhalb des Schemas ab: Ein Element, das sie in
+`linearExtension` ergänzen, enthält die Koordinatenpaare als Text, wie eine GML-`posList`. Das
+Schema nimmt dort jedes Element aus einem anderen Namespace an, gibt ihm aber keine Bedeutung.
+Ohne dieses Flag verwirft der Importer es deshalb als Erweiterungsinhalt
+(`convert.dropped-extension`). Die Ortsangabe hat dann keine Koordinaten, und das RTTI-Profil
+entfernt die Meldung (`profile.dropped-record`).
+
+Das Flag nennt dieses Element, als `"{namespace}name"`, oder als `"name"` für ein Element ohne
+Namespace:
+
+```json
+{
+  "profile": "mdm-verkehrsmeldungen-01-00-00",
+  "flags": {
+    "linear-extension-pos-list": "{http://www.w3.org/2001/XMLSchema}any"
+  }
+}
+```
+
+Der Importer liest den Text wie eine `posList` ohne `srsName` und schreibt ihn als `gmlLineString`
+der v3.7-Ortsangabe, mit denselben Prüfungen:
+
+- die Paare sind WGS84, Breite vor Länge, außer [`source-crs`](#source-crs) nennt ein anderes
+  System;
+- weniger als zwei Paare, eine ungerade Anzahl Zahlen oder ein Wert, der keine Zahl ist, ist ein
+  Fehler (`coords.invalid`), ebenso ein Kindelement in dem Element;
+- Paare, die nach Länge vor Breite aussehen, sind ein Fehler (`coords.axis-order`).
+
+Jede so gelesene Linie ist eine Info (`flag.applied`). Hat die Ortsangabe schon einen
+`gmlLineString` des Schemas (MDM Baustellen), gewinnt diese Linie, und die Liste wird mit einer
+Warnung verworfen. Enthält eine Erweiterung mehrere solche Elemente, wird das erste gelesen
+(Warnung `convert.cardinality`). Anderer roher Inhalt der Erweiterung wird weiter als verworfen
+gemeldet.
+
 ## operator-action-fallback
 
 In v2.3 kann eine Meldung eine einfache `OperatorAction` sein; in v3.7 ist diese Klasse abstrakt.
 Im MDM-Profil gibt der Maßnahmencode den Meldungstyp vor (siehe
-[MDM-Abbildung](mapping-mdm_de.md#einfache-operatoraction-abbildung-20)). Dieses Flag entscheidet,
-was mit einer einfachen Betreibermaßnahme ohne bekannten Code geschieht, und mit jeder einfachen
-Betreibermaßnahme im Vanilla-Profil:
+[MDM-Abbildung](mapping-mdm_de.md#einfache-operatoraction-abbildung-20)); im
+Verkehrsmeldungsprofil ist eine leere eine Meldung „Sonstiges“ (siehe
+[MDM Verkehrsmeldungen](mapping-traffic-messages_de.md#meldungstypen)), und das Flag gilt nicht.
+Dieses Flag entscheidet, was mit einer einfachen Betreibermaßnahme ohne bekannten Code im
+MDM-Profil geschieht, und mit jeder einfachen Betreibermaßnahme im Vanilla-Profil:
 
 - `"fail"` (Standard): Die Meldung ist ein Fehler (`mdm.action-plan`);
 - `"maintenance-works"`: Sie wird `MaintenanceWorks` mit `roadMaintenanceType` `roadworks`

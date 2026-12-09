@@ -25,10 +25,24 @@ const (
 	ProfileV23 Profile = "datex2-v2.3"
 	// ProfileMDM is the German roadworks profile "MDM Datenmodell für Baustellen" 04-00-00.
 	ProfileMDM Profile = "mdm-baustellen-04-00-00"
+	// ProfileTrafficMessages is the German traffic messages profile "MDM Datenmodell
+	// Verkehrsmeldungen" 01-00-00 (schema MDM-Profile_TrafficMessages.xsd).
+	ProfileTrafficMessages Profile = "mdm-verkehrsmeldungen-01-00-00"
 )
 
 // Profiles returns the supported profiles.
-func Profiles() []Profile { return []Profile{ProfileV23, ProfileMDM} }
+func Profiles() []Profile { return []Profile{ProfileV23, ProfileMDM, ProfileTrafficMessages} }
+
+// declaredExtension is the extensionName and extensionVersion a document of a profile declares on
+// its root element, as the profile's schema gives them.
+var declaredExtension = map[Profile][2]string{
+	ProfileMDM:             {"Baustellen", "04-00-00"},
+	ProfileTrafficMessages: {"MDM_Verkehrsmeldungen", "01-00-00"},
+}
+
+// german reports whether a profile is one of the German national profiles, whose coordinates lie
+// in and around Germany.
+func german(p Profile) bool { return p == ProfileMDM || p == ProfileTrafficMessages }
 
 // ErrorPolicy says what an unwaived error does.
 type ErrorPolicy string

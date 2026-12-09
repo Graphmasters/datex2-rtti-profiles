@@ -3,7 +3,8 @@
 Deutsch: [DATEX-II-v2.3-Modell](models-v2.3_de.md)
 
 These diagrams show the DATEX II v2.3 classes that the importer reads, and the typed extensions of
-the German roadworks profile MDM Baustellen 04-00-00. `internal/gen` generates them from the
+the German profiles MDM Baustellen 04-00-00 (roadworks) and MDM Verkehrsmeldungen 01-00-00
+(traffic messages). `internal/gen` generates them from the
 schemas in `schemas/v2.3`, the same input it uses for the Go package `datex2v2`. A test fails when
 a diagram is out of date.
 
@@ -365,7 +366,9 @@ classDiagram
     +headerInformation : HeaderInformation [1]
   }
   class SituationExtensionType
-  class SituationExtended
+  class SituationExtended {
+    +tmcEvent : TMCEvent [0..1]
+  }
   class SituationRecord {
     <<abstract>>
     +@id : string [1]
@@ -394,6 +397,7 @@ classDiagram
     +linearWithinLinearElement : LinearWithinLinearElement [0..1]
   }
   class LinearExtensionType {
+    +extendedLinear : ExtendedLinear [0..1]
     +openlrExtendedLinear : OpenlrExtendedLinear [0..1]
   }
   class LinearExtended
@@ -412,7 +416,186 @@ classDiagram
   LinearExtensionType --> "0..1" LinearExtended : linearExtended
   Situation --> "0..1" SituationExtensionType : situationExtension
   Situation --> "1..*" SituationRecord : situationRecord
-  SituationExtended --> "1" SituationRecord : overallSituation
+  SituationExtended --> "0..1" SituationRecord : overallSituation
   SituationExtensionType --> "0..1" SituationExtended : situationExtended
 ```
 <!-- END GENERATED view mdm-locations-and-summary -->
+
+## OpenLR
+
+v2.3 places OpenLR in the extension slots of `Linear` and `Point`. A line comes in two shapes:
+`firstDirection` and `oppositeDirection`, as in v3.7, or the older `openlrLineLocationReference`,
+which the traffic messages profile uses. The MDM roadworks profile adds
+`directionRelativeOnLinearSection`. See [Mapping v2.3 to v3.7](mapping-v2.3.md#openlr) for the
+conversion.
+
+<!-- BEGIN GENERATED view openlr -->
+```mermaid
+classDiagram
+  direction TB
+  class Linear {
+    +tpegLinearLocation : TpegLinearLocation [0..1]
+    +alertCLinear : AlertCLinear [0..1]
+    +linearWithinLinearElement : LinearWithinLinearElement [0..1]
+  }
+  class LinearExtensionType {
+    +extendedLinear : ExtendedLinear [0..1]
+    +linearExtended : LinearExtended [0..1]
+  }
+  class OpenlrExtendedLinear {
+    +directionRelativeOnLinearSection : LinearReferencingDirectionEnum [0..1]
+  }
+  class OpenlrLineLocationReference
+  class OpenlrLocationReferencePoint
+  class OpenlrLastLocationReferencePoint
+  class OpenlrBaseLocationReferencePoint {
+    <<abstract>>
+    +openlrCoordinate : PointCoordinates [1]
+  }
+  class OpenlrLineAttributes {
+    +openlrFunctionalRoadClass : OpenlrFunctionalRoadClassEnum [1]
+    +openlrFormOfWay : OpenlrFormOfWayEnum [1]
+    +openlrBearing : AngleInDegrees [1]
+  }
+  class OpenlrPathAttributes {
+    +openlrLowestFRCToNextLRPoint : OpenlrFunctionalRoadClassEnum [1]
+    +openlrDistanceToNextLRPoint : NonNegativeInteger [1]
+  }
+  class OpenlrOffsets {
+    +openlrPositiveOffset : MetresAsNonNegativeInteger [0..1]
+    +openlrNegativeOffset : MetresAsNonNegativeInteger [0..1]
+  }
+  class Point {
+    +tpegPointLocation : TpegPointLocation [0..1]
+    +alertCPoint : AlertCPoint [0..1]
+    +pointAlongLinearElement : PointAlongLinearElement [0..1]
+    +pointByCoordinates : PointByCoordinates [0..1]
+  }
+  class PointExtensionType {
+    +pointExtended : PointExtended [0..1]
+    +extendedPoint : ExtendedPoint [0..1]
+  }
+  class OpenlrExtendedPoint
+  class OpenlrPointLocationReference {
+    +openlrPoiWithAccessPoint : OpenlrPoiWithAccessPoint [0..1]
+  }
+  class OpenlrPointAlongLine
+  class OpenlrBasePointLocation {
+    <<abstract>>
+    +openlrSideOfRoad : OpenlrSideOfRoadEnum [1]
+    +openlrOrientation : OpenlrOrientationEnum [1]
+    +openlrPositiveOffset : MetresAsNonNegativeInteger [0..1]
+  }
+  class OpenlrGeoCoordinate {
+    +openlrCoordinate : PointCoordinates [1]
+  }
+  Linear --> "0..1" LinearExtensionType : linearExtension
+  LinearExtensionType --> "0..1" OpenlrExtendedLinear : openlrExtendedLinear
+  OpenlrBaseLocationReferencePoint --> "1" OpenlrLineAttributes : openlrLineAttributes
+  OpenlrBaseLocationReferencePoint <|-- OpenlrLastLocationReferencePoint
+  OpenlrBaseLocationReferencePoint <|-- OpenlrLocationReferencePoint
+  OpenlrBasePointLocation --> "1" OpenlrLastLocationReferencePoint : openlrLastLocationReferencePoint
+  OpenlrBasePointLocation --> "1" OpenlrLocationReferencePoint : openlrLocationReferencePoint
+  OpenlrBasePointLocation <|-- OpenlrPointAlongLine
+  OpenlrExtendedLinear --> "0..1" OpenlrLineLocationReference : firstDirection
+  OpenlrExtendedLinear --> "0..1" OpenlrLineLocationReference : openlrLineLocationReference
+  OpenlrExtendedLinear --> "0..1" OpenlrLineLocationReference : oppositeDirection
+  OpenlrExtendedPoint --> "1" OpenlrPointLocationReference : openlrPointLocationReference
+  OpenlrLineLocationReference --> "0..1" OpenlrOffsets : openlrOffsets
+  OpenlrLineLocationReference --> "1" OpenlrLastLocationReferencePoint : openlrLastLocationReferencePoint
+  OpenlrLineLocationReference --> "1..*" OpenlrLocationReferencePoint : openlrLocationReferencePoint
+  OpenlrLocationReferencePoint --> "1" OpenlrPathAttributes : openlrPathAttributes
+  OpenlrPointLocationReference --> "0..1" OpenlrGeoCoordinate : openlrGeoCoordinate
+  OpenlrPointLocationReference --> "0..1" OpenlrPointAlongLine : openlrPointAlongLine
+  Point --> "0..1" PointExtensionType : pointExtension
+  PointExtensionType --> "0..1" OpenlrExtendedPoint : openlrExtendedPoint
+```
+<!-- END GENERATED view openlr -->
+
+## MDM Verkehrsmeldungen: extensions
+
+The traffic messages profile adds ISO 19148 linear referencing to `Linear` and `Point`, beside the
+member the vanilla model already has, and a TMC event to `Situation`. The schema spells
+`AdditonalLinearWithinLinearElement` and `AdditonalPointAlongLinearElement` without the second
+"i", see the [known issue](mapping-traffic-messages.md#known-issue-spelling-in-the-schema).
+
+<!-- BEGIN GENERATED view traffic-messages-extensions -->
+```mermaid
+classDiagram
+  direction LR
+  class Situation {
+    +@id : string [1]
+    +@version : string [1]
+    +overallSeverity : SeverityEnum [0..1]
+    +relatedSituation : SituationVersionedReference [0..*]
+    +situationVersionTime : DateTime [0..1]
+    +headerInformation : HeaderInformation [1]
+    +situationRecord : SituationRecord [1..*]
+  }
+  class SituationExtensionType
+  class SituationExtended {
+    +overallSituation : SituationRecord [0..1]
+  }
+  class TMCEvent {
+    +eventCode : NonNegativeInteger [1..*]
+    +supplementaryCode : NonNegativeInteger [0..*]
+  }
+  class Linear {
+    +tpegLinearLocation : TpegLinearLocation [0..1]
+    +alertCLinear : AlertCLinear [0..1]
+  }
+  class LinearExtensionType {
+    +openlrExtendedLinear : OpenlrExtendedLinear [0..1]
+    +linearExtended : LinearExtended [0..1]
+  }
+  class ExtendedLinear
+  class AdditonalLinearWithinLinearElement {
+    +methodName : String [1]
+    +methodReference : String [0..1]
+  }
+  class LinearWithinLinearElement {
+    +administrativeAreaOfLinearSection : MultilingualString [0..1]
+    +directionBoundOnLinearSection : DirectionEnum [0..1]
+    +directionRelativeOnLinearSection : LinearReferencingDirectionEnum [0..1]
+    +heightGradeOfLinearSection : HeightGradeEnum [0..1]
+    +linearElement : LinearElement [1]
+    +fromPoint : DistanceAlongLinearElement [1]
+    +toPoint : DistanceAlongLinearElement [1]
+  }
+  class Point {
+    +tpegPointLocation : TpegPointLocation [0..1]
+    +alertCPoint : AlertCPoint [0..1]
+    +pointByCoordinates : PointByCoordinates [0..1]
+  }
+  class PointExtensionType {
+    +openlrExtendedPoint : OpenlrExtendedPoint [0..1]
+    +pointExtended : PointExtended [0..1]
+  }
+  class ExtendedPoint
+  class AdditonalPointAlongLinearElement {
+    +methodName : String [1]
+    +methodReference : String [0..1]
+  }
+  class PointAlongLinearElement {
+    +administrativeAreaOfPoint : MultilingualString [0..1]
+    +directionBoundAtPoint : DirectionEnum [0..1]
+    +directionRelativeAtPoint : LinearReferencingDirectionEnum [0..1]
+    +heightGradeOfPoint : HeightGradeEnum [0..1]
+    +linearElement : LinearElement [1]
+    +distanceAlongLinearElement : DistanceAlongLinearElement [1]
+  }
+  AdditonalLinearWithinLinearElement --> "1" LinearWithinLinearElement : linearWithinLinearElement
+  AdditonalPointAlongLinearElement --> "1" PointAlongLinearElement : pointAlongLinearElement
+  ExtendedLinear --> "0..*" AdditonalLinearWithinLinearElement : additonalLinearWithinLinearElement
+  ExtendedPoint --> "0..*" AdditonalPointAlongLinearElement : additonalPointAlongLinearElement
+  Linear --> "0..1" LinearExtensionType : linearExtension
+  Linear --> "0..1" LinearWithinLinearElement : linearWithinLinearElement
+  LinearExtensionType --> "0..1" ExtendedLinear : extendedLinear
+  Point --> "0..1" PointAlongLinearElement : pointAlongLinearElement
+  Point --> "0..1" PointExtensionType : pointExtension
+  PointExtensionType --> "0..1" ExtendedPoint : extendedPoint
+  Situation --> "0..1" SituationExtensionType : situationExtension
+  SituationExtended --> "0..1" TMCEvent : tmcEvent
+  SituationExtensionType --> "0..1" SituationExtended : situationExtended
+```
+<!-- END GENERATED view traffic-messages-extensions -->

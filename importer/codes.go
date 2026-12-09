@@ -19,8 +19,10 @@ const (
 	CodeDerived       diag.Code = "derived.record"           // a record derived from another one
 	CodeEnded         diag.Code = "record.ended"             // a record ended or cancelled by its life cycle
 	CodeNoGeometry    diag.Code = "location.no-geometry"     // a location without coordinates
+	CodeOpenLR        diag.Code = "location.openlr"          // an OpenLR value v3.7 does not allow
 	CodeFlagApplied   diag.Code = "flag.applied"             // a flag changed a value
 	CodeOperatorTyped diag.Code = "operator-action.fallback" // a plain OperatorAction typed by the fallback flag
+	CodeOperatorOther diag.Code = "operator-action.other"    // an empty plain OperatorAction of the traffic messages profile
 	CodeDuplicateID   diag.Code = "ids.duplicate"            // a situation or record id that is used twice
 	CodeMerge         diag.Code = "merge.publication"        // publication headers of several inputs that differ
 )

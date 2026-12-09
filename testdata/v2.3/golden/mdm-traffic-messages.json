@@ -1,0 +1,189 @@
+{
+  "payload": {
+    "modelBaseVersionG": "3",
+    "sitSituationPublication": {
+      "lang": "de",
+      "publicationTime": "2026-12-01T09:00:00Z",
+      "publicationCreator": {
+        "country": "de",
+        "nationalIdentifier": "EXAMPLE"
+      },
+      "situation": [
+        {
+          "idG": "TM-1",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "TM-1-a",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-25T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-28T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "roadClosed"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-02T06:00:00Z",
+                    "overallEndTime": "2026-12-20T18:00:00Z"
+                  }
+                },
+                "generalPublicComment": [
+                  {
+                    "comment": {
+                      "values": [
+                        {
+                          "value": "Vollsperrung wegen Kanalarbeiten",
+                          "lang": "de"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "locationReference": {
+                  "locLinearLocation": {
+                    "openlrLinear": {
+                      "firstDirection": {
+                        "openlrLocationReferencePoint": [
+                          {
+                            "openlrCoordinates": {
+                              "latitude": 52.3701,
+                              "longitude": 9.7302
+                            },
+                            "openlrLineAttributes": {
+                              "openlrFunctionalRoadClass": {
+                                "value": "frc4"
+                              },
+                              "openlrFormOfWay": {
+                                "value": "singleCarriageway"
+                              },
+                              "openlrBearing": 0
+                            },
+                            "openlrPathAttributes": {
+                              "openlrLowestFrcToNextLRPoint": {
+                                "value": "frc4"
+                              },
+                              "openlrDistanceToNextLRPoint": 290
+                            }
+                          }
+                        ],
+                        "openlrLastLocationReferencePoint": {
+                          "openlrCoordinates": {
+                            "latitude": 52.3727,
+                            "longitude": 9.7306
+                          },
+                          "openlrLineAttributes": {
+                            "openlrFunctionalRoadClass": {
+                              "value": "frc4"
+                            },
+                            "openlrFormOfWay": {
+                              "value": "singleCarriageway"
+                            },
+                            "openlrBearing": 181
+                          }
+                        },
+                        "openlrOffsets": {
+                          "openlrPositiveOffset": 0,
+                          "openlrNegativeOffset": 10
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitConstructionWorks": {
+                "idG": "TM-1-b",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-25T09:00:00Z",
+                "situationRecordVersionTime": "2026-11-25T09:00:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "constructionWorkType": {
+                  "value": "constructionWork"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-02T06:00:00Z",
+                    "overallEndTime": "2026-12-20T18:00:00Z"
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "openlrPointLocationReference": {
+                      "locOpenlrPointAlongLine": {
+                        "openlrSideOfRoad": {
+                          "value": "right"
+                        },
+                        "openlrOrientation": {
+                          "value": "withLineDirection"
+                        },
+                        "openlrLocationReferencePoint": {
+                          "openlrCoordinates": {
+                            "latitude": 52.3701,
+                            "longitude": 9.7302
+                          },
+                          "openlrLineAttributes": {
+                            "openlrFunctionalRoadClass": {
+                              "value": "frc4"
+                            },
+                            "openlrFormOfWay": {
+                              "value": "singleCarriageway"
+                            },
+                            "openlrBearing": 2
+                          },
+                          "openlrPathAttributes": {
+                            "openlrLowestFrcToNextLRPoint": {
+                              "value": "frc4"
+                            },
+                            "openlrDistanceToNextLRPoint": 290
+                          }
+                        },
+                        "openlrLastLocationReferencePoint": {
+                          "openlrCoordinates": {
+                            "latitude": 52.3727,
+                            "longitude": 9.7306
+                          },
+                          "openlrLineAttributes": {
+                            "openlrFunctionalRoadClass": {
+                              "value": "frc4"
+                            },
+                            "openlrFormOfWay": {
+                              "value": "singleCarriageway"
+                            },
+                            "openlrBearing": 181
+                          }
+                        },
+                        "openlrOffsets": {
+                          "openlrPositiveOffset": 120
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

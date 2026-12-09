@@ -21,6 +21,12 @@ var schemaSets = []string{
 // fixtureDirs hold v3.7 documents: hand-written examples and the importer's golden outputs.
 var fixtureDirs = []string{"testdata/v3.7", "testdata/v2.3/golden"}
 
+// fullModelOnly reports whether a fixture holds the full v3.7 model (a golden output of
+// datex2convert -full, named *-full.*), which only the full model's schemas accept.
+func fullModelOnly(set, file string) bool {
+	return set != "schemas/v3.7-model" && strings.Contains(filepath.Base(file), "-full.")
+}
+
 func fixtures(t *testing.T, ext string) []string {
 	t.Helper()
 	var files []string
@@ -52,6 +58,9 @@ func TestXMLExamplesValidate(t *testing.T) {
 	for _, set := range schemaSets {
 		xsd := filepath.Join(root, set, "xsd", "DATEXII_3_D2Payload.xsd")
 		for _, f := range fixtures(t, ".xml") {
+			if fullModelOnly(set, f) {
+				continue
+			}
 			t.Run(set+"/"+filepath.Base(f), func(t *testing.T) {
 				var out bytes.Buffer
 				cmd := exec.Command(xmllint, "--noout", "--schema", xsd, f) // #nosec G204 -- fixed tool, repository paths
@@ -108,6 +117,9 @@ func TestJSONExamplesValidate(t *testing.T) {
 	for _, set := range schemaSets {
 		schema := compile(t, filepath.Join(root, set, "json"))
 		for _, f := range fixtures(t, ".json") {
+			if fullModelOnly(set, f) {
+				continue
+			}
 			t.Run(set+"/"+filepath.Base(f), func(t *testing.T) {
 				if err := schema.Validate(load(t, f)); err != nil {
 					t.Errorf("%v", err)

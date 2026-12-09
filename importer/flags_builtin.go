@@ -2,7 +2,9 @@ package importer
 
 import (
 	"encoding/json"
+	"encoding/xml"
 	"fmt"
+	"strings"
 
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
@@ -17,6 +19,7 @@ const (
 	FlagValidityStatus         = "validity-status"
 	FlagRoadworksDuration      = "roadworks-duration"
 	FlagDeduplicateIDs         = "deduplicate-ids"
+	FlagLinearExtensionPosList = "linear-extension-pos-list"
 )
 
 func builtinSpecs() []FlagSpec {
@@ -53,7 +56,53 @@ func builtinSpecs() []FlagSpec {
 			Usage: `true: keep the first situation or record with an id (first input first) and drop later ones with the same id, instead of failing`,
 			Parse: parseDeduplicate,
 		},
+		{
+			Name:  FlagLinearExtensionPosList,
+			Usage: `name of a raw element in linearExtension whose text holds the coordinate pairs of the line, read like a posList without srsName, as "{namespace}name", e.g. "{http://www.w3.org/2001/XMLSchema}any"`,
+			Parse: parseRawPosList,
+		},
 	}
+}
+
+// RawPosListFlag is the value of linear-extension-pos-list: the raw element whose text holds the
+// coordinate pairs of a line. The rules of the importer read it.
+type RawPosListFlag struct{ Element xml.Name }
+
+// FlagName implements Flag.
+func (RawPosListFlag) FlagName() string { return FlagLinearExtensionPosList }
+
+func parseRawPosList(v json.RawMessage) (Flag, error) {
+	s, err := StringValue(v)
+	if err != nil {
+		return nil, err
+	}
+	name, err := parseElementName(s)
+	if err != nil {
+		return nil, err
+	}
+	return RawPosListFlag{Element: name}, nil
+}
+
+// parseElementName reads an element name in Clark notation: "{namespace}name", or "name" for an
+// element without namespace.
+func parseElementName(s string) (xml.Name, error) {
+	var n xml.Name
+	local := s
+	if strings.HasPrefix(s, "{") {
+		end := strings.IndexByte(s, '}')
+		if end < 0 {
+			return n, fmt.Errorf(`%q: the namespace has no closing "}"`, s)
+		}
+		n.Space, local = s[1:end], s[end+1:]
+		if n.Space == "" {
+			return n, fmt.Errorf(`%q: empty namespace; write "name" for an element without namespace`, s)
+		}
+	}
+	if local == "" || strings.ContainsAny(local, ":{} \t\n") {
+		return n, fmt.Errorf(`%q is not an element name; want "{namespace}name" or "name"`, s)
+	}
+	n.Local = local
+	return n, nil
 }
 
 // DeduplicateFlag is the value of deduplicate-ids. The importer reads it while checking ids.
