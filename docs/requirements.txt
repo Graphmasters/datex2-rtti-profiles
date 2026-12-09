@@ -1,5 +1,8 @@
-# Documentation site (MkDocs, built-in "mkdocs" theme).
+# Documentation site and its PDFs (MkDocs, "readthedocs" theme, mkdocs-exporter).
 # python3 -m venv .venv && .venv/bin/pip install -r docs/requirements.txt && .venv/bin/mkdocs serve
+# The PDFs are printed by Chromium: .venv/bin/playwright install chromium-headless-shell
 mkdocs==1.6.1
+mkdocs-exporter==7.1.0
+# Pinned because it decides the Chromium version that prints the PDFs.
+playwright==1.65.3
 pymdown-extensions==13.1
-Pygments==2.21.0

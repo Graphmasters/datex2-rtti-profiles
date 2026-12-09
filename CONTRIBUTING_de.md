@@ -19,7 +19,10 @@ test -z "$(gofmt -l .)" && go test --race ./... && golangci-lint run
 - Testeingaben sind von Hand geschrieben. Füge keine DATEX-II-Daten von Herausgebern hinzu.
 - Jede Markdown-Datei hat einen deutschen Zwilling mit der Endung `_de` (`README.md` und
   `README_de.md`). Ein Test schlägt fehl, wenn einer fehlt.
-- Die Dokumentationsseite baut mit `mkdocs build --strict` (siehe `docs/requirements.txt`).
+- Die Dokumentationsseite baut mit `mkdocs build --strict` (siehe `docs/requirements.txt`). Der
+  Build druckt auch die englische und die deutsche PDF mit Chromium: einmal mit
+  `playwright install chromium-headless-shell` installieren oder die PDFs mit
+  `MKDOCS_EXPORTER_PDF=false` auslassen.
 
 ## Lizenz
 
