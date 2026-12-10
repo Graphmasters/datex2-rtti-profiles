@@ -86,6 +86,24 @@ func TestPointsLine(t *testing.T) {
 	}
 }
 
+// Points less than a centimetre apart become one vertex of the drawn line.
+func TestPointsLineDropsRepeatedVertices(t *testing.T) {
+	doc := tmDoc(rec{typ: "ConstructionWorks", id: "r1",
+		location: srLinear("groupOfLocations", sec{from: "0", to: "0", pts: []latLon{ptA, {54.00000001, 9}, ptB}}),
+		tail:     `<constructionWorkType>constructionWork</constructionWorkType>`}.String())
+	p, rep, err := importAll(t, newImporter(t, ProfileTrafficMessages, map[string]string{FlagZeroSectionWhole: "true"}), doc)
+	if err != nil {
+		t.Fatalf("%v\n%v", err, rep.Issues)
+	}
+	if got, want := lineOf(t, p), "54 9 54.01 9"; got != want {
+		t.Errorf("line %q, want %q", got, want)
+	}
+	const want = "the line: 1 repeated vertex dropped, equal to the vertex before after rounding to 7 decimals"
+	if got := issuesOf(rep, CodeVertexRepeat); len(got) != 1 || got[0].Severity != diag.Info || got[0].Message != want {
+		t.Errorf("findings %v, want one info %q", got, want)
+	}
+}
+
 // Linear elements given by referents alone have no coordinates to draw a line through.
 func TestPointsLineWithoutCoordinates(t *testing.T) {
 	doc := tmDoc(rec{typ: "ConstructionWorks", id: "r1",

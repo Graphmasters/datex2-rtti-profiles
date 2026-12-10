@@ -213,6 +213,11 @@ longitude. The importer transforms them, rounded to 7 decimals (about 1 cm):
   it, values that look geographic are.
 - Coordinates whose latitude looks like a longitude and the other way round are an error
   (`coords.axis-order`), in points and in `posList`.
+- A vertex of a line that equals the vertex before it is dropped (info `coords.repeated-vertex`,
+  one per line with the count). Rounding makes vertices less than about 1 cm apart equal, so a feed
+  whose lines hold such near-duplicates loses them here; a repeated vertex adds nothing to the line,
+  and the TISA RTTI 5-Star Rating counts it as a polyline defect. A line left with fewer than two
+  different points is an error (`coords.invalid`).
 
 See [Import flags](import-flags.md) for the values.
 

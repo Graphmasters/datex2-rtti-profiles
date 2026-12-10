@@ -442,6 +442,8 @@ func TestCoordinates(t *testing.T) {
 		{"geographic line", line("EPSG:4326", "52.1 9.9 52.2 9.8"), nil, ""},
 		{"swapped geographic line", line("EPSG:4326", "9.9 52.1 9.8 52.2"), nil, CodeAxisOrder},
 		{"odd posList", line("EPSG:4326", "52.1 9.9 52.2"), nil, CodeCoordinates},
+		{"line in one place", line("EPSG:4326", "52.1 9.9 52.1 9.9"), nil, CodeCoordinates},
+		{"projected line in one place after rounding", line("EPSG:25832", "550000 5800000 550000.0001 5800000.0001"), utm, CodeCoordinates},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -472,6 +474,56 @@ func TestProjectedLineIsTransformed(t *testing.T) {
 	// Reference values: pyproj 3.6.1, EPSG:25832 to EPSG:4326, rounded to 7 decimals.
 	if want := "52.3480135 9.7340371 52.3484539 9.7355125"; g.PosList != want || *g.SrsName != "EPSG:4326" {
 		t.Errorf("%s %q, want EPSG:4326 %q", *g.SrsName, g.PosList, want)
+	}
+}
+
+// A vertex equal to the vertex before it is dropped from a line, also when the two only become
+// equal by rounding the transformed coordinates.
+func TestRepeatedVerticesAreDropped(t *testing.T) {
+	line := func(srs, posList string) string {
+		loc := `<groupOfLocations xsi:type="Linear"><linearExtension><linearExtended><gmlLineString><srsName>` + srs +
+			`</srsName><posList>` + posList + `</posList></gmlLineString></linearExtended></linearExtension></groupOfLocations>`
+		return pub{mdm: true, situations: []string{situation("s1", rec{typ: "MaintenanceWorks", id: "r1", location: loc,
+			tail: `<operatorActionStatus>approved</operatorActionStatus><roadMaintenanceType>roadworks</roadMaintenanceType>`}.String())}}.String()
+	}
+	utm := map[string]string{FlagSourceCRS: `"EPSG:25832"`}
+	cases := []struct {
+		name    string
+		doc     string
+		flags   map[string]string
+		want    string
+		message string // of the coords.repeated-vertex info; "" for none
+	}{
+		{"0.1 mm apart before rounding", line("EPSG:25832", "550000 5800000 550000.0001 5800000.0001 550100 5800050"), utm,
+			"52.3480135 9.7340371 52.3484539 9.7355125", "posList: 1 repeated vertex dropped, equal to the vertex before after rounding to 7 decimals"},
+		{"repeated in the feed", line("EPSG:4326", "52.1 9.9 52.1 9.9 52.2 9.8 52.2 9.8"), nil,
+			"52.1 9.9 52.2 9.8", "posList: 2 repeated vertices dropped, equal to the vertex before"},
+		{"a vertex that returns later stays", line("EPSG:4326", "52.1 9.9 52.2 9.8 52.1 9.9"), nil,
+			"52.1 9.9 52.2 9.8 52.1 9.9", ""},
+		{"1 cm apart stays", line("EPSG:25832", "550000 5800000 550000 5800000.02 550100 5800050"), utm,
+			"52.3480135 9.7340371 52.3480137 9.7340371 52.3484539 9.7355125", ""},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			p, rep, err := importAll(t, newImporter(t, ProfileMDM, c.flags), c.doc)
+			if err != nil {
+				t.Fatalf("%v\n%v", err, rep.Issues)
+			}
+			l := is[datex2v3.LinearLocationG](t, firstRecord(t, p).SituationRecordBase().LocationReference).LinearLocationBase()
+			if got := is[*datex2v3.GmlLineString](t, l.GmlLineString).PosList; got != c.want {
+				t.Errorf("posList %q, want %q", got, c.want)
+			}
+			found := issuesOf(rep, CodeVertexRepeat)
+			if c.message == "" {
+				if len(found) > 0 {
+					t.Errorf("findings %v, want none", found)
+				}
+				return
+			}
+			if len(found) != 1 || found[0].Severity != diag.Info || found[0].Message != c.message {
+				t.Errorf("findings %v, want one info %q", found, c.message)
+			}
+		})
 	}
 }
 

@@ -141,8 +141,9 @@ which the RTTI profile keeps:
    gap of up to 10 m between two pieces is bridged.
 4. A linear element whose points all lie in one place adds nothing (info).
 
-The line is written in WGS84 (`srsName` `EPSG:4326`); each line drawn is an info
-(`location.points-line`). No line is drawn, with a warning, when only some sections have
+The line is written in WGS84 (`srsName` `EPSG:4326`), rounded to 7 decimals (about 1 cm); a vertex
+that equals the vertex before it after rounding is dropped (info `coords.repeated-vertex`). Each
+line drawn is an info (`location.points-line`). No line is drawn, with a warning, when only some sections have
 coordinates on their points, when a section is given by distances from a referent, runs backwards,
 or runs from 0 m to 0 m (see flag
 [`zero-section-whole-element`](import-flags.md#zero-section-whole-element)), when two pieces are

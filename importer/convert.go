@@ -5,6 +5,7 @@ import (
 	"math"
 	"reflect"
 	"strconv"
+	"strings"
 
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v2"
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
@@ -108,6 +109,44 @@ func crsFlag(run *Run, name string) (geo.CRS, bool) {
 func round7(v float64) float64 { return math.Round(v*1e7) / 1e7 }
 
 func formatCoord(v float64) string { return strconv.FormatFloat(v, 'f', -1, 64) }
+
+// dropRepeatedVertices returns the vertices of a line without those equal to the vertex before
+// them, and how many it dropped. Rounding to 7 decimals makes vertices less than about a
+// centimetre apart equal, and a repeated vertex adds nothing to a line.
+func dropRepeatedVertices(line [][2]float64) ([][2]float64, int) {
+	out := make([][2]float64, 0, len(line))
+	for _, pt := range line {
+		if len(out) == 0 || pt != out[len(out)-1] {
+			out = append(out, pt)
+		}
+	}
+	return out, len(line) - len(out)
+}
+
+// reportRepeatedVertices reports the n vertices dropRepeatedVertices dropped from a line. label
+// names the line in the finding; rounded says whether its coordinates were rounded.
+func reportRepeatedVertices(c *d2rt.MapCtx, label string, n int, rounded bool) {
+	if n == 0 {
+		return
+	}
+	what, after := "repeated vertices", ""
+	if n == 1 {
+		what = "repeated vertex"
+	}
+	if rounded {
+		after = " after rounding to 7 decimals"
+	}
+	issuef(c, CodeVertexRepeat, diag.Info, "%s: %d %s dropped, equal to the vertex before%s", label, n, what, after)
+}
+
+// writePosList writes the latitude and longitude pairs of a line as a posList.
+func writePosList(line [][2]float64) string {
+	f := make([]string, 0, 2*len(line))
+	for _, pt := range line {
+		f = append(f, formatCoord(pt[0]), formatCoord(pt[1]))
+	}
+	return strings.Join(f, " ")
+}
 
 // text returns a multilingual text in the publication language, or its first text.
 func (r *Run) text(m *datex2v2.MultilingualString) string { return m.Text(r.lang) }

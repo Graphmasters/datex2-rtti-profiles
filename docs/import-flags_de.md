@@ -116,7 +116,10 @@ der v3.7-Ortsangabe, mit denselben Prüfungen:
   System;
 - weniger als zwei Paare, eine ungerade Anzahl Zahlen oder ein Wert, der keine Zahl ist, ist ein
   Fehler (`coords.invalid`), ebenso ein Kindelement in dem Element;
-- Paare, die nach Länge vor Breite aussehen, sind ein Fehler (`coords.axis-order`).
+- Paare, die nach Länge vor Breite aussehen, sind ein Fehler (`coords.axis-order`);
+- ein Paar, das dem Paar davor gleicht, auch nach dem Runden projizierter Koordinaten auf
+  7 Nachkommastellen, entfällt (Info `coords.repeated-vertex`), und eine Liste, die danach weniger
+  als zwei verschiedene Paare hat, ist ein Fehler (`coords.invalid`).
 
 Jede so gelesene Linie ist eine Info (`flag.applied`). Hat die Ortsangabe schon einen
 `gmlLineString` des Schemas (MDM Baustellen), gewinnt diese Linie, und die Liste wird mit einer

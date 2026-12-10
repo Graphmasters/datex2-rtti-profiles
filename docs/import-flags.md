@@ -111,7 +111,10 @@ The importer reads the text like a `posList` without `srsName` and writes it as 
   system;
 - fewer than two pairs, an odd count of numbers or a value that is not a number is an error
   (`coords.invalid`), and so is a child element inside the element;
-- pairs that look like longitude before latitude are an error (`coords.axis-order`).
+- pairs that look like longitude before latitude are an error (`coords.axis-order`);
+- a pair equal to the pair before it, also after rounding projected coordinates to 7 decimals, is
+  dropped (info `coords.repeated-vertex`), and a list left with fewer than two different pairs is
+  an error (`coords.invalid`).
 
 Each line read this way is an info (`flag.applied`). If the location already has a `gmlLineString`
 of the schema (MDM Baustellen), that line wins and the list is dropped with a warning. If one

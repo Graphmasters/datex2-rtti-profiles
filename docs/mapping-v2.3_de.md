@@ -146,8 +146,9 @@ GML-Linie des v3.7-Orts, die das RTTI-Profil behält:
    überbrückt.
 4. Ein lineares Element, dessen Punkte alle an einer Stelle liegen, trägt nichts bei (Info).
 
-Die Linie wird in WGS84 geschrieben (`srsName` `EPSG:4326`); jede gezeichnete Linie ist eine Info
-(`location.points-line`). Keine Linie wird gezeichnet, mit einer Warnung, wenn nur manche Abschnitte
+Die Linie wird in WGS84 geschrieben (`srsName` `EPSG:4326`), gerundet auf 7 Nachkommastellen (etwa
+1 cm); ein Stützpunkt, der nach dem Runden dem Stützpunkt davor gleicht, entfällt (Info
+`coords.repeated-vertex`). Jede gezeichnete Linie ist eine Info (`location.points-line`). Keine Linie wird gezeichnet, mit einer Warnung, wenn nur manche Abschnitte
 Koordinaten an ihren Punkten haben, wenn ein Abschnitt über Abstände von einem Bezugspunkt gegeben
 ist, rückwärts läuft oder von 0 m bis 0 m reicht (siehe das Flag
 [`zero-section-whole-element`](import-flags_de.md#zero-section-whole-element)), wenn zwei Stücke

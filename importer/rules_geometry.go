@@ -166,15 +166,16 @@ func pointsLine(c *d2rt.MapCtx, src, dst reflect.Value) {
 		line = append(line, piece...)
 		last = i + 1
 	}
+	for i, pt := range line {
+		line[i] = [2]float64{round7(pt[0]), round7(pt[1])}
+	}
+	line, repeated := dropRepeatedVertices(line)
 	if len(line) < 2 {
 		issuef(c, CodePointsLine, diag.Warning, "no line drawn: the sections cover no length")
 		return
 	}
-	f := make([]string, 0, 2*len(line))
-	for _, pt := range line {
-		f = append(f, formatCoord(round7(pt[0])), formatCoord(round7(pt[1])))
-	}
-	d.LinearLocationBase().GmlLineString = &datex2v3.GmlLineString{PosList: strings.Join(f, " "), SrsName: datex2v3.Ptr(geo.WGS84.String())}
+	reportRepeatedVertices(c, "the line", repeated, true)
+	d.LinearLocationBase().GmlLineString = &datex2v3.GmlLineString{PosList: writePosList(line), SrsName: datex2v3.Ptr(geo.WGS84.String())}
 	issuef(c, CodePointsLine, diag.Info, "the line is drawn through the points of %d linear elements", used)
 }
 
