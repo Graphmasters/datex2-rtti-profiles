@@ -207,6 +207,8 @@ func situations(c *d2rt.MapCtx, src, dst reflect.Value) {
 func records(c *d2rt.MapCtx, src, dst reflect.Value) {
 	run := runOf(c)
 	s, d := as[*datex2v2.Situation](src), as[*datex2v3.Situation](dst)
+	run.closureCauses = closureCausesOf(s)
+	defer func() { run.closureCauses = nil }()
 	for i, rec := range s.SituationRecord {
 		base := rec.SituationRecordBase()
 		c.RecordID = base.ID

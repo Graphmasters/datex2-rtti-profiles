@@ -167,16 +167,32 @@ Meldung aus der Quellmeldung ab. Eine abgeleitete Meldung:
   der Quelle;
 - verweist über `cause/managedCause` auf die Quelle;
 - übernimmt die Zeiten, die Wahrscheinlichkeit, die Quelle, die Gültigkeit und den Status der
-  Betreibermaßnahme der Quelle, und ihren Ort ohne die Fahrstreifen;
+  Betreibermaßnahme der Quelle, und ihren Ort; nur eine Fahrstreifensperrung behält die
+  Fahrstreifen mit Nummer, die anderen lassen die Fahrstreifen weg;
 - folgt in der Situation direkt auf ihre Quellmeldung.
 
 | MDM-Inhalt | Abgeleitete Meldung in v3.7 | Bedingung |
 |---|---|---|
+| `x` auf einem Fahrstreifen der Fahrtrichtung, und ein Fahrstreifen dieser Richtung befahrbar | `RoadOrCarriagewayOrLaneManagement` `laneClosures`, mit den gesperrten Fahrstreifen | außer die Quellmeldung ist eine Sperrung, oder eine Sperrungsmeldung der Situation nennt sie als Ursache |
+| `x` auf Fahrstreifen der Fahrtrichtung, und kein Fahrstreifen dieser Richtung auf einer der beiden Fahrbahnen befahrbar | `RoadOrCarriagewayOrLaneManagement` `roadClosed` | wie bei `laneClosures` |
 | `w` im Fahrstreifencode | `RoadOrCarriagewayOrLaneManagement` `singleAlternateLineTraffic` | außer die Quellmeldung hat diesen Typ schon |
 | `o` oder `e` links der Trennung (ein Fahrstreifen der Fahrtrichtung auf der Gegenfahrbahn) | `RoadOrCarriagewayOrLaneManagement` `contraflow` | außer die Quellmeldung hat diesen Typ schon |
 | `laneRestriction` mit `lane` `allLanesCompleteCarriageway` und `maxVehicleWeight` | `RoadOrCarriagewayOrLaneManagement` `weightRestrictionInOperation`, Gesamtgewicht größer als die Grenze | ein befahrbarer Fahrstreifen; ein Gewicht über 100 t oder nicht über 0 ist eine Warnung und ergibt nichts |
 | `residualHeight` | `RoadOrCarriagewayOrLaneManagement` `heightRestrictionInOperation`, Fahrzeughöhe größer als die Grenze | ein befahrbarer Fahrstreifen |
 | `mainSpeedLimit` über 0 | `SpeedManagement` `speedRestrictionInOperation` mit `temporarySpeedLimit` | ein befahrbarer Fahrstreifen; MDM-Sperrungen schreiben `0.0` |
+
+Das RTTI-Referenzprofil veröffentlicht Fahrstreifen- und Straßensperrungen als
+`RoadOrCarriagewayOrLaneManagement`-Meldungen; in MDM stehen sie oft nur im Fahrstreifencode einer
+Baustellenmeldung. Eine Sperrungsmeldung ist ein `RoadOrCarriagewayOrLaneManagement` mit dem Typ
+`roadClosed`, `carriagewayClosures` oder `laneClosures`. MDM-Feeds veröffentlichen meist eine
+`roadClosed`-Meldung mit der Baustellenmeldung als `managedCause`, wenn kein Fahrstreifen frei
+bleibt; ein abgeleitetes `roadClosed` ist daher selten. Sperrungen einzelner Fahrstreifen haben meist
+keine eigene Meldung. Ein gesperrter Seitenstreifen bleibt an der Quellmeldung und ergibt allein
+keine Meldung.
+
+Behält die Fahrtrichtung einen Fahrstreifen auf der Gegenfahrbahn (Gegenverkehr) oder im
+Wechselverkehr, bleibt die Straße in dieser Richtung offen. Die Sperrung ist dann `laneClosures`,
+nicht `roadClosed`, neben der abgeleiteten Meldung `contraflow` oder `singleAlternateLineTraffic`.
 
 Die Fahrzeugmerkmale einer abgeleiteten Beschränkung tragen `vehicleType` `anyVehicle`, weil das
 RTTI-Profil einen Fahrzeugtyp verlangt. Eine Gewichtsbeschränkung auf einem einzelnen Fahrstreifen

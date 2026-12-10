@@ -94,6 +94,10 @@ type Run struct {
 	source  string         // name of the input document when there are several
 	summary bool           // converting an overall situation: no derived records
 	aliased map[string]int // uses of each alias of flag srs-name-aliases
+
+	// closureCauses holds the ids of the current situation's records that one of its closure
+	// records names as its cause.
+	closureCauses map[string]bool
 }
 
 // Config returns the importer's configuration.

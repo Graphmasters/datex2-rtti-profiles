@@ -62,6 +62,7 @@ func situationExt(id, extension string, records ...string) string {
 type rec struct {
 	typ, id  string
 	impact   string // children of impact
+	cause    string // a cause element
 	location string // a groupOfLocations element; default: a WGS84 point
 	tail     string // elements after groupOfLocations (operatorActionStatus, type member, ...)
 	element  string // element name; default situationRecord
@@ -85,8 +86,8 @@ func (r rec) String() string {
         <situationRecordVersionTime>2026-11-30T08:00:00Z</situationRecordVersionTime>
         <probabilityOfOccurrence>certain</probabilityOfOccurrence>
         <validity><validityStatus>active</validityStatus><validityTimeSpecification><overallStartTime>2026-12-01T07:00:00Z</overallStartTime></validityTimeSpecification></validity>
-        %s%s%s
-      </%s>`, r.element, r.typ, r.id, impact, r.location, r.tail, r.element)
+        %s%s%s%s
+      </%s>`, r.element, r.typ, r.id, impact, r.cause, r.location, r.tail, r.element)
 }
 
 func works(id string) string {

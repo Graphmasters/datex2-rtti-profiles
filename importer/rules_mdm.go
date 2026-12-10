@@ -216,8 +216,8 @@ func sourceCRS(c *d2rt.MapCtx, srsName *string) (geo.CRS, bool) {
 	}
 }
 
-// mdmRecord decodes the lane code and derives records for the vehicle limits, the speed limit,
-// alternating traffic and contraflow.
+// mdmRecord decodes the lane code and derives records for lane closures, the vehicle limits, the
+// speed limit, alternating traffic and contraflow.
 func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 	run := runOf(c)
 	s := as[datex2v2.SituationRecordG](src).SituationRecordBase()
@@ -249,25 +249,44 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 	if oa, ok := dst.Interface().(datex2v3.OperatorActionG); ok {
 		status = oa.OperatorActionBase().OperatorActionStatus
 	}
-	derive := func(suffix string) datex2v3.SituationRecord {
+	// derive starts a derived record. Its location is the source's without the lanes, unless the
+	// record is about the closed lanes: then it keeps the lanes with a number.
+	derive := func(suffix string, keepLanes bool) datex2v3.SituationRecord {
 		issuef(c, CodeDerived, diag.Info, "derived record %s_%s", d.ID, suffix)
+		loc := withoutLanes(d.LocationReference)
+		if keepLanes {
+			loc = numberedLanes(d.LocationReference)
+		}
 		return datex2v3.SituationRecord{
 			ID: d.ID + "_" + suffix, Version: d.Version,
 			SituationRecordCreationTime: d.SituationRecordCreationTime, SituationRecordVersionTime: d.SituationRecordVersionTime,
 			ProbabilityOfOccurrence: d.ProbabilityOfOccurrence,
-			Source:                  clone(d.Source), Validity: clone(d.Validity), LocationReference: withoutLanes(d.LocationReference),
+			Source:                  clone(d.Source), Validity: clone(d.Validity), LocationReference: loc,
 			Cause: managedCause(d.ID, d.Version),
 		}
 	}
-	laneManagement := func(typ datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum, vc []datex2v3.VehicleCharacteristics) {
+	management := func(typ datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum, vc []datex2v3.VehicleCharacteristics, keepLanes bool) {
 		run.derived = append(run.derived, &datex2v3.RoadOrCarriagewayOrLaneManagement{
 			NetworkManagement: datex2v3.NetworkManagement{
-				OperatorAction:                   datex2v3.OperatorAction{SituationRecord: derive(string(typ)), OperatorActionStatus: status},
+				OperatorAction:                   datex2v3.OperatorAction{SituationRecord: derive(string(typ), keepLanes), OperatorActionStatus: status},
 				ComplianceOption:                 datex2v3.E(datex2v3.ComplianceOptionMandatory),
 				ForVehiclesWithCharacteristicsOf: vc,
 			},
 			RoadOrCarriagewayOrLaneManagementType: datex2v3.E(typ),
 		})
+	}
+	laneManagement := func(typ datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum, vc []datex2v3.VehicleCharacteristics) {
+		management(typ, vc, false)
+	}
+	// Closed lanes: the RTTI reference profile publishes them as a record of their own, laneClosures,
+	// or roadClosed when no lane of the travel direction stays open. Publishers often have that
+	// record already, naming this one as its cause; then none is derived.
+	if known && len(lanes.closed) > 0 && !isClosure(dst) && !run.closureCauses[d.ID] {
+		if lanes.operational == 0 {
+			laneManagement(datex2v3.RoadOrCarriagewayOrLaneManagementTypeRoadClosed, nil)
+		} else {
+			management(datex2v3.RoadOrCarriagewayOrLaneManagementTypeLaneClosures, nil, true)
+		}
 	}
 	if known && lanes.alternating && !isLaneManagement(dst, datex2v3.RoadOrCarriagewayOrLaneManagementTypeSingleAlternateLineTraffic) {
 		laneManagement(datex2v3.RoadOrCarriagewayOrLaneManagementTypeSingleAlternateLineTraffic, nil)
@@ -287,7 +306,7 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 			if e.MainSpeedLimit > 0 && drivable {
 				run.derived = append(run.derived, &datex2v3.SpeedManagement{
 					NetworkManagement: datex2v3.NetworkManagement{
-						OperatorAction:   datex2v3.OperatorAction{SituationRecord: derive("speedRestrictionInOperation"), OperatorActionStatus: status},
+						OperatorAction:   datex2v3.OperatorAction{SituationRecord: derive("speedRestrictionInOperation", false), OperatorActionStatus: status},
 						ComplianceOption: datex2v3.E(datex2v3.ComplianceOptionMandatory),
 					},
 					SpeedManagementType: datex2v3.E(datex2v3.SpeedManagementTypeSpeedRestrictionInOperation),
@@ -357,6 +376,31 @@ func anyVehicle() []datex2v3.Ext[datex2v3.VehicleTypeEnum] {
 func isLaneManagement(dst reflect.Value, typ datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum) bool {
 	r, ok := dst.Interface().(*datex2v3.RoadOrCarriagewayOrLaneManagement)
 	return ok && r.RoadOrCarriagewayOrLaneManagementType.Value == typ
+}
+
+// closureTypes are the management types that close a road, a carriageway or lanes.
+var closureTypes = map[string]bool{"roadClosed": true, "carriagewayClosures": true, "laneClosures": true}
+
+// isClosure reports whether a converted record is itself a closure.
+func isClosure(dst reflect.Value) bool {
+	r, ok := dst.Interface().(*datex2v3.RoadOrCarriagewayOrLaneManagement)
+	return ok && closureTypes[string(r.RoadOrCarriagewayOrLaneManagementType.Value)]
+}
+
+// closureCausesOf returns the ids of the records that a closure record of the situation names as
+// its cause. Records the import leaves out (ended, cancelled) name none.
+func closureCausesOf(s *datex2v2.Situation) map[string]bool {
+	ids := map[string]bool{}
+	for _, r := range s.SituationRecord {
+		m, ok := r.(*datex2v2.RoadOrCarriagewayOrLaneManagement)
+		if !ok || !closureTypes[string(m.RoadOrCarriagewayOrLaneManagementType)] || lifeCycle(r.SituationRecordBase()) != "" {
+			continue
+		}
+		if mc, ok := m.Cause.(*datex2v2.ManagedCause); ok && mc.ManagedCause != nil {
+			ids[mc.ManagedCause.ID] = true
+		}
+	}
+	return ids
 }
 
 // laneCode decodes a lane code and reports why it cannot be.
@@ -527,6 +571,21 @@ func withoutLanes(l datex2v3.LocationReferenceG) datex2v3.LocationReferenceG {
 		if spd := nl.SupplementaryPositionalDescription; spd != nil {
 			for i := range spd.Carriageway {
 				spd.Carriageway[i].Lane = nil
+			}
+		}
+	}
+	return l
+}
+
+// numberedLanes returns a copy of the location that keeps only the lanes with a lane number. A lane
+// closure names the closed lanes of the travel direction; a closed hard shoulder stays on the
+// source record.
+func numberedLanes(l datex2v3.LocationReferenceG) datex2v3.LocationReferenceG {
+	l = clone(l)
+	for _, nl := range networkLocations(l) {
+		if spd := nl.SupplementaryPositionalDescription; spd != nil {
+			for i := range spd.Carriageway {
+				spd.Carriageway[i].Lane = slices.DeleteFunc(spd.Carriageway[i].Lane, func(ln datex2v3.Lane) bool { return ln.LaneNumber == nil })
 			}
 		}
 	}

@@ -164,16 +164,31 @@ record for each of them. A derived record:
   of the source;
 - points to the source through `cause/managedCause`;
 - takes the times, the probability, the source, the validity and the operator action status of the
-  source, and its location without the lanes;
+  source, and its location; only a lane closure keeps the lanes that have a number, the others leave
+  the lanes out;
 - follows directly after its source record in the situation.
 
 | MDM content | Derived v3.7 record | Condition |
 |---|---|---|
+| `x` on a lane of the direction of travel, and a lane of that direction drivable | `RoadOrCarriagewayOrLaneManagement` `laneClosures`, with the closed lanes | unless the source record is a closure, or a closure record of the situation names it as its cause |
+| `x` on lanes of the direction of travel, and no lane of that direction drivable on either carriageway | `RoadOrCarriagewayOrLaneManagement` `roadClosed` | as for `laneClosures` |
 | `w` in the lane code | `RoadOrCarriagewayOrLaneManagement` `singleAlternateLineTraffic` | unless the source record has that type already |
 | `o` or `e` left of the separator (a lane of the direction of travel on the opposite carriageway) | `RoadOrCarriagewayOrLaneManagement` `contraflow` | unless the source record has that type already |
 | `laneRestriction` with `lane` `allLanesCompleteCarriageway` and `maxVehicleWeight` | `RoadOrCarriagewayOrLaneManagement` `weightRestrictionInOperation`, gross weight greater than the limit | a drivable lane; a weight above 100 t or not above 0 is a warning and derives nothing |
 | `residualHeight` | `RoadOrCarriagewayOrLaneManagement` `heightRestrictionInOperation`, vehicle height greater than the limit | a drivable lane |
 | `mainSpeedLimit` above 0 | `SpeedManagement` `speedRestrictionInOperation` with `temporarySpeedLimit` | a drivable lane; MDM closures write `0.0` |
+
+The RTTI reference profile publishes lane and road closures as `RoadOrCarriagewayOrLaneManagement`
+records; in MDM they are often only in the lane code of a works record. A closure record is a
+`RoadOrCarriagewayOrLaneManagement` with the type `roadClosed`, `carriagewayClosures` or
+`laneClosures`. MDM feeds usually publish a `roadClosed` record with the works record as its
+`managedCause` when no lane stays open, so a derived `roadClosed` is rare; closures of single lanes
+usually have no record of their own. A closed hard shoulder stays on the source record and alone
+derives no record.
+
+When the travel direction keeps a lane on the opposite carriageway (contraflow) or in alternate
+one-lane traffic, the road stays open in that direction, so the closure is `laneClosures`, not
+`roadClosed`, next to the derived `contraflow` or `singleAlternateLineTraffic` record.
 
 The vehicle characteristics of a derived limit carry `vehicleType` `anyVehicle`, because the RTTI
 profile requires a vehicle type. A weight limit on a single lane is not derived (info), nor are
