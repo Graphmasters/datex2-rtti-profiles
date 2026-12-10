@@ -2,8 +2,10 @@ package main
 
 import (
 	"bytes"
+	"compress/gzip"
 	"context"
 	"flag"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -97,6 +99,49 @@ func TestStdinAndOutputFile(t *testing.T) {
 	}
 	if !strings.Contains(stderr.String(), "0 errors") {
 		t.Errorf("text report has no summary line:\n%s", stderr.String())
+	}
+}
+
+// With -gzip the output is the golden output compressed with gzip, to a file and to stdout, and
+// the same input compresses to the same bytes. The report stays uncompressed.
+func TestGzip(t *testing.T) {
+	t.Chdir(testdata)
+	tmp := t.TempDir()
+	for _, format := range []string{"xml", "json"} {
+		t.Run(format, func(t *testing.T) {
+			file := filepath.Join(tmp, "out."+format+".gz")
+			args := []string{"-gzip", "-output", format, "-config", "mdm-roadworks.config.json", "mdm-roadworks.xml"}
+			var stdout, stderr bytes.Buffer
+			if code := run(context.Background(), append([]string{"-o", file}, args...), strings.NewReader(""), &stdout, &stderr); code != exitOK {
+				t.Fatalf("exit %d: %s", code, stderr.String())
+			}
+			if !strings.Contains(stderr.String(), "0 errors") {
+				t.Errorf("the text report is missing or compressed:\n%s", stderr.String())
+			}
+			toFile, err := os.ReadFile(file) // #nosec G304 -- test temp file
+			if err != nil {
+				t.Fatal(err)
+			}
+			stdout.Reset()
+			if code := run(context.Background(), args, strings.NewReader(""), &stdout, io.Discard); code != exitOK {
+				t.Fatalf("exit %d to stdout", code)
+			}
+			if !bytes.Equal(stdout.Bytes(), toFile) {
+				t.Errorf("stdout and -o differ with -gzip")
+			}
+			zr, err := gzip.NewReader(bytes.NewReader(toFile))
+			if err != nil {
+				t.Fatalf("not gzip: %v", err)
+			}
+			if zr.Name != "" || !zr.ModTime.IsZero() {
+				t.Errorf("gzip header carries name %q and time %v, want neither", zr.Name, zr.ModTime)
+			}
+			got, err := io.ReadAll(zr)
+			if err != nil {
+				t.Fatal(err)
+			}
+			compare(t, filepath.Join("golden", "mdm-roadworks."+format), got)
+		})
 	}
 }
 

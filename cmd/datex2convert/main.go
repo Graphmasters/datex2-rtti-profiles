@@ -1,13 +1,13 @@
 // Command datex2convert converts a DATEX II v2.3 XML document into DATEX II v3.7 XML or JSON.
 //
 //	datex2convert [-config feed.json] [-profile mdm-baustellen-04-00-00] [-flag source-crs=EPSG:25832]...
-//	              [-output xml|json] [-full] [-report report.json] [-v] [-o out.xml] [in.xml ... | -]
+//	              [-output xml|json] [-full] [-gzip] [-report report.json] [-v] [-o out.xml] [in.xml ... | -]
 //
 // It is a thin wrapper around the importer package and behaves exactly like it. Several input
 // files are combined into one publication (importer.ImportAll); situation and record ids must be
 // unique across them unless flag deduplicate-ids is set, which keeps the first. The output is
-// restricted to the RTTI profile unless -full is given. The report goes to stderr as text, or to
-// the -report file as JSON.
+// restricted to the RTTI profile unless -full is given; -gzip compresses it. The report goes to
+// stderr as text, or to the -report file as JSON.
 //
 // Exit codes: 0 converted, 1 the conversion failed (errors under on-error "fail"), 2 usage or
 // configuration error.
@@ -15,6 +15,7 @@ package main
 
 import (
 	"bytes"
+	"compress/gzip"
 	"context"
 	"encoding/json"
 	"errors"
@@ -67,7 +68,7 @@ func (f flagValues) Set(s string) error {
 
 type options struct {
 	config, profile, output, report, out string
-	full, verbose                        bool
+	full, gzip, verbose                  bool
 	flags                                flagValues
 	inputs                               []string
 }
@@ -94,6 +95,7 @@ func parseArgs(args []string, stderr io.Writer) (options, error) {
 	fs.Var(o.flags, "flag", "import flag name=value, repeatable; a value that is not JSON is a string, a bare name is true")
 	fs.StringVar(&o.output, "output", "xml", "output format: xml or json")
 	fs.BoolVar(&o.full, "full", false, "keep the full DATEX II v3.7 model instead of the RTTI profile")
+	fs.BoolVar(&o.gzip, "gzip", false, "compress the output with gzip; the report stays uncompressed")
 	fs.StringVar(&o.report, "report", "", "write the report as JSON to this file instead of text to stderr")
 	fs.BoolVar(&o.verbose, "v", false, "text report: list info issues too")
 	fs.StringVar(&o.out, "o", "", "output file (default stdout)")
@@ -209,6 +211,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 
 	payload, rep, importErr := im.ImportAll(ctx, sources...)
 	var out bytes.Buffer
+	var data []byte
 	if importErr == nil {
 		var encIssues []diag.Issue
 		if o.output == "json" {
@@ -217,8 +220,14 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 			encIssues, err = datex2v3.EncodeXML(&out, payload)
 		}
 		rep.Add(encIssues...)
-		if err != nil {
+		data = out.Bytes()
+		switch {
+		case err != nil:
 			importErr = fmt.Errorf("encode: %w", err)
+		case o.gzip:
+			if data, err = gzipBytes(data); err != nil {
+				importErr = fmt.Errorf("gzip: %w", err)
+			}
 		}
 	}
 	if err := writeReport(o, rep, stderr); err != nil {
@@ -229,11 +238,28 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		msg.printf("datex2convert: %v\n", importErr)
 		return exitFailed
 	}
-	if err := writeOutput(o.out, out.Bytes(), stdout); err != nil {
+	if err := writeOutput(o.out, data, stdout); err != nil {
 		msg.printf("datex2convert: %v\n", err)
 		return exitUsage
 	}
 	return exitOK
+}
+
+// gzipBytes compresses b with gzip at the highest level. The gzip header carries no name and no
+// time, so the same output always compresses to the same bytes.
+func gzipBytes(b []byte) ([]byte, error) {
+	var z bytes.Buffer
+	w, err := gzip.NewWriterLevel(&z, gzip.BestCompression)
+	if err != nil {
+		return nil, err
+	}
+	if _, err := w.Write(b); err != nil {
+		return nil, err
+	}
+	if err := w.Close(); err != nil {
+		return nil, err
+	}
+	return z.Bytes(), nil
 }
 
 func writeOutput(path string, b []byte, stdout io.Writer) error {
