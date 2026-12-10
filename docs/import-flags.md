@@ -34,6 +34,7 @@ add their own flags (see [Architecture](architecture.md#custom-flags)).
 | [`validity-status`](#validity-status) | a v3.7 `validityStatus`, e.g. `"planned"` | Sets the validity status of every record |
 | [`roadworks-duration`](#roadworks-duration) | a v3.7 roadworks duration, e.g. `"longTerm"` | Duration of roadworks that have none |
 | [`deduplicate-ids`](#deduplicate-ids) | `true` or `false` | Keeps the first of several situations or records with the same id |
+| [`simplify-lines`](#simplify-lines) | object, e.g. `{"tolerance": 2, "min-points": 11}` | Simplifies long lines with the Douglas–Peucker algorithm |
 
 ## Coordinate systems
 
@@ -193,3 +194,37 @@ combined into one publication. Without this flag a repeated id is an error (`ids
 With `true`, the first situation or record with an id wins, in the order of the inputs, and later
 ones with the same id are left out before the conversion. The report lists each of them as a
 warning and under "dropped". `false` is the same as not setting the flag.
+
+## simplify-lines
+
+Some feeds draw their lines with many more vertices than a router or a map needs, and with zigzags
+of a few centimetres where the line turns back on itself, which polyline checks count as a defect.
+This flag simplifies the GML lines of linear locations with the Douglas–Peucker algorithm:
+
+```json
+{
+  "profile": "mdm-baustellen-04-00-00",
+  "flags": {
+    "source-crs": "EPSG:25832",
+    "simplify-lines": {"tolerance": 2, "min-points": 11}
+  }
+}
+```
+
+- `tolerance` (required): a distance in metres greater than 0. The simplified line keeps the first
+  and the last vertex and every vertex that lies more than this distance from it, so no vertex of
+  the original line is further than `tolerance` from the result. The kept vertices are vertices of
+  the original line; none moves.
+- `min-points` (optional, at least 3, default 3): only lines with at least this many vertices are
+  simplified; `11` simplifies lines with more than 10 vertices.
+
+The importer simplifies after the conversion, before the RTTI profile restriction, every line of a
+linear location: in records, in the situation summary, in groups of locations and in alternative
+routes. Polygons are left as they are. Distances are measured in a plane around the mean latitude
+of each line. The report has one info (`flag.applied`) with the number of simplified lines and
+their vertices before and after.
+
+The algorithm removes turn-backs shorter than the tolerance, but keeps one that runs further out:
+a line that overshoots a junction by tens of metres and comes back still does so afterwards.
+Simplification changes most lines of a feed by up to the tolerance; use it only where that
+precision is not needed.

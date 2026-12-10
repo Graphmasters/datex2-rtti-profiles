@@ -35,6 +35,7 @@ werden. Programme, die das Go-Modul nutzen, können eigene Flags ergänzen (sieh
 | [`validity-status`](#validity-status) | ein `validityStatus` von v3.7, z. B. `"planned"` | Setzt den Gültigkeitsstatus jeder Meldung |
 | [`roadworks-duration`](#roadworks-duration) | eine Baustellendauer von v3.7, z. B. `"longTerm"` | Dauer von Baustellen, die keine haben |
 | [`deduplicate-ids`](#deduplicate-ids) | `true` oder `false` | Behält die erste von mehreren Situationen oder Meldungen mit derselben ID |
+| [`simplify-lines`](#simplify-lines) | Objekt, z. B. `{"tolerance": 2, "min-points": 11}` | Vereinfacht lange Linien mit dem Douglas-Peucker-Algorithmus |
 
 ## Koordinatensysteme
 
@@ -201,3 +202,39 @@ ein Fehler (`ids.duplicate`).
 Mit `true` gewinnt die erste Situation oder Meldung mit einer ID, in der Reihenfolge der Eingaben,
 und spätere mit derselben ID entfallen vor der Umwandlung. Der Bericht führt jede davon als Warnung
 und unter „dropped“ auf. `false` wirkt wie ein nicht gesetztes Flag.
+
+## simplify-lines
+
+Manche Feeds zeichnen ihre Linien mit viel mehr Stützpunkten, als ein Router oder eine Karte
+braucht, und mit Zickzacks von wenigen Zentimetern, an denen die Linie auf sich selbst zurückläuft;
+Prüfungen von Polylinien zählen das als Fehler. Dieses Flag vereinfacht die GML-Linien linearer
+Ortsangaben mit dem Douglas-Peucker-Algorithmus:
+
+```json
+{
+  "profile": "mdm-baustellen-04-00-00",
+  "flags": {
+    "source-crs": "EPSG:25832",
+    "simplify-lines": {"tolerance": 2, "min-points": 11}
+  }
+}
+```
+
+- `tolerance` (Pflicht): ein Abstand in Metern größer als 0. Die vereinfachte Linie behält den
+  ersten und den letzten Stützpunkt und jeden Stützpunkt, der weiter als dieser Abstand von ihr
+  entfernt liegt; kein Stützpunkt der ursprünglichen Linie liegt also weiter als `tolerance` vom
+  Ergebnis entfernt. Die behaltenen Stützpunkte sind Stützpunkte der ursprünglichen Linie; keiner
+  wird verschoben.
+- `min-points` (optional, mindestens 3, Vorgabe 3): Nur Linien mit mindestens so vielen
+  Stützpunkten werden vereinfacht; `11` vereinfacht Linien mit mehr als 10 Stützpunkten.
+
+Der Importer vereinfacht nach der Umwandlung, vor der Beschränkung auf das RTTI-Profil, jede Linie
+einer linearen Ortsangabe: in Meldungen, in der Zusammenfassung der Situation, in Gruppen von
+Ortsangaben und in Alternativrouten. Polygone bleiben, wie sie sind. Abstände werden in einer Ebene
+um die mittlere Breite jeder Linie gemessen. Der Bericht hat eine Info (`flag.applied`) mit der
+Anzahl der vereinfachten Linien und ihren Stützpunkten vorher und nachher.
+
+Der Algorithmus entfernt Kehren, die kürzer als die Toleranz sind, behält aber eine, die weiter
+hinausläuft: Eine Linie, die Dutzende Meter über eine Kreuzung hinausschießt und zurückkommt, tut
+das auch danach. Die Vereinfachung ändert die meisten Linien eines Feeds um bis zur Toleranz;
+sie passt nur dort, wo diese Genauigkeit nicht gebraucht wird.

@@ -24,11 +24,12 @@ English: [CHANGELOG.md](CHANGELOG.md)
   die Dritte erweitern können. Flags: `source-crs`, `point-coordinates-crs`, `srs-name-aliases`,
   `operator-action-fallback`, `validity-status`, `roadworks-duration`,
   `linear-extension-pos-list`, `zero-section-whole-element`, `keep-rerouting-location`,
-  `route-weight-scale`, `deduplicate-ids`. MDM-Fahrstreifencodes werden Fahrstreifennummern und
-  abgeleitete Meldungen für Fahrstreifensperrungen, Straßensperrungen, Wechselverkehr und
-  Gegenverkehr auf der Gegenfahrbahn. Ein Stützpunkt einer Linie, der dem Stützpunkt davor gleicht,
-  entfällt, auch wenn erst das Runden auf 7 Nachkommastellen zwei Stützpunkte, die weniger als etwa
-  1 cm auseinanderliegen, gleich macht (`coords.repeated-vertex`).
+  `route-weight-scale`, `deduplicate-ids`, `simplify-lines` (Douglas-Peucker, nur auf Wunsch).
+  MDM-Fahrstreifencodes werden Fahrstreifennummern und abgeleitete Meldungen für
+  Fahrstreifensperrungen, Straßensperrungen, Wechselverkehr und Gegenverkehr auf der
+  Gegenfahrbahn. Ein Stützpunkt einer Linie, der dem Stützpunkt davor gleicht, entfällt, auch wenn
+  erst das Runden auf 7 Nachkommastellen zwei Stützpunkte, die weniger als etwa 1 cm
+  auseinanderliegen, gleich macht (`coords.repeated-vertex`).
 - `geo`: Lesen von `srsName` und Umrechnung von UTM-Koordinaten in Breite und Länge.
 - `diag`: der Importbericht.
 - `cmd/datex2convert`: Kommandozeilen-Konverter von v2.3-XML nach v3.7-XML oder -JSON.
