@@ -284,7 +284,10 @@ classDiagram
 ## Carriageways and lanes
 
 Lane-level information: which carriageway is affected, how many lanes it has and which lanes are
-closed. `laneNumber` counts from the verge, as DATEX II v3 defines it.
+closed. `laneNumber` counts from the verge, as DATEX II v3 defines it: lane 1 is the lane next to the
+hard shoulder. The RTTI reference profile counts driving lanes without the hard shoulder
+([number of lanes](https://docs.datex2.eu/v3.7/recommended-profiles/rrp/rtti/rtti-670/1-i-a3-number-of-lanes/)), so the hard shoulder has no `laneNumber`: a `lane` for it carries only
+`laneUsage` `hardShoulder`.
 
 <!-- BEGIN GENERATED view carriageways-and-lanes -->
 ```mermaid
