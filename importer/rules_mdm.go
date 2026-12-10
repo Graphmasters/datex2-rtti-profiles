@@ -148,7 +148,8 @@ func gmlLineString(c *d2rt.MapCtx, src, dst reflect.Value) {
 }
 
 // latLonPosList transforms the coordinate pairs of a line, in the system sourceCRS gives for
-// srsName, into a WGS84 posList of latitude and longitude. label names the list in findings.
+// srsName, into a WGS84 posList of latitude and longitude, without vertices equal to the vertex
+// before them. label names the list in findings.
 func latLonPosList(c *d2rt.MapCtx, label, posList string, srsName *string) (string, bool) {
 	crs, ok := sourceCRS(c, srsName)
 	if !ok {
@@ -159,7 +160,7 @@ func latLonPosList(c *d2rt.MapCtx, label, posList string, srsName *string) (stri
 		issuef(c, CodeCoordinates, diag.Error, "%s has %d numbers; a line needs at least two coordinate pairs", label, len(fields))
 		return "", false
 	}
-	out := make([]string, 0, len(fields))
+	line := make([][2]float64, 0, len(fields)/2)
 	for i := 0; i < len(fields); i += 2 {
 		a, err1 := strconv.ParseFloat(fields[i], 64)
 		b, err2 := strconv.ParseFloat(fields[i+1], 64)
@@ -180,9 +181,15 @@ func latLonPosList(c *d2rt.MapCtx, label, posList string, srsName *string) (stri
 		} else {
 			lat, lon = round7(lat), round7(lon)
 		}
-		out = append(out, formatCoord(lat), formatCoord(lon))
+		line = append(line, [2]float64{lat, lon})
 	}
-	return strings.Join(out, " "), true
+	line, repeated := dropRepeatedVertices(line)
+	if len(line) < 2 {
+		issuef(c, CodeCoordinates, diag.Error, "%s has %d different points; a line needs at least two", label, len(line))
+		return "", false
+	}
+	reportRepeatedVertices(c, label, repeated, !crs.Geographic())
+	return writePosList(line), true
 }
 
 // sourceCRS returns the system of GML coordinates: the srsName if it is geographic or confirmed by

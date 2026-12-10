@@ -11,6 +11,7 @@ const (
 	CodeCRS           diag.Code = "coords.crs"               // a coordinate reference system that is not accepted
 	CodeCoordinates   diag.Code = "coords.invalid"           // coordinates that cannot be read or are out of range
 	CodeAxisOrder     diag.Code = "coords.axis-order"        // latitude and longitude look swapped
+	CodeVertexRepeat  diag.Code = "coords.repeated-vertex"   // line vertices equal to the vertex before them, dropped
 	CodeLaneSymbol    diag.Code = "lanes.unknown-symbol"     // a symbol the MDM lane code does not define
 	CodeLanes         diag.Code = "lanes.invalid"            // a lane code that cannot be decoded
 	CodeActionPlan    diag.Code = "mdm.action-plan"          // a plain OperatorAction without a known action plan code

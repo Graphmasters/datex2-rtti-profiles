@@ -218,6 +218,12 @@ und Länge. Der Importer rechnet sie um, gerundet auf 7 Nachkommastellen (etwa 1
   (`coords.invalid`); mit ihm sind es Werte, die geografisch aussehen.
 - Koordinaten, deren Breite wie eine Länge aussieht und umgekehrt, sind ein Fehler
   (`coords.axis-order`), in Punkten und in `posList`.
+- Ein Stützpunkt einer Linie, der dem Stützpunkt davor gleicht, entfällt (Info
+  `coords.repeated-vertex`, eine je Linie mit der Anzahl). Das Runden macht Stützpunkte, die weniger
+  als etwa 1 cm auseinanderliegen, gleich; ein Feed, dessen Linien solche Beinahe-Dubletten
+  enthalten, verliert sie hier. Ein wiederholter Stützpunkt trägt nichts zur Linie bei, und das
+  TISA RTTI 5-Star Rating zählt ihn als Fehler der Polylinie. Eine Linie, die danach weniger als
+  zwei verschiedene Punkte hat, ist ein Fehler (`coords.invalid`).
 
 Die Werte stehen unter [Import-Flags](import-flags_de.md).
 

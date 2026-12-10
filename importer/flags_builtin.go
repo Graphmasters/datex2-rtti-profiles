@@ -25,6 +25,7 @@ const (
 	FlagKeepReroutingLocation  = "keep-rerouting-location"
 	FlagRouteWeightScale       = "route-weight-scale"
 	FlagZeroSectionWhole       = "zero-section-whole-element"
+	FlagSimplifyLines          = "simplify-lines"
 )
 
 func builtinSpecs() []FlagSpec {
@@ -86,6 +87,12 @@ func builtinSpecs() []FlagSpec {
 			Name:  FlagZeroSectionWhole,
 			Usage: `true: a section from 0 m to 0 m of a linear element given by points stands for the whole element`,
 			Parse: parseBoolFlag(FlagZeroSectionWhole, ZeroSectionWholeFlag{}),
+		},
+		{
+			Name:  FlagSimplifyLines,
+			Usage: `simplify lines with the Douglas–Peucker algorithm: tolerance in metres and the fewest vertices a line needs to be simplified, e.g. {"tolerance": 2, "min-points": 11}`,
+			Stage: StageConverted,
+			Parse: parseSimplifyLines,
 		},
 	}
 }

@@ -24,12 +24,14 @@ datex2convert [Optionen] [ein.xml ... | -]
 | `-flag name=wert` | Import-Flag, überschreibt die Konfiguration; wiederholbar. Ein Wert, der kein gültiges JSON ist, gilt als String; ein Name allein heißt `true`. Siehe [Import-Flags](import-flags_de.md). |
 | `-output xml\|json` | Ausgabeformat, Standard `xml`. |
 | `-full` | Das vollständige DATEX-II-v3.7-Modell behalten, statt es auf das RTTI-Profil zu beschränken. |
+| `-gzip` | Die Ausgabe mit gzip komprimieren, auf der höchsten Stufe. Der Bericht bleibt unkomprimiert. |
 | `-o datei` | Ausgabedatei, Standard stdout. |
 | `-report datei` | Den Bericht als JSON in diese Datei schreiben statt als Text nach stderr. |
 | `-v` | Textbericht: auch Infos auflisten. |
 
-Die Eingaben sind Dateien; `-` (einmal) liest stdin. Ohne Eingabe liest `datex2convert` stdin. Ein
-Profil ist Pflicht, aus `-config` oder `-profile`.
+Die Eingaben sind Dateien; `-` (einmal) liest stdin. Ohne Eingabe liest `datex2convert` stdin. Eine
+Eingabe darf gzip-komprimiert sein, auch auf stdin: `datex2convert` erkennt das an ihren ersten
+Bytes, nicht am Namen, und entpackt sie. Ein Profil ist Pflicht, aus `-config` oder `-profile`.
 
 Einen MDM-Feed mit UTM-Koordinaten in JSON nach v3.7 umwandeln:
 
@@ -49,6 +51,14 @@ Dasselbe mit einer Konfigurationsdatei:
 ```bash
 datex2convert -config feed.json -output json -o roadworks.json roadworks.xml
 ```
+
+Die Ausgabe gzip-komprimiert schreiben, etwa um sie zu veröffentlichen:
+
+```bash
+datex2convert -config feed.json -gzip -o roadworks.xml.gz roadworks.xml
+```
+
+Der gzip-Kopf enthält weder Dateinamen noch Zeit; dieselbe Eingabe ergibt also immer dieselben Bytes.
 
 ## Mehrere Eingaben
 
