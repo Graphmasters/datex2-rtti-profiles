@@ -29,8 +29,8 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   (`coords.repeated-vertex`).
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
-- `cmd/datex2convert`: command-line converter from v2.3 XML to v3.7 XML or JSON, optionally
-  gzip-compressed (`-gzip`).
+- `cmd/datex2convert`: command-line converter from v2.3 XML to v3.7 XML or JSON. Inputs may be
+  gzip-compressed, recognised by their first bytes; `-gzip` compresses the output.
 
 ### Documentation
 

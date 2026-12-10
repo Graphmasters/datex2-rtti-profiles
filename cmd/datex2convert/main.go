@@ -1,4 +1,5 @@
 // Command datex2convert converts a DATEX II v2.3 XML document into DATEX II v3.7 XML or JSON.
+// Inputs may be gzip-compressed; the converter recognises them by their first bytes.
 //
 //	datex2convert [-config feed.json] [-profile mdm-baustellen-04-00-00] [-flag source-crs=EPSG:25832]...
 //	              [-output xml|json] [-full] [-gzip] [-report report.json] [-v] [-o out.xml] [in.xml ... | -]
@@ -14,6 +15,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"compress/gzip"
 	"context"
@@ -101,7 +103,7 @@ func parseArgs(args []string, stderr io.Writer) (options, error) {
 	fs.StringVar(&o.out, "o", "", "output file (default stdout)")
 	fs.Usage = func() {
 		msg := &console{w: stderr}
-		msg.printf("usage: datex2convert [options] [in.xml ... | -]\n\nConverts DATEX II v2.3 XML into DATEX II v3.7. Several inputs become one publication.\n\n")
+		msg.printf("usage: datex2convert [options] [in.xml ... | -]\n\nConverts DATEX II v2.3 XML, plain or gzip-compressed, into DATEX II v3.7. Several inputs become one publication.\n\n")
 		fs.PrintDefaults()
 		msg.printf("\nimport flags:\n")
 		for _, s := range importer.Builtin().Specs() {
@@ -187,26 +189,33 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	}
 
 	sources := make([]importer.Source, 0, len(o.inputs))
+	var files []*os.File
 	defer func() {
-		for _, s := range sources {
-			if f, ok := s.Reader.(*os.File); ok && f != stdin {
-				if cerr := f.Close(); cerr != nil {
-					msg.printf("datex2convert: %v\n", cerr)
-				}
+		for _, f := range files {
+			if cerr := f.Close(); cerr != nil {
+				msg.printf("datex2convert: %v\n", cerr)
 			}
 		}
 	}()
 	for _, name := range o.inputs {
+		in := stdin
 		if name == "-" {
-			sources = append(sources, importer.Source{Name: "stdin", Reader: stdin})
-			continue
+			name = "stdin"
+		} else {
+			f, openErr := os.Open(name) // #nosec G304 -- a file the user names
+			if openErr != nil {
+				msg.printf("datex2convert: %v\n", openErr)
+				return exitUsage
+			}
+			files = append(files, f)
+			in = f
 		}
-		f, openErr := os.Open(name) // #nosec G304 -- a file the user names
-		if openErr != nil {
-			msg.printf("datex2convert: %v\n", openErr)
-			return exitUsage
+		r, gzErr := decompressed(name, in)
+		if gzErr != nil {
+			msg.printf("datex2convert: %s: %v\n", name, gzErr)
+			return exitFailed
 		}
-		sources = append(sources, importer.Source{Name: name, Reader: f})
+		sources = append(sources, importer.Source{Name: name, Reader: r})
 	}
 
 	payload, rep, importErr := im.ImportAll(ctx, sources...)
@@ -243,6 +252,38 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		return exitUsage
 	}
 	return exitOK
+}
+
+// decompressed returns a reader of the content of r: unpacked if r starts with the gzip magic
+// bytes 1f 8b, as it is otherwise. An XML document cannot start with these bytes, so the check
+// does not depend on a file name. Several gzip members one after the other are read as one. A
+// read error of a compressed input names the input, as the importer names it only when it reads
+// several.
+func decompressed(name string, r io.Reader) (io.Reader, error) {
+	br := bufio.NewReader(r)
+	magic, err := br.Peek(2)
+	if err != nil || magic[0] != 0x1f || magic[1] != 0x8b {
+		return br, nil // also a short or empty input: the decoder reports it
+	}
+	zr, err := gzip.NewReader(br)
+	if err != nil {
+		return nil, fmt.Errorf("gzip: %w", err)
+	}
+	return gzipInput{name: name, r: zr}, nil
+}
+
+// gzipInput reads a compressed input and names it in read errors.
+type gzipInput struct {
+	name string
+	r    io.Reader
+}
+
+func (g gzipInput) Read(p []byte) (int, error) {
+	n, err := g.r.Read(p)
+	if err != nil && !errors.Is(err, io.EOF) {
+		err = fmt.Errorf("%s: gzip: %w", g.name, err)
+	}
+	return n, err
 }
 
 // gzipBytes compresses b with gzip at the highest level. The gzip header carries no name and no

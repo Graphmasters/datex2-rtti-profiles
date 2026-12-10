@@ -32,8 +32,8 @@ English: [CHANGELOG.md](CHANGELOG.md)
   auseinanderliegen, gleich macht (`coords.repeated-vertex`).
 - `geo`: Lesen von `srsName` und Umrechnung von UTM-Koordinaten in Breite und Länge.
 - `diag`: der Importbericht.
-- `cmd/datex2convert`: Kommandozeilen-Konverter von v2.3-XML nach v3.7-XML oder -JSON, auf Wunsch
-  gzip-komprimiert (`-gzip`).
+- `cmd/datex2convert`: Kommandozeilen-Konverter von v2.3-XML nach v3.7-XML oder -JSON. Eingaben
+  dürfen gzip-komprimiert sein, erkannt an ihren ersten Bytes; `-gzip` komprimiert die Ausgabe.
 
 ### Dokumentation
 

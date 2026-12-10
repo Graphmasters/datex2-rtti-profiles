@@ -29,8 +29,9 @@ datex2convert [options] [in.xml ... | -]
 | `-report file` | Write the report as JSON to this file instead of as text to stderr. |
 | `-v` | Text report: list info issues too. |
 
-The inputs are files; `-` (once) reads stdin. Without an input, `datex2convert` reads stdin. A
-profile is required, from `-config` or `-profile`.
+The inputs are files; `-` (once) reads stdin. Without an input, `datex2convert` reads stdin. An
+input may be gzip-compressed, also on stdin: `datex2convert` recognises it by its first bytes, not
+by its name, and unpacks it. A profile is required, from `-config` or `-profile`.
 
 Convert an MDM feed with UTM coordinates into v3.7 JSON:
 
