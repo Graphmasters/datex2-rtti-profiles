@@ -135,7 +135,10 @@ Zeichenfolge, von links nach rechts in Fahrtrichtung (MDM-Dokument, Abschnitt 5.
 
 Die Fahrtrichtung liegt rechts vom Mittelstreifen `2` oder, ohne ihn, von der Abgrenzung `1`.
 Fahrstreifen der Fahrtrichtung werden vom Fahrbahnrand aus gezählt: Fahrstreifen 1 liegt am
-Standstreifen, so wie v3.7 `laneNumber` festlegt. Beispiele aus dem MDM-Dokument:
+Standstreifen, so wie v3.7 `laneNumber` festlegt. Der Standstreifen selbst ist kein nummerierter
+Fahrstreifen und zählt nicht als Fahrstreifen (RTTI-Referenzprofil,
+[Anzahl der Fahrstreifen](https://docs.datex2.eu/v3.7/recommended-profiles/rrp/rtti/rtti-670/1-i-a3-number-of-lanes/)). Ein gesperrter Standstreifen ist deshalb eine `lane` mit
+`laneUsage` `hardShoulder` ohne `laneNumber`. Beispiele aus dem MDM-Dokument:
 
 | Code | Bedeutung | v3.7 |
 |---|---|---|

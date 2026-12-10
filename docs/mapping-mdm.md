@@ -133,7 +133,10 @@ string, left to right in the direction of travel (MDM document, section 5.4, Abb
 
 The direction of travel lies to the right of the central reserve `2` or, without one, of the
 separation `1`. Lanes of the direction of travel are counted from the verge: lane 1 is next to the
-hard shoulder, as v3.7 defines `laneNumber`. Examples from the MDM document:
+hard shoulder, as v3.7 defines `laneNumber`. The hard shoulder itself is not a numbered lane and is not
+counted as a driving lane (RTTI reference profile,
+[number of lanes](https://docs.datex2.eu/v3.7/recommended-profiles/rrp/rtti/rtti-670/1-i-a3-number-of-lanes/)). A closed hard shoulder is therefore a `lane` with `laneUsage`
+`hardShoulder` and no `laneNumber`. Examples from the MDM document:
 
 | Code | Meaning | v3.7 |
 |---|---|---|

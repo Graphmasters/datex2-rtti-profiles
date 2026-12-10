@@ -286,7 +286,10 @@ classDiagram
 ## Fahrbahnen und Fahrstreifen
 
 Angaben auf Fahrstreifenebene: welche Fahrbahn betroffen ist, wie viele Fahrstreifen sie hat und
-welche gesperrt sind. `laneNumber` zählt vom Fahrbahnrand aus, wie DATEX II v3 es festlegt.
+welche gesperrt sind. `laneNumber` zählt vom Fahrbahnrand aus, wie DATEX II v3 es festlegt:
+Fahrstreifen 1 liegt am Standstreifen. Das RTTI-Referenzprofil zählt die Fahrstreifen ohne den
+Standstreifen ([Anzahl der Fahrstreifen](https://docs.datex2.eu/v3.7/recommended-profiles/rrp/rtti/rtti-670/1-i-a3-number-of-lanes/)), deshalb hat der Standstreifen keine `laneNumber`:
+Eine `lane` für ihn trägt nur `laneUsage` `hardShoulder`.
 
 <!-- BEGIN GENERATED view carriageways-and-lanes -->
 ```mermaid
