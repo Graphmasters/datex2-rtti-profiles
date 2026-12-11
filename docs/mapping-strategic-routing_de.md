@@ -29,6 +29,7 @@ classDiagram
     class sRoute["Route"]
     class sWeight["WeightingAndVehicleClassification"]
     class sCause["NonManagedCauseExtended"]
+    class sSignals["TrafficSignalManagement"]
   }
   namespace DATEX_II_v3_7 {
     class vGeneral["GeneralNetworkManagement"]
@@ -37,6 +38,7 @@ classDiagram
     class vRoute["RouteDescription"]
     class vAllocation["BasicAllocation + VehicleCondition"]
     class vCause["Cause"]
+    class vCapacity["CapacityManagement"]
   }
   sGeneral ..> vGeneral : derselbe Meldungstyp
   sStrategy ..> vEnhanced : _networkManagementExtension
@@ -44,6 +46,7 @@ classDiagram
   sRoute ..> vRoute : originalRoute, alternativeRoute
   sWeight ..> vAllocation : routeAllocation
   sCause ..> vCause : causeType
+  sSignals ..> vCapacity : _networkManagementExtension
 ```
 
 ## Routenstrategie
@@ -70,11 +73,31 @@ ihre Routen sind nicht die ausgeschilderten Alternativrouten, die
 | `route/itinerary` | `itinerary` | Seine Orte werden nach den Kernregeln umgewandelt; durch die Punkte der linearen Elemente wird eine Linie gezeichnet (siehe [Linie durch die Punkte](mapping-v2.3_de.md#linie-durch-die-punkte)). |
 | `route/additionalManagement` `capacitiesAvailable` | `capacityAvailable` `true` | Andere Typen werden verworfen (Warnung), ebenso `additionalManagementReference` (Info): Eine Routenbeschreibung hat kein Attribut dafür. |
 | `route/travelTimeData` | — | Verworfen (Warnung): wird nicht umgewandelt. |
-| `generalNetworkManagementExtended` (`TrafficSignalManagement`) | — | Verworfen (Warnung): v3.7 hat keine Lichtsignalsteuerung. |
 
 Das RTTI-Profil behält Routen und Gebiete nur mit einer Ortsangabe des Profils: Die Einschränkung
 entfernt ein Gebiet oder einen Ort einer Route ohne eine solche und eine Route, die ohne Orte bleibt
 (`profile.no-geometry`).
+
+## Lichtsignalanlagen
+
+Eine Meldung, deren Erweiterung ein `TrafficSignalManagement` enthält (längere Grünphasen oder eine
+grüne Welle entlang einer Route), erhält ein `CapacityManagement` von v3.7 in
+`_networkManagementExtension/capacityManagement` derselben Meldung, mit einer
+`CapacityManagementMeasure`. Beide Modelle geben Grünzeiten in Sekunden und Geschwindigkeiten in
+km/h an.
+
+| StrategicRouting | v3.7 | Regel |
+|---|---|---|
+| `generalNetworkManagementExtended` (`TrafficSignalManagement`) | `_networkManagementExtension/capacityManagement/capacityManagementMeasure` | `measure` ist `signalMeasures`. |
+| `trafficSignalManagementType` `extendedGreenPeriod`, `synchronizedTrafficSignals`, `other` | `action` `modifiedGreenPeriod`, `synchronizedTrafficSignals`, `other` | |
+| `additionalGreenTime` | `defaultGreenTimeAdjustment` | |
+| `recommendedSpeed` | `recommendedSpeed` | |
+| `trafficSignal` | `trafficSignal` | Derselbe `index`. |
+| `trafficSignal/additionalGreenTimeOverwrite` | `greenTimeAdjustmentOverride` | |
+| `trafficSignal/midpointOfJunction` | `notionalMidPoint` | Nach den Kernregeln. |
+
+Das RTTI-Profil enthält keine Kapazitätssteuerung: Unter ihm entfernt die Einschränkung
+`capacityManagement` (Warnung `profile.member-not-allowed`). `datex2convert -full` behält sie.
 
 ## Routenanteile
 

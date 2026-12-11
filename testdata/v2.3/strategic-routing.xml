@@ -189,6 +189,42 @@
           </generalNetworkManagementExtended>
         </generalNetworkManagementExtension>
       </situationRecord>
+      <!-- Traffic signals on the alternative route get a longer green period. -->
+      <situationRecord xsi:type="GeneralNetworkManagement" id="SR-1-b" version="1">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-30T08:00:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-07T00:00:00+01:00</overallStartTime>
+            <overallEndTime>2027-01-31T23:59:00+01:00</overallEndTime>
+          </validityTimeSpecification>
+        </validity>
+        <cause xsi:type="ManagedCause">
+          <managedCause targetClass="SituationRecord" id="SR-1-a" version="2"/>
+        </cause>
+        <groupOfLocations xsi:type="Point">
+          <pointByCoordinates><pointCoordinates><latitude>54.3</latitude><longitude>9.59</longitude></pointCoordinates></pointByCoordinates>
+        </groupOfLocations>
+        <complianceOption>advisory</complianceOption>
+        <generalNetworkManagementType>other</generalNetworkManagementType>
+        <generalNetworkManagementExtension>
+          <generalNetworkManagementExtended xsi:type="TrafficSignalManagement">
+            <additionalGreenTime>10</additionalGreenTime>
+            <recommendedSpeed>50</recommendedSpeed>
+            <trafficSignalManagementType>extendedGreenPeriod</trafficSignalManagementType>
+            <trafficSignal index="0">
+              <trafficSignal>
+                <additionalGreenTimeOverwrite>15</additionalGreenTimeOverwrite>
+                <midpointOfJunction>
+                  <pointByCoordinates><pointCoordinates><latitude>54.3</latitude><longitude>9.59</longitude></pointCoordinates></pointByCoordinates>
+                </midpointOfJunction>
+              </trafficSignal>
+            </trafficSignal>
+          </generalNetworkManagementExtended>
+        </generalNetworkManagementExtension>
+      </situationRecord>
     </situation>
   </payloadPublication>
 </d2LogicalModel>
