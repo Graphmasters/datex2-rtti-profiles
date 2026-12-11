@@ -105,7 +105,10 @@ the location through them (see [Line through the points](mapping-v2.3.md#line-th
 The RTTI profile does not include linear referencing. It keeps a `SingleRoadLinearLocation` with
 OpenLR or a GML line as a `LinearLocation` with the same line (`profile.class-demoted`) and removes
 the `pointAlongLinearElement` of a point. A record located only by linear referencing without
-coordinates has no location method of the profile; the restriction removes it.
+coordinates has no location method of the profile; the restriction removes it. For a record that
+keeps a location of the profile, the road names and numbers of the linear elements stay: the
+importer also writes them into the road information of the location
+(`supplementaryPositionalDescription/roadInformation`, see [Locations](mapping-v2.3.md#locations)).
 
 An `Area` may be described by polygons (`areaExtension/areaExtended/polygonArea`); they become a
 GML multipolygon (see [Polygons](mapping-v2.3.md#polygons)).

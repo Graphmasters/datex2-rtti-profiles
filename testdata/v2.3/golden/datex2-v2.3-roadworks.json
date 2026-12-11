@@ -12,6 +12,9 @@
         {
           "idG": "V-1",
           "headerInformation": {
+            "confidentiality": {
+              "value": "noRestriction"
+            },
             "informationStatus": {
               "value": "real"
             }
@@ -43,7 +46,38 @@
                   },
                   "validityTimeSpecification": {
                     "overallStartTime": "2026-12-02T06:00:00Z",
-                    "overallEndTime": "2027-03-31T18:00:00Z"
+                    "overallEndTime": "2027-03-31T18:00:00Z",
+                    "validPeriod": [
+                      {
+                        "periodName": {
+                          "values": [
+                            {
+                              "value": "First and third Saturday of the month",
+                              "lang": "en"
+                            }
+                          ]
+                        },
+                        "recurringDayWeekMonthPeriod": [
+                          {
+                            "comInstanceOfDayWithinMonth": {
+                              "applicableDay": [
+                                {
+                                  "value": "saturday"
+                                }
+                              ],
+                              "applicableInstanceOfDayWithinMonth": [
+                                {
+                                  "value": "firstInstance"
+                                },
+                                {
+                                  "value": "thirdInstance"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
                   }
                 },
                 "impact": {
@@ -207,6 +241,9 @@
         {
           "idG": "V-2",
           "headerInformation": {
+            "confidentiality": {
+              "value": "noRestriction"
+            },
             "informationStatus": {
               "value": "real"
             }

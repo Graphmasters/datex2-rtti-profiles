@@ -11,10 +11,11 @@ namespaces Common LocationReferencing Situation ReroutingManagementEnhanced
 # Payload, situation, record metadata
 Common:PayloadPublication            defaultLanguage publicationCreator publicationTime
 Common:InternationalIdentifier       country nationalIdentifier
-Common:HeaderInformation             informationStatus
+Common:HeaderInformation             informationStatus confidentiality
 Situation:SituationPublication       situation
-Situation:Situation                  headerInformation situationRecord situationSummary situationVersionTime relatedSituation
-Situation:SituationRecord            situationRecordCreationTime probabilityOfOccurrence severity validity locationReference impact cause generalPublicComment source
+Situation:Situation                  headerInformation situationRecord situationSummary situationVersionTime relatedSituation overallSeverity
+Situation:SituationRecord            situationRecordCreationTime probabilityOfOccurrence severity validity locationReference impact cause generalPublicComment source urlLink
+Common:UrlLink                       urlLinkAddress urlLinkDescription urlLinkType
 Situation:Comment                    comment commentDateTime commentType
 Situation:Cause                      managedCause
 Situation:SituationRecordReference   objectReference
@@ -22,15 +23,17 @@ Situation:SituationReference         objectReference
 Common:Source                        sourceName
 
 # Validity
-Common:Validity                      validityStatus validityTimeSpecification
+Common:Validity                      validityStatus validityTimeSpecification overrunning
 Common:OverallPeriod                 overallStartTime overallEndTime validPeriod exceptionPeriod
-Common:Period                        startOfPeriod endOfPeriod recurringTimePeriodOfDay recurringDayWeekMonthPeriod
+Common:Period                        startOfPeriod endOfPeriod recurringTimePeriodOfDay recurringDayWeekMonthPeriod periodName
 Common:TimePeriodOfDay               startTimeOfPeriod endTimeOfPeriod
 Common:DayWeekMonth                  applicableDay
+Common:InstanceOfDayWithinMonth      applicableInstanceOfDayWithinMonth
 
 # Records
 Situation:OperatorAction             actionPlanIdentifier operatorActionStatus
-Situation:Roadworks                  roadworksDurationClassification subjects underTraffic urgentRoadworks
+Situation:Roadworks                  roadworksDurationClassification subjects underTraffic urgentRoadworks mobility
+Situation:Mobility                   mobilityType
 Situation:Subjects                   subjectTypeOfWorks numberOfSubjects
 Situation:MaintenanceWorks           roadMaintenanceType
 Situation:ConstructionWorks          constructionWorkType
@@ -65,7 +68,8 @@ LocationReferencing:AreaLocation     gmlMultiPolygon
 LocationReferencing:GmlMultiPolygon  gmlPolygon
 LocationReferencing:GmlPolygon       exterior
 LocationReferencing:NetworkLocation  supplementaryPositionalDescription destination
-LocationReferencing:SupplementaryPositionalDescription carriageway lengthAffected roadInformation
+LocationReferencing:SupplementaryPositionalDescription carriageway lengthAffected roadInformation sequentialRampNumber
+LocationReferencing:Location         coordinatesForDisplay
 LocationReferencing:RoadInformation  roadName roadNumber
 LocationReferencing:ItineraryByIndexedLocations locationContainedInItinerary
 LocationReferencing:LocationGroupByList locationContainedInGroup

@@ -30,6 +30,8 @@
               <laneStatusCoded>sluuu2xoors</laneStatusCoded>
               <residualHeight>4.0</residualHeight>
               <laneRestriction><lane>allLanesCompleteCarriageway</lane><maxVehicleWeight>7.5</maxVehicleWeight></laneRestriction>
+              <laneRestriction><lane>lane1</lane><minLaneWidth>3.25</minLaneWidth></laneRestriction>
+              <laneRestriction><lane>lane2</lane><minLaneWidth>2.75</minLaneWidth></laneRestriction>
             </impactExtended>
           </impactExtension>
         </impact>

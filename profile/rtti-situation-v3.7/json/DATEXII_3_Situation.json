@@ -287,9 +287,21 @@
           },
           "minItems": 0
         },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
         "locationReference": {
           "title": "locationReference",
           "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "mobility": {
+          "title": "mobility",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Mobility"
         },
         "subjects": {
           "title": "subjects",
@@ -445,6 +457,14 @@
           "type": "array",
           "items": {
             "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
           },
           "minItems": 0
         },
@@ -666,9 +686,21 @@
           },
           "minItems": 0
         },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
         "locationReference": {
           "title": "locationReference",
           "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "mobility": {
+          "title": "mobility",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Mobility"
         },
         "subjects": {
           "title": "subjects",
@@ -700,6 +732,53 @@
         "roadMaintenanceType",
         "validity",
         "locationReference"
+      ]
+    },
+    "Mobility": {
+      "title": "Mobility",
+      "description": "An indication of whether the associated instance of a SituationRecord is mobile (e.g. a march or parade moving along a road) or stationary.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mobilityType": {
+          "title": "mobilityType",
+          "description": "An indication of whether the associated instance of a SituationRecord is mobile (e.g. a march or parade moving along a road) or stationary.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/MobilityTypeEnumG"
+        },
+        "sitMobilityExtensionG": {
+          "title": "sitMobilityExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "mobilityType"
+      ]
+    },
+    "MobilityTypeEnum": {
+      "title": "MobilityTypeEnum",
+      "description": "Types of mobility relating to a situation element defined by a SituationRecord.",
+      "type": "string",
+      "enum": [
+        "mobile",
+        "stationary",
+        "unknown",
+        "extendedG"
+      ]
+    },
+    "MobilityTypeEnumG": {
+      "title": "MobilityTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/MobilityTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
       ]
     },
     "NetworkManagementExtensionTypeG": {
@@ -947,6 +1026,14 @@
           },
           "minItems": 0
         },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
         "locationReference": {
           "title": "locationReference",
           "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
@@ -1178,6 +1265,14 @@
           },
           "minItems": 0
         },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
         "locationReference": {
           "title": "locationReference",
           "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
@@ -1385,6 +1480,11 @@
       "properties": {
         "idG": {
           "type": "string"
+        },
+        "overallSeverity": {
+          "title": "overallSeverity",
+          "description": "The overall assessment of the impact (in terms of severity) that the situation as a whole is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
         },
         "situationVersionTime": {
           "title": "situationVersionTime",
@@ -1684,6 +1784,14 @@
           "type": "array",
           "items": {
             "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
           },
           "minItems": 0
         },

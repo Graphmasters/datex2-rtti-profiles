@@ -29,6 +29,11 @@
         </sit:comment>
       </sit:generalPublicComment>
       <sit:locationReference xsi:type="loc:SingleRoadLinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:roadInformation>
+            <loc:roadName>Beispielstraße</loc:roadName>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
         <loc:openlrLinear>
           <loc:firstDirection>
             <loc:openlrLocationReferencePoint>
@@ -133,8 +138,20 @@
         </com:validityTimeSpecification>
       </sit:validity>
       <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:roadInformation>
+            <loc:roadName>Beispielstraße</loc:roadName>
+            <loc:roadNumber>K999</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
         <loc:pointAlongLinearElement>
           <loc:linearElement xsi:type="loc:LinearElementByPoints">
+            <loc:roadName>
+              <com:values>
+                <com:value lang="de">Beispielstraße</com:value>
+              </com:values>
+            </loc:roadName>
+            <loc:roadNumber>K999</loc:roadNumber>
             <loc:startPointOfLinearElement>
               <loc:referentIdentifier>N-100</loc:referentIdentifier>
               <loc:referentType>referenceMarker</loc:referentType>

@@ -53,7 +53,11 @@ classDiagram
 
 The vehicle types `car` and `lorry` keep their names in v3.7. Everything the two profiles share
 converts by the [MDM rules](mapping-mdm.md): lane codes, derived records, speed limits, comments,
-coordinates and the overall situation.
+coordinates and the overall situation. The one exception is the action plan table
+([Abbildung 20](mapping-mdm.md#plain-operatoraction-abbildung-20)): BaustellenInfo digital does not
+define the action plan codes, so a plain `OperatorAction` gets its type only from flag
+[`operator-action-fallback`](import-flags.md#operator-action-fallback); without it the record fails
+(`mdm.action-plan`).
 
 ## Alternative routes
 

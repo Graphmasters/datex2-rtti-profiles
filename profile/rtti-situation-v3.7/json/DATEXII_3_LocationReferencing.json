@@ -90,6 +90,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "coordinatesForDisplay": {
+          "title": "coordinatesForDisplay",
+          "description": "Coordinates that may be used by clients for visual display on user interfaces.",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/PointCoordinates"
+        },
         "gmlMultiPolygon": {
           "title": "gmlMultiPolygon",
           "$ref": "DATEXII_3_LocationReferencing.json#/$defs/GmlMultiPolygon"
@@ -575,6 +580,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "coordinatesForDisplay": {
+          "title": "coordinatesForDisplay",
+          "description": "Coordinates that may be used by clients for visual display on user interfaces.",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/PointCoordinates"
+        },
         "supplementaryPositionalDescription": {
           "title": "supplementaryPositionalDescription",
           "$ref": "DATEXII_3_LocationReferencing.json#/$defs/SupplementaryPositionalDescription"
@@ -1324,6 +1334,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "coordinatesForDisplay": {
+          "title": "coordinatesForDisplay",
+          "description": "Coordinates that may be used by clients for visual display on user interfaces.",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/PointCoordinates"
+        },
         "supplementaryPositionalDescription": {
           "title": "supplementaryPositionalDescription",
           "$ref": "DATEXII_3_LocationReferencing.json#/$defs/SupplementaryPositionalDescription"
@@ -1475,6 +1490,11 @@
           "title": "locationDescription",
           "description": "Supplementary human-readable description of the location",
           "$ref": "DATEXII_3_Common.json#/$defs/MultilingualString"
+        },
+        "sequentialRampNumber": {
+          "title": "sequentialRampNumber",
+          "description": "The sequential number of an exit/entrance ramp from a given location in a given direction (normally used to indicate a specific exit/entrance in a complex junction/intersection).",
+          "$ref": "DATEXII_3_Common.json#/$defs/NonNegativeInteger"
         },
         "carriageway": {
           "title": "carriageway",

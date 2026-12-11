@@ -84,21 +84,22 @@ v3.7 hat in `_networkManagementExtension` außerdem `capacityManagement` neben
 ## Attribute von Situation, Meldung und gemeinsamen Klassen
 
 In beiden: `Situation/relatedSituation`. Das Strategien-Dokument verknüpft damit eine Strategie
-zum Beispiel mit einer Baustellen-Situation.
+zum Beispiel mit einer Baustellen-Situation. Ebenfalls in beiden: `SituationRecord/urlLink`,
+`HeaderInformation/confidentiality`, `Validity/overrunning` und `Period/periodName`.
 
 Nur in Strategien. Alle sind Attribute von v3.7, die dieses Profil nicht auswählt:
 
 - `Situation`: `informationManager`;
 - `Cause`: `detailedCauseType`, die lange Liste der Ursachen; `Impact`: `delays`;
-- `SituationRecord`: `urlLink`, `nonGeneralPublicComment`; `NetworkManagement`:
+- `SituationRecord`: `nonGeneralPublicComment`; `NetworkManagement`:
   `automaticallyInitiated`, `placesAtWhichApplicable`; `OperatorAction`: `actionOrigin`;
-- `HeaderInformation`: `confidentiality`, `allowedDeliveryChannel`; `Source`: `sourceType`,
+- `HeaderInformation`: `allowedDeliveryChannel`; `Source`: `sourceType`,
   `sourceCountry`, `reliable`;
-- `Validity`: `overrunning`; `Period`: `periodName`, besondere Tage und Feiertage.
+- `Period`: besondere Tage und Feiertage.
 
-Nur in `rtti-situation-v3.7`: `Situation/situationSummary` und `situationVersionTime`,
-`SituationRecord/severity` und `impact` mit den Auswirkungen je Fahrstreifen, und die Angaben zur
-Baustelle.
+Nur in `rtti-situation-v3.7`: `Situation/situationSummary`, `situationVersionTime` und
+`overallSeverity`, `SituationRecord/severity` und `impact` mit den Auswirkungen je Fahrstreifen, und
+die Angaben zur Baustelle.
 
 Strenger in `rtti-situation-v3.7`: Jede `VehicleCharacteristics` braucht einen `vehicleType`. Das
 stammt aus den RTTI-Referenzprofilen, von denen das Profil ausgeht. Strategien erlaubt auch eine
@@ -115,8 +116,10 @@ Strategien erlaubt zusätzlich zu den Ortsangaben dieses Profils:
   Rechteck, Raster, Polygon, geschlossene Linie);
 - Verweise auf vordefinierte Orte (`LocationByReference`, `ItineraryByReference`,
   `LocationGroupByReference`) und `ExternalReferencing`;
-- `coordinatesForDisplay`, die Genauigkeit von Koordinaten und weitere Lagebeschreibungen (zum
-  Beispiel `positionOnCarriageway`, `sequentialRampNumber`).
+- die Genauigkeit von Koordinaten und weitere Lagebeschreibungen (zum Beispiel
+  `positionOnCarriageway`).
+
+Beide Profile haben `coordinatesForDisplay` und `sequentialRampNumber`.
 
 Das Strategien-Dokument empfiehlt GML-Linestrings oder OpenLR. Dieses Profil lässt die übrigen
 Ortsangaben weg, weil Diensteanbieter sie ohne die Ortstabellen oder das Straßennetz des

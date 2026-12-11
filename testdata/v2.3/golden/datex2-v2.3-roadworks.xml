@@ -7,6 +7,7 @@
   </com:publicationCreator>
   <sit:situation id="V-1">
     <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
       <com:informationStatus>real</com:informationStatus>
     </sit:headerInformation>
     <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="V-1-a" version="2">
@@ -18,6 +19,18 @@
         <com:validityTimeSpecification>
           <com:overallStartTime>2026-12-02T06:00:00Z</com:overallStartTime>
           <com:overallEndTime>2027-03-31T18:00:00Z</com:overallEndTime>
+          <com:validPeriod>
+            <com:periodName>
+              <com:values>
+                <com:value lang="en">First and third Saturday of the month</com:value>
+              </com:values>
+            </com:periodName>
+            <com:recurringDayWeekMonthPeriod xsi:type="com:InstanceOfDayWithinMonth">
+              <com:applicableDay>saturday</com:applicableDay>
+              <com:applicableInstanceOfDayWithinMonth>firstInstance</com:applicableInstanceOfDayWithinMonth>
+              <com:applicableInstanceOfDayWithinMonth>thirdInstance</com:applicableInstanceOfDayWithinMonth>
+            </com:recurringDayWeekMonthPeriod>
+          </com:validPeriod>
         </com:validityTimeSpecification>
       </sit:validity>
       <sit:impact>
@@ -121,6 +134,7 @@
   </sit:situation>
   <sit:situation id="V-2">
     <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
       <com:informationStatus>real</com:informationStatus>
     </sit:headerInformation>
     <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="V-2-a" version="1">

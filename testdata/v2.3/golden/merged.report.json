@@ -35,6 +35,15 @@
       "message": "laneStatusCoded \"sluuu2xoors\" decoded into lane counts and lane numbers; the code itself is dropped"
     },
     {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "source": "mdm-roadworks.xml",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/impactExtension/impactExtended",
+      "situationId": "EX-2026-001",
+      "recordId": "1001",
+      "message": "minLaneWidth: residualLaneWidth takes the smallest of 2 widths, 2.75 m"
+    },
+    {
       "code": "derived.record",
       "severity": "info",
       "source": "mdm-roadworks.xml",
@@ -151,13 +160,6 @@
       "message": "derived record 2001_contraflow"
     },
     {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "EX-2026-001",
-      "message": "com:confidentiality is not allowed"
-    },
-    {
       "code": "profile.class-demoted",
       "severity": "warning",
       "path": "payload/situation/situationRecord/locationReference",
@@ -204,13 +206,6 @@
       "situationId": "EX-2026-001",
       "recordId": "1000",
       "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
-    },
-    {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "EX-2026-002",
-      "message": "com:confidentiality is not allowed"
     }
   ],
   "dropped": [

@@ -60,13 +60,15 @@ classDiagram
 | `Situation/@version` | — | Dropped (info): a v3.7 situation has no version. |
 | `Situation/relatedSituation` | `relatedSituation/objectReference` | v3.7 wraps the reference to the other situation, with its `id` and `version`, in a `SituationReference`. |
 | `headerInformation/urgency`, `areaOfInterest` | — | Dropped (info): v3.7 has neither. |
+| `headerInformation/confidentiality` `restrictedToAuthoritiesTrafficOperatorsAndPublishers`, `restrictedToAuthoritiesTrafficOperatorsAndVms` | `confidentiality` `_extended`, with the v2.3 value as the extended value | v3.7 has neither value. `_extended` keeps the v2.3 value, so the conversion neither widens nor narrows who may use the content (info `convert.enum-value`). |
 | `SituationRecord/groupOfLocations` | `locationReference` | Renamed; the location classes are mapped below. |
 | `SituationRecord/management/lifeCycleManagement` | — | A record with `end` or `cancel` set to true is left out (`record.ended`). |
 | plain `OperatorAction` | a record type | v3.7 has no plain operator action. MDM Baustellen types it by its action plan code, MDM Verkehrsmeldungen as an "other" message ([GenericSituationRecord](mapping-traffic-messages.md#message-types)). Otherwise flag `operator-action-fallback` decides; without it the record fails (`mdm.action-plan`). |
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Renamed. |
+| `DayWeekMonth` with `applicableWeek` | `InstanceOfDayWithinMonth` with `applicableInstanceOfDayWithinMonth` | v2.3 counts the weeks of a month from its first day: week 1 is days 1 to 7, week 5 has at most three days. Week n therefore holds the n-th instance of each weekday, so `firstWeekOfMonth` becomes `firstInstance`, and so on. Without `applicableDay` all seven days are written (info `validity.period`), because an instance names a weekday. `CalendarWeekWithinMonth` of v3.7 counts calendar weeks from Monday and does not match. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | One v3.7 class. A managed cause keeps its reference to the record. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Moved to the main carriageway of each road location. |
-| `Impact/trafficConstrictionType` | — | Dropped (warning): v3.7 has no member for it. |
+| `Impact/trafficConstrictionType` | `trafficConstrictionType` of the record | v3.7 has it only on traffic element records (`TrafficElement`, for example `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); the importer copies it there. On other records it is dropped (warning). |
 | record types outside the RTTI profile (for example `Accident`) | the same | Converted into the full model; the profile restriction removes them. |
 
 ## Locations
@@ -100,6 +102,7 @@ classDiagram
 | v2.3 | v3.7 | Rule |
 |---|---|---|
 | `Linear` | `LinearLocation` | With `linearWithinLinearElement` it becomes `SingleRoadLinearLocation`; the RTTI profile keeps it as `LinearLocation` without the linear referencing. |
+| `linearElement/roadName`, `roadNumber` | `supplementaryPositionalDescription/roadInformation` | Copied in addition to the linear referencing, one `roadInformation` per distinct road, unless the location has road information already. A name or a number alone is left out when another linear element gives it together with a number or a name. The RTTI profile removes the linear referencing but keeps the road information, so the road names and numbers stay. |
 | `Point`, `Area` | `PointLocation`, `AreaLocation` | |
 | `NonOrderedLocationGroupByList` | `LocationGroupByList` | `locationContainedInNonOrderedGroup` becomes `locationContainedInGroup`. |
 | `Location/locationForDisplay` | `coordinatesForDisplay` | Renamed. |

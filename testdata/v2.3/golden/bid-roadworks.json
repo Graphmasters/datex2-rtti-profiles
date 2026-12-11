@@ -13,6 +13,9 @@
           "idG": "BID-1",
           "situationVersionTime": "2026-11-30T08:00:00+01:00",
           "headerInformation": {
+            "confidentiality": {
+              "value": "noRestriction"
+            },
             "informationStatus": {
               "value": "real"
             }
@@ -100,6 +103,11 @@
                         "posList": "50.093837 7.6019117 50.0942218 7.6039977 50.0944269 7.6060889"
                       }
                     }
+                  }
+                },
+                "mobility": {
+                  "mobilityType": {
+                    "value": "stationary"
                   }
                 }
               }

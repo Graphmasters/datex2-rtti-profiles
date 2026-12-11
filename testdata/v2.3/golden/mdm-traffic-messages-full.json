@@ -58,6 +58,15 @@
                 ],
                 "locationReference": {
                   "locSingleRoadLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadName": "Beispielstraße"
+                          }
+                        }
+                      ]
+                    },
                     "openlrLinear": {
                       "firstDirection": {
                         "openlrLocationReferencePoint": [
@@ -213,10 +222,29 @@
                 },
                 "locationReference": {
                   "locPointLocation": {
+                    "supplementaryPositionalDescription": {
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadName": "Beispielstraße",
+                            "roadNumber": "K999"
+                          }
+                        }
+                      ]
+                    },
                     "pointAlongLinearElement": [
                       {
                         "linearElement": {
                           "locLinearElementByPoints": {
+                            "roadName": {
+                              "values": [
+                                {
+                                  "value": "Beispielstraße",
+                                  "lang": "de"
+                                }
+                              ]
+                            },
+                            "roadNumber": "K999",
                             "startPointOfLinearElement": {
                               "referentIdentifier": "N-100",
                               "referentType": {
