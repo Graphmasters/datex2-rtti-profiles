@@ -79,7 +79,7 @@ The RTTI profile keeps routes and routing areas only with a location method of t
 restriction removes a routing area or a location of an itinerary that has none, and an itinerary
 left without locations (`profile.no-geometry`). It selects neither `capacityAvailable` nor
 `capacityManagementMeasure` of a route: the restriction removes them (warning
-`profile.member-not-allowed`), `datex2convert -full` keeps them.
+`profile.member-not-allowed`); `datex2convert -full` keeps them.
 
 ## Traffic signals
 
@@ -98,8 +98,9 @@ and speeds in km/h.
 | `trafficSignal/additionalGreenTimeOverwrite` | `greenTimeAdjustmentOverride` | |
 | `trafficSignal/midpointOfJunction` | `notionalMidPoint` | Converts by the core rules. |
 
-The RTTI profile has no capacity management: under it, the restriction removes `capacityManagement`
-(warning `profile.member-not-allowed`). `datex2convert -full` keeps it.
+The RTTI profile has no capacity management: the restriction removes `capacityManagement` (warning
+`profile.member-not-allowed`) and the `_networkManagementExtension` it leaves empty;
+`datex2convert -full` keeps both.
 
 ## Route shares
 

@@ -353,6 +353,30 @@ func TestRouteAdditionalManagement(t *testing.T) {
 	}
 }
 
+// Each type of traffic signal management becomes the action of the signal measure.
+func TestTrafficSignalActions(t *testing.T) {
+	for typ, want := range map[string]datex2v3.CapacityManagementActionEnum{
+		"extendedGreenPeriod":        datex2v3.CapacityManagementActionModifiedGreenPeriod,
+		"synchronizedTrafficSignals": datex2v3.CapacityManagementActionSynchronizedTrafficSignals,
+		"other":                      datex2v3.CapacityManagementActionOther,
+	} {
+		ext := `<generalNetworkManagementExtended xsi:type="TrafficSignalManagement"><trafficSignalManagementType>` + typ +
+			`</trafficSignalManagementType></generalNetworkManagementExtended>`
+		p, rep, err := importAll(t, newImporter(t, ProfileStrategicRouting, nil), srDoc(srRecord("", ext)))
+		if err != nil {
+			t.Fatalf("%s: %v\n%v", typ, err, rep.Issues)
+		}
+		g := is[*datex2v3.GeneralNetworkManagement](t, firstRecord(t, p))
+		if g.NetworkManagementExtension == nil || g.NetworkManagementExtension.CapacityManagement == nil {
+			t.Fatalf("%s: no capacity management", typ)
+		}
+		m := g.NetworkManagementExtension.CapacityManagement.CapacityManagementMeasure[0]
+		if m.Measure.Value != datex2v3.CapacityManagementMeasureSignalMeasures || len(m.Action) != 1 || m.Action[0].Value != want {
+			t.Errorf("%s: measure %q, actions %v; want signalMeasures/%s", typ, m.Measure.Value, m.Action, want)
+		}
+	}
+}
+
 // A traffic signal management becomes a v3.7 capacity management with one signal measure, which
 // the RTTI profile leaves out.
 func TestTrafficSignalManagement(t *testing.T) {
@@ -403,8 +427,8 @@ func TestTrafficSignalManagement(t *testing.T) {
 	if err != nil {
 		t.Fatalf("%v\n%v", err, rep.Issues)
 	}
-	if g := is[*datex2v3.GeneralNetworkManagement](t, firstRecord(t, p)); g.NetworkManagementExtension != nil && g.NetworkManagementExtension.CapacityManagement != nil {
-		t.Errorf("capacity management kept under the RTTI profile")
+	if g := is[*datex2v3.GeneralNetworkManagement](t, firstRecord(t, p)); g.NetworkManagementExtension != nil {
+		t.Errorf("extension %+v kept under the RTTI profile, want none", g.NetworkManagementExtension)
 	}
 	n := 0
 	for _, i := range issuesOf(rep, d2rt.CodeMemberNotAllowed) {

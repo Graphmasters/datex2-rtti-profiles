@@ -197,7 +197,6 @@
         </loc:pointByCoordinates>
       </sit:locationReference>
       <sit:complianceOption>advisory</sit:complianceOption>
-      <sit:_networkManagementExtension />
       <sit:generalNetworkManagementType>other</sit:generalNetworkManagementType>
     </sit:situationRecord>
   </sit:situation>

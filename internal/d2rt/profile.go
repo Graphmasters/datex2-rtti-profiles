@@ -280,6 +280,12 @@ func (w *profileWalker) values(f *fieldMeta, fv reflect.Value, member ProfileMem
 	}
 	if !w.value(f, fv, member) && w.restrict {
 		fv.Set(reflect.Zero(fv.Type()))
+		return
+	}
+	// An optional element whose whole content restricting removed (e.g. an extension that held
+	// only a member the profile leaves out) would be written as an empty element: remove it too.
+	if w.restrict && member.Min == 0 && fv.Kind() == reflect.Pointer && fv.Elem().Kind() == reflect.Struct && w.count(fv.Elem()) == 0 {
+		fv.Set(reflect.Zero(fv.Type()))
 	}
 }
 

@@ -79,7 +79,7 @@ ihre Routen sind nicht die ausgeschilderten Alternativrouten, die
 Das RTTI-Profil behält Routen und Gebiete nur mit einer Ortsangabe des Profils: Die Einschränkung
 entfernt ein Gebiet oder einen Ort einer Route ohne eine solche und eine Route, die ohne Orte bleibt
 (`profile.no-geometry`). Es wählt weder `capacityAvailable` noch `capacityManagementMeasure` einer
-Route aus: Die Einschränkung entfernt sie (Warnung `profile.member-not-allowed`),
+Route aus: Die Einschränkung entfernt sie (Warnung `profile.member-not-allowed`);
 `datex2convert -full` behält sie.
 
 ## Lichtsignalanlagen
@@ -100,8 +100,9 @@ km/h an.
 | `trafficSignal/additionalGreenTimeOverwrite` | `greenTimeAdjustmentOverride` | |
 | `trafficSignal/midpointOfJunction` | `notionalMidPoint` | Nach den Kernregeln. |
 
-Das RTTI-Profil enthält keine Kapazitätssteuerung: Unter ihm entfernt die Einschränkung
-`capacityManagement` (Warnung `profile.member-not-allowed`). `datex2convert -full` behält sie.
+Das RTTI-Profil enthält keine Kapazitätssteuerung: Die Einschränkung entfernt `capacityManagement`
+(Warnung `profile.member-not-allowed`) und die dann leere `_networkManagementExtension`;
+`datex2convert -full` behält beide.
 
 ## Routenanteile
 

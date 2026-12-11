@@ -644,9 +644,10 @@ classDiagram
 
 StrategicRouting puts a `StrategicRouteManagement` into the extension of a
 `GeneralNetworkManagement` record: trigger areas, an original route and alternative routes, each
-with shares per set of vehicles. The other class it allows there, `TrafficSignalManagement`, is
-not converted. `NonManagedCause` gets further cause types. The profile's linear referencing is that
-of the traffic messages profile.
+with shares per set of vehicles. The other class it allows there, `TrafficSignalManagement`, becomes
+a v3.7 capacity management (see [Traffic signals](mapping-strategic-routing.md#traffic-signals)).
+`NonManagedCause` gets further cause types. The profile's linear referencing is that of the traffic
+messages profile.
 
 <!-- BEGIN GENERATED view strategic-routing-extensions -->
 ```mermaid

@@ -33,6 +33,8 @@ func Check(p *datex2v3.Payload) []diag.Issue {
 //     nearest repeated element: a situation record without a location the profile allows is
 //     dropped (profile.dropped-record), a situation without records is dropped
 //     (profile.dropped-situation);
+//   - an optional element left without content (e.g. an extension that held only a removed
+//     member) is removed without a further issue;
 //   - a record whose location has no location method of the profile is dropped as well, and a
 //     situation summary without one is removed.
 //
