@@ -639,3 +639,21 @@ func TestCustomFlag(t *testing.T) {
 		t.Errorf("Builtin knows a flag registered on a derived registry")
 	}
 }
+
+// A v2.3 relatedSituation becomes a v3.7 SituationReference, which the RTTI profile keeps.
+func TestRelatedSituation(t *testing.T) {
+	s := strings.Replace(situation("s1", works("r1")), "<headerInformation>",
+		`<relatedSituation targetClass="Situation" id="s0" version="4"/><headerInformation>`, 1)
+	im, err := New(Config{Profile: ProfileV23})
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, rep, err := im.Import(context.Background(), strings.NewReader(pub{situations: []string{s}}.String()))
+	if err != nil {
+		t.Fatalf("%v\n%v", err, rep.Issues)
+	}
+	got := is[*datex2v3.SituationPublication](t, p.Publication).Situation[0].RelatedSituation
+	if len(got) != 1 || got[0].ObjectReference.ID != "s0" || got[0].ObjectReference.Version == nil || *got[0].ObjectReference.Version != "4" {
+		t.Errorf("relatedSituation %#v, want s0 version 4", got)
+	}
+}

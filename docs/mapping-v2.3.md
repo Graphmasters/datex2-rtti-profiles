@@ -58,6 +58,7 @@ classDiagram
 | `SituationPublication` `lang`, `publicationTime`, `publicationCreator` | the same | Copied. |
 | `lang` of the publication and of each text value | the same | Written in lower case (info `text.language`): the v3.7 JSON schema allows only lower-case language codes, and language codes do not depend on case. |
 | `Situation/@version` | — | Dropped (info): a v3.7 situation has no version. |
+| `Situation/relatedSituation` | `relatedSituation/objectReference` | v3.7 wraps the reference to the other situation, with its `id` and `version`, in a `SituationReference`. |
 | `headerInformation/urgency`, `areaOfInterest` | — | Dropped (info): v3.7 has neither. |
 | `SituationRecord/groupOfLocations` | `locationReference` | Renamed; the location classes are mapped below. |
 | `SituationRecord/management/lifeCycleManagement` | — | A record with `end` or `cancel` set to true is left out (`record.ended`). |

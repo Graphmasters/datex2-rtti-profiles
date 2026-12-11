@@ -11,6 +11,9 @@ English: [CHANGELOG.md](CHANGELOG.md)
   Umleitung aus Teil 8. Ortsangaben sind Koordinaten, GML-Linestrings, OpenLR und, für
   Routing-Gebiete, GML-Multipolygone. Ausgerichtet auf das TISA RTTI 5-Star Rating; frei von
   Lizenzbeschränkungen.
+- Das Profil hat die optionalen Attribute `Situation/relatedSituation` (ein Verweis auf eine
+  verwandte Situation) und `ReroutingManagementEnhanced/preventiveMeasure`, die auch das deutsche
+  Profil „DATEX II Profil Strategien“ nutzt. Der Importer übernimmt ein `relatedSituation` aus v2.3.
 
 ### Go-Modul
 

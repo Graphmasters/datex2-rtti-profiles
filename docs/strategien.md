@@ -62,7 +62,7 @@ Where the content of Strategien goes in v3.7, and whether `rtti-situation-v3.7` 
 | Strategien (3.4) | v3.7 | In this profile |
 |---|---|---|
 | `nameOfReroutingManagement`; extension `typeOfRerouting` | `name`; `type` (same values) | yes |
-| `preventiveMeasure` (required) | `preventiveMeasure` (optional) | no |
+| `preventiveMeasure` (required) | `preventiveMeasure` (optional) | yes |
 | `routingOrigin` (area, point or line), `routingDestination` (area or point) | `routingOrigin`, `routingDestination` as `Location`; new: `routingThrough` | yes |
 | `alternativeRoute` (at least one), `originalRoute` | `alternativeRoute` (optional), `originalRoute` | yes |
 | Route: `nameOfRoute`, `signedRerouting`, `entry`, `exit`, `roadOrJunctionNumber`, `itinerary` (required), `routeAllocation`; extension `routeClosed` | same (`itinerary` optional) | yes |
@@ -81,10 +81,12 @@ v3.7 also has `capacityManagement` next to `reroutingManagementEnhanced` in
 
 ## Situation, record and common members
 
+In both: `Situation/relatedSituation`. The Strategien document uses it to link a strategy to, for
+example, a roadworks situation.
+
 Only in Strategien. All of them are members of v3.7 that this profile does not select:
 
-- `Situation`: `relatedSituation` (the Strategien document uses it to link a strategy to, for
-  example, a roadworks situation), `informationManager`;
+- `Situation`: `informationManager`;
 - `Cause`: `detailedCauseType`, the long list of cause types; `Impact`: `delays`;
 - `SituationRecord`: `urlLink`, `nonGeneralPublicComment`; `NetworkManagement`:
   `automaticallyInitiated`, `placesAtWhichApplicable`; `OperatorAction`: `actionOrigin`;
@@ -137,7 +139,6 @@ The Strategien document sets rules that its schemas cannot express:
   to v3.7 would mostly rename members and move them out of the extension classes (table above).
   Into `rtti-situation-v3.7` it would lose capacity measures, public transport schedules, specific
   destinations and parking, the user, traffic type and occupancy conditions, travel times, traffic
-  status, related situations, and the location methods listed above.
-- **Extending the profile.** `preventiveMeasure` and `relatedSituation` are single members. The
-  allocation conditions and the capacity measures are a few classes each. Travel times and traffic
-  status need the namespace `roadTrafficData`.
+  status, and the location methods listed above.
+- **Extending the profile.** The allocation conditions and the capacity measures are a few classes
+  each. Travel times and traffic status need the namespace `roadTrafficData`.

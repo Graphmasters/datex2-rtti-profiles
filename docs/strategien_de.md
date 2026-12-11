@@ -64,7 +64,7 @@ Wo der Inhalt von Strategien in v3.7 steht und ob `rtti-situation-v3.7` ihn enth
 | Strategien (3.4) | v3.7 | In diesem Profil |
 |---|---|---|
 | `nameOfReroutingManagement`; Erweiterung `typeOfRerouting` | `name`; `type` (dieselben Werte) | ja |
-| `preventiveMeasure` (Pflicht) | `preventiveMeasure` (optional) | nein |
+| `preventiveMeasure` (Pflicht) | `preventiveMeasure` (optional) | ja |
 | `routingOrigin` (Fläche, Punkt oder Linie), `routingDestination` (Fläche oder Punkt) | `routingOrigin`, `routingDestination` als `Location`; neu: `routingThrough` | ja |
 | `alternativeRoute` (mindestens eine), `originalRoute` | `alternativeRoute` (optional), `originalRoute` | ja |
 | Route: `nameOfRoute`, `signedRerouting`, `entry`, `exit`, `roadOrJunctionNumber`, `itinerary` (Pflicht), `routeAllocation`; Erweiterung `routeClosed` | dieselben (`itinerary` optional) | ja |
@@ -83,10 +83,12 @@ v3.7 hat in `_networkManagementExtension` außerdem `capacityManagement` neben
 
 ## Attribute von Situation, Meldung und gemeinsamen Klassen
 
+In beiden: `Situation/relatedSituation`. Das Strategien-Dokument verknüpft damit eine Strategie
+zum Beispiel mit einer Baustellen-Situation.
+
 Nur in Strategien. Alle sind Attribute von v3.7, die dieses Profil nicht auswählt:
 
-- `Situation`: `relatedSituation` (das Strategien-Dokument verknüpft damit eine Strategie zum
-  Beispiel mit einer Baustellen-Situation), `informationManager`;
+- `Situation`: `informationManager`;
 - `Cause`: `detailedCauseType`, die lange Liste der Ursachen; `Impact`: `delays`;
 - `SituationRecord`: `urlLink`, `nonGeneralPublicComment`; `NetworkManagement`:
   `automaticallyInitiated`, `placesAtWhichApplicable`; `OperatorAction`: `actionOrigin`;
@@ -141,7 +143,6 @@ Das Strategien-Dokument legt Regeln fest, die seine Schemas nicht ausdrücken k�
   nach v3.7 würde vor allem Attribute umbenennen und aus den Erweiterungsklassen herausholen
   (Tabelle oben). Nach `rtti-situation-v3.7` gingen dabei verloren: Kapazitätsmaßnahmen,
   ÖPNV-Fahrpläne, besondere Ziele und Parken, die Bedingungen für Nutzergruppen, Verkehrsarten und
-  Besetzung, Reisezeiten, Verkehrslage, verknüpfte Situationen und die oben genannten Ortsangaben.
-- **Das Profil erweitern.** `preventiveMeasure` und `relatedSituation` sind einzelne Attribute. Die
-  Bedingungen der Zuordnung und die Kapazitätsmaßnahmen sind je einige Klassen. Reisezeiten und
-  Verkehrslage brauchen den Namensraum `roadTrafficData`.
+  Besetzung, Reisezeiten, Verkehrslage und die oben genannten Ortsangaben.
+- **Das Profil erweitern.** Die Bedingungen der Zuordnung und die Kapazitätsmaßnahmen sind je
+  einige Klassen. Reisezeiten und Verkehrslage brauchen den Namensraum `roadTrafficData`.

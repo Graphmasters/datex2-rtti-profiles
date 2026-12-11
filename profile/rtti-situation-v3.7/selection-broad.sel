@@ -914,6 +914,39 @@
       <definition>Details of disruption to normal road operator services</definition>
     </D2Component>
     <D2Component>
+      <name>SituationReference</name>
+      <ID>EAID_122DD9E2_B021_47dd_BCBC_F3F5E765BC75</ID>
+      <package>
+        <name>SituationPublication</name>
+        <ID>EAPK_E732DE8D_F42B_4060_AE1C_9FEA82436001</ID>
+        <generate>true</generate>
+        <definition>A collection of data relating to the publication of situation information.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_02651E06_8A3F_454c_82D0_AA385779EE1F</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_412F8436_5DA0_44b6_AC47_E5E41799A608</ID>
+        <name>objectReference</name>
+        <type>EAID_3BA348A2_B96E_4bc1_BF06_A2326B0E81BD</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>A reference to a specific versioned identifiable object, which may be in this publication or an external publication</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <targetClass>sit:Situation</targetClass>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Reference to a Situation</definition>
+    </D2Component>
+    <D2Component>
       <name>MaintenanceVehicles</name>
       <ID>EAID_122F8FEB_E126_4de9_A52B_5E096B134B2F</ID>
       <package>
@@ -3754,7 +3787,7 @@
         <upperBound>-1</upperBound>
         <upperBoundUnlimited>true</upperBoundUnlimited>
         <definition>Reference to related situations via unique identifiers.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
       </relations>

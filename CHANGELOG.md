@@ -10,6 +10,9 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   with the DATEX II webtool from the RTTI Recommended Reference Profiles plus the Part 8 enhanced
   rerouting. Locations are coordinates, GML linestrings, OpenLR and, for routing areas, GML
   multipolygons. Aimed at the TISA RTTI 5-Star Rating; free of licence restrictions.
+- The profile has the optional members `Situation/relatedSituation` (a link to a related situation)
+  and `ReroutingManagementEnhanced/preventiveMeasure`, which the German profile "DATEX II Profil
+  Strategien" also uses. The importer converts a v2.3 `relatedSituation`.
 
 ### Go module
 

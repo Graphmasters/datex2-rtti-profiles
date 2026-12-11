@@ -249,6 +249,15 @@
                 }
               }
             }
+          ],
+          "relatedSituation": [
+            {
+              "objectReference": {
+                "targetClass": "Situation",
+                "idG": "V-1",
+                "versionG": "3"
+              }
+            }
           ]
         }
       ]
