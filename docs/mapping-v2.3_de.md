@@ -104,6 +104,7 @@ classDiagram
 | v2.3 | v3.7 | Regel |
 |---|---|---|
 | `Linear` | `LinearLocation` | Mit `linearWithinLinearElement` wird daraus `SingleRoadLinearLocation`; das RTTI-Profil behält sie als `LinearLocation` ohne die lineare Referenzierung. |
+| `linearElement/roadName`, `roadNumber` | `supplementaryPositionalDescription/roadInformation` | Zusätzlich zur linearen Referenzierung kopiert, eine `roadInformation` je Straße, außer der Ort hat schon eine Straßeninformation. Das RTTI-Profil entfernt die lineare Referenzierung, behält aber die Straßeninformation, sodass die Straßennamen bleiben. |
 | `Point`, `Area` | `PointLocation`, `AreaLocation` | |
 | `NonOrderedLocationGroupByList` | `LocationGroupByList` | Aus `locationContainedInNonOrderedGroup` wird `locationContainedInGroup`. |
 | `Location/locationForDisplay` | `coordinatesForDisplay` | Umbenannt. |

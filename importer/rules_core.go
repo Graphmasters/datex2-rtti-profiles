@@ -523,3 +523,63 @@ func dayWeekMonth(c *d2rt.MapCtx, src, dst reflect.Value) {
 		issuef(c, CodePeriod, diag.Info, "applicableWeek without applicableDay: all seven days written, as each instance names a weekday")
 	}
 }
+
+// roadNameRules copy the road names and numbers of the linear referencing into the road
+// information of the location. The RTTI profile has no linear referencing, so without the copy
+// its output would have no road names where only the linear elements name the road.
+func roadNameRules(m *d2rt.Mapper) {
+	m.Rule(datex2v2.Linear{}, d2rt.MapRule{After: linearRoadNames})
+	m.Rule(datex2v2.Point{}, d2rt.MapRule{After: linearRoadNames})
+}
+
+// linearRoadNames writes the distinct road names and numbers of the linear elements of a
+// location as its roadInformation, unless the location has road information already.
+func linearRoadNames(c *d2rt.MapCtx, _, dst reflect.Value) {
+	var elements []datex2v3.LinearElementG
+	switch d := dst.Interface().(type) {
+	case *datex2v3.SingleRoadLinearLocation:
+		for _, l := range d.LinearWithinLinearElement {
+			elements = append(elements, l.LinearElement)
+		}
+	case *datex2v3.PointLocation:
+		for _, p := range d.PointAlongLinearElement {
+			elements = append(elements, p.LinearElement)
+		}
+	}
+	nl := as[datex2v3.NetworkLocationG](dst).NetworkLocationBase()
+	if len(elements) == 0 || nl.SupplementaryPositionalDescription != nil && len(nl.SupplementaryPositionalDescription.RoadInformation) > 0 {
+		return
+	}
+	lang := strings.ToLower(runOf(c).lang)
+	var infos []datex2v3.RoadInformationG
+	seen := map[[2]string]bool{}
+	for _, e := range elements {
+		if e == nil {
+			continue
+		}
+		le := e.LinearElementBase()
+		road := [2]string{le.RoadName.Text(lang), ""}
+		if le.RoadNumber != nil {
+			road[1] = *le.RoadNumber
+		}
+		if road == [2]string{} || seen[road] {
+			continue
+		}
+		seen[road] = true
+		ri := &datex2v3.RoadInformation{}
+		if road[0] != "" {
+			ri.RoadName = datex2v3.Ptr(road[0])
+		}
+		if road[1] != "" {
+			ri.RoadNumber = datex2v3.Ptr(road[1])
+		}
+		infos = append(infos, ri)
+	}
+	if len(infos) == 0 {
+		return
+	}
+	if nl.SupplementaryPositionalDescription == nil {
+		nl.SupplementaryPositionalDescription = &datex2v3.SupplementaryPositionalDescription{}
+	}
+	nl.SupplementaryPositionalDescription.RoadInformation = infos
+}

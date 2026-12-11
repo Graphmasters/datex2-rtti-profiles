@@ -44,7 +44,8 @@ func newMapper(p Profile) *d2rt.Mapper {
 	default:
 	}
 	rawPosListRules(m) // after the profile rules: a line geometry of the schema wins
-	pointsLineRules(m) // last: any line read from the document wins
+	pointsLineRules(m) // any line read from the document wins
+	roadNameRules(m)   // after every rule that adds linear referencing
 	return m
 }
 

@@ -41,7 +41,9 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   shoulder becomes a hard shoulder lane and `lanesRestricted` `false` no restricted lane; the lane
   members it cannot convert and `minimumSpeedLimit` are reported with their real reason. Under
   BaustellenInfo digital, the error for a plain `OperatorAction` says that the profile has no action
-  plan codes.
+  plan codes. The road names and numbers of linear referencing are also written into the road
+  information of the location, so that the output restricted to the profile keeps them, for
+  example for MDM Verkehrsmeldungen.
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
 - `cmd/datex2convert`: command-line converter from v2.3 XML to v3.7 XML or JSON. Inputs may be

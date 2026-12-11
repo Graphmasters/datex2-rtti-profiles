@@ -44,7 +44,10 @@ English: [CHANGELOG.md](CHANGELOG.md)
   gesperrter Standstreifen zu einem Standstreifen-Fahrstreifen und `lanesRestricted` `false` zu
   keinem eingeschränkten Fahrstreifen; die Fahrstreifen-Attribute, die er nicht umwandeln kann, und
   `minimumSpeedLimit` meldet er mit ihrem tatsächlichen Grund. Unter BaustellenInfo digital sagt der
-  Fehler zu einer einfachen `OperatorAction`, dass das Profil keine Maßnahmencodes hat.
+  Fehler zu einer einfachen `OperatorAction`, dass das Profil keine Maßnahmencodes hat. Die
+  Straßennamen und -nummern der linearen Referenzierung schreibt er auch in die Straßeninformation
+  des Ortes, damit die auf das Profil beschränkte Ausgabe sie behält, zum Beispiel bei MDM
+  Verkehrsmeldungen.
 - `geo`: Lesen von `srsName` und Umrechnung von UTM-Koordinaten in Breite und Länge.
 - `diag`: der Importbericht.
 - `cmd/datex2convert`: Kommandozeilen-Konverter von v2.3-XML nach v3.7-XML oder -JSON. Eingaben

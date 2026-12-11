@@ -123,6 +123,8 @@
                 <methodName>ByPoints</methodName>
                 <pointAlongLinearElement>
                   <linearElement xsi:type="LinearElementByPoints">
+                    <roadName><values><value lang="de">Beispielstraße</value></values></roadName>
+                    <roadNumber>K999</roadNumber>
                     <startPointOfLinearElement><referentIdentifier>N-100</referentIdentifier><referentType>referenceMarker</referentType></startPointOfLinearElement>
                     <endPointOfLinearElement><referentIdentifier>N-101</referentIdentifier><referentType>referenceMarker</referentType></endPointOfLinearElement>
                   </linearElement>

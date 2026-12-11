@@ -180,3 +180,47 @@ func TestTrafficConstrictionType(t *testing.T) {
 		t.Errorf("trafficConstrictionType dropped on %v, want [w1]", recs)
 	}
 }
+
+func TestLinearRoadNames(t *testing.T) {
+	const section = `<fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0</distanceAlong></fromPoint><toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>100</distanceAlong></toPoint>`
+	cases := []struct {
+		name     string
+		location string
+		want     string // road name and number of each roadInformation
+	}{
+		{"line with name and number", `<groupOfLocations xsi:type="Linear"><linearWithinLinearElement><linearElement><roadName><values><value lang="de">Musterweg</value></values></roadName><roadNumber>B999</roadNumber></linearElement>` + section + `</linearWithinLinearElement></groupOfLocations>`,
+			"[Musterweg/B999]"},
+		{"point with a number", `<groupOfLocations xsi:type="Point"><pointAlongLinearElement><linearElement><roadNumber>B999</roadNumber></linearElement><distanceAlongLinearElement xsi:type="DistanceFromLinearElementStart"><distanceAlong>50</distanceAlong></distanceAlongLinearElement></pointAlongLinearElement></groupOfLocations>`,
+			"[/B999]"},
+		{"line without a name", `<groupOfLocations xsi:type="Linear"><linearWithinLinearElement><linearElement/>` + section + `</linearWithinLinearElement></groupOfLocations>`,
+			"[]"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			r := rec{typ: "MaintenanceWorks", id: "r1", location: tc.location, tail: `<operatorActionStatus>approved</operatorActionStatus><roadMaintenanceType>roadworks</roadMaintenanceType>`}.String()
+			p, rep, err := importAll(t, newImporter(t, ProfileV23, nil), pub{situations: []string{situation("s1", r)}}.String())
+			if err != nil {
+				t.Fatalf("%v\n%v", err, rep.Issues)
+			}
+			roads := []string{}
+			for _, nl := range networkLocations(firstRecord(t, p).SituationRecordBase().LocationReference) {
+				if spd := nl.SupplementaryPositionalDescription; spd != nil {
+					for _, g := range spd.RoadInformation {
+						ri := is[*datex2v3.RoadInformation](t, g)
+						var name, number string
+						if ri.RoadName != nil {
+							name = *ri.RoadName
+						}
+						if ri.RoadNumber != nil {
+							number = *ri.RoadNumber
+						}
+						roads = append(roads, name+"/"+number)
+					}
+				}
+			}
+			if got := fmt.Sprint(roads); got != tc.want {
+				t.Errorf("roads %s, want %s", got, tc.want)
+			}
+		})
+	}
+}

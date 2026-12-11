@@ -108,7 +108,9 @@ Das RTTI-Profil enthält keine lineare Referenzierung. Es behält eine `SingleRo
 OpenLR oder einer GML-Linie als `LinearLocation` mit derselben Linie (`profile.class-demoted`) und
 entfernt das `pointAlongLinearElement` eines Punktes. Eine Meldung, die nur über lineare
 Referenzierung ohne Koordinaten verortet ist, hat keine Ortsangabe des Profils; die Einschränkung
-entfernt sie.
+entfernt sie. Die Straßennamen und -nummern der linearen Elemente bleiben: Der Importer schreibt sie
+auch in die Straßeninformation des Ortes (`supplementaryPositionalDescription/roadInformation`,
+siehe [Orte](mapping-v2.3_de.md#orte)).
 
 Ein `Area` kann durch Polygone beschrieben sein (`areaExtension/areaExtended/polygonArea`); sie
 werden ein GML-Multipolygon (siehe [Polygone](mapping-v2.3_de.md#polygone)).
