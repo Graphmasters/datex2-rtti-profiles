@@ -8,6 +8,7 @@
   <sit:situation id="BID-1">
     <sit:situationVersionTime>2026-11-30T08:00:00+01:00</sit:situationVersionTime>
     <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
       <com:informationStatus>real</com:informationStatus>
     </sit:headerInformation>
     <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="BID-1-works" version="3">
@@ -57,6 +58,9 @@
       <sit:actionPlanIdentifier>A4</sit:actionPlanIdentifier>
       <sit:operatorActionStatus>approved</sit:operatorActionStatus>
       <sit:roadworksDurationClassification>longTerm</sit:roadworksDurationClassification>
+      <sit:mobility>
+        <sit:mobilityType>stationary</sit:mobilityType>
+      </sit:mobility>
       <sit:roadMaintenanceType>maintenanceWork</sit:roadMaintenanceType>
     </sit:situationRecord>
     <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="BID-1-works_laneClosures" version="3">

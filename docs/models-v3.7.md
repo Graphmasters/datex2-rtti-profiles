@@ -36,6 +36,7 @@ classDiagram
   class SituationPublication
   class Situation {
     +@id : string [1]
+    +overallSeverity : SeverityEnum [0..1]
     +situationVersionTime : DateTime [0..1]
     +headerInformation : HeaderInformation [1]
     +relatedSituation : SituationReference [0..*]
@@ -53,6 +54,7 @@ classDiagram
     +impact : Impact [0..1]
     +cause : Cause [0..1]
     +generalPublicComment : Comment [0..*]
+    +urlLink : UrlLink [0..*]
     +locationReference : LocationReference [1]
   }
   class OperatorAction {
@@ -67,6 +69,7 @@ classDiagram
     +roadworksScale : RoadworksScaleEnum [0..1]
     +underTraffic : Boolean [0..1]
     +urgentRoadworks : Boolean [0..1]
+    +mobility : Mobility [0..1]
     +subjects : Subjects [0..1]
   }
   class MaintenanceWorks {
@@ -135,6 +138,7 @@ classDiagram
     +situationRecordVersionTime : DateTime [1]
     +probabilityOfOccurrence : ProbabilityOfOccurrenceEnum [1]
     +severity : SeverityEnum [0..1]
+    +urlLink : UrlLink [0..*]
     +locationReference : LocationReference [1]
   }
   class Cause {
@@ -160,6 +164,7 @@ classDiagram
   }
   class Validity {
     +validityStatus : ValidityStatusEnum [1]
+    +overrunning : Boolean [0..1]
     +validityTimeSpecification : OverallPeriod [1]
   }
   class Source {
@@ -167,6 +172,7 @@ classDiagram
     +sourceName : MultilingualString [0..1]
   }
   class HeaderInformation {
+    +confidentiality : ConfidentialityValueEnum [0..1]
     +informationStatus : InformationStatusEnum [1]
   }
   class SituationRecordVersionedReference {
@@ -191,6 +197,7 @@ classDiagram
   direction TB
   class Validity {
     +validityStatus : ValidityStatusEnum [1]
+    +overrunning : Boolean [0..1]
   }
   class OverallPeriod {
     +overallStartTime : DateTime [1]
@@ -199,6 +206,7 @@ classDiagram
   class Period {
     +startOfPeriod : DateTime [0..1]
     +endOfPeriod : DateTime [0..1]
+    +periodName : MultilingualString [0..1]
   }
   class DayWeekMonth {
     +applicableDay : DayEnum [0..7]
@@ -266,12 +274,14 @@ classDiagram
   class SupplementaryPositionalDescription {
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
+    +sequentialRampNumber : NonNegativeInteger [0..1]
     +carriageway : Carriageway [0..*]
     +roadInformation : RoadInformation [0..*]
   }
   AreaLocation --> "0..1" GmlMultiPolygon : gmlMultiPolygon
   LinearLocation --> "0..1" GmlLineString : gmlLineString
   LinearLocation --> "0..1" OpenlrLinear : openlrLinear
+  Location --> "0..1" PointCoordinates : coordinatesForDisplay
   Location <|-- AreaLocation
   LocationGroup <|-- LocationGroupByList
   LocationGroupByList --> "2..*" Location : locationContainedInGroup
@@ -297,6 +307,7 @@ classDiagram
   class SupplementaryPositionalDescription {
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
+    +sequentialRampNumber : NonNegativeInteger [0..1]
   }
   class Carriageway {
     +carriageway : CarriagewayEnum [1]

@@ -8,6 +8,7 @@
   <sit:situation id="EX-2026-001">
     <sit:situationVersionTime>2026-11-30T08:00:00+01:00</sit:situationVersionTime>
     <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
       <com:informationStatus>real</com:informationStatus>
     </sit:headerInformation>
     <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="1001" version="2">
@@ -24,6 +25,7 @@
       <sit:impact>
         <sit:numberOfLanesRestricted>1</sit:numberOfLanesRestricted>
         <sit:numberOfOperationalLanes>2</sit:numberOfOperationalLanes>
+        <sit:residualLaneWidth>2.75</sit:residualLaneWidth>
         <sit:residualRoadWidth>6.5</sit:residualRoadWidth>
       </sit:impact>
       <sit:generalPublicComment>

@@ -82,20 +82,22 @@ v3.7 also has `capacityManagement` next to `reroutingManagementEnhanced` in
 ## Situation, record and common members
 
 In both: `Situation/relatedSituation`. The Strategien document uses it to link a strategy to, for
-example, a roadworks situation.
+example, a roadworks situation. Also in both: `SituationRecord/urlLink`,
+`HeaderInformation/confidentiality`, `Validity/overrunning` and `Period/periodName`.
 
 Only in Strategien. All of them are members of v3.7 that this profile does not select:
 
 - `Situation`: `informationManager`;
 - `Cause`: `detailedCauseType`, the long list of cause types; `Impact`: `delays`;
-- `SituationRecord`: `urlLink`, `nonGeneralPublicComment`; `NetworkManagement`:
+- `SituationRecord`: `nonGeneralPublicComment`; `NetworkManagement`:
   `automaticallyInitiated`, `placesAtWhichApplicable`; `OperatorAction`: `actionOrigin`;
-- `HeaderInformation`: `confidentiality`, `allowedDeliveryChannel`; `Source`: `sourceType`,
+- `HeaderInformation`: `allowedDeliveryChannel`; `Source`: `sourceType`,
   `sourceCountry`, `reliable`;
-- `Validity`: `overrunning`; `Period`: `periodName`, special days and public holidays.
+- `Period`: special days and public holidays.
 
-Only in `rtti-situation-v3.7`: `Situation/situationSummary` and `situationVersionTime`,
-`SituationRecord/severity` and `impact` with the lane-level impact, and the roadworks details.
+Only in `rtti-situation-v3.7`: `Situation/situationSummary`, `situationVersionTime` and
+`overallSeverity`, `SituationRecord/severity` and `impact` with the lane-level impact, and the
+roadworks details.
 
 Stricter in `rtti-situation-v3.7`: every `VehicleCharacteristics` needs a `vehicleType`. This comes
 from the RTTI reference profiles that the profile starts from. Strategien also allows a condition
@@ -112,8 +114,10 @@ Strategien allows, in addition to the methods of this profile:
   grid, polygon, closed line);
 - references to predefined locations (`LocationByReference`, `ItineraryByReference`,
   `LocationGroupByReference`) and `ExternalReferencing`;
-- `coordinatesForDisplay`, the accuracy of coordinates, and further positional descriptions (for
-  example `positionOnCarriageway`, `sequentialRampNumber`).
+- the accuracy of coordinates and further positional descriptions (for example
+  `positionOnCarriageway`).
+
+Both profiles have `coordinatesForDisplay` and `sequentialRampNumber`.
 
 The Strategien document recommends GML linestrings or OpenLR. This profile leaves the other methods
 out, because a service provider cannot use them without the publisher's location tables or road

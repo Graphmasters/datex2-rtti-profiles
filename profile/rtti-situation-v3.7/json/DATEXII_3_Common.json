@@ -71,6 +71,34 @@
         "value"
       ]
     },
+    "ConfidentialityValueEnum": {
+      "title": "ConfidentialityValueEnum",
+      "description": "Values of confidentiality.",
+      "type": "string",
+      "enum": [
+        "internalUse",
+        "noRestriction",
+        "restrictedToAuthorities",
+        "restrictedToAuthoritiesAndTrafficOperators",
+        "extendedG"
+      ]
+    },
+    "ConfidentialityValueEnumG": {
+      "title": "ConfidentialityValueEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Common.json#/$defs/ConfidentialityValueEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "CountryCode": {
       "title": "CountryCode",
       "description": "EN ISO 3166-1 alpha-2 two-letter country code",
@@ -351,6 +379,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "confidentiality": {
+          "title": "confidentiality",
+          "description": "The extent to which the related information may be circulated, according to the recipient type.",
+          "$ref": "DATEXII_3_Common.json#/$defs/ConfidentialityValueEnumG"
+        },
         "informationStatus": {
           "title": "informationStatus",
           "description": "The status of the related information (real, test, exercise ....).",
@@ -890,6 +923,11 @@
           "description": "End of a period.",
           "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
         },
+        "periodName": {
+          "title": "periodName",
+          "description": "The name of the period.",
+          "$ref": "DATEXII_3_Common.json#/$defs/MultilingualString"
+        },
         "recurringTimePeriodOfDay": {
           "title": "recurringTimePeriodOfDay",
           "description": "A recurring period of a day.",
@@ -1061,6 +1099,72 @@
       "description": "A measure of weight defined in metric tonnes.",
       "$ref": "DATEXII_3_Common.json#/$defs/Float"
     },
+    "Url": {
+      "title": "Url",
+      "description": "A Uniform Resource Locator (URL) address comprising a compact string of characters for a resource available on the Internet.",
+      "type": "string"
+    },
+    "UrlLink": {
+      "title": "UrlLink",
+      "description": "Details of a Uniform Resource Locator (URL) address pointing to a resource available on the Internet from where further relevant information may be obtained.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "urlLinkAddress": {
+          "title": "urlLinkAddress",
+          "description": "A Uniform Resource Locator (URL) address pointing to a resource available on the Internet from where further relevant information may be obtained.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Url"
+        },
+        "urlLinkDescription": {
+          "title": "urlLinkDescription",
+          "description": "Description of the relevant information available on the Internet from the URL link.",
+          "$ref": "DATEXII_3_Common.json#/$defs/MultilingualString"
+        },
+        "urlLinkType": {
+          "title": "urlLinkType",
+          "description": "Details of the type of relevant information available on the Internet from the URL link.",
+          "$ref": "DATEXII_3_Common.json#/$defs/UrlLinkTypeEnumG"
+        },
+        "comUrlLinkExtensionG": {
+          "title": "comUrlLinkExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "urlLinkAddress"
+      ]
+    },
+    "UrlLinkTypeEnum": {
+      "title": "UrlLinkTypeEnum",
+      "description": "Types of URL links.",
+      "type": "string",
+      "enum": [
+        "documentPdf",
+        "html",
+        "image",
+        "rss",
+        "videoStream",
+        "voiceStream",
+        "other",
+        "extendedG"
+      ]
+    },
+    "UrlLinkTypeEnumG": {
+      "title": "UrlLinkTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Common.json#/$defs/UrlLinkTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "Validity": {
       "title": "Validity",
       "description": "Specification of validity, either explicitly or by a validity time period specification which may be discontinuous.",
@@ -1071,6 +1175,11 @@
           "title": "validityStatus",
           "description": "Specification of validity, either explicitly overriding the validity time specification or confirming it.",
           "$ref": "DATEXII_3_Common.json#/$defs/ValidityStatusEnumG"
+        },
+        "overrunning": {
+          "title": "overrunning",
+          "description": "The activity or action described by the SituationRecord is still in progress, overrunning its planned duration as indicated in a previous version of this record or even in current version.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
         },
         "validityTimeSpecification": {
           "title": "validityTimeSpecification",

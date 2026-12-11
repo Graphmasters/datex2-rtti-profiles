@@ -243,9 +243,10 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 			if ie.LanesRestricted != nil || len(ie.ClosedLanes) > 0 || ie.HardShoulderStatus != nil {
 				issuef(c, d2rt.CodeDroppedMember, diag.Info, "lanesRestricted, closedLanes and hardShoulderStatus dropped: the lane code gives the lanes")
 			}
-		} else if len(ie.ClosedLanes) > 0 || ie.HardShoulderStatus != nil {
-			issuef(c, d2rt.CodeDroppedMember, diag.Warning, "closedLanes and hardShoulderStatus dropped: without a lane code their lane numbering is unknown")
+		} else {
+			lanesWithoutCode(c, d, ie)
 		}
+		residualLaneWidth(c, d, ie)
 		c.Pop()
 	}
 	if run.summary {
@@ -321,7 +322,7 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 				})
 			}
 			if e.MinimumSpeedLimit != nil {
-				issuef(c, d2rt.CodeDroppedMember, diag.Info, "minimumSpeedLimit dropped: v3.7 has no minimum speed")
+				issuef(c, d2rt.CodeDroppedMember, diag.Info, "minimumSpeedLimit dropped: it is the lowest speed limit on a part of the works zone that MDM does not locate, and v3.7 has no member for it")
 			}
 			c.Pop()
 		}
@@ -333,9 +334,6 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 // it yields no limit records.
 func vehicleLimits(c *d2rt.MapCtx, ie *datex2v2.ImpactExtended, drivable bool, add func(datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum, []datex2v3.VehicleCharacteristics)) {
 	for _, lr := range ie.LaneRestriction {
-		if lr.MinLaneWidth != nil {
-			issuef(c, d2rt.CodeDroppedMember, diag.Info, "minLaneWidth of %s dropped: v3.7 has no lane width limit", lr.Lane)
-		}
 		if lr.MaxVehicleWeight == nil {
 			continue
 		}
@@ -441,9 +439,15 @@ func applyLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l laneInfo) {
 	if l.original == 0 && len(l.closed) == 0 && !l.shoulderClosed {
 		return // nothing for the carriageway
 	}
+	markLanes(c, d, l, "lane numbers")
+}
+
+// markLanes writes the original number of lanes and the closed lanes of l on the main carriageway
+// of each road location of a record; what names them in the issue when the record has none.
+func markLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l laneInfo, what string) {
 	locs := networkLocations(d.LocationReference)
 	if len(locs) == 0 {
-		issuef(c, d2rt.CodeDroppedMember, diag.Info, "lane numbers dropped: the record has no road location to carry them")
+		issuef(c, d2rt.CodeDroppedMember, diag.Info, "%s dropped: the record has no road location", what)
 		return
 	}
 	for _, loc := range locs {
@@ -460,6 +464,63 @@ func applyLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l laneInfo) {
 		if l.shoulderClosed {
 			cw.Lane = append(cw.Lane, datex2v3.Lane{LaneUsage: datex2v3.E(datex2v3.LaneHardShoulder)})
 		}
+	}
+}
+
+// lanesWithoutCode converts the lane members of a record without a readable lane code: the code is
+// empty, or it is reported as invalid. The numbering of closedLanes is unknown without the code,
+// so they are dropped. lanesRestricted false becomes no restricted lane. A closed hard shoulder
+// needs no number and becomes a lane with the usage hardShoulder, as with a code, unless other
+// lanes are closed too: the hard shoulder alone would then say that only it is closed.
+func lanesWithoutCode(c *d2rt.MapCtx, d *datex2v3.SituationRecord, ie *datex2v2.ImpactExtended) {
+	restricted := ie.LanesRestricted != nil && *ie.LanesRestricted
+	switch {
+	case len(ie.ClosedLanes) > 0:
+		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "closedLanes dropped: without a readable lane code their lane numbering is unknown")
+	case restricted:
+		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "lanesRestricted dropped: without a readable lane code or closedLanes the restricted lanes are unknown")
+	case ie.LanesRestricted != nil:
+		if d.Impact == nil {
+			d.Impact = &datex2v3.Impact{}
+		}
+		if d.Impact.NumberOfLanesRestricted == nil {
+			d.Impact.NumberOfLanesRestricted = datex2v3.Ptr(0)
+		}
+	}
+	switch s := ie.HardShoulderStatus; {
+	case s == nil:
+	case *s != datex2v2.HardShoulderStatusClosed:
+		issuef(c, d2rt.CodeDroppedMember, diag.Info, "hardShoulderStatus %s dropped: v3.7 names the hard shoulder as a lane only when it is closed", *s)
+	case len(ie.ClosedLanes) > 0 || restricted:
+		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "hardShoulderStatus closed dropped: other lanes are closed too, and a hard shoulder lane alone would say that only it is closed")
+	default:
+		markLanes(c, d, laneInfo{shoulderClosed: true}, "hard shoulder")
+	}
+}
+
+// residualLaneWidth writes the minimum lane widths of the lane restrictions as the width of the
+// lanes after narrowing. v3.7 has one width per record, so it takes the smallest.
+func residualLaneWidth(c *d2rt.MapCtx, d *datex2v3.SituationRecord, ie *datex2v2.ImpactExtended) {
+	var widths []float64
+	for _, lr := range ie.LaneRestriction {
+		switch {
+		case lr.MinLaneWidth == nil:
+		case *lr.MinLaneWidth <= 0:
+			issuef(c, d2rt.CodeDroppedMember, diag.Warning, "minLaneWidth %s of %s dropped: not a width", formatCoord(*lr.MinLaneWidth), lr.Lane)
+		default:
+			widths = append(widths, *lr.MinLaneWidth)
+		}
+	}
+	if len(widths) == 0 {
+		return
+	}
+	if d.Impact == nil {
+		d.Impact = &datex2v3.Impact{}
+	}
+	w := slices.Min(widths)
+	d.Impact.ResidualLaneWidth = datex2v3.Ptr(w)
+	if slices.Max(widths) != w {
+		issuef(c, d2rt.CodeDroppedMember, diag.Info, "minLaneWidth: residualLaneWidth takes the smallest of %d widths, %s m", len(widths), formatCoord(w))
 	}
 }
 

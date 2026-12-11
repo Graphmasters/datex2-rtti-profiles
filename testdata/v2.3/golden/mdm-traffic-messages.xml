@@ -7,6 +7,7 @@
   </com:publicationCreator>
   <sit:situation id="TM-1">
     <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
       <com:informationStatus>real</com:informationStatus>
     </sit:headerInformation>
     <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="TM-1-a" version="2">
@@ -28,6 +29,11 @@
         </sit:comment>
       </sit:generalPublicComment>
       <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:roadInformation>
+            <loc:roadName>Beispielstraße</loc:roadName>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
         <loc:openlrLinear>
           <loc:firstDirection>
             <loc:openlrLocationReferencePoint>
@@ -78,6 +84,12 @@
         </com:validityTimeSpecification>
       </sit:validity>
       <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:roadInformation>
+            <loc:roadName>Beispielstraße</loc:roadName>
+            <loc:roadNumber>K999</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
         <loc:openlrPointLocationReference xsi:type="loc:OpenlrPointAlongLine">
           <loc:openlrSideOfRoad>right</loc:openlrSideOfRoad>
           <loc:openlrOrientation>withLineDirection</loc:openlrOrientation>

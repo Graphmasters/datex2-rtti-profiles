@@ -20,7 +20,7 @@
       "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/trafficConstrictionType",
       "situationId": "V-1",
       "recordId": "V-1-a",
-      "message": "trafficConstrictionType dropped: v3.7 has no traffic constriction type"
+      "message": "trafficConstrictionType dropped: in v3.7 only traffic element records, such as accidents, obstructions and conditions, have a traffic constriction type"
     },
     {
       "code": "record.ended",
@@ -48,24 +48,10 @@
     {
       "code": "profile.member-not-allowed",
       "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "V-1",
-      "message": "com:confidentiality is not allowed"
-    },
-    {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
       "path": "payload/situation/situationRecord/locationReference/supplementaryPositionalDescription/infrastructureDescriptor",
       "situationId": "V-1",
       "recordId": "V-1-a",
       "message": "loc:infrastructureDescriptor is not allowed"
-    },
-    {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "V-2",
-      "message": "com:confidentiality is not allowed"
     },
     {
       "code": "profile.dropped-record",

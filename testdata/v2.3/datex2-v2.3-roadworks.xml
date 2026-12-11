@@ -19,6 +19,14 @@
           <validityTimeSpecification>
             <overallStartTime>2026-12-02T06:00:00Z</overallStartTime>
             <overallEndTime>2027-03-31T18:00:00Z</overallEndTime>
+            <validPeriod>
+              <periodName><values><value lang="en">First and third Saturday of the month</value></values></periodName>
+              <recurringDayWeekMonthPeriod>
+                <applicableDay>saturday</applicableDay>
+                <applicableWeek>firstWeekOfMonth</applicableWeek>
+                <applicableWeek>thirdWeekOfMonth</applicableWeek>
+              </recurringDayWeekMonthPeriod>
+            </validPeriod>
           </validityTimeSpecification>
         </validity>
         <impact>

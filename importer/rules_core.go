@@ -36,10 +36,14 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 	m.Rule(datex2v2.MultilingualStringValue{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) {
 		lowerLang(c, &as[*datex2v3.MultilingualStringValue](dst).Lang)
 	}})
-	m.Rule(datex2v2.HeaderInformation{}, d2rt.MapRule{Drop: map[string]d2rt.Drop{
-		"urgency":        info("v3.7 has no urgency"),
-		"areaOfInterest": info("v3.7 has no area of interest"),
-	}})
+	m.Rule(datex2v2.HeaderInformation{}, d2rt.MapRule{
+		Members: map[string]string{"confidentiality": ""},
+		Drop: map[string]d2rt.Drop{
+			"urgency":        info("v3.7 has no urgency"),
+			"areaOfInterest": info("v3.7 has no area of interest"),
+		},
+		After: headerConfidentiality,
+	})
 	m.Rule(datex2v2.SituationRecord{}, d2rt.MapRule{
 		Members: map[string]string{"groupOfLocations": "locationReference", "management": ""},
 		After:   recordCore,
@@ -48,9 +52,21 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 		return plainOperatorAction(c, src)
 	}, After: plainOperatorActionAfter})
 	m.Rule(datex2v2.Roadworks{}, d2rt.MapRule{Members: map[string]string{"roadworksDuration": "roadworksDurationClassification"}})
-	m.Rule(datex2v2.Impact{}, d2rt.MapRule{
-		Members: map[string]string{"originalNumberOfLanes": ""}, // placed on the carriageway by recordCore
-		Drop:    map[string]d2rt.Drop{"trafficConstrictionType": warning("v3.7 has no traffic constriction type")},
+	// originalNumberOfLanes goes on the carriageway, trafficConstrictionType on the record: both by
+	// recordCore.
+	m.Rule(datex2v2.Impact{}, d2rt.MapRule{Members: map[string]string{"originalNumberOfLanes": "", "trafficConstrictionType": ""}})
+	// Weeks of the month: see dayWeekMonth.
+	m.Rule(datex2v2.DayWeekMonth{}, d2rt.MapRule{
+		Target: func(_ *d2rt.MapCtx, src reflect.Value) reflect.Type {
+			for _, w := range as[*datex2v2.DayWeekMonth](src).ApplicableWeek {
+				if _, ok := dayInstances[w]; ok {
+					return reflect.TypeOf(datex2v3.InstanceOfDayWithinMonth{})
+				}
+			}
+			return nil
+		},
+		Members: map[string]string{"applicableWeek": ""},
+		After:   dayWeekMonth,
 	})
 
 	// Causes: v3.7 has one Cause class for the managed and the other causes.
@@ -260,6 +276,22 @@ func recordCore(c *d2rt.MapCtx, src, dst reflect.Value) {
 	if s.Impact != nil && s.Impact.OriginalNumberOfLanes != nil {
 		setOriginalLanes(c, d, *s.Impact.OriginalNumberOfLanes)
 	}
+	if s.Impact != nil && s.Impact.TrafficConstrictionType != nil {
+		v := *s.Impact.TrafficConstrictionType
+		if te, ok := dst.Interface().(datex2v3.TrafficElementG); ok {
+			if v.Valid() { // every v2.3 literal is a v3.7 literal
+				te.TrafficElementBase().TrafficConstrictionType = datex2v3.E(datex2v3.TrafficConstrictionTypeEnum(v))
+			} else {
+				c.Push("impact/trafficConstrictionType")
+				issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of TrafficConstrictionTypeEnum", string(v))
+				c.Pop()
+			}
+		} else {
+			c.Push("impact")
+			dropped(c, "trafficConstrictionType", warning("in v3.7 only traffic element records, such as accidents, obstructions and conditions, have a traffic constriction type"))
+			c.Pop()
+		}
+	}
 	if run.im.resolver != nil && s.GroupOfLocations != nil && !hasGeometry(d.LocationReference) {
 		ctx := run.ctx
 		if ctx == nil {
@@ -414,7 +446,14 @@ func plainOperatorAction(c *d2rt.MapCtx, src reflect.Value) reflect.Type {
 		issuef(c, CodeOperatorTyped, diag.Info, "plain OperatorAction typed as MaintenanceWorks roadworks by flag %s", FlagOperatorActionFallback)
 		return reflect.TypeOf(datex2v3.MaintenanceWorks{})
 	}
-	issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7 and has no known action plan code; flag %s can type it", FlagOperatorActionFallback)
+	switch code := as[*datex2v2.OperatorAction](src).ActionPlanIdentifier; {
+	case runOf(c).im.cfg.Profile != ProfileMDM:
+		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7, and only MDM Baustellen types it by its action plan code, not %s; flag %s can type it", runOf(c).im.cfg.Profile, FlagOperatorActionFallback)
+	case code == nil:
+		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7 and has no action plan code to type it by; flag %s can type it", FlagOperatorActionFallback)
+	default:
+		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7 and its action plan code %q is not in the MDM table; flag %s can type it", *code, FlagOperatorActionFallback)
+	}
 	return d2rt.SkipTarget
 }
 
@@ -452,5 +491,139 @@ func plainOperatorActionAfter(c *d2rt.MapCtx, src, dst reflect.Value) {
 		if plan.urgent {
 			b.UrgentRoadworks = datex2v3.Ptr(true)
 		}
+	}
+}
+
+// dayInstances maps the v2.3 weeks of the month to v3.7 instances of a weekday within the month.
+// v2.3 counts the weeks from the first of the month: its first week is days 1 to 7, and its fifth
+// week has at most three days. The n-th instance of a weekday falls into exactly that week, so the
+// n-th week on given weekdays is the n-th instance of each of them. v3.7 CalendarWeekWithinMonth
+// counts calendar weeks from Monday instead, which do not match.
+var dayInstances = map[datex2v2.WeekOfMonthEnum]datex2v3.InstanceOfDayEnum{
+	datex2v2.WeekOfMonthFirstWeekOfMonth:  datex2v3.InstanceOfDayFirstInstance,
+	datex2v2.WeekOfMonthSecondWeekOfMonth: datex2v3.InstanceOfDaySecondInstance,
+	datex2v2.WeekOfMonthThirdWeekOfMonth:  datex2v3.InstanceOfDayThirdInstance,
+	datex2v2.WeekOfMonthFourthWeekOfMonth: datex2v3.InstanceOfDayFourthInstance,
+	datex2v2.WeekOfMonthFifthWeekOfMonth:  datex2v3.InstanceOfDayFifthInstance,
+}
+
+// weekdays are the days of the week, in the order of the schemas.
+var weekdays = []datex2v3.DayEnum{
+	datex2v3.DayMonday, datex2v3.DayTuesday, datex2v3.DayWednesday, datex2v3.DayThursday,
+	datex2v3.DayFriday, datex2v3.DaySaturday, datex2v3.DaySunday,
+}
+
+// dayWeekMonth turns the weeks of the month of a v2.3 DayWeekMonth into the instances of an
+// InstanceOfDayWithinMonth (see dayInstances). An instance needs a weekday, so a period without
+// days gets all seven: the first instance of every weekday is the first week of the month.
+func dayWeekMonth(c *d2rt.MapCtx, src, dst reflect.Value) {
+	s := as[*datex2v2.DayWeekMonth](src)
+	if len(s.ApplicableWeek) == 0 {
+		return
+	}
+	d, typed := dst.Interface().(*datex2v3.InstanceOfDayWithinMonth)
+	for _, w := range s.ApplicableWeek {
+		i, ok := dayInstances[w]
+		if !ok || !typed {
+			dropped(c, "applicableWeek", warning(fmt.Sprintf("%q is not a week of the month", w)))
+			continue
+		}
+		d.ApplicableInstanceOfDayWithinMonth = append(d.ApplicableInstanceOfDayWithinMonth, datex2v3.E(i))
+	}
+	if typed && len(d.ApplicableDay) == 0 {
+		for _, w := range weekdays {
+			d.ApplicableDay = append(d.ApplicableDay, datex2v3.E(w))
+		}
+		issuef(c, CodePeriod, diag.Info, "applicableWeek without applicableDay: all seven days written, as each instance names a weekday")
+	}
+}
+
+// roadNameRules copy the road names and numbers of the linear referencing into the road
+// information of the location. The RTTI profile has no linear referencing, so without the copy
+// its output would have no road names where only the linear elements name the road.
+func roadNameRules(m *d2rt.Mapper) {
+	m.Rule(datex2v2.Linear{}, d2rt.MapRule{After: linearRoadNames})
+	m.Rule(datex2v2.Point{}, d2rt.MapRule{After: linearRoadNames})
+}
+
+// linearRoadNames writes the distinct road names and numbers of the linear elements of a
+// location as its roadInformation, unless the location has road information already. A name or a
+// number alone is left out when another element gives it together with a number or a name.
+func linearRoadNames(c *d2rt.MapCtx, _, dst reflect.Value) {
+	var elements []datex2v3.LinearElementG
+	switch d := dst.Interface().(type) {
+	case *datex2v3.SingleRoadLinearLocation:
+		for _, l := range d.LinearWithinLinearElement {
+			elements = append(elements, l.LinearElement)
+		}
+	case *datex2v3.PointLocation:
+		for _, p := range d.PointAlongLinearElement {
+			elements = append(elements, p.LinearElement)
+		}
+	}
+	nl := as[datex2v3.NetworkLocationG](dst).NetworkLocationBase()
+	if len(elements) == 0 || nl.SupplementaryPositionalDescription != nil && len(nl.SupplementaryPositionalDescription.RoadInformation) > 0 {
+		return
+	}
+	lang := strings.ToLower(runOf(c).lang)
+	var roads [][2]string // name, number
+	for _, e := range elements {
+		if e == nil {
+			continue
+		}
+		le := e.LinearElementBase()
+		road := [2]string{le.RoadName.Text(lang), ""}
+		if le.RoadNumber != nil {
+			road[1] = *le.RoadNumber
+		}
+		if road != [2]string{} && !slices.Contains(roads, road) {
+			roads = append(roads, road)
+		}
+	}
+	var infos []datex2v3.RoadInformationG
+	for _, road := range roads {
+		if slices.ContainsFunc(roads, func(o [2]string) bool {
+			return o != road && (road[0] == "" || road[0] == o[0]) && (road[1] == "" || road[1] == o[1])
+		}) {
+			continue
+		}
+		ri := &datex2v3.RoadInformation{}
+		if road[0] != "" {
+			ri.RoadName = datex2v3.Ptr(road[0])
+		}
+		if road[1] != "" {
+			ri.RoadNumber = datex2v3.Ptr(road[1])
+		}
+		infos = append(infos, ri)
+	}
+	if len(infos) == 0 {
+		return
+	}
+	if nl.SupplementaryPositionalDescription == nil {
+		nl.SupplementaryPositionalDescription = &datex2v3.SupplementaryPositionalDescription{}
+	}
+	nl.SupplementaryPositionalDescription.RoadInformation = infos
+}
+
+// headerConfidentiality converts the confidentiality of a header. v3.7 has no literals
+// restrictedToAuthoritiesTrafficOperatorsAndPublishers and
+// restrictedToAuthoritiesTrafficOperatorsAndVms; they become _extended with the v2.3 literal as
+// the extended value, so that the conversion neither widens nor narrows who may use the content.
+func headerConfidentiality(c *d2rt.MapCtx, src, dst reflect.Value) {
+	v := as[*datex2v2.HeaderInformation](src).Confidentiality
+	if v == "" {
+		return
+	}
+	c.Push("confidentiality")
+	defer c.Pop()
+	d := as[*datex2v3.HeaderInformation](dst)
+	switch t := datex2v3.ConfidentialityValueEnum(v); {
+	case !v.Valid():
+		issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of ConfidentialityValueEnum", string(v))
+	case t.Valid():
+		d.Confidentiality = datex2v3.E(t)
+	default:
+		d.Confidentiality = datex2v3.Ext[datex2v3.ConfidentialityValueEnum]{Value: datex2v3.ConfidentialityValueExtended, Extended: string(v)}
+		issuef(c, d2rt.CodeConvertEnum, diag.Info, "confidentiality %s has no v3.7 literal; written as _extended with that value", v)
 	}
 }

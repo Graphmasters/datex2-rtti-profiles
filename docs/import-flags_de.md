@@ -150,7 +150,8 @@ Im MDM-Profil gibt der Maßnahmencode den Meldungstyp vor (siehe
 Verkehrsmeldungsprofil ist eine leere eine Meldung „Sonstiges“ (siehe
 [MDM Verkehrsmeldungen](mapping-traffic-messages_de.md#meldungstypen)), und das Flag gilt nicht.
 Dieses Flag entscheidet, was mit einer einfachen Betreibermaßnahme ohne bekannten Code im
-MDM-Profil geschieht, und mit jeder einfachen Betreibermaßnahme im Vanilla-Profil:
+MDM-Profil geschieht, und mit jeder einfachen Betreibermaßnahme in den anderen Profilen (Vanilla
+v2.3, BaustellenInfo digital und StrategicRouting), die keine Tabelle der Maßnahmencodes haben:
 
 - `"fail"` (Standard): Die Meldung ist ein Fehler (`mdm.action-plan`);
 - `"maintenance-works"`: Sie wird `MaintenanceWorks` mit `roadMaintenanceType` `roadworks`

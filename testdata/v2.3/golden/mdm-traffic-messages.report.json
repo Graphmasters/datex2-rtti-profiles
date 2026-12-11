@@ -70,13 +70,6 @@
       "message": "methodName ByPoints dropped: v3.7 names no method; the class of the linear element gives it"
     },
     {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "TM-1",
-      "message": "com:confidentiality is not allowed"
-    },
-    {
       "code": "profile.class-demoted",
       "severity": "warning",
       "path": "payload/situation/situationRecord/locationReference",
@@ -91,13 +84,6 @@
       "situationId": "TM-1",
       "recordId": "TM-1-b",
       "message": "loc:pointAlongLinearElement is not allowed"
-    },
-    {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "TM-2",
-      "message": "com:confidentiality is not allowed"
     },
     {
       "code": "profile.class-not-allowed",

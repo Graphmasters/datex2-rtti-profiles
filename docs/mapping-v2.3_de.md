@@ -63,14 +63,16 @@ classDiagram
 | `Situation/@version` | — | Verworfen (Info): Eine Situation in v3.7 hat keine Version. |
 | `Situation/relatedSituation` | `relatedSituation/objectReference` | v3.7 verpackt den Verweis auf die andere Situation mit `id` und `version` in eine `SituationReference`. |
 | `headerInformation/urgency`, `areaOfInterest` | — | Verworfen (Info): v3.7 hat beides nicht. |
+| `headerInformation/confidentiality` `restrictedToAuthoritiesTrafficOperatorsAndPublishers`, `restrictedToAuthoritiesTrafficOperatorsAndVms` | `confidentiality` `_extended`, mit dem Wert aus v2.3 als erweitertem Wert | v3.7 hat beide Werte nicht. `_extended` behält den Wert aus v2.3, sodass die Umwandlung den Kreis derer, die den Inhalt nutzen dürfen, weder erweitert noch verengt (Info `convert.enum-value`). |
 | `SituationRecord/groupOfLocations` | `locationReference` | Umbenannt; die Ortsklassen werden unten abgebildet. |
 | `SituationRecord/management/lifeCycleManagement` | — | Eine Meldung mit `end` oder `cancel` gleich true entfällt (`record.ended`). |
 | einfache `OperatorAction` | ein Meldungstyp | v3.7 hat keine einfache Betreibermaßnahme. MDM Baustellen bestimmt den Typ über den Maßnahmencode, MDM Verkehrsmeldungen als Meldung „Sonstiges“ ([GenericSituationRecord](mapping-traffic-messages_de.md#meldungstypen)). Sonst entscheidet das Flag `operator-action-fallback`; ohne es schlägt die Meldung fehl (`mdm.action-plan`). |
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Umbenannt. |
+| `DayWeekMonth` mit `applicableWeek` | `InstanceOfDayWithinMonth` mit `applicableInstanceOfDayWithinMonth` | v2.3 zählt die Wochen eines Monats ab seinem ersten Tag: Woche 1 sind die Tage 1 bis 7, Woche 5 hat höchstens drei Tage. Woche n enthält daher das n-te Vorkommen jedes Wochentags, aus `firstWeekOfMonth` wird also `firstInstance` und so weiter. Ohne `applicableDay` werden alle sieben Tage geschrieben (Info `validity.period`), weil jedes Vorkommen einen Wochentag nennt. `CalendarWeekWithinMonth` aus v3.7 zählt Kalenderwochen ab Montag und passt nicht. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | Eine Klasse in v3.7. Eine `ManagedCause` behält ihren Verweis auf die Meldung. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Verschoben auf die Hauptfahrbahn jedes Straßenorts. |
-| `Impact/trafficConstrictionType` | — | Verworfen (Warnung): v3.7 hat kein Attribut dafür. |
-| Meldungsarten außerhalb des RTTI-Profils (zum Beispiel `Accident`) | dieselben | Ins vollständige Modell umgewandelt; die Profilbeschränkung entfernt sie. |
+| `Impact/trafficConstrictionType` | `trafficConstrictionType` der Meldung | v3.7 hat es nur bei Verkehrselement-Meldungen (`TrafficElement`, zum Beispiel `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); der Importer übernimmt es dort. Bei anderen Meldungen wird es verworfen (Warnung). |
+| Meldungstypen außerhalb des RTTI-Profils (zum Beispiel `Accident`) | dieselben | Ins vollständige Modell umgewandelt; die Profilbeschränkung entfernt sie. |
 
 ## Orte
 
@@ -103,6 +105,7 @@ classDiagram
 | v2.3 | v3.7 | Regel |
 |---|---|---|
 | `Linear` | `LinearLocation` | Mit `linearWithinLinearElement` wird daraus `SingleRoadLinearLocation`; das RTTI-Profil behält sie als `LinearLocation` ohne die lineare Referenzierung. |
+| `linearElement/roadName`, `roadNumber` | `supplementaryPositionalDescription/roadInformation` | Zusätzlich zur linearen Referenzierung kopiert, für jede Straße nur eine `roadInformation`, außer der Ort hat schon eine Straßeninformation. Ein Name oder eine Nummer allein entfällt, wenn ein anderes lineares Element sie zusammen mit einer Nummer oder einem Namen angibt. Das RTTI-Profil entfernt die lineare Referenzierung, behält aber die Straßeninformation, sodass Straßennamen und -nummern bleiben. |
 | `Point`, `Area` | `PointLocation`, `AreaLocation` | |
 | `NonOrderedLocationGroupByList` | `LocationGroupByList` | Aus `locationContainedInNonOrderedGroup` wird `locationContainedInGroup`. |
 | `Location/locationForDisplay` | `coordinatesForDisplay` | Umbenannt. |

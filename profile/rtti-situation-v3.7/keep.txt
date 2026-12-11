@@ -6,8 +6,10 @@
 # One line per class: Namespace:Class member member ...
 
 # Situation and record metadata
-Situation:Situation                 situationVersionTime situationSummary relatedSituation
-Situation:SituationRecord           severity source generalPublicComment impact cause
+Situation:Situation                 situationVersionTime situationSummary relatedSituation overallSeverity
+Situation:SituationRecord           severity source generalPublicComment impact cause urlLink
+Common:HeaderInformation            confidentiality
+Common:UrlLink                      urlLinkAddress urlLinkDescription urlLinkType
 Common:Source                       sourceIdentification sourceName
 Situation:Comment                   comment commentDateTime commentType
 Situation:Cause                     causeType causeDescription managedCause
@@ -19,7 +21,8 @@ Situation:Impact                    capacityRemaining numberOfLanesRestricted nu
 
 # Roadworks
 Situation:OperatorAction            actionPlanIdentifier operatorActionStatus
-Situation:Roadworks                 roadworksDurationClassification roadworksIdentifier roadworksScale underTraffic subjects
+Situation:Roadworks                 roadworksDurationClassification roadworksIdentifier roadworksScale underTraffic subjects mobility
+Situation:Mobility                  mobilityType
 Situation:Subjects                  subjectTypeOfWorks numberOfSubjects
 
 # Network management: speed limits, alternative routes
@@ -36,7 +39,8 @@ ReroutingManagementEnhanced:Condition         negate
 ReroutingManagementEnhanced:VehicleCondition  vehicleCharacteristics
 
 # Locations: positional details, itineraries, destinations, groups
-LocationReferencing:SupplementaryPositionalDescription lengthAffected locationDescription roadInformation
+LocationReferencing:SupplementaryPositionalDescription lengthAffected locationDescription roadInformation sequentialRampNumber
+LocationReferencing:Location                  coordinatesForDisplay
 LocationReferencing:RoadInformation           roadName roadNumber roadDestination
 LocationReferencing:Carriageway               originalNumberOfLanes
 LocationReferencing:Itinerary                 routeDestination
@@ -49,7 +53,9 @@ LocationReferencing:LocationGroupByList       locationContainedInGroup
 LocationReferencing:NetworkLocation           destination
 
 # Validity schedules
+Common:Validity                     overrunning
 Common:OverallPeriod                exceptionPeriod
+Common:Period                       periodName
 
 # Needed for consistency: referenced by RRP elements or supertypes of kept classes
 LocationReferencing:PositionAccuracy accuracyPercentile50 accuracyPercentile75 accuracyPercentile95

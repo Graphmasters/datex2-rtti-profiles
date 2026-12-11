@@ -356,6 +356,8 @@ func TestPlainOperatorAction(t *testing.T) {
 		{"mdm unknown code with fallback", ProfileMDM, map[string]string{FlagOperatorActionFallback: `"maintenance-works"`}, "ZZ9", "*datex2v3.MaintenanceWorks roadworks", ""},
 		{"vanilla ignores the table", ProfileV23, nil, "F2", "", ""},
 		{"vanilla with fallback", ProfileV23, map[string]string{FlagOperatorActionFallback: `"maintenance-works"`}, "F2", "*datex2v3.MaintenanceWorks roadworks", ""},
+		{"BaustellenInfo digital ignores the table", ProfileBID, nil, "F2", "", ""},
+		{"BaustellenInfo digital with fallback", ProfileBID, map[string]string{FlagOperatorActionFallback: `"maintenance-works"`}, "F2", "*datex2v3.MaintenanceWorks roadworks", ""},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
