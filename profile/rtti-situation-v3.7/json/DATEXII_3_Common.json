@@ -305,6 +305,9 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "sitSituationReference": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/SituationReference"
+        },
         "sitSituationRecordReference": {
           "$ref": "DATEXII_3_Situation.json#/$defs/SituationRecordReference"
         }

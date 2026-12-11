@@ -1404,6 +1404,15 @@
           },
           "minItems": 1
         },
+        "relatedSituation": {
+          "title": "relatedSituation",
+          "description": "Reference to related situations via unique identifiers.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/SituationReference"
+          },
+          "minItems": 0
+        },
         "situationSummary": {
           "title": "situationSummary",
           "description": "A SituationRecord that provides a summary of the information described by the corresponding Situation, i.e. a superset of at least the location and validity information of all (other) SituationRecords in this Situation. ",
@@ -1520,6 +1529,50 @@
         "targetClass": {
           "type": "string",
           "default": "SituationRecord"
+        },
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "targetClass",
+        "idG"
+      ]
+    },
+    "SituationReference": {
+      "title": "SituationReference",
+      "description": "Reference to a Situation",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "objectReference": {
+          "title": "objectReference",
+          "description": "A reference to a specific versioned identifiable object, which may be in this publication or an external publication",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SituationVersionedReferenceG"
+        },
+        "comGlobalReferenceExtensionG": {
+          "title": "comGlobalReferenceExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitSituationReferenceExtensionG": {
+          "title": "sitSituationReferenceExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "objectReference"
+      ]
+    },
+    "SituationVersionedReferenceG": {
+      "title": "SituationVersionedReferenceG",
+      "type": "object",
+      "properties": {
+        "targetClass": {
+          "type": "string",
+          "default": "Situation"
         },
         "idG": {
           "type": "string"

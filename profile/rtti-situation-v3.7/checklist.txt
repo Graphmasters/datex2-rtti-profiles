@@ -13,11 +13,12 @@ Common:PayloadPublication            defaultLanguage publicationCreator publicat
 Common:InternationalIdentifier       country nationalIdentifier
 Common:HeaderInformation             informationStatus
 Situation:SituationPublication       situation
-Situation:Situation                  headerInformation situationRecord situationSummary situationVersionTime
+Situation:Situation                  headerInformation situationRecord situationSummary situationVersionTime relatedSituation
 Situation:SituationRecord            situationRecordCreationTime probabilityOfOccurrence severity validity locationReference impact cause generalPublicComment source
 Situation:Comment                    comment commentDateTime commentType
 Situation:Cause                      managedCause
 Situation:SituationRecordReference   objectReference
+Situation:SituationReference         objectReference
 Common:Source                        sourceName
 
 # Validity

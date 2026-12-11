@@ -18,8 +18,10 @@ profile combines what roadworks feeds carry into one SituationPublication:
 - **One profile for Part 3 and Part 8.** In v3.7 the enhanced rerouting of Part 8
   (`ReroutingManagementEnhanced`) is not a publication of its own: it hangs off every network
   management record (`_networkManagementExtension/reroutingManagementEnhanced`). So roadworks,
-  closures, Part 3 alternative routes and the Part 8 route strategies fit in one profile, as in the
-  German v3 profile "DATEX II Profil Strategien".
+  closures, Part 3 alternative routes and the Part 8 route strategies fit in one profile. The
+  German v3 profile "DATEX II Profil Strategien" attaches the enhanced rerouting to a network
+  management record in the same way, but carries route strategies only
+  ([comparison](strategien.md)).
 - **No dedicated RRP for alternative routes.** The RRP "Temporary traffic management measures"
   covers `ReroutingManagement` with alternative routes; "Traffic circulation plans" is not worked
   out. The profile therefore starts from the RRPs Roadworks, Lane closures, Road closures, Bridge
@@ -60,7 +62,7 @@ The second command reproduces the committed schemas byte for byte.
 
 ## Content
 
-84 classes in the namespaces `com`, `loc`, `sit` and `rer`. The
+85 classes in the namespaces `com`, `loc`, `sit` and `rer`. The
 [DATEX II v3.7 model](models-v3.7.md) shows them as UML class diagrams.
 
 | Area | Classes and members |
@@ -69,8 +71,8 @@ The second command reproduces the committed schemas byte for byte.
 | Roadworks details | `actionPlanIdentifier`, `operatorActionStatus`, `urgentRoadworks`, `roadworksDurationClassification`, `roadworksScale`, `underTraffic`, `subjects` |
 | Lane-level impact | `Impact`: `numberOfLanesRestricted`, `numberOfOperationalLanes`, `residualLaneWidth`, `residualRoadWidth`, `capacityRemaining`; `Carriageway`: `originalNumberOfLanes`, `lane` (`laneNumber`, `laneUsage`) |
 | Vehicle restrictions | `forVehiclesWithCharacteristicsOf`: `vehicleType`, `loadType`, gross weight, height, width, length, heaviest axle weight, number of axles |
-| Alternative routes | `ReroutingManagement` (`alternativeRoute` itineraries, `destination`, signed rerouting) and the Part 8 extension `ReroutingManagementEnhanced` (original and alternative routes, route allocation per vehicle condition, routing origin, through and destination) |
-| Links between records | `cause.managedCause` (a derived record points to the record that causes it), `situationSummary` |
+| Alternative routes | `ReroutingManagement` (`alternativeRoute` itineraries, `destination`, signed rerouting) and the Part 8 extension `ReroutingManagementEnhanced` (original and alternative routes, route allocation per vehicle condition, routing origin, through and destination, `preventiveMeasure`) |
+| Links between records | `cause.managedCause` (a derived record points to the record that causes it), `situationSummary`, `relatedSituation` (a situation points to a related situation) |
 | Locations | `LinearLocation` with `gmlLineString` or `openlrLinear`; `PointLocation` with `pointByCoordinates` or OpenLR point; `AreaLocation` with `gmlMultiPolygon` (for routing areas); `ItineraryByIndexedLocations`, `LocationGroupByList`, `SupplementaryPositionalDescription` (`lengthAffected`, `carriageway`, `roadInformation`) |
 | Time | `Validity` with overall period, valid and exception periods, recurring times of day and days of the week |
 

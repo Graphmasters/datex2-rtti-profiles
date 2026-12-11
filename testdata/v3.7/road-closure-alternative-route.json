@@ -270,6 +270,7 @@
                     "type": {
                       "value": "alternative"
                     },
+                    "preventiveMeasure": false,
                     "routingOrigin": [
                       {
                         "locAreaLocation": {

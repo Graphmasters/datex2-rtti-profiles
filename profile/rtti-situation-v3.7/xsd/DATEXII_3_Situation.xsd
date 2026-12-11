@@ -122,6 +122,13 @@
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
+  <xs:complexType name="_SituationVersionedReference">
+    <xs:complexContent>
+      <xs:extension base="com:VersionedReference">
+        <xs:attribute name="targetClass" type="xs:string" use="required" fixed="sit:Situation" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
   <xs:complexType name="_SpeedManagementTypeEnum">
     <xs:simpleContent>
       <xs:extension base="sit:SpeedManagementTypeEnum">
@@ -1287,6 +1294,11 @@
           <xs:documentation>Details of the Situation</xs:documentation>
         </xs:annotation>
       </xs:element>
+      <xs:element name="relatedSituation" type="sit:SituationReference" minOccurs="0" maxOccurs="unbounded">
+        <xs:annotation>
+          <xs:documentation>Reference to related situations via unique identifiers.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
       <xs:element name="situationSummary" type="sit:SituationRecord" minOccurs="0">
         <xs:annotation>
           <xs:documentation>A SituationRecord that provides a summary of the information described by the corresponding Situation, i.e. a superset of at least the location and validity information of all (other) SituationRecords in this Situation. </xs:documentation>
@@ -1366,6 +1378,23 @@
             </xs:annotation>
           </xs:element>
           <xs:element name="_situationRecordReferenceExtension" type="com:_ExtensionType" minOccurs="0" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="SituationReference">
+    <xs:annotation>
+      <xs:documentation>Reference to a Situation</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="com:GlobalReference">
+        <xs:sequence>
+          <xs:element name="objectReference" type="sit:_SituationVersionedReference" minOccurs="1" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>A reference to a specific versioned identifiable object, which may be in this publication or an external publication</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="_situationReferenceExtension" type="com:_ExtensionType" minOccurs="0" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>

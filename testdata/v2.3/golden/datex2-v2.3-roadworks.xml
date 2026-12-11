@@ -144,5 +144,8 @@
       <sit:operatorActionStatus>requested</sit:operatorActionStatus>
       <sit:roadMaintenanceType>roadworks</sit:roadMaintenanceType>
     </sit:situationRecord>
+    <sit:relatedSituation>
+      <sit:objectReference id="V-1" version="3" targetClass="sit:Situation" />
+    </sit:relatedSituation>
   </sit:situation>
 </d2:payload>

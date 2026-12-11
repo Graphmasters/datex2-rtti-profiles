@@ -40,7 +40,7 @@ The second command reproduces the committed schemas byte for byte (checked on 20
 
 ## Content
 
-84 classes in the namespaces `com`, `loc`, `sit` and `rer`:
+85 classes in the namespaces `com`, `loc`, `sit` and `rer`:
 
 | Area | Classes and members |
 |---|---|
@@ -48,8 +48,8 @@ The second command reproduces the committed schemas byte for byte (checked on 20
 | Roadworks details | `actionPlanIdentifier`, `operatorActionStatus`, `urgentRoadworks`, `roadworksDurationClassification`, `roadworksScale`, `underTraffic`, `subjects` |
 | Lane-level impact | `Impact`: `numberOfLanesRestricted`, `numberOfOperationalLanes`, `residualLaneWidth`, `residualRoadWidth`, `capacityRemaining`; `Carriageway`: `originalNumberOfLanes`, `lane` (`laneNumber`, `laneUsage`) |
 | Vehicle restrictions | `forVehiclesWithCharacteristicsOf`: `vehicleType`, `loadType`, gross weight, height, width, length, heaviest axle weight, number of axles |
-| Alternative routes | `ReroutingManagement` (`alternativeRoute` itineraries, `destination`, signed rerouting) and the Part 8 extension `ReroutingManagementEnhanced` (original and alternative routes, route allocation per vehicle condition, routing origin, through and destination) |
-| Links between records | `cause.managedCause` (a derived record points to the record that causes it), `situationSummary` |
+| Alternative routes | `ReroutingManagement` (`alternativeRoute` itineraries, `destination`, signed rerouting) and the Part 8 extension `ReroutingManagementEnhanced` (original and alternative routes, route allocation per vehicle condition, routing origin, through and destination, `preventiveMeasure`) |
+| Links between records | `cause.managedCause` (a derived record points to the record that causes it), `situationSummary`, `relatedSituation` (a situation points to a related situation) |
 | Locations | `LinearLocation` with `gmlLineString` or `openlrLinear`; `PointLocation` with `pointByCoordinates` or OpenLR point; `AreaLocation` with `gmlMultiPolygon` (for routing areas); `ItineraryByIndexedLocations`, `LocationGroupByList`, `SupplementaryPositionalDescription` (`lengthAffected`, `carriageway`, `roadInformation`) |
 | Time | `Validity` with overall period, valid and exception periods, recurring times of day and days of the week |
 

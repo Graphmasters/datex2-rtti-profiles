@@ -11,6 +11,9 @@ English: [CHANGELOG.md](CHANGELOG.md)
   Umleitung aus Teil 8. Ortsangaben sind Koordinaten, GML-Linestrings, OpenLR und, für
   Routing-Gebiete, GML-Multipolygone. Ausgerichtet auf das TISA RTTI 5-Star Rating; frei von
   Lizenzbeschränkungen.
+- Das Profil hat die optionalen Attribute `Situation/relatedSituation` (ein Verweis auf eine
+  verwandte Situation) und `ReroutingManagementEnhanced/preventiveMeasure`, die auch das deutsche
+  Profil „DATEX II Profil Strategien“ nutzt. Der Importer übernimmt ein `relatedSituation` aus v2.3.
 
 ### Go-Modul
 
@@ -40,6 +43,8 @@ English: [CHANGELOG.md](CHANGELOG.md)
 - Dokumentationsseite auf Englisch und Deutsch: das Profil, die TISA-Kriterien, die es abdeckt,
   UML-Klassendiagramme beider Modelle, die Abbildung jedes v2.3-Profils auf v3.7, die Import-Flags,
   der Kommandozeilen-Konverter und die Architektur des Moduls.
+- Ein Vergleich des Profils mit dem deutschen v3-Profil „DATEX II Profil Strategien“ (DATEX II
+  3.4) für Routenstrategien.
 - Die Seite nutzt das Theme „readthedocs“; Codebeispiele hebt ein mitgeliefertes highlight.js
   hervor.
 - Die ganze Dokumentation als eine PDF je Sprache, im Docs-Workflow mit Chromium gedruckt und von

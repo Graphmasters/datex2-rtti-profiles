@@ -127,6 +127,7 @@
       <sit:_networkManagementExtension>
         <sit:reroutingManagementEnhanced>
           <rer:type>alternative</rer:type>
+          <rer:preventiveMeasure>false</rer:preventiveMeasure>
           <rer:routingOrigin xsi:type="loc:AreaLocation">
             <loc:gmlMultiPolygon>
               <loc:gmlPolygon>

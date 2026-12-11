@@ -102,6 +102,8 @@
       </situationRecord>
     </situation>
     <situation id="V-2" version="1">
+      <!-- Related to the bridge works of situation V-1. -->
+      <relatedSituation targetClass="Situation" id="V-1" version="3"/>
       <headerInformation><confidentiality>noRestriction</confidentiality><informationStatus>real</informationStatus></headerInformation>
       <!-- A plain OperatorAction: typed by flag operator-action-fallback. -->
       <situationRecord xsi:type="OperatorAction" id="V-2-a" version="1">

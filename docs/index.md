@@ -20,6 +20,8 @@ v2.3 model is mapped onto v3.7, with UML class diagrams.
 
 - [The profile](profile.md): why the profile looks as it does, how it was made with the webtool,
   its classes and its JSON shape.
+- [Comparison with Strategien](strategien.md): how the profile differs from the German v3 profile
+  "DATEX II Profil Strategien" (DATEX II 3.4) for route strategies.
 - [TISA RTTI 5-Star Rating](tisa.md): which quality criteria the profile and the importer address,
   and which stay with the publisher.
 - [DATEX II v3.7 model](models-v3.7.md): the classes and members of the profile as UML class

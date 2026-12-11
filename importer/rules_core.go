@@ -62,6 +62,14 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 			}
 		}})
 	m.Rule(datex2v2.NonManagedCause{}, d2rt.MapRule{Target: causeTarget})
+	// Links between situations: v3.7 wraps the versioned reference in a SituationReference.
+	m.Rule(datex2v2.SituationVersionedReference{}, d2rt.MapRule{Members: map[string]string{"id": "", "version": ""},
+		After: func(_ *d2rt.MapCtx, src, dst reflect.Value) {
+			r := as[*datex2v2.SituationVersionedReference](src)
+			as[*datex2v3.SituationReference](dst).ObjectReference = datex2v3.SitSituationVersionedReference{
+				VersionedReference: datex2v3.VersionedReference{ID: r.ID, Version: datex2v3.Ptr(r.Version)},
+			}
+		}})
 
 	// Locations.
 	m.Rule(datex2v2.Location{}, d2rt.MapRule{Members: map[string]string{"locationForDisplay": "coordinatesForDisplay"}})

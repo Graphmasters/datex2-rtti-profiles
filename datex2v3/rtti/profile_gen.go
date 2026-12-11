@@ -357,6 +357,7 @@ var profile = &d2rt.Profile{
 		"rer:ReroutingManagementEnhanced": {Members: map[string]d2rt.ProfileMember{
 			"rer:name":               {Min: 0, Max: 1},
 			"rer:type":               {Min: 0, Max: 1},
+			"rer:preventiveMeasure":  {Min: 0, Max: 1},
 			"rer:routingOrigin":      {Min: 0, Max: -1},
 			"rer:routingThrough":     {Min: 0, Max: -1},
 			"rer:routingDestination": {Min: 0, Max: -1},
@@ -549,6 +550,7 @@ var profile = &d2rt.Profile{
 			"sit:situationVersionTime": {Min: 0, Max: 1},
 			"sit:headerInformation":    {Min: 1, Max: 1},
 			"sit:situationRecord":      {Min: 1, Max: -1},
+			"sit:relatedSituation":     {Min: 0, Max: -1},
 			"sit:situationSummary":     {Min: 0, Max: 1},
 			"sit:_situationExtension":  {Min: 0, Max: 1},
 		}},
@@ -568,6 +570,11 @@ var profile = &d2rt.Profile{
 			"com:_globalReferenceExtension":          {Min: 0, Max: 1},
 			"sit:objectReference":                    {Min: 1, Max: 1},
 			"sit:_situationRecordReferenceExtension": {Min: 0, Max: 1},
+		}},
+		"sit:SituationReference": {Members: map[string]d2rt.ProfileMember{
+			"com:_globalReferenceExtension":    {Min: 0, Max: 1},
+			"sit:objectReference":              {Min: 1, Max: 1},
+			"sit:_situationReferenceExtension": {Min: 0, Max: 1},
 		}},
 		"sit:SpeedManagement": {Members: map[string]d2rt.ProfileMember{
 			"@id":                                  {Min: 1, Max: 1},
@@ -604,6 +611,10 @@ var profile = &d2rt.Profile{
 			"sit:reroutingManagementEnhanced": {Min: 0, Max: 1},
 		}},
 		"sit:_SituationRecordVersionedReference": {Members: map[string]d2rt.ProfileMember{
+			"@id":      {Min: 1, Max: 1},
+			"@version": {Min: 0, Max: 1},
+		}},
+		"sit:_SituationVersionedReference": {Members: map[string]d2rt.ProfileMember{
 			"@id":      {Min: 1, Max: 1},
 			"@version": {Min: 0, Max: 1},
 		}},

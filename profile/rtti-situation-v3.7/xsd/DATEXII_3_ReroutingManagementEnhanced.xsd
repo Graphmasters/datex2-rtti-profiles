@@ -116,6 +116,11 @@
           <xs:documentation>The type of rerouting.</xs:documentation>
         </xs:annotation>
       </xs:element>
+      <xs:element name="preventiveMeasure" type="com:Boolean" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Indicates an action that is taken in advance (e.g. before an incident or traffic disruption occurs).</xs:documentation>
+        </xs:annotation>
+      </xs:element>
       <xs:element name="routingOrigin" type="loc:Location" minOccurs="0" maxOccurs="unbounded">
         <xs:annotation>
           <xs:documentation>A location serving as a geo-filter for routing itineraries that have their starting point within this location and for which this rerouting management should become applicable.</xs:documentation>

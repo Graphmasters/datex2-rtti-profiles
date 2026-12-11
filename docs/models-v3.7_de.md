@@ -39,6 +39,7 @@ classDiagram
     +@id : string [1]
     +situationVersionTime : DateTime [0..1]
     +headerInformation : HeaderInformation [1]
+    +relatedSituation : SituationReference [0..*]
   }
   class SituationRecord {
     <<abstract>>
@@ -413,6 +414,7 @@ classDiagram
   class ReroutingManagementEnhanced {
     +name : MultilingualString [0..1]
     +type : ReroutingTypeEnum [0..1]
+    +preventiveMeasure : Boolean [0..1]
     +routingOrigin : Location [0..*]
     +routingThrough : Location [0..*]
     +routingDestination : Location [0..*]

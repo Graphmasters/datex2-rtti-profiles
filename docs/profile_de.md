@@ -20,7 +20,9 @@ SituationPublication zusammen:
   (`ReroutingManagementEnhanced`) keine eigene Publikation: Sie hängt an jeder Meldung zum
   Verkehrsmanagement (`_networkManagementExtension/reroutingManagementEnhanced`). Baustellen,
   Sperrungen, Alternativrouten aus Teil 3 und die Routenstrategien aus Teil 8 passen deshalb in ein
-  Profil, wie im deutschen v3-Profil „DATEX II Profil Strategien“.
+  Profil. Das deutsche v3-Profil „DATEX II Profil Strategien“ hängt die erweiterte Umleitung genauso
+  an eine Meldung zum Verkehrsmanagement, enthält aber nur Routenstrategien
+  ([Vergleich](strategien_de.md)).
 - **Kein eigenes RRP für Alternativrouten.** Das RRP „Temporary traffic management measures“
   deckt `ReroutingManagement` mit Alternativrouten ab; „Traffic circulation plans“ ist nicht
   ausgearbeitet. Das Profil geht deshalb von den RRPs Roadworks, Lane closures, Road closures,
@@ -63,7 +65,7 @@ Der zweite Befehl erzeugt die eingecheckten Schemas Byte für Byte neu.
 
 ## Inhalt
 
-84 Klassen in den Namespaces `com`, `loc`, `sit` und `rer`. Das
+85 Klassen in den Namespaces `com`, `loc`, `sit` und `rer`. Das
 [DATEX-II-v3.7-Modell](models-v3.7_de.md) zeigt sie als UML-Klassendiagramme.
 
 | Bereich | Klassen und Attribute |
@@ -72,8 +74,8 @@ Der zweite Befehl erzeugt die eingecheckten Schemas Byte für Byte neu.
 | Baustellendetails | `actionPlanIdentifier`, `operatorActionStatus`, `urgentRoadworks`, `roadworksDurationClassification`, `roadworksScale`, `underTraffic`, `subjects` |
 | Auswirkung je Fahrstreifen | `Impact`: `numberOfLanesRestricted`, `numberOfOperationalLanes`, `residualLaneWidth`, `residualRoadWidth`, `capacityRemaining`; `Carriageway`: `originalNumberOfLanes`, `lane` (`laneNumber`, `laneUsage`) |
 | Fahrzeugbeschränkungen | `forVehiclesWithCharacteristicsOf`: `vehicleType`, `loadType`, Gesamtgewicht, Höhe, Breite, Länge, höchste Achslast, Achsanzahl |
-| Alternativrouten | `ReroutingManagement` (Routen in `alternativeRoute`, `destination`, beschilderte Umleitung) und die Erweiterung `ReroutingManagementEnhanced` aus Teil 8 (ursprüngliche und alternative Routen, Aufteilung nach Fahrzeugbedingung, Herkunfts-, Durchgangs- und Zielgebiet) |
-| Verknüpfung von Meldungen | `cause.managedCause` (eine abgeleitete Meldung verweist auf die auslösende Meldung), `situationSummary` |
+| Alternativrouten | `ReroutingManagement` (Routen in `alternativeRoute`, `destination`, beschilderte Umleitung) und die Erweiterung `ReroutingManagementEnhanced` aus Teil 8 (ursprüngliche und alternative Routen, Aufteilung nach Fahrzeugbedingung, Herkunfts-, Durchgangs- und Zielgebiet, `preventiveMeasure`) |
+| Verknüpfung von Meldungen | `cause.managedCause` (eine abgeleitete Meldung verweist auf die auslösende Meldung), `situationSummary`, `relatedSituation` (eine Situation verweist auf eine verwandte Situation) |
 | Ortsangaben | `LinearLocation` mit `gmlLineString` oder `openlrLinear`; `PointLocation` mit `pointByCoordinates` oder OpenLR-Punkt; `AreaLocation` mit `gmlMultiPolygon` (für Routing-Gebiete); `ItineraryByIndexedLocations`, `LocationGroupByList`, `SupplementaryPositionalDescription` (`lengthAffected`, `carriageway`, `roadInformation`) |
 | Zeit | `Validity` mit Gesamtzeitraum, Gültigkeits- und Ausnahmezeiträumen, wiederkehrenden Tageszeiten und Wochentagen |
 

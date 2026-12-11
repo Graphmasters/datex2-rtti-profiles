@@ -104,6 +104,11 @@
           "description": "The type of rerouting.",
           "$ref": "DATEXII_3_ReroutingManagementEnhanced.json#/$defs/ReroutingTypeEnumG"
         },
+        "preventiveMeasure": {
+          "title": "preventiveMeasure",
+          "description": "Indicates an action that is taken in advance (e.g. before an incident or traffic disruption occurs).",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
         "routingOrigin": {
           "title": "routingOrigin",
           "description": "A location serving as a geo-filter for routing itineraries that have their starting point within this location and for which this rerouting management should become applicable.",
