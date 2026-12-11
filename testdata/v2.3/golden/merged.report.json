@@ -35,6 +35,15 @@
       "message": "laneStatusCoded \"sluuu2xoors\" decoded into lane counts and lane numbers; the code itself is dropped"
     },
     {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "source": "mdm-roadworks.xml",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/impactExtension/impactExtended",
+      "situationId": "EX-2026-001",
+      "recordId": "1001",
+      "message": "minLaneWidth: residualLaneWidth takes the smallest of 2 widths, 2.75 m"
+    },
+    {
       "code": "derived.record",
       "severity": "info",
       "source": "mdm-roadworks.xml",

@@ -38,6 +38,13 @@ English: [CHANGELOG.md](CHANGELOG.md)
   Gegenfahrbahn. Ein Stützpunkt einer Linie, der dem Stützpunkt davor gleicht, entfällt, auch wenn
   erst das Runden auf 7 Nachkommastellen zwei Stützpunkte, die weniger als etwa 1 cm
   auseinanderliegen, gleich macht (`coords.repeated-vertex`).
+- Der Importer macht aus einer Woche des Monats in v2.3 das n-te Vorkommen eines Wochentags
+  (`InstanceOfDayWithinMonth`), behält `trafficConstrictionType` bei Verkehrselement-Meldungen und
+  macht aus `minLaneWidth` von MDM `residualLaneWidth`. Ohne MDM-Fahrstreifencode wird ein
+  gesperrter Standstreifen zu einem Standstreifen-Fahrstreifen und `lanesRestricted` `false` zu
+  keinem eingeschränkten Fahrstreifen; die Fahrstreifen-Attribute, die er nicht umwandeln kann, und
+  `minimumSpeedLimit` meldet er mit ihrem tatsächlichen Grund. Unter BaustellenInfo digital sagt der
+  Fehler zu einer einfachen `OperatorAction`, dass das Profil keine Maßnahmencodes hat.
 - `geo`: Lesen von `srsName` und Umrechnung von UTM-Koordinaten in Breite und Länge.
 - `diag`: der Importbericht.
 - `cmd/datex2convert`: Kommandozeilen-Konverter von v2.3-XML nach v3.7-XML oder -JSON. Eingaben

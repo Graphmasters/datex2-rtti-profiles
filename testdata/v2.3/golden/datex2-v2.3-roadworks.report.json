@@ -20,7 +20,7 @@
       "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/trafficConstrictionType",
       "situationId": "V-1",
       "recordId": "V-1-a",
-      "message": "trafficConstrictionType dropped: v3.7 has no traffic constriction type"
+      "message": "trafficConstrictionType dropped: in v3.7 only traffic element records, such as accidents, obstructions and conditions, have a traffic constriction type"
     },
     {
       "code": "record.ended",

@@ -51,6 +51,7 @@
                 "impact": {
                   "numberOfLanesRestricted": 1,
                   "numberOfOperationalLanes": 2,
+                  "residualLaneWidth": 2.75,
                   "residualRoadWidth": 6.5
                 },
                 "generalPublicComment": [

@@ -144,7 +144,8 @@ profile, the action plan code gives the record type (see
 profile, an empty one is an "other" message (see
 [MDM Verkehrsmeldungen](mapping-traffic-messages.md#message-types)) and the flag does not apply.
 This flag decides what happens with a plain operator action without a known code under MDM, and
-with every plain operator action under the vanilla profile:
+with every plain operator action under the other profiles (vanilla v2.3, BaustellenInfo digital and
+StrategicRouting), which have no action plan table:
 
 - `"fail"` (the default): the record is an error (`mdm.action-plan`);
 - `"maintenance-works"`: it becomes `MaintenanceWorks` with `roadMaintenanceType` `roadworks`

@@ -19,6 +19,18 @@
         <com:validityTimeSpecification>
           <com:overallStartTime>2026-12-02T06:00:00Z</com:overallStartTime>
           <com:overallEndTime>2027-03-31T18:00:00Z</com:overallEndTime>
+          <com:validPeriod>
+            <com:periodName>
+              <com:values>
+                <com:value lang="en">First and third Saturday of the month</com:value>
+              </com:values>
+            </com:periodName>
+            <com:recurringDayWeekMonthPeriod xsi:type="com:InstanceOfDayWithinMonth">
+              <com:applicableDay>saturday</com:applicableDay>
+              <com:applicableInstanceOfDayWithinMonth>firstInstance</com:applicableInstanceOfDayWithinMonth>
+              <com:applicableInstanceOfDayWithinMonth>thirdInstance</com:applicableInstanceOfDayWithinMonth>
+            </com:recurringDayWeekMonthPeriod>
+          </com:validPeriod>
         </com:validityTimeSpecification>
       </sit:validity>
       <sit:impact>

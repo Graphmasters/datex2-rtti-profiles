@@ -158,6 +158,20 @@ An empty code means "no information"; the MDM document allows it when nothing is
 MDM document does not define is an error (`lanes.unknown-symbol`), as is a code that cannot be read
 (`lanes.invalid`).
 
+With an empty code, the importer converts what the other members say:
+
+| MDM | v3.7 |
+|---|---|
+| `lanesRestricted` `false` | `impact/numberOfLanesRestricted` 0 |
+| `lanesRestricted` `true` | Dropped (warning): which lanes are restricted is unknown. |
+| `closedLanes` | Dropped (warning): without the code their numbering is unknown. |
+| `hardShoulderStatus` `closed` | A `lane` with `laneUsage` `hardShoulder` on the main carriageway of each road location, as with a code. Dropped (warning) when other lanes are closed too: the hard shoulder alone would say that only it is closed. |
+| `hardShoulderStatus` `availableForDriving`, `availableForStopping` | Dropped (info): v3.7 names the hard shoulder as a lane only when it is closed. |
+
+`laneRestriction/minLaneWidth` becomes `impact/residualLaneWidth`, the width of the lanes after the
+narrowing. v3.7 has one width per record, so with several widths the importer takes the smallest
+(info).
+
 ## Derived records
 
 Some MDM content is a measure of its own in v3.7. The importer derives a record from the source
@@ -194,8 +208,9 @@ one-lane traffic, the road stays open in that direction, so the closure is `lane
 `roadClosed`, next to the derived `contraflow` or `singleAlternateLineTraffic` record.
 
 The vehicle characteristics of a derived limit carry `vehicleType` `anyVehicle`, because the RTTI
-profile requires a vehicle type. A weight limit on a single lane is not derived (info), nor are
-`minLaneWidth` and `minimumSpeedLimit` (info): v3.7 has no member for them. A record is drivable if
+profile requires a vehicle type. A weight limit on a single lane is not derived (info). `minimumSpeedLimit`
+is dropped (info): MDM defines it as the lowest speed limit within the works zone, where other
+segments may have a higher one, without saying where it applies; v3.7 has no member for that. A record is drivable if
 its lane code has at least one drivable lane, or if it has no lane code.
 
 ## Coordinates

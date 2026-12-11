@@ -25,6 +25,7 @@
       <sit:impact>
         <sit:numberOfLanesRestricted>1</sit:numberOfLanesRestricted>
         <sit:numberOfOperationalLanes>2</sit:numberOfOperationalLanes>
+        <sit:residualLaneWidth>2.75</sit:residualLaneWidth>
         <sit:residualRoadWidth>6.5</sit:residualRoadWidth>
       </sit:impact>
       <sit:generalPublicComment>

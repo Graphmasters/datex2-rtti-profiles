@@ -67,9 +67,10 @@ classDiagram
 | `SituationRecord/management/lifeCycleManagement` | — | Eine Meldung mit `end` oder `cancel` gleich true entfällt (`record.ended`). |
 | einfache `OperatorAction` | ein Meldungstyp | v3.7 hat keine einfache Betreibermaßnahme. MDM Baustellen bestimmt den Typ über den Maßnahmencode, MDM Verkehrsmeldungen als Meldung „Sonstiges“ ([GenericSituationRecord](mapping-traffic-messages_de.md#meldungstypen)). Sonst entscheidet das Flag `operator-action-fallback`; ohne es schlägt die Meldung fehl (`mdm.action-plan`). |
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Umbenannt. |
+| `DayWeekMonth` mit `applicableWeek` | `InstanceOfDayWithinMonth` mit `applicableInstanceOfDayWithinMonth` | v2.3 zählt die Wochen eines Monats ab seinem ersten Tag: Woche 1 sind die Tage 1 bis 7, Woche 5 hat höchstens drei Tage. An einem bestimmten Wochentag enthält diese Woche das n-te Vorkommen des Wochentags, aus `firstWeekOfMonth` wird also `firstInstance` und so weiter. Ohne `applicableDay` werden alle sieben Tage geschrieben (Info `validity.period`), weil jedes Vorkommen einen Wochentag nennt. `CalendarWeekWithinMonth` aus v3.7 zählt Kalenderwochen ab Montag und passt nicht. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | Eine Klasse in v3.7. Eine `ManagedCause` behält ihren Verweis auf die Meldung. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Verschoben auf die Hauptfahrbahn jedes Straßenorts. |
-| `Impact/trafficConstrictionType` | — | Verworfen (Warnung): v3.7 hat kein Attribut dafür. |
+| `Impact/trafficConstrictionType` | `trafficConstrictionType` der Meldung | v3.7 hat es nur bei Verkehrselement-Meldungen (zum Beispiel `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`) und übernimmt es dort. Andere Meldungen verwerfen es (Warnung). |
 | Meldungsarten außerhalb des RTTI-Profils (zum Beispiel `Accident`) | dieselben | Ins vollständige Modell umgewandelt; die Profilbeschränkung entfernt sie. |
 
 ## Orte

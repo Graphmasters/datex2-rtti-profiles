@@ -64,9 +64,10 @@ classDiagram
 | `SituationRecord/management/lifeCycleManagement` | — | A record with `end` or `cancel` set to true is left out (`record.ended`). |
 | plain `OperatorAction` | a record type | v3.7 has no plain operator action. MDM Baustellen types it by its action plan code, MDM Verkehrsmeldungen as an "other" message ([GenericSituationRecord](mapping-traffic-messages.md#message-types)). Otherwise flag `operator-action-fallback` decides; without it the record fails (`mdm.action-plan`). |
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Renamed. |
+| `DayWeekMonth` with `applicableWeek` | `InstanceOfDayWithinMonth` with `applicableInstanceOfDayWithinMonth` | v2.3 counts the weeks of a month from its first day: week 1 is days 1 to 7, week 5 has at most three days. On a given weekday that week holds the n-th instance of the weekday, so `firstWeekOfMonth` becomes `firstInstance`, and so on. Without `applicableDay` all seven days are written (info `validity.period`), because an instance names a weekday. `CalendarWeekWithinMonth` of v3.7 counts calendar weeks from Monday and does not match. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | One v3.7 class. A managed cause keeps its reference to the record. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Moved to the main carriageway of each road location. |
-| `Impact/trafficConstrictionType` | — | Dropped (warning): v3.7 has no member for it. |
+| `Impact/trafficConstrictionType` | `trafficConstrictionType` of the record | v3.7 has it only on traffic element records (for example `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`) and takes it there. Other records drop it (warning). |
 | record types outside the RTTI profile (for example `Accident`) | the same | Converted into the full model; the profile restriction removes them. |
 
 ## Locations

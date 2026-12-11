@@ -48,9 +48,21 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 		return plainOperatorAction(c, src)
 	}, After: plainOperatorActionAfter})
 	m.Rule(datex2v2.Roadworks{}, d2rt.MapRule{Members: map[string]string{"roadworksDuration": "roadworksDurationClassification"}})
-	m.Rule(datex2v2.Impact{}, d2rt.MapRule{
-		Members: map[string]string{"originalNumberOfLanes": ""}, // placed on the carriageway by recordCore
-		Drop:    map[string]d2rt.Drop{"trafficConstrictionType": warning("v3.7 has no traffic constriction type")},
+	// originalNumberOfLanes goes on the carriageway, trafficConstrictionType on the record: both by
+	// recordCore.
+	m.Rule(datex2v2.Impact{}, d2rt.MapRule{Members: map[string]string{"originalNumberOfLanes": "", "trafficConstrictionType": ""}})
+	// Weeks of the month: see dayWeekMonth.
+	m.Rule(datex2v2.DayWeekMonth{}, d2rt.MapRule{
+		Target: func(_ *d2rt.MapCtx, src reflect.Value) reflect.Type {
+			for _, w := range as[*datex2v2.DayWeekMonth](src).ApplicableWeek {
+				if _, ok := dayInstances[w]; ok {
+					return reflect.TypeOf(datex2v3.InstanceOfDayWithinMonth{})
+				}
+			}
+			return nil
+		},
+		Members: map[string]string{"applicableWeek": ""},
+		After:   dayWeekMonth,
 	})
 
 	// Causes: v3.7 has one Cause class for the managed and the other causes.
@@ -260,6 +272,15 @@ func recordCore(c *d2rt.MapCtx, src, dst reflect.Value) {
 	if s.Impact != nil && s.Impact.OriginalNumberOfLanes != nil {
 		setOriginalLanes(c, d, *s.Impact.OriginalNumberOfLanes)
 	}
+	if s.Impact != nil && s.Impact.TrafficConstrictionType != nil {
+		if te, ok := dst.Interface().(datex2v3.TrafficElementG); ok {
+			te.TrafficElementBase().TrafficConstrictionType = datex2v3.E(datex2v3.TrafficConstrictionTypeEnum(*s.Impact.TrafficConstrictionType))
+		} else {
+			c.Push("impact")
+			dropped(c, "trafficConstrictionType", warning("in v3.7 only traffic element records, such as accidents, obstructions and conditions, have a traffic constriction type"))
+			c.Pop()
+		}
+	}
 	if run.im.resolver != nil && s.GroupOfLocations != nil && !hasGeometry(d.LocationReference) {
 		ctx := run.ctx
 		if ctx == nil {
@@ -414,7 +435,11 @@ func plainOperatorAction(c *d2rt.MapCtx, src reflect.Value) reflect.Type {
 		issuef(c, CodeOperatorTyped, diag.Info, "plain OperatorAction typed as MaintenanceWorks roadworks by flag %s", FlagOperatorActionFallback)
 		return reflect.TypeOf(datex2v3.MaintenanceWorks{})
 	}
-	issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7 and has no known action plan code; flag %s can type it", FlagOperatorActionFallback)
+	if p := runOf(c).im.cfg.Profile; p != ProfileMDM {
+		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7, and only MDM Baustellen types it by its action plan code, not %s; flag %s can type it", p, FlagOperatorActionFallback)
+	} else {
+		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7 and its action plan code is not in the MDM table; flag %s can type it", FlagOperatorActionFallback)
+	}
 	return d2rt.SkipTarget
 }
 
@@ -452,5 +477,49 @@ func plainOperatorActionAfter(c *d2rt.MapCtx, src, dst reflect.Value) {
 		if plan.urgent {
 			b.UrgentRoadworks = datex2v3.Ptr(true)
 		}
+	}
+}
+
+// dayInstances maps the v2.3 weeks of the month to v3.7 instances of a weekday within the month.
+// v2.3 counts the weeks from the first of the month: its first week is days 1 to 7, and its fifth
+// week has at most three days. The n-th instance of a weekday falls into exactly that week, so the
+// n-th week on given weekdays is the n-th instance of each of them. v3.7 CalendarWeekWithinMonth
+// counts calendar weeks from Monday instead, which do not match.
+var dayInstances = map[datex2v2.WeekOfMonthEnum]datex2v3.InstanceOfDayEnum{
+	datex2v2.WeekOfMonthFirstWeekOfMonth:  datex2v3.InstanceOfDayFirstInstance,
+	datex2v2.WeekOfMonthSecondWeekOfMonth: datex2v3.InstanceOfDaySecondInstance,
+	datex2v2.WeekOfMonthThirdWeekOfMonth:  datex2v3.InstanceOfDayThirdInstance,
+	datex2v2.WeekOfMonthFourthWeekOfMonth: datex2v3.InstanceOfDayFourthInstance,
+	datex2v2.WeekOfMonthFifthWeekOfMonth:  datex2v3.InstanceOfDayFifthInstance,
+}
+
+// weekdays are the days of the week, in the order of the schemas.
+var weekdays = []datex2v3.DayEnum{
+	datex2v3.DayMonday, datex2v3.DayTuesday, datex2v3.DayWednesday, datex2v3.DayThursday,
+	datex2v3.DayFriday, datex2v3.DaySaturday, datex2v3.DaySunday,
+}
+
+// dayWeekMonth turns the weeks of the month of a v2.3 DayWeekMonth into the instances of an
+// InstanceOfDayWithinMonth (see dayInstances). An instance needs a weekday, so a period without
+// days gets all seven: the first instance of every weekday is the first week of the month.
+func dayWeekMonth(c *d2rt.MapCtx, src, dst reflect.Value) {
+	s := as[*datex2v2.DayWeekMonth](src)
+	if len(s.ApplicableWeek) == 0 {
+		return
+	}
+	d, typed := dst.Interface().(*datex2v3.InstanceOfDayWithinMonth)
+	for _, w := range s.ApplicableWeek {
+		i, ok := dayInstances[w]
+		if !ok || !typed {
+			dropped(c, "applicableWeek", warning(fmt.Sprintf("%q is not a week of the month", w)))
+			continue
+		}
+		d.ApplicableInstanceOfDayWithinMonth = append(d.ApplicableInstanceOfDayWithinMonth, datex2v3.E(i))
+	}
+	if typed && len(d.ApplicableDay) == 0 {
+		for _, w := range weekdays {
+			d.ApplicableDay = append(d.ApplicableDay, datex2v3.E(w))
+		}
+		issuef(c, CodePeriod, diag.Info, "applicableWeek without applicableDay: all seven days written, as each instance names a weekday")
 	}
 }
