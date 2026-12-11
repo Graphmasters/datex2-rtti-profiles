@@ -37,6 +37,8 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 - Documentation site in English and German: the profile, the TISA criteria it addresses, UML class
   diagrams of both models, the mapping of each v2.3 profile onto v3.7, the import flags, the
   command-line converter and the architecture of the module.
+- A comparison of the profile with the German v3 profile "DATEX II Profil Strategien" (DATEX II
+  3.4) for route strategies.
 - The site uses the "readthedocs" theme; code examples are highlighted with a bundled highlight.js.
 - The whole documentation as one PDF per language, printed with Chromium in the docs workflow and
   linked from every page.

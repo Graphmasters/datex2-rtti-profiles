@@ -20,6 +20,8 @@ jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
 
 - [Das Profil](profile_de.md): warum das Profil so aussieht, wie es mit dem Webtool entstand, seine
   Klassen und seine JSON-Form.
+- [Vergleich mit Strategien](strategien_de.md): wie sich das Profil vom deutschen v3-Profil
+  „DATEX II Profil Strategien“ (DATEX II 3.4) für Routenstrategien unterscheidet.
 - [TISA RTTI 5-Star Rating](tisa_de.md): welche Qualitätskriterien Profil und Importer abdecken und
   welche beim Herausgeber bleiben.
 - [DATEX-II-v3.7-Modell](models-v3.7_de.md): Klassen und Attribute des Profils als

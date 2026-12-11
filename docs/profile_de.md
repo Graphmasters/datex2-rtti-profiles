@@ -20,7 +20,9 @@ SituationPublication zusammen:
   (`ReroutingManagementEnhanced`) keine eigene Publikation: Sie hängt an jeder Meldung zum
   Verkehrsmanagement (`_networkManagementExtension/reroutingManagementEnhanced`). Baustellen,
   Sperrungen, Alternativrouten aus Teil 3 und die Routenstrategien aus Teil 8 passen deshalb in ein
-  Profil, wie im deutschen v3-Profil „DATEX II Profil Strategien“.
+  Profil. Das deutsche v3-Profil „DATEX II Profil Strategien“ hängt die erweiterte Umleitung genauso
+  an eine Meldung zum Verkehrsmanagement, enthält aber nur Routenstrategien
+  ([Vergleich](strategien_de.md)).
 - **Kein eigenes RRP für Alternativrouten.** Das RRP „Temporary traffic management measures“
   deckt `ReroutingManagement` mit Alternativrouten ab; „Traffic circulation plans“ ist nicht
   ausgearbeitet. Das Profil geht deshalb von den RRPs Roadworks, Lane closures, Road closures,

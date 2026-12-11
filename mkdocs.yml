@@ -25,6 +25,7 @@ nav:
   - English:
       - Overview: index.md
       - The profile: profile.md
+      - Comparison with Strategien: strategien.md
       - TISA RTTI 5-Star Rating: tisa.md
       - DATEX II v3.7 model: models-v3.7.md
       - DATEX II v2.3 model: models-v2.3.md
@@ -39,6 +40,7 @@ nav:
   - Deutsch:
       - Überblick: index_de.md
       - Das Profil: profile_de.md
+      - Vergleich mit Strategien: strategien_de.md
       - TISA RTTI 5-Star Rating: tisa_de.md
       - DATEX-II-v3.7-Modell: models-v3.7_de.md
       - DATEX-II-v2.3-Modell: models-v2.3_de.md

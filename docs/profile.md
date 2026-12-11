@@ -18,8 +18,10 @@ profile combines what roadworks feeds carry into one SituationPublication:
 - **One profile for Part 3 and Part 8.** In v3.7 the enhanced rerouting of Part 8
   (`ReroutingManagementEnhanced`) is not a publication of its own: it hangs off every network
   management record (`_networkManagementExtension/reroutingManagementEnhanced`). So roadworks,
-  closures, Part 3 alternative routes and the Part 8 route strategies fit in one profile, as in the
-  German v3 profile "DATEX II Profil Strategien".
+  closures, Part 3 alternative routes and the Part 8 route strategies fit in one profile. The
+  German v3 profile "DATEX II Profil Strategien" attaches the enhanced rerouting to a network
+  management record in the same way, but carries route strategies only
+  ([comparison](strategien.md)).
 - **No dedicated RRP for alternative routes.** The RRP "Temporary traffic management measures"
   covers `ReroutingManagement` with alternative routes; "Traffic circulation plans" is not worked
   out. The profile therefore starts from the RRPs Roadworks, Lane closures, Road closures, Bridge
