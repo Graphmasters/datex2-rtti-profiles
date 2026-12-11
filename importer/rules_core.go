@@ -36,10 +36,14 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 	m.Rule(datex2v2.MultilingualStringValue{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) {
 		lowerLang(c, &as[*datex2v3.MultilingualStringValue](dst).Lang)
 	}})
-	m.Rule(datex2v2.HeaderInformation{}, d2rt.MapRule{Drop: map[string]d2rt.Drop{
-		"urgency":        info("v3.7 has no urgency"),
-		"areaOfInterest": info("v3.7 has no area of interest"),
-	}})
+	m.Rule(datex2v2.HeaderInformation{}, d2rt.MapRule{
+		Members: map[string]string{"confidentiality": ""},
+		Drop: map[string]d2rt.Drop{
+			"urgency":        info("v3.7 has no urgency"),
+			"areaOfInterest": info("v3.7 has no area of interest"),
+		},
+		After: headerConfidentiality,
+	})
 	m.Rule(datex2v2.SituationRecord{}, d2rt.MapRule{
 		Members: map[string]string{"groupOfLocations": "locationReference", "management": ""},
 		After:   recordCore,
@@ -273,8 +277,15 @@ func recordCore(c *d2rt.MapCtx, src, dst reflect.Value) {
 		setOriginalLanes(c, d, *s.Impact.OriginalNumberOfLanes)
 	}
 	if s.Impact != nil && s.Impact.TrafficConstrictionType != nil {
+		v := *s.Impact.TrafficConstrictionType
 		if te, ok := dst.Interface().(datex2v3.TrafficElementG); ok {
-			te.TrafficElementBase().TrafficConstrictionType = datex2v3.E(datex2v3.TrafficConstrictionTypeEnum(*s.Impact.TrafficConstrictionType))
+			if v.Valid() { // every v2.3 literal is a v3.7 literal
+				te.TrafficElementBase().TrafficConstrictionType = datex2v3.E(datex2v3.TrafficConstrictionTypeEnum(v))
+			} else {
+				c.Push("impact/trafficConstrictionType")
+				issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of TrafficConstrictionTypeEnum", string(v))
+				c.Pop()
+			}
 		} else {
 			c.Push("impact")
 			dropped(c, "trafficConstrictionType", warning("in v3.7 only traffic element records, such as accidents, obstructions and conditions, have a traffic constriction type"))
@@ -435,10 +446,13 @@ func plainOperatorAction(c *d2rt.MapCtx, src reflect.Value) reflect.Type {
 		issuef(c, CodeOperatorTyped, diag.Info, "plain OperatorAction typed as MaintenanceWorks roadworks by flag %s", FlagOperatorActionFallback)
 		return reflect.TypeOf(datex2v3.MaintenanceWorks{})
 	}
-	if p := runOf(c).im.cfg.Profile; p != ProfileMDM {
-		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7, and only MDM Baustellen types it by its action plan code, not %s; flag %s can type it", p, FlagOperatorActionFallback)
-	} else {
-		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7 and its action plan code is not in the MDM table; flag %s can type it", FlagOperatorActionFallback)
+	switch code := as[*datex2v2.OperatorAction](src).ActionPlanIdentifier; {
+	case runOf(c).im.cfg.Profile != ProfileMDM:
+		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7, and only MDM Baustellen types it by its action plan code, not %s; flag %s can type it", runOf(c).im.cfg.Profile, FlagOperatorActionFallback)
+	case code == nil:
+		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7 and has no action plan code to type it by; flag %s can type it", FlagOperatorActionFallback)
+	default:
+		issuef(c, CodeActionPlan, diag.Error, "a plain OperatorAction is abstract in v3.7 and its action plan code %q is not in the MDM table; flag %s can type it", *code, FlagOperatorActionFallback)
 	}
 	return d2rt.SkipTarget
 }
@@ -533,7 +547,8 @@ func roadNameRules(m *d2rt.Mapper) {
 }
 
 // linearRoadNames writes the distinct road names and numbers of the linear elements of a
-// location as its roadInformation, unless the location has road information already.
+// location as its roadInformation, unless the location has road information already. A name or a
+// number alone is left out when another element gives it together with a number or a name.
 func linearRoadNames(c *d2rt.MapCtx, _, dst reflect.Value) {
 	var elements []datex2v3.LinearElementG
 	switch d := dst.Interface().(type) {
@@ -551,8 +566,7 @@ func linearRoadNames(c *d2rt.MapCtx, _, dst reflect.Value) {
 		return
 	}
 	lang := strings.ToLower(runOf(c).lang)
-	var infos []datex2v3.RoadInformationG
-	seen := map[[2]string]bool{}
+	var roads [][2]string // name, number
 	for _, e := range elements {
 		if e == nil {
 			continue
@@ -562,10 +576,17 @@ func linearRoadNames(c *d2rt.MapCtx, _, dst reflect.Value) {
 		if le.RoadNumber != nil {
 			road[1] = *le.RoadNumber
 		}
-		if road == [2]string{} || seen[road] {
+		if road != [2]string{} && !slices.Contains(roads, road) {
+			roads = append(roads, road)
+		}
+	}
+	var infos []datex2v3.RoadInformationG
+	for _, road := range roads {
+		if slices.ContainsFunc(roads, func(o [2]string) bool {
+			return o != road && (road[0] == "" || road[0] == o[0]) && (road[1] == "" || road[1] == o[1])
+		}) {
 			continue
 		}
-		seen[road] = true
 		ri := &datex2v3.RoadInformation{}
 		if road[0] != "" {
 			ri.RoadName = datex2v3.Ptr(road[0])
@@ -582,4 +603,27 @@ func linearRoadNames(c *d2rt.MapCtx, _, dst reflect.Value) {
 		nl.SupplementaryPositionalDescription = &datex2v3.SupplementaryPositionalDescription{}
 	}
 	nl.SupplementaryPositionalDescription.RoadInformation = infos
+}
+
+// headerConfidentiality converts the confidentiality of a header. v3.7 has no literals
+// restrictedToAuthoritiesTrafficOperatorsAndPublishers and
+// restrictedToAuthoritiesTrafficOperatorsAndVms; they become _extended with the v2.3 literal as
+// the extended value, so that the conversion neither widens nor narrows who may use the content.
+func headerConfidentiality(c *d2rt.MapCtx, src, dst reflect.Value) {
+	v := as[*datex2v2.HeaderInformation](src).Confidentiality
+	if v == "" {
+		return
+	}
+	c.Push("confidentiality")
+	defer c.Pop()
+	d := as[*datex2v3.HeaderInformation](dst)
+	switch t := datex2v3.ConfidentialityValueEnum(v); {
+	case !v.Valid():
+		issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of ConfidentialityValueEnum", string(v))
+	case t.Valid():
+		d.Confidentiality = datex2v3.E(t)
+	default:
+		d.Confidentiality = datex2v3.Ext[datex2v3.ConfidentialityValueEnum]{Value: datex2v3.ConfidentialityValueExtended, Extended: string(v)}
+		issuef(c, d2rt.CodeConvertEnum, diag.Info, "confidentiality %s has no v3.7 literal; written as _extended with that value", v)
+	}
 }

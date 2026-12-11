@@ -95,8 +95,9 @@ Only in Strategien. All of them are members of v3.7 that this profile does not s
   `sourceCountry`, `reliable`;
 - `Period`: special days and public holidays.
 
-Only in `rtti-situation-v3.7`: `Situation/situationSummary` and `situationVersionTime`,
-`SituationRecord/severity` and `impact` with the lane-level impact, and the roadworks details.
+Only in `rtti-situation-v3.7`: `Situation/situationSummary`, `situationVersionTime` and
+`overallSeverity`, `SituationRecord/severity` and `impact` with the lane-level impact, and the
+roadworks details.
 
 Stricter in `rtti-situation-v3.7`: every `VehicleCharacteristics` needs a `vehicleType`. This comes
 from the RTTI reference profiles that the profile starts from. Strategien also allows a condition
@@ -116,7 +117,7 @@ Strategien allows, in addition to the methods of this profile:
 - the accuracy of coordinates and further positional descriptions (for example
   `positionOnCarriageway`).
 
-Both have `coordinatesForDisplay` and `sequentialRampNumber`.
+Both profiles have `coordinatesForDisplay` and `sequentialRampNumber`.
 
 The Strategien document recommends GML linestrings or OpenLR. This profile leaves the other methods
 out, because a service provider cannot use them without the publisher's location tables or road

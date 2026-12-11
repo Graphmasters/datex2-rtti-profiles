@@ -56,9 +56,10 @@ classDiagram
 Die Fahrzeugtypen `car` und `lorry` behalten in v3.7 ihre Namen. Alles, was beide Profile teilen,
 wird nach den [MDM-Regeln](mapping-mdm_de.md) umgewandelt: Fahrstreifencodes, abgeleitete
 Meldungen, Geschwindigkeitsbeschränkungen, Kommentare, Koordinaten und die Gesamtsituation. Die
-einzige Ausnahme ist [Abbildung 20](mapping-mdm_de.md#einfache-operatoraction-abbildung-20) des
-MDM-Dokuments: BaustellenInfo digital legt die Maßnahmencodes nicht fest, daher
-erhält eine einfache `OperatorAction` ihren Typ nur über das Flag [`operator-action-fallback`](import-flags_de.md#operator-action-fallback); ohne das Flag
+einzige Ausnahme ist die Tabelle der Maßnahmencodes
+([Abbildung 20](mapping-mdm_de.md#einfache-operatoraction-abbildung-20)): BaustellenInfo digital
+legt die Maßnahmencodes nicht fest, daher erhält eine einfache `OperatorAction` ihren Typ nur über
+das Flag [`operator-action-fallback`](import-flags_de.md#operator-action-fallback); ohne das Flag
 schlägt die Meldung fehl (`mdm.action-plan`).
 
 ## Alternativrouten

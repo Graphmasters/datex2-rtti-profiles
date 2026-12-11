@@ -158,7 +158,7 @@ An empty code means "no information"; the MDM document allows it when nothing is
 MDM document does not define is an error (`lanes.unknown-symbol`), as is a code that cannot be read
 (`lanes.invalid`).
 
-With an empty code, the importer converts what the other members say:
+With an empty code, or one that cannot be read, the importer converts what the other members say:
 
 | MDM | v3.7 |
 |---|---|
@@ -208,10 +208,11 @@ one-lane traffic, the road stays open in that direction, so the closure is `lane
 `roadClosed`, next to the derived `contraflow` or `singleAlternateLineTraffic` record.
 
 The vehicle characteristics of a derived limit carry `vehicleType` `anyVehicle`, because the RTTI
-profile requires a vehicle type. A weight limit on a single lane is not derived (info). `minimumSpeedLimit`
-is dropped (info): MDM defines it as the lowest speed limit within the works zone, where other
-segments may have a higher one, without saying where it applies; v3.7 has no member for that. A record is drivable if
-its lane code has at least one drivable lane, or if it has no lane code.
+profile requires a vehicle type. A weight limit on a single lane is not derived (info).
+`minimumSpeedLimit` is dropped (info). The MDM document defines it as the lowest speed limit in the
+roadworks zone; other segments of the zone may have a higher limit, and the document does not say
+where the lowest one applies. v3.7 has no member for such a value. A record is drivable if its lane
+code has at least one drivable lane, or if it has no lane code.
 
 ## Coordinates
 
@@ -248,11 +249,11 @@ See [Import flags](import-flags.md) for the values.
 
 ## Overall situation
 
-An MDM situation can carry an overall situation (`situationExtension/situationExtended/
-overallSituation`): one record that describes the whole roadworks, next to the records of its
-phases. It becomes the v3.7 `situationSummary` of the situation. If it has no coordinates of its
-own, the importer builds its location from the locations of the situation's records (not the
-derived ones, and not alternative routes), without lanes, and adds the road name and number.
-Records in the same place count once: locations that differ only in their supplementary positional
-description (carriageway, lanes, road information) are one place. If no record has coordinates
-either, that is a warning (`mdm.overall-situation`).
+An MDM situation can carry an overall situation
+(`situationExtension/situationExtended/overallSituation`): one record that describes the whole
+roadworks, next to the records of its phases. It becomes the v3.7 `situationSummary` of the
+situation. If it has no coordinates of its own, the importer builds its location from the locations
+of the situation's records (not the derived ones, and not alternative routes), without lanes, and
+adds the road name and number. Records in the same place count once: locations that differ only in
+their supplementary positional description (carriageway, lanes, road information) are one place. If
+no record has coordinates either, that is a warning (`mdm.overall-situation`).

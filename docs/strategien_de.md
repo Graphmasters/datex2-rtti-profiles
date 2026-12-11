@@ -97,9 +97,9 @@ Nur in Strategien. Alle sind Attribute von v3.7, die dieses Profil nicht auswäh
   `sourceCountry`, `reliable`;
 - `Period`: besondere Tage und Feiertage.
 
-Nur in `rtti-situation-v3.7`: `Situation/situationSummary` und `situationVersionTime`,
-`SituationRecord/severity` und `impact` mit den Auswirkungen je Fahrstreifen, und die Angaben zur
-Baustelle.
+Nur in `rtti-situation-v3.7`: `Situation/situationSummary`, `situationVersionTime` und
+`overallSeverity`, `SituationRecord/severity` und `impact` mit den Auswirkungen je Fahrstreifen, und
+die Angaben zur Baustelle.
 
 Strenger in `rtti-situation-v3.7`: Jede `VehicleCharacteristics` braucht einen `vehicleType`. Das
 stammt aus den RTTI-Referenzprofilen, von denen das Profil ausgeht. Strategien erlaubt auch eine
@@ -119,7 +119,7 @@ Strategien erlaubt zusätzlich zu den Ortsangaben dieses Profils:
 - die Genauigkeit von Koordinaten und weitere Lagebeschreibungen (zum Beispiel
   `positionOnCarriageway`).
 
-Beide haben `coordinatesForDisplay` und `sequentialRampNumber`.
+Beide Profile haben `coordinatesForDisplay` und `sequentialRampNumber`.
 
 Das Strategien-Dokument empfiehlt GML-Linestrings oder OpenLR. Dieses Profil lässt die übrigen
 Ortsangaben weg, weil Diensteanbieter sie ohne die Ortstabellen oder das Straßennetz des

@@ -102,15 +102,15 @@ classDiagram
 | `linearExtension/openlrExtendedLinear/openlrLineLocationReference` | `LinearLocation/openlrLinear/firstDirection` | Die ältere OpenLR-Form; siehe [OpenLR](mapping-v2.3_de.md#openlr). |
 | `pointExtension/openlrExtendedPoint` | `PointLocation/openlrPointLocationReference` | Siehe [OpenLR](mapping-v2.3_de.md#openlr). |
 
-Sind die linearen Elemente durch Punkte mit Koordinaten gegeben, zeichnet der Importer die
-GML-Linie des Orts durch sie (siehe [Linie durch die Punkte](mapping-v2.3_de.md#linie-durch-die-punkte)).
-Das RTTI-Profil enthält keine lineare Referenzierung. Es behält eine `SingleRoadLinearLocation` mit
+Sind die linearen Elemente durch Punkte mit Koordinaten gegeben, zeichnet der Importer die GML-Linie
+des Orts durch sie (siehe [Linie durch die Punkte](mapping-v2.3_de.md#linie-durch-die-punkte)). Das
+RTTI-Profil enthält keine lineare Referenzierung. Es behält eine `SingleRoadLinearLocation` mit
 OpenLR oder einer GML-Linie als `LinearLocation` mit derselben Linie (`profile.class-demoted`) und
 entfernt das `pointAlongLinearElement` eines Punktes. Eine Meldung, die nur über lineare
 Referenzierung ohne Koordinaten verortet ist, hat keine Ortsangabe des Profils; die Einschränkung
-entfernt sie. Die Straßennamen und -nummern der linearen Elemente bleiben: Der Importer schreibt sie
-auch in die Straßeninformation des Ortes (`supplementaryPositionalDescription/roadInformation`,
-siehe [Orte](mapping-v2.3_de.md#orte)).
+entfernt sie. Bei einer Meldung, die eine Ortsangabe des Profils behält, bleiben die Straßennamen
+und -nummern der linearen Elemente: Der Importer schreibt sie auch in die Straßeninformation des
+Orts (`supplementaryPositionalDescription/roadInformation`, siehe [Orte](mapping-v2.3_de.md#orte)).
 
 Ein `Area` kann durch Polygone beschrieben sein (`areaExtension/areaExtended/polygonArea`); sie
 werden ein GML-Multipolygon (siehe [Polygone](mapping-v2.3_de.md#polygone)).

@@ -447,7 +447,7 @@ func applyLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l laneInfo) {
 func markLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l laneInfo, what string) {
 	locs := networkLocations(d.LocationReference)
 	if len(locs) == 0 {
-		issuef(c, d2rt.CodeDroppedMember, diag.Info, "%s dropped: the record has no road location to carry them", what)
+		issuef(c, d2rt.CodeDroppedMember, diag.Info, "%s dropped: the record has no road location", what)
 		return
 	}
 	for _, loc := range locs {
@@ -467,18 +467,18 @@ func markLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l laneInfo, what str
 	}
 }
 
-// lanesWithoutCode converts the lane members of a record without a lane code. The numbering of
-// closedLanes is unknown without the code, so they are dropped. lanesRestricted false becomes no
-// restricted lane. A closed hard shoulder needs no number and becomes a lane with the usage
-// hardShoulder, as with a code, unless other lanes are closed too: the hard shoulder alone would
-// then say that only it is closed.
+// lanesWithoutCode converts the lane members of a record without a readable lane code: the code is
+// empty, or it is reported as invalid. The numbering of closedLanes is unknown without the code,
+// so they are dropped. lanesRestricted false becomes no restricted lane. A closed hard shoulder
+// needs no number and becomes a lane with the usage hardShoulder, as with a code, unless other
+// lanes are closed too: the hard shoulder alone would then say that only it is closed.
 func lanesWithoutCode(c *d2rt.MapCtx, d *datex2v3.SituationRecord, ie *datex2v2.ImpactExtended) {
 	restricted := ie.LanesRestricted != nil && *ie.LanesRestricted
 	switch {
 	case len(ie.ClosedLanes) > 0:
-		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "closedLanes dropped: without a lane code their lane numbering is unknown")
+		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "closedLanes dropped: without a readable lane code their lane numbering is unknown")
 	case restricted:
-		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "lanesRestricted dropped: without a lane code or closedLanes the restricted lanes are unknown")
+		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "lanesRestricted dropped: without a readable lane code or closedLanes the restricted lanes are unknown")
 	case ie.LanesRestricted != nil:
 		if d.Impact == nil {
 			d.Impact = &datex2v3.Impact{}

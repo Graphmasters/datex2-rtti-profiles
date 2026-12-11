@@ -161,7 +161,7 @@ Fahrstreifen vollständig. Ein leerer Code heißt „keine Angabe“; das MDM-Do
 nichts bekannt ist. Ein Symbol, das das MDM-Dokument nicht festlegt, ist ein Fehler
 (`lanes.unknown-symbol`), ebenso ein Code, der sich nicht lesen lässt (`lanes.invalid`).
 
-Bei leerem Code wandelt der Importer um, was die anderen Attribute angeben:
+Bei leerem oder nicht lesbarem Code wandelt der Importer um, was die anderen Attribute angeben:
 
 | MDM | v3.7 |
 |---|---|
@@ -204,7 +204,7 @@ Baustellenmeldung. Eine Sperrungsmeldung ist ein `RoadOrCarriagewayOrLaneManagem
 `roadClosed`, `carriagewayClosures` oder `laneClosures`. MDM-Feeds veröffentlichen meist eine
 `roadClosed`-Meldung mit der Baustellenmeldung als `managedCause`, wenn kein Fahrstreifen frei
 bleibt; ein abgeleitetes `roadClosed` ist daher selten. Sperrungen einzelner Fahrstreifen haben meist
-keine eigene Meldung. Ein gesperrter Seitenstreifen bleibt an der Quellmeldung und ergibt allein
+keine eigene Meldung. Ein gesperrter Standstreifen bleibt an der Quellmeldung und ergibt allein
 keine Meldung.
 
 Behält die Fahrtrichtung einen Fahrstreifen auf der Gegenfahrbahn (Gegenverkehr) oder im
@@ -213,9 +213,10 @@ nicht `roadClosed`, neben der abgeleiteten Meldung `contraflow` oder `singleAlte
 
 Die Fahrzeugmerkmale einer abgeleiteten Beschränkung tragen `vehicleType` `anyVehicle`, weil das
 RTTI-Profil einen Fahrzeugtyp verlangt. Eine Gewichtsbeschränkung auf einem einzelnen Fahrstreifen
-wird nicht abgeleitet (Info). `minimumSpeedLimit` wird verworfen (Info): Das MDM-Dokument versteht
-darunter die niedrigste Geschwindigkeitsbeschränkung im Baustellenbereich, neben der andere
-Abschnitte eine höhere haben können, ohne zu sagen, wo sie gilt; v3.7 hat dafür kein Attribut. Eine Meldung gilt als befahrbar, wenn ihr Fahrstreifencode mindestens einen
+wird nicht abgeleitet (Info). `minimumSpeedLimit` wird verworfen (Info). Das MDM-Dokument versteht
+darunter die niedrigste Geschwindigkeitsbeschränkung im Baustellenbereich; andere Abschnitte können
+eine höhere haben, und das Dokument sagt nicht, wo die niedrigste gilt. v3.7 hat für einen solchen
+Wert kein Attribut. Eine Meldung gilt als befahrbar, wenn ihr Fahrstreifencode mindestens einen
 befahrbaren Fahrstreifen hat oder wenn sie keinen Fahrstreifencode hat.
 
 ## Koordinaten
@@ -254,11 +255,11 @@ Die Werte stehen unter [Import-Flags](import-flags_de.md).
 
 ## Gesamtsituation
 
-Eine MDM-Situation kann eine Gesamtsituation tragen (`situationExtension/situationExtended/
-overallSituation`): eine Meldung, die die ganze Baustelle beschreibt, neben den Meldungen ihrer
-Bauabschnitte. Sie wird zur `situationSummary` der Situation in v3.7. Hat sie keine eigenen
-Koordinaten, bildet der Importer ihren Ort aus den Orten der Meldungen der Situation (ohne die
-abgeleiteten und ohne Alternativrouten), ohne Fahrstreifen, und ergänzt Straßenname und -nummer.
-Meldungen am selben Ort zählen einmal: Orte, die sich nur in ihrer Lagebeschreibung (Fahrbahn,
-Fahrstreifen, Straßeninformation) unterscheiden, sind ein Ort. Haben auch die Meldungen keine
-Koordinaten, ist das eine Warnung (`mdm.overall-situation`).
+Eine MDM-Situation kann eine Gesamtsituation tragen
+(`situationExtension/situationExtended/overallSituation`): eine Meldung, die die ganze Baustelle
+beschreibt, neben den Meldungen ihrer Bauabschnitte. Sie wird zur `situationSummary` der Situation
+in v3.7. Hat sie keine eigenen Koordinaten, bildet der Importer ihren Ort aus den Orten der
+Meldungen der Situation (ohne die abgeleiteten und ohne Alternativrouten), ohne Fahrstreifen, und
+ergänzt Straßenname und -nummer. Meldungen am selben Ort zählen einmal: Orte, die sich nur in ihrer
+Lagebeschreibung (Fahrbahn, Fahrstreifen, Straßeninformation) unterscheiden, sind ein Ort. Haben
+auch die Meldungen keine Koordinaten, ist das eine Warnung (`mdm.overall-situation`).

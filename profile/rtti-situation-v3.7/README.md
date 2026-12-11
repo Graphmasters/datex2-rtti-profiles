@@ -52,7 +52,7 @@ The second command reproduces the committed schemas byte for byte (checked on 20
 | Alternative routes | `ReroutingManagement` (`alternativeRoute` itineraries, `destination`, signed rerouting) and the Part 8 extension `ReroutingManagementEnhanced` (original and alternative routes, route allocation per vehicle condition, routing origin, through and destination, `preventiveMeasure`) |
 | Links between records | `cause.managedCause` (a derived record points to the record that causes it), `situationSummary`, `relatedSituation` (a situation points to a related situation) |
 | Locations | `LinearLocation` with `gmlLineString` or `openlrLinear`; `PointLocation` with `pointByCoordinates` or OpenLR point; `AreaLocation` with `gmlMultiPolygon` (for routing areas); `ItineraryByIndexedLocations`, `LocationGroupByList`, `SupplementaryPositionalDescription` (`lengthAffected`, `carriageway`, `roadInformation`, `sequentialRampNumber`); `coordinatesForDisplay` |
-| Time | `Validity` with `overrunning`, overall period, valid and exception periods with `periodName`, recurring times of day, days of the week and the n-th weekday of a month (`InstanceOfDayWithinMonth`) |
+| Time | `Validity` with `overrunning`, overall period, valid and exception periods with `periodName`, recurring times of day, days of the week and the n-th instance of a weekday in a month (`InstanceOfDayWithinMonth`) |
 
 Some RRP elements that roadworks data rarely needs (for example `Fault`, `Emissions`) stay in the
 profile because the narrowing never removes RRP content.

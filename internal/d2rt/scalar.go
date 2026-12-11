@@ -3,6 +3,7 @@ package d2rt
 import (
 	"encoding"
 	"fmt"
+	"math"
 	"reflect"
 	"strconv"
 	"strings"
@@ -43,6 +44,11 @@ func setScalar(v reflect.Value, s string, enum bool) error {
 		f, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
 		if err != nil {
 			return fmt.Errorf("%q is not a number", s)
+		}
+		if math.IsNaN(f) || math.IsInf(f, 0) {
+			// xs:float allows NaN and INF, but no member of a DATEX II model can use them, and
+			// the encoders cannot write them.
+			return fmt.Errorf("%q is not a finite number", s)
 		}
 		v.SetFloat(f)
 	default:

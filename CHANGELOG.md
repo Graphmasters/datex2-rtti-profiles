@@ -25,7 +25,9 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   decoder and encoder; `datex2v3/rtti` restricts a payload to the profile and checks it.
 - `datex2v2`: DATEX II v2.3 structs, decode only, for the vanilla model and the German profiles MDM
   Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and
-  StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile.
+  StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile. The decoders
+  of both packages reject the numbers `NaN` and `INF`, which `xs:float` allows but no member can use
+  (`decode.bad-value`).
 - `importer`: a strict v2.3 to v3.7 importer with a profile per feed and per-feed flags that third
   parties can extend. Flags: `source-crs`, `point-coordinates-crs`, `srs-name-aliases`,
   `operator-action-fallback`, `validity-status`, `roadworks-duration`,
@@ -36,14 +38,18 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   when rounding to 7 decimals makes two vertices less than about 1 cm apart equal
   (`coords.repeated-vertex`).
 - The importer turns a v2.3 week of the month into the n-th instance of a weekday
-  (`InstanceOfDayWithinMonth`), keeps `trafficConstrictionType` on traffic element records, and
-  turns the MDM `minLaneWidth` into `residualLaneWidth`. Without an MDM lane code, a closed hard
-  shoulder becomes a hard shoulder lane and `lanesRestricted` `false` no restricted lane; the lane
-  members it cannot convert and `minimumSpeedLimit` are reported with their real reason. Under
-  BaustellenInfo digital, the error for a plain `OperatorAction` says that the profile has no action
-  plan codes. The road names and numbers of linear referencing are also written into the road
-  information of the location, so that the output restricted to the profile keeps them, for
-  example for MDM Verkehrsmeldungen.
+  (`InstanceOfDayWithinMonth`) and keeps `trafficConstrictionType` on traffic element records. It
+  turns the MDM `minLaneWidth` into `residualLaneWidth`. Without a readable MDM lane code, a closed
+  hard shoulder becomes a `lane` with `laneUsage` `hardShoulder`, and `lanesRestricted` `false`
+  becomes `numberOfLanesRestricted` 0. The importer reports the lane members it cannot convert, and
+  `minimumSpeedLimit`, with the reason why it drops them. With the profile BaustellenInfo digital,
+  the error for a plain `OperatorAction` says that the profile has no action plan codes. The road
+  names and numbers of linear referencing are also written into the road information of the
+  location, so that the output restricted to the profile keeps them, for example for MDM
+  Verkehrsmeldungen. The v2.3 confidentiality values
+  `restrictedToAuthoritiesTrafficOperatorsAndPublishers` and
+  `restrictedToAuthoritiesTrafficOperatorsAndVms`, which v3.7 does not have, become `_extended` with
+  the v2.3 value.
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
 - `cmd/datex2convert`: command-line converter from v2.3 XML to v3.7 XML or JSON. Inputs may be

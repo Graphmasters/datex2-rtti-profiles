@@ -224,3 +224,128 @@ func TestLinearRoadNames(t *testing.T) {
 		})
 	}
 }
+
+// v3.7 has no literals for two v2.3 confidentiality values; they become _extended with the v2.3
+// literal, so that the conversion neither widens nor narrows who may use the content.
+func TestConfidentiality(t *testing.T) {
+	works := rec{typ: "MaintenanceWorks", id: "r1", tail: `<operatorActionStatus>approved</operatorActionStatus><roadMaintenanceType>roadworks</roadMaintenanceType>`}.String()
+	cases := []struct {
+		v2, want, extended string // want "" for an error
+	}{
+		{"noRestriction", "noRestriction", ""},
+		{"restrictedToAuthoritiesAndTrafficOperators", "restrictedToAuthoritiesAndTrafficOperators", ""},
+		{"restrictedToAuthoritiesTrafficOperatorsAndPublishers", "_extended", "restrictedToAuthoritiesTrafficOperatorsAndPublishers"},
+		{"restrictedToAuthoritiesTrafficOperatorsAndVms", "_extended", "restrictedToAuthoritiesTrafficOperatorsAndVms"},
+		{"public", "", ""},
+	}
+	for _, tc := range cases {
+		t.Run(tc.v2, func(t *testing.T) {
+			doc := strings.Replace(pub{situations: []string{situation("s1", works)}}.String(), "<confidentiality>noRestriction<", "<confidentiality>"+tc.v2+"<", 1)
+			p, rep, err := importAll(t, newImporter(t, ProfileV23, nil), doc)
+			if tc.want == "" {
+				if err == nil || len(issuesOf(rep, d2rt.CodeConvertEnum)) == 0 {
+					t.Fatalf("err %v, want a %s error; issues %v", err, d2rt.CodeConvertEnum, rep.Issues)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("%v\n%v", err, rep.Issues)
+			}
+			got := is[*datex2v3.SituationPublication](t, p.Publication).Situation[0].HeaderInformation.Confidentiality
+			if string(got.Value) != tc.want || got.Extended != tc.extended {
+				t.Errorf("confidentiality %q (extended %q), want %q (extended %q)", got.Value, got.Extended, tc.want, tc.extended)
+			}
+		})
+	}
+}
+
+// A value that is no literal of the enumeration fails like any other enumeration value.
+func TestTrafficConstrictionTypeInvalid(t *testing.T) {
+	accident := rec{typ: "Accident", id: "a1", impact: "<trafficConstrictionType>lanesClosed</trafficConstrictionType>", tail: "<accidentType>collision</accidentType>"}.String()
+	_, rep, err := importAll(t, newImporter(t, ProfileV23, nil, WithFullModel()), pub{situations: []string{situation("s1", accident)}}.String())
+	if err == nil || !slices.ContainsFunc(issuesOf(rep, d2rt.CodeConvertEnum), func(is diag.Issue) bool { return strings.HasSuffix(is.Path, "/impact/trafficConstrictionType") }) {
+		t.Fatalf("err %v, want a %s error on impact/trafficConstrictionType; issues %v", err, d2rt.CodeConvertEnum, rep.Issues)
+	}
+}
+
+// xs:float allows NaN and INF, which no DATEX II member can use and the encoders cannot write.
+func TestNonFiniteNumbers(t *testing.T) {
+	for _, v := range []string{"NaN", "INF", "-INF"} {
+		t.Run(v, func(t *testing.T) {
+			doc := pub{mdm: true, situations: []string{situation("s1", extendedWorks("r1", "<laneStatusCoded>2xoo</laneStatusCoded><laneRestriction><lane>lane1</lane><minLaneWidth>"+v+"</minLaneWidth></laneRestriction>"))}}.String()
+			_, rep, err := importAll(t, newImporter(t, ProfileMDM, nil), doc)
+			if err == nil || !slices.ContainsFunc(issuesOf(rep, d2rt.CodeBadValue), func(is diag.Issue) bool { return strings.Contains(is.Message, "not a finite number") }) {
+				t.Fatalf("err %v, want a %s error; issues %v", err, d2rt.CodeBadValue, rep.Issues)
+			}
+		})
+	}
+}
+
+// Under MDM the error for a plain OperatorAction says whether its action plan code is missing or
+// not in the table.
+func TestActionPlanMessages(t *testing.T) {
+	cases := []struct{ code, want string }{
+		{"", "has no action plan code"},
+		{"ZZ9", `action plan code "ZZ9" is not in the MDM table`},
+	}
+	for _, tc := range cases {
+		t.Run(tc.want, func(t *testing.T) {
+			tail := `<operatorActionStatus>approved</operatorActionStatus>`
+			if tc.code != "" {
+				tail = `<actionPlanIdentifier>` + tc.code + `</actionPlanIdentifier>` + tail
+			}
+			doc := pub{mdm: true, situations: []string{situation("s1", rec{typ: "OperatorAction", id: "r1", tail: tail}.String())}}.String()
+			_, rep, err := importAll(t, newImporter(t, ProfileMDM, nil), doc)
+			if err == nil {
+				t.Fatalf("no error; issues %v", rep.Issues)
+			}
+			msgs := issuesOf(rep, CodeActionPlan)
+			if len(msgs) != 1 || !strings.Contains(msgs[0].Message, tc.want) {
+				t.Errorf("issues %v, want one containing %q", msgs, tc.want)
+			}
+		})
+	}
+}
+
+// Linear elements that name one road with and without its number give one roadInformation.
+func TestLinearRoadNamesMerged(t *testing.T) {
+	section := func(name, number string) string {
+		el := `<linearElement>`
+		if name != "" {
+			el += `<roadName><values><value lang="de">` + name + `</value></values></roadName>`
+		}
+		if number != "" {
+			el += `<roadNumber>` + number + `</roadNumber>`
+		}
+		return `<additonalLinearWithinLinearElement><methodName>ByPoints</methodName><linearWithinLinearElement>` + el + `</linearElement>` +
+			`<fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0</distanceAlong></fromPoint><toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>100</distanceAlong></toPoint>` +
+			`</linearWithinLinearElement></additonalLinearWithinLinearElement>`
+	}
+	loc := `<groupOfLocations xsi:type="Linear"><linearExtension><extendedLinear>` +
+		section("Musterweg", "") + section("Musterweg", "K999") + section("", "K999") + section("Beispielstraße", "") +
+		`</extendedLinear></linearExtension></groupOfLocations>`
+	doc := tmDoc(rec{typ: "ConstructionWorks", id: "r1", location: loc, tail: `<constructionWorkType>constructionWork</constructionWorkType>`}.String())
+	p, rep, err := importAll(t, newImporter(t, ProfileTrafficMessages, nil), doc)
+	if err != nil {
+		t.Fatalf("%v\n%v", err, rep.Issues)
+	}
+	var roads []string
+	for _, nl := range networkLocations(firstRecord(t, p).SituationRecordBase().LocationReference) {
+		if spd := nl.SupplementaryPositionalDescription; spd != nil {
+			for _, g := range spd.RoadInformation {
+				ri := is[*datex2v3.RoadInformation](t, g)
+				var name, number string
+				if ri.RoadName != nil {
+					name = *ri.RoadName
+				}
+				if ri.RoadNumber != nil {
+					number = *ri.RoadNumber
+				}
+				roads = append(roads, name+"/"+number)
+			}
+		}
+	}
+	if got, want := fmt.Sprint(roads), "[Musterweg/K999 Beispielstraße/]"; got != want {
+		t.Errorf("roads %s, want %s", got, want)
+	}
+}
