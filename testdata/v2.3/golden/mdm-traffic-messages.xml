@@ -7,6 +7,7 @@
   </com:publicationCreator>
   <sit:situation id="TM-1">
     <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
       <com:informationStatus>real</com:informationStatus>
     </sit:headerInformation>
     <sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="TM-1-a" version="2">

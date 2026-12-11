@@ -12,6 +12,9 @@
         {
           "idG": "TM-1",
           "headerInformation": {
+            "confidentiality": {
+              "value": "noRestriction"
+            },
             "informationStatus": {
               "value": "real"
             }

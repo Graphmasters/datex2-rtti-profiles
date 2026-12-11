@@ -7,6 +7,7 @@
   </com:publicationCreator>
   <sit:situation id="V-1">
     <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
       <com:informationStatus>real</com:informationStatus>
     </sit:headerInformation>
     <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="V-1-a" version="2">
@@ -121,6 +122,7 @@
   </sit:situation>
   <sit:situation id="V-2">
     <sit:headerInformation>
+      <com:confidentiality>noRestriction</com:confidentiality>
       <com:informationStatus>real</com:informationStatus>
     </sit:headerInformation>
     <sit:situationRecord xsi:type="sit:MaintenanceWorks" id="V-2-a" version="1">

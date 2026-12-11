@@ -13,6 +13,11 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 - The profile has the optional members `Situation/relatedSituation` (a link to a related situation)
   and `ReroutingManagementEnhanced/preventiveMeasure`, which the German profile "DATEX II Profil
   Strategien" also uses. The importer converts a v2.3 `relatedSituation`.
+- The profile also has the optional members `HeaderInformation/confidentiality`,
+  `Situation/overallSeverity`, `SituationRecord/urlLink`, `Roadworks/mobility`,
+  `Validity/overrunning`, `Period/periodName`, `Location/coordinatesForDisplay` and
+  `SupplementaryPositionalDescription/sequentialRampNumber`, so that the restriction to the profile
+  keeps this content of v2.3 feeds.
 
 ### Go module
 

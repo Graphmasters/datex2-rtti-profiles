@@ -434,7 +434,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>The extent to which the related information may be circulated, according to the recipient type.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <attribute>false</attribute>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
@@ -3800,7 +3800,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>The overall assessment of the impact (in terms of severity) that the situation as a whole is having, or will have, on the traffic flow as perceived by the supplier.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <attribute>false</attribute>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>

@@ -75,21 +75,6 @@
       "code": "flag.applied",
       "severity": "info",
       "message": "srs-name-aliases: srsName \"ETRS89 EPSG 25832\" read as EPSG:25832 4 times"
-    },
-    {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "BID-1",
-      "message": "com:confidentiality is not allowed"
-    },
-    {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/situationRecord/mobility",
-      "situationId": "BID-1",
-      "recordId": "BID-1-works",
-      "message": "sit:mobility is not allowed"
     }
   ],
   "dropped": []

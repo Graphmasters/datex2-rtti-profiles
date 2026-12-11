@@ -48,24 +48,10 @@
     {
       "code": "profile.member-not-allowed",
       "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "V-1",
-      "message": "com:confidentiality is not allowed"
-    },
-    {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
       "path": "payload/situation/situationRecord/locationReference/supplementaryPositionalDescription/infrastructureDescriptor",
       "situationId": "V-1",
       "recordId": "V-1-a",
       "message": "loc:infrastructureDescriptor is not allowed"
-    },
-    {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "V-2",
-      "message": "com:confidentiality is not allowed"
     },
     {
       "code": "profile.dropped-record",

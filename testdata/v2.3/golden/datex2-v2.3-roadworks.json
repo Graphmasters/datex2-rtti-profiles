@@ -12,6 +12,9 @@
         {
           "idG": "V-1",
           "headerInformation": {
+            "confidentiality": {
+              "value": "noRestriction"
+            },
             "informationStatus": {
               "value": "real"
             }
@@ -207,6 +210,9 @@
         {
           "idG": "V-2",
           "headerInformation": {
+            "confidentiality": {
+              "value": "noRestriction"
+            },
             "informationStatus": {
               "value": "real"
             }

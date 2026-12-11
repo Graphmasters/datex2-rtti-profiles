@@ -188,7 +188,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>The extent to which the related information may be circulated, according to the recipient type.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <attribute>false</attribute>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
@@ -288,7 +288,7 @@
         <lowerBound>0</lowerBound>
         <upperBound>-1</upperBound>
         <upperBoundUnlimited>true</upperBoundUnlimited>
-        <generate>false</generate>
+        <generate>true</generate>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
       </relations>
@@ -1239,7 +1239,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>The overall assessment of the impact (in terms of severity) that the situation as a whole is having, or will have, on the traffic flow as perceived by the supplier.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <attribute>false</attribute>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
@@ -2657,7 +2657,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>The activity or action described by the SituationRecord is still in progress, overrunning its planned duration as indicated in a previous version of this record or even in current version.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <attribute>false</attribute>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
@@ -2891,7 +2891,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>Coordinates that may be used by clients for visual display on user interfaces.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
       </relations>
@@ -3583,6 +3583,65 @@
       <definition>A line location reference is defined by an ordered sequence of location reference points and a terminating last location reference point.</definition>
     </D2Component>
     <D2Component>
+      <name>UrlLink</name>
+      <ID>EAID_AC5B3818_EB8B_48d5_AEE7_E3C6362C9096</ID>
+      <package>
+        <name>Classes</name>
+        <ID>EAPK_4D53536F_1598_4ef6_B2EE_FFD6746AFB64</ID>
+        <generate>true</generate>
+        <definition>A collection of data and information constructs used throughout the DATEX II model.</definition>
+        <NamespaceName>Common</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <NamespaceName>Common</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_0D22BA45_CF76_4363_86D9_100A520F1C91</ID>
+        <name>urlLinkAddress</name>
+        <type>EAID_9E8CF17C_B4F8_4f07_BF28_6EAA0295294D</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>A Uniform Resource Locator (URL) address pointing to a resource available on the Internet from where further relevant information may be obtained.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_1E017BCD_870B_413e_ADA8_C19CD8EA6F6D</ID>
+        <name>urlLinkDescription</name>
+        <type>EAID_E9FD7AF8_362B_4b36_899F_2F827A73E908</type>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Description of the relevant information available on the Internet from the URL link.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_687B2958_81BF_46a0_8DE3_AD695FC9D662</ID>
+        <name>urlLinkType</name>
+        <type>EAID_726C154B_6CE3_4038_A274_0AF455F5B74C</type>
+        <order>2</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Details of the type of relevant information available on the Internet from the URL link.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Details of a Uniform Resource Locator (URL) address pointing to a resource available on the Internet from where further relevant information may be obtained.</definition>
+    </D2Component>
+    <D2Component>
       <name>SpeedValue</name>
       <ID>EAID_B47897A2_F6FC_4be3_980A_DEA1123B6945</ID>
       <package>
@@ -3682,7 +3741,7 @@
         <lowerBound>0</lowerBound>
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
-        <generate>false</generate>
+        <generate>true</generate>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
       </relations>
@@ -4334,7 +4393,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>The name of the period.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <attribute>false</attribute>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
@@ -4354,6 +4413,51 @@
         <newUpperBound>-1</newUpperBound>
       </attributes>
       <definition>A continuous time period or a set of discontinuous time periods defined by the intersection of a set of criteria all within an overall delimiting interval.</definition>
+    </D2Component>
+    <D2Component>
+      <name>Mobility</name>
+      <ID>EAID_DC471947_184F_49a4_BDEC_EB9734EFC519</ID>
+      <package>
+        <name>Classes</name>
+        <ID>EAPK_9D8603F4_4745_4f1d_A671_66FFF8E44631</ID>
+        <generate>true</generate>
+        <definition>A collection of data and information constructs that are used only in the Situation package of the DATEX II model.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_8E2ACBE3_8FFC_4a4e_9F75_77E99F31C3FE</ID>
+        <name>mobilityType</name>
+        <type>EAID_6549B167_9E3B_4b62_BA73_316727222ED7</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>An indication of whether the associated instance of a SituationRecord is mobile (e.g. a march or parade moving along a road) or stationary.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_CFC2FE2E_C931_453e_95A8_731DDE526C39</ID>
+        <name>speed</name>
+        <type>EAID_0FE37E95_3797_468c_BFF9_B7E72038506A</type>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Speed of the mobile entity.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>An indication of whether the associated instance of a SituationRecord is mobile (e.g. a march or parade moving along a road) or stationary.</definition>
     </D2Component>
     <D2Component>
       <name>GmlMultiPolygon</name>
@@ -4891,7 +4995,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>The sequential number of an exit/entrance ramp from a given location in a given direction (normally used to indicate a specific exit/entrance in a complex junction/intersection).</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <attribute>false</attribute>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>

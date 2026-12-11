@@ -14,6 +14,11 @@ English: [CHANGELOG.md](CHANGELOG.md)
 - Das Profil hat die optionalen Attribute `Situation/relatedSituation` (ein Verweis auf eine
   verwandte Situation) und `ReroutingManagementEnhanced/preventiveMeasure`, die auch das deutsche
   Profil „DATEX II Profil Strategien“ nutzt. Der Importer übernimmt ein `relatedSituation` aus v2.3.
+- Das Profil hat außerdem die optionalen Attribute `HeaderInformation/confidentiality`,
+  `Situation/overallSeverity`, `SituationRecord/urlLink`, `Roadworks/mobility`,
+  `Validity/overrunning`, `Period/periodName`, `Location/coordinatesForDisplay` und
+  `SupplementaryPositionalDescription/sequentialRampNumber`, damit die Beschränkung auf das Profil
+  diese Inhalte von v2.3-Feeds behält.
 
 ### Go-Modul
 

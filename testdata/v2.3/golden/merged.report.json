@@ -151,13 +151,6 @@
       "message": "derived record 2001_contraflow"
     },
     {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "EX-2026-001",
-      "message": "com:confidentiality is not allowed"
-    },
-    {
       "code": "profile.class-demoted",
       "severity": "warning",
       "path": "payload/situation/situationRecord/locationReference",
@@ -204,13 +197,6 @@
       "situationId": "EX-2026-001",
       "recordId": "1000",
       "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
-    },
-    {
-      "code": "profile.member-not-allowed",
-      "severity": "warning",
-      "path": "payload/situation/headerInformation/confidentiality",
-      "situationId": "EX-2026-002",
-      "message": "com:confidentiality is not allowed"
     }
   ],
   "dropped": [
