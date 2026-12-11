@@ -70,12 +70,16 @@ alternative routes that `ReroutingManagement/alternativeRoute` describes.
 | any other `route` | `alternativeRoute` | In the order of the document. |
 | `route/nameOfRoute` | `nameOfRoute` | |
 | `route/itinerary` | `itinerary` | Its locations convert by the core rules; a line is drawn through the points of the linear elements (see [Line through the points](mapping-v2.3.md#line-through-the-points)). |
-| `route/additionalManagement` `capacitiesAvailable` | `capacityAvailable` `true` | Other types are dropped (warning), and so is `additionalManagementReference` (info): a route description has no member for them. |
+| `route/additionalManagement` `capacitiesAvailable` | `capacityAvailable` `true` | |
+| `route/additionalManagement` `extendedGreenPeriod`, `synchronisedTrafficSignals`, `openedExtraLane`, `other` | `capacityManagementMeasure` with `measure` and `action` `signalMeasures` `modifiedGreenPeriod`, `signalMeasures` `synchronizedTrafficSignals`, `capacityIncrease` `openedExtraLane`, `other` without action | One measure per entry. |
+| `route/additionalManagement/additionalManagementReference` | — | Dropped (info): a route description has no reference to the record. |
 | `route/travelTimeData` | — | Dropped (warning): not converted. |
 
 The RTTI profile keeps routes and routing areas only with a location method of the profile: the
 restriction removes a routing area or a location of an itinerary that has none, and an itinerary
-left without locations (`profile.no-geometry`).
+left without locations (`profile.no-geometry`). It selects neither `capacityAvailable` nor
+`capacityManagementMeasure` of a route: the restriction removes them (warning
+`profile.member-not-allowed`), `datex2convert -full` keeps them.
 
 ## Traffic signals
 

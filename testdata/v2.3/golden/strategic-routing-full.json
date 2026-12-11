@@ -433,6 +433,18 @@
                               }
                             }
                           }
+                        ],
+                        "capacityManagementMeasure": [
+                          {
+                            "measure": {
+                              "value": "signalMeasures"
+                            },
+                            "action": [
+                              {
+                                "value": "modifiedGreenPeriod"
+                              }
+                            ]
+                          }
                         ]
                       },
                       {

@@ -311,6 +311,48 @@ func TestSecondOriginalRoute(t *testing.T) {
 	}
 }
 
+// The additional management of a route becomes capacity measures of the route description, except
+// capacitiesAvailable, which is a member of its own.
+func TestRouteAdditionalManagement(t *testing.T) {
+	var extra strings.Builder
+	for _, typ := range []string{"capacitiesAvailable", "extendedGreenPeriod", "synchronisedTrafficSignals", "openedExtraLane", "other"} {
+		fmt.Fprintf(&extra, `<additionalManagement><additionalManagementType>%s</additionalManagementType></additionalManagement>`, typ)
+	}
+	doc := srDoc(srRecord("", srRoutes(
+		route{name: "Original", original: true, shares: []share{{"0", []string{"car"}, nil}}},
+		route{name: "U1", shares: []share{{"100", []string{"car"}, nil}}, extra: extra.String()},
+	)))
+	p, rep, err := importAll(t, newImporter(t, ProfileStrategicRouting, nil), doc)
+	if err != nil {
+		t.Fatalf("%v\n%v", err, rep.Issues)
+	}
+	e := enhanced(t, p)
+	if len(e.AlternativeRoute) != 1 {
+		t.Fatalf("%d alternative routes, want 1", len(e.AlternativeRoute))
+	}
+	rd := e.AlternativeRoute[0]
+	if rd.CapacityAvailable == nil || !*rd.CapacityAvailable {
+		t.Errorf("capacityAvailable %v, want true", rd.CapacityAvailable)
+	}
+	var got []string
+	for _, m := range rd.CapacityManagementMeasure {
+		s := string(m.Measure.Value)
+		for _, a := range m.Action {
+			s += "/" + string(a.Value)
+		}
+		got = append(got, s)
+	}
+	want := "signalMeasures/modifiedGreenPeriod signalMeasures/synchronizedTrafficSignals capacityIncrease/openedExtraLane other"
+	if strings.Join(got, " ") != want {
+		t.Errorf("measures %q, want %q", strings.Join(got, " "), want)
+	}
+	for _, i := range issuesOf(rep, d2rt.CodeDroppedMember) {
+		if strings.Contains(i.Path, "/additionalManagement") {
+			t.Errorf("dropped: %v", i)
+		}
+	}
+}
+
 // A traffic signal management becomes a v3.7 capacity management with one signal measure, which
 // the RTTI profile leaves out.
 func TestTrafficSignalManagement(t *testing.T) {

@@ -153,6 +153,19 @@ func triggers(c *d2rt.MapCtx, member string, ts []datex2v2.Trigger) []datex2v3.L
 	return out
 }
 
+// routeMeasures maps the types of the additional management of a route onto the capacity
+// management measures of a v3.7 route description; capacitiesAvailable is a member of the route
+// description itself.
+var routeMeasures = map[datex2v2.AdditionalManagementTypeEnum]struct {
+	measure datex2v3.CapacityManagementMeasureEnum
+	action  datex2v3.CapacityManagementActionEnum
+}{
+	datex2v2.AdditionalManagementTypeExtendedGreenPeriod:        {datex2v3.CapacityManagementMeasureSignalMeasures, datex2v3.CapacityManagementActionModifiedGreenPeriod},
+	datex2v2.AdditionalManagementTypeSynchronisedTrafficSignals: {datex2v3.CapacityManagementMeasureSignalMeasures, datex2v3.CapacityManagementActionSynchronizedTrafficSignals},
+	datex2v2.AdditionalManagementTypeOpenedExtraLane:            {datex2v3.CapacityManagementMeasureCapacityIncrease, datex2v3.CapacityManagementActionOpenedExtraLane},
+	datex2v2.AdditionalManagementTypeOther:                      {datex2v3.CapacityManagementMeasureOther, ""},
+}
+
 // routeDescription converts a route.
 func routeDescription(c *d2rt.MapCtx, rt *datex2v2.Route) *datex2v3.RouteDescription {
 	rd := &datex2v3.RouteDescription{}
@@ -170,8 +183,14 @@ func routeDescription(c *d2rt.MapCtx, rt *datex2v2.Route) *datex2v3.RouteDescrip
 		c.Push(fmt.Sprintf("additionalManagement[%d]", i+1))
 		if am.AdditionalManagementType == datex2v2.AdditionalManagementTypeCapacitiesAvailable {
 			rd.CapacityAvailable = datex2v3.Ptr(true)
+		} else if m, ok := routeMeasures[am.AdditionalManagementType]; ok {
+			cm := datex2v3.CapacityManagementMeasure{Measure: datex2v3.Ext[datex2v3.CapacityManagementMeasureEnum]{Value: m.measure}}
+			if m.action != "" {
+				cm.Action = []datex2v3.Ext[datex2v3.CapacityManagementActionEnum]{{Value: m.action}}
+			}
+			rd.CapacityManagementMeasure = append(rd.CapacityManagementMeasure, cm)
 		} else {
-			issuef(c, d2rt.CodeDroppedMember, diag.Warning, "additionalManagementType %s dropped: a v3.7 route description has no member for it", am.AdditionalManagementType)
+			issuef(c, d2rt.CodeDroppedMember, diag.Warning, "additionalManagementType %q dropped: unknown value", am.AdditionalManagementType)
 		}
 		if am.AdditionalManagementReference != nil {
 			issuef(c, d2rt.CodeDroppedMember, diag.Info, "additionalManagementReference %s dropped: a v3.7 route description has no reference to the record", am.AdditionalManagementReference.ID)

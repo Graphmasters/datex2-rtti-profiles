@@ -109,6 +109,11 @@
             <route>
               <nameOfRoute><values><value lang="de">U1 Richtung Beispieldorf</value></values></nameOfRoute>
               <originalRoute>false</originalRoute>
+              <!-- The traffic signals of record SR-1-b give this route a longer green period. -->
+              <additionalManagement>
+                <additionalManagementReference targetClass="SituationRecord" id="SR-1-b" version="1"/>
+                <additionalManagementType>extendedGreenPeriod</additionalManagementType>
+              </additionalManagement>
               <weightingAndVehicleClassification index="0"><weightingAndVehicleClassification><weight>0.5</weight><validForVehiclesWithCharacteristics><vehicleType>car</vehicleType></validForVehiclesWithCharacteristics></weightingAndVehicleClassification></weightingAndVehicleClassification>
               <weightingAndVehicleClassification index="1"><weightingAndVehicleClassification><weight>1.0</weight><validForVehiclesWithCharacteristics><vehicleType>lorry</vehicleType></validForVehiclesWithCharacteristics></weightingAndVehicleClassification></weightingAndVehicleClassification>
               <itinerary xsi:type="ItineraryByIndexedLocations">

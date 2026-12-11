@@ -30,7 +30,8 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   one-lane traffic and contraflow. A line vertex equal to the vertex before it is dropped, also
   when rounding to 7 decimals makes two vertices less than about 1 cm apart equal
   (`coords.repeated-vertex`). A StrategicRouting `TrafficSignalManagement` becomes a v3.7
-  `CapacityManagement` with a signal measure; the RTTI profile leaves it out.
+  `CapacityManagement` with a signal measure, and the additional management of a route becomes
+  capacity measures of the route; the RTTI profile leaves both out.
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
 - `cmd/datex2convert`: command-line converter from v2.3 XML to v3.7 XML or JSON. Inputs may be

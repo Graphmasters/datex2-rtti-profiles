@@ -261,6 +261,10 @@
                 </rer:vehicleCharacteristics>
               </rer:condition>
             </rer:routeAllocation>
+            <rer:capacityManagementMeasure>
+              <rer:measure>signalMeasures</rer:measure>
+              <rer:action>modifiedGreenPeriod</rer:action>
+            </rer:capacityManagementMeasure>
           </rer:alternativeRoute>
           <rer:alternativeRoute>
             <rer:nameOfRoute>

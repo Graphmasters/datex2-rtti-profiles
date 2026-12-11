@@ -71,12 +71,16 @@ ihre Routen sind nicht die ausgeschilderten Alternativrouten, die
 | jede andere `route` | `alternativeRoute` | In der Reihenfolge des Dokuments. |
 | `route/nameOfRoute` | `nameOfRoute` | |
 | `route/itinerary` | `itinerary` | Seine Orte werden nach den Kernregeln umgewandelt; durch die Punkte der linearen Elemente wird eine Linie gezeichnet (siehe [Linie durch die Punkte](mapping-v2.3_de.md#linie-durch-die-punkte)). |
-| `route/additionalManagement` `capacitiesAvailable` | `capacityAvailable` `true` | Andere Typen werden verworfen (Warnung), ebenso `additionalManagementReference` (Info): Eine Routenbeschreibung hat kein Attribut dafür. |
+| `route/additionalManagement` `capacitiesAvailable` | `capacityAvailable` `true` | |
+| `route/additionalManagement` `extendedGreenPeriod`, `synchronisedTrafficSignals`, `openedExtraLane`, `other` | `capacityManagementMeasure` mit `measure` und `action` `signalMeasures` `modifiedGreenPeriod`, `signalMeasures` `synchronizedTrafficSignals`, `capacityIncrease` `openedExtraLane`, `other` ohne `action` | Eine Maßnahme je Eintrag. |
+| `route/additionalManagement/additionalManagementReference` | — | Verworfen (Info): Eine Routenbeschreibung hat keinen Verweis auf die Meldung. |
 | `route/travelTimeData` | — | Verworfen (Warnung): wird nicht umgewandelt. |
 
 Das RTTI-Profil behält Routen und Gebiete nur mit einer Ortsangabe des Profils: Die Einschränkung
 entfernt ein Gebiet oder einen Ort einer Route ohne eine solche und eine Route, die ohne Orte bleibt
-(`profile.no-geometry`).
+(`profile.no-geometry`). Es wählt weder `capacityAvailable` noch `capacityManagementMeasure` einer
+Route aus: Die Einschränkung entfernt sie (Warnung `profile.member-not-allowed`),
+`datex2convert -full` behält sie.
 
 ## Lichtsignalanlagen
 
