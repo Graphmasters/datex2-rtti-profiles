@@ -650,8 +650,9 @@ classDiagram
 StrategicRouting legt ein `StrategicRouteManagement` in die Erweiterung einer
 `GeneralNetworkManagement`-Meldung: Auslösegebiete, eine ursprüngliche Route und Alternativrouten,
 jede mit Anteilen je Fahrzeugmenge. Die andere Klasse, die es dort erlaubt,
-`TrafficSignalManagement`, wird nicht umgewandelt. `NonManagedCause` bekommt weitere Ursachentypen.
-Die lineare Referenzierung des Profils ist die des Verkehrsmeldungsprofils.
+`TrafficSignalManagement`, wird eine Kapazitätssteuerung von v3.7 (siehe
+[Lichtsignalanlagen](mapping-strategic-routing_de.md#lichtsignalanlagen)). `NonManagedCause` bekommt
+weitere Ursachentypen. Die lineare Referenzierung des Profils ist die des Verkehrsmeldungsprofils.
 
 <!-- BEGIN GENERATED view strategic-routing-extensions -->
 ```mermaid

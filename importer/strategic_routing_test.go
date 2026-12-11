@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"context"
 	"fmt"
 	"strings"
 	"testing"
@@ -310,17 +311,167 @@ func TestSecondOriginalRoute(t *testing.T) {
 	}
 }
 
+// The additional management of a route becomes capacity measures of the route description, except
+// capacitiesAvailable, which is a member of its own.
+func TestRouteAdditionalManagement(t *testing.T) {
+	var extra strings.Builder
+	for _, typ := range []string{"capacitiesAvailable", "extendedGreenPeriod", "synchronisedTrafficSignals", "openedExtraLane", "other"} {
+		fmt.Fprintf(&extra, `<additionalManagement><additionalManagementType>%s</additionalManagementType></additionalManagement>`, typ)
+	}
+	doc := srDoc(srRecord("", srRoutes(
+		route{name: "Original", original: true, shares: []share{{"0", []string{"car"}, nil}}},
+		route{name: "U1", shares: []share{{"100", []string{"car"}, nil}}, extra: extra.String()},
+	)))
+	p, rep, err := importAll(t, newImporter(t, ProfileStrategicRouting, nil), doc)
+	if err != nil {
+		t.Fatalf("%v\n%v", err, rep.Issues)
+	}
+	e := enhanced(t, p)
+	if len(e.AlternativeRoute) != 1 {
+		t.Fatalf("%d alternative routes, want 1", len(e.AlternativeRoute))
+	}
+	rd := e.AlternativeRoute[0]
+	if rd.CapacityAvailable == nil || !*rd.CapacityAvailable {
+		t.Errorf("capacityAvailable %v, want true", rd.CapacityAvailable)
+	}
+	var got []string
+	for _, m := range rd.CapacityManagementMeasure {
+		s := string(m.Measure.Value)
+		for _, a := range m.Action {
+			s += "/" + string(a.Value)
+		}
+		got = append(got, s)
+	}
+	want := "signalMeasures/modifiedGreenPeriod signalMeasures/synchronizedTrafficSignals capacityIncrease/openedExtraLane other"
+	if strings.Join(got, " ") != want {
+		t.Errorf("measures %q, want %q", strings.Join(got, " "), want)
+	}
+	for _, i := range issuesOf(rep, d2rt.CodeDroppedMember) {
+		if strings.Contains(i.Path, "/additionalManagement") {
+			t.Errorf("dropped: %v", i)
+		}
+	}
+}
+
+// Each type of traffic signal management becomes the action of the signal measure.
+func TestTrafficSignalActions(t *testing.T) {
+	for typ, want := range map[string]datex2v3.CapacityManagementActionEnum{
+		"extendedGreenPeriod":        datex2v3.CapacityManagementActionModifiedGreenPeriod,
+		"synchronizedTrafficSignals": datex2v3.CapacityManagementActionSynchronizedTrafficSignals,
+		"other":                      datex2v3.CapacityManagementActionOther,
+	} {
+		ext := `<generalNetworkManagementExtended xsi:type="TrafficSignalManagement"><trafficSignalManagementType>` + typ +
+			`</trafficSignalManagementType></generalNetworkManagementExtended>`
+		p, rep, err := importAll(t, newImporter(t, ProfileStrategicRouting, nil), srDoc(srRecord("", ext)))
+		if err != nil {
+			t.Fatalf("%s: %v\n%v", typ, err, rep.Issues)
+		}
+		g := is[*datex2v3.GeneralNetworkManagement](t, firstRecord(t, p))
+		if g.NetworkManagementExtension == nil || g.NetworkManagementExtension.CapacityManagement == nil {
+			t.Fatalf("%s: no capacity management", typ)
+		}
+		ms := g.NetworkManagementExtension.CapacityManagement.CapacityManagementMeasure
+		if len(ms) != 1 {
+			t.Fatalf("%s: %d measures, want 1", typ, len(ms))
+		}
+		m := ms[0]
+		if m.Measure.Value != datex2v3.CapacityManagementMeasureSignalMeasures || len(m.Action) != 1 || m.Action[0].Value != want {
+			t.Errorf("%s: measure %q, actions %v; want signalMeasures/%s", typ, m.Measure.Value, m.Action, want)
+		}
+	}
+}
+
+// A management type that is not a literal of its enumeration fails the import, as other invalid
+// literals do.
+func TestInvalidManagementTypes(t *testing.T) {
+	signals := `<generalNetworkManagementExtended xsi:type="TrafficSignalManagement">` +
+		`<trafficSignalManagementType>bogus</trafficSignalManagementType></generalNetworkManagementExtended>`
+	route := srRoutes(
+		route{name: "Original", original: true, shares: []share{{"0", []string{"car"}, nil}}},
+		route{name: "U1", shares: []share{{"100", []string{"car"}, nil}},
+			extra: `<additionalManagement><additionalManagementType>bogus</additionalManagementType></additionalManagement>`},
+	)
+	for _, tc := range []struct{ name, ext, path string }{
+		{"signals", signals, "/trafficSignalManagementType"},
+		{"route", route, "/additionalManagementType"},
+	} {
+		_, rep, err := importAll(t, newImporter(t, ProfileStrategicRouting, nil), srDoc(srRecord("", tc.ext)))
+		if err == nil {
+			t.Errorf("%s: imported without error", tc.name)
+		}
+		n := 0
+		for _, i := range issuesOf(rep, d2rt.CodeConvertEnum) {
+			if i.Severity == diag.Error && strings.HasSuffix(i.Path, tc.path) && strings.Contains(i.Message, `"bogus"`) {
+				n++
+			}
+		}
+		if n != 1 {
+			t.Errorf("%s: want one error on %s; got %v", tc.name, tc.path, rep.Issues)
+		}
+	}
+}
+
+// A traffic signal management becomes a v3.7 capacity management with one signal measure, which
+// the RTTI profile leaves out.
 func TestTrafficSignalManagement(t *testing.T) {
-	ext := `<generalNetworkManagementExtended xsi:type="TrafficSignalManagement"><trafficSignalManagementType>other</trafficSignalManagementType></generalNetworkManagementExtended>`
+	ext := `<generalNetworkManagementExtended xsi:type="TrafficSignalManagement">` +
+		`<additionalGreenTime>10</additionalGreenTime><recommendedSpeed>50</recommendedSpeed>` +
+		`<trafficSignalManagementType>extendedGreenPeriod</trafficSignalManagementType>` +
+		`<trafficSignal index="0"><trafficSignal><additionalGreenTimeOverwrite>15</additionalGreenTimeOverwrite>` +
+		`<midpointOfJunction><pointByCoordinates><pointCoordinates><latitude>54.3</latitude><longitude>9.6</longitude></pointCoordinates></pointByCoordinates></midpointOfJunction>` +
+		`</trafficSignal></trafficSignal></generalNetworkManagementExtended>`
 	p, rep, err := importAll(t, newImporter(t, ProfileStrategicRouting, nil), srDoc(srRecord("", ext)))
 	if err != nil {
 		t.Fatalf("%v\n%v", err, rep.Issues)
 	}
-	if g := is[*datex2v3.GeneralNetworkManagement](t, firstRecord(t, p)); g.NetworkManagementExtension != nil {
-		t.Errorf("extension %+v, want none", g.NetworkManagementExtension)
+	g := is[*datex2v3.GeneralNetworkManagement](t, firstRecord(t, p))
+	if g.NetworkManagementExtension == nil || g.NetworkManagementExtension.CapacityManagement == nil {
+		t.Fatalf("extension %+v, want a capacity management", g.NetworkManagementExtension)
 	}
-	if got := issuesOf(rep, d2rt.CodeDroppedExtension); len(got) != 1 || got[0].Severity != diag.Warning {
-		t.Errorf("want one warning; got %v", got)
+	ms := g.NetworkManagementExtension.CapacityManagement.CapacityManagementMeasure
+	if len(ms) != 1 {
+		t.Fatalf("%d measures, want 1", len(ms))
+	}
+	m := ms[0]
+	if m.Measure.Value != datex2v3.CapacityManagementMeasureSignalMeasures || len(m.Action) != 1 || m.Action[0].Value != datex2v3.CapacityManagementActionModifiedGreenPeriod {
+		t.Errorf("measure %q, actions %v", m.Measure.Value, m.Action)
+	}
+	if m.DefaultGreenTimeAdjustment == nil || *m.DefaultGreenTimeAdjustment != 10 || m.RecommendedSpeed == nil || *m.RecommendedSpeed != 50 {
+		t.Errorf("green time %v, speed %v; want 10 s and 50 km/h", m.DefaultGreenTimeAdjustment, m.RecommendedSpeed)
+	}
+	if len(m.TrafficSignal) != 1 {
+		t.Fatalf("%d traffic signals, want 1", len(m.TrafficSignal))
+	}
+	sig := m.TrafficSignal[0]
+	pt := is[*datex2v3.PointLocation](t, sig.NotionalMidPoint)
+	if sig.GreenTimeAdjustmentOverride == nil || *sig.GreenTimeAdjustmentOverride != 15 || pt.PointByCoordinates == nil ||
+		pt.PointByCoordinates.PointCoordinates.Latitude != 54.3 {
+		t.Errorf("traffic signal %+v, midpoint %+v", sig, pt)
+	}
+	if got := issuesOf(rep, d2rt.CodeDroppedExtension); len(got) != 0 {
+		t.Errorf("want no dropped extension; got %v", got)
+	}
+
+	// The RTTI profile has no capacity management.
+	im, err := New(Config{Profile: ProfileStrategicRouting})
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, rep, err = im.Import(context.Background(), strings.NewReader(srDoc(srRecord("", ext))))
+	if err != nil {
+		t.Fatalf("%v\n%v", err, rep.Issues)
+	}
+	if g := is[*datex2v3.GeneralNetworkManagement](t, firstRecord(t, p)); g.NetworkManagementExtension != nil {
+		t.Errorf("extension %+v kept under the RTTI profile, want none", g.NetworkManagementExtension)
+	}
+	n := 0
+	for _, i := range issuesOf(rep, d2rt.CodeMemberNotAllowed) {
+		if strings.HasSuffix(i.Path, "/capacityManagement") && i.Severity == diag.Warning {
+			n++
+		}
+	}
+	if n != 1 {
+		t.Errorf("want one warning on the removed capacity management; got %v", rep.Issues)
 	}
 }
 

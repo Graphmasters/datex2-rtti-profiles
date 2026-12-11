@@ -223,6 +223,74 @@ func TestRestrict(t *testing.T) {
 	validateXML(t, out.Bytes())
 }
 
+// An optional element that restricting leaves without content is removed: an extension that holds
+// only a capacity management, which the profile leaves out, is not written as an empty element.
+func TestRestrictRemovesEmptiedElement(t *testing.T) {
+	p := decode(t, "../../testdata/v3.7/road-closure-alternative-route.xml")
+	pub, ok := p.Publication.(*datex2v3.SituationPublication)
+	if !ok {
+		t.Fatalf("publication is %T", p.Publication)
+	}
+	var nm *datex2v3.NetworkManagement
+	for _, r := range pub.Situation[0].SituationRecord {
+		if g, ok := r.(datex2v3.NetworkManagementG); ok {
+			nm = g.NetworkManagementBase()
+			break
+		}
+	}
+	if nm == nil {
+		t.Fatal("the example has no network management record")
+	}
+	nm.NetworkManagementExtension = &datex2v3.NetworkManagementExtension{CapacityManagement: &datex2v3.CapacityManagement{
+		CapacityManagementMeasure: []datex2v3.CapacityManagementMeasure{{Measure: datex2v3.Ext[datex2v3.CapacityManagementMeasureEnum]{Value: datex2v3.CapacityManagementMeasureSignalMeasures}}},
+	}}
+	issues := rtti.Restrict(p)
+	if nm.NetworkManagementExtension != nil {
+		t.Errorf("extension %+v kept, want it removed", nm.NetworkManagementExtension)
+	}
+	want := "profile.member-not-allowed example-2/example-2-works_roadClosed payload/situation/situationRecord/_networkManagementExtension/capacityManagement"
+	if got := strings.Join(codes(issues), "\n"); got != want {
+		t.Errorf("issues:\n%s\nwant:\n%s", got, want)
+	}
+	var out bytes.Buffer
+	if _, err := datex2v3.EncodeXML(&out, p); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(out.String(), "<sit:_networkManagementExtension />") {
+		t.Errorf("empty extension written:\n%s", out.String())
+	}
+	validateXML(t, out.Bytes())
+}
+
+// Coordinates of 0 are content: restricting keeps a point at latitude 0 and longitude 0, although
+// its coordinates are zero values.
+func TestRestrictKeepsZeroCoordinates(t *testing.T) {
+	b, err := os.ReadFile("../../testdata/v3.7/road-closure-alternative-route.xml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := strings.Replace(string(b), "<loc:latitude>52.2551</loc:latitude>", "<loc:latitude>0</loc:latitude>", 1)
+	doc = strings.Replace(doc, "<loc:longitude>10.529</loc:longitude>", "<loc:longitude>0</loc:longitude>", 1)
+	if doc == string(b) {
+		t.Fatal("the example has no point to change")
+	}
+	p, issues, err := datex2v3.DecodeXML(strings.NewReader(doc))
+	if err != nil || len(issues) > 0 {
+		t.Fatalf("decode: %v %v", err, issues)
+	}
+	if issues := rtti.Restrict(p); len(issues) > 0 {
+		t.Errorf("issues: %v", issues)
+	}
+	var out bytes.Buffer
+	if _, err := datex2v3.EncodeXML(&out, p); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "<loc:latitude>0</loc:latitude>") || !strings.Contains(out.String(), "<loc:longitude>0</loc:longitude>") {
+		t.Errorf("point at 0, 0 removed:\n%s", out.String())
+	}
+	validateXML(t, out.Bytes())
+}
+
 // validateXML validates against the profile XSD with xmllint, if installed.
 func validateXML(t *testing.T, doc []byte) {
 	t.Helper()

@@ -29,6 +29,7 @@ classDiagram
     class sRoute["Route"]
     class sWeight["WeightingAndVehicleClassification"]
     class sCause["NonManagedCauseExtended"]
+    class sSignals["TrafficSignalManagement"]
   }
   namespace DATEX_II_v3_7 {
     class vGeneral["GeneralNetworkManagement"]
@@ -37,6 +38,7 @@ classDiagram
     class vRoute["RouteDescription"]
     class vAllocation["BasicAllocation + VehicleCondition"]
     class vCause["Cause"]
+    class vCapacity["CapacityManagement"]
   }
   sGeneral ..> vGeneral : same record type
   sStrategy ..> vEnhanced : _networkManagementExtension
@@ -44,6 +46,7 @@ classDiagram
   sRoute ..> vRoute : originalRoute, alternativeRoute
   sWeight ..> vAllocation : routeAllocation
   sCause ..> vCause : causeType
+  sSignals ..> vCapacity : _networkManagementExtension
 ```
 
 ## Route management
@@ -67,13 +70,43 @@ alternative routes that `ReroutingManagement/alternativeRoute` describes.
 | any other `route` | `alternativeRoute` | In the order of the document. |
 | `route/nameOfRoute` | `nameOfRoute` | |
 | `route/itinerary` | `itinerary` | Its locations convert by the core rules; a line is drawn through the points of the linear elements (see [Line through the points](mapping-v2.3.md#line-through-the-points)). |
-| `route/additionalManagement` `capacitiesAvailable` | `capacityAvailable` `true` | Other types are dropped (warning), and so is `additionalManagementReference` (info): a route description has no member for them. |
+| `route/additionalManagement` `capacitiesAvailable` | `capacityAvailable` `true` | |
+| `route/additionalManagement` `extendedGreenPeriod` | `capacityManagementMeasure`: `measure` `signalMeasures`, `action` `modifiedGreenPeriod` | One measure per entry. |
+| `route/additionalManagement` `synchronisedTrafficSignals` | `capacityManagementMeasure`: `measure` `signalMeasures`, `action` `synchronizedTrafficSignals` | As above. |
+| `route/additionalManagement` `openedExtraLane` | `capacityManagementMeasure`: `measure` `capacityIncrease`, `action` `openedExtraLane` | As above. |
+| `route/additionalManagement` `other` | `capacityManagementMeasure`: `measure` `other`, no `action` | As above. |
+| `route/additionalManagement` with any other type | — | An error (`convert.enum-value`). |
+| `route/additionalManagement/additionalManagementReference` | — | Dropped (info): a route description has no reference to the record. |
 | `route/travelTimeData` | — | Dropped (warning): not converted. |
-| `generalNetworkManagementExtended` (`TrafficSignalManagement`) | — | Dropped (warning): v3.7 has no traffic signal management. |
 
 The RTTI profile keeps routes and routing areas only with a location method of the profile: the
 restriction removes a routing area or a location of an itinerary that has none, and an itinerary
-left without locations (`profile.no-geometry`).
+left without locations (`profile.no-geometry`). The profile selects neither `capacityAvailable` nor
+`capacityManagementMeasure` of a route: the restriction removes them (warning
+`profile.member-not-allowed`); `datex2convert -full` keeps them.
+
+## Traffic signals
+
+A record whose extension holds a `TrafficSignalManagement` (longer green periods or a green wave
+along a route) gets a v3.7 `CapacityManagement` with one `CapacityManagementMeasure`. The importer
+puts it into `_networkManagementExtension/capacityManagement` of the same record. Both models give
+green times in seconds and speeds in km/h.
+
+| StrategicRouting | v3.7 | Rule |
+|---|---|---|
+| `generalNetworkManagementExtended` (`TrafficSignalManagement`) | `_networkManagementExtension/capacityManagement/capacityManagementMeasure` | `measure` is `signalMeasures`. |
+| `trafficSignalManagementType` `extendedGreenPeriod` | `action` `modifiedGreenPeriod` | |
+| `trafficSignalManagementType` `synchronizedTrafficSignals`, `other` | `action` with the same value | |
+| `trafficSignalManagementType` with any other value | — | An error (`convert.enum-value`). |
+| `additionalGreenTime` | `defaultGreenTimeAdjustment` | |
+| `recommendedSpeed` | `recommendedSpeed` | |
+| `trafficSignal` | `trafficSignal` | Same `index`. |
+| `trafficSignal/additionalGreenTimeOverwrite` | `greenTimeAdjustmentOverride` | |
+| `trafficSignal/midpointOfJunction` | `notionalMidPoint` | Converts by the core rules. |
+
+The RTTI profile has no capacity management: the restriction removes `capacityManagement` (warning
+`profile.member-not-allowed`) and the `_networkManagementExtension` it leaves empty;
+`datex2convert -full` keeps both.
 
 ## Route shares
 

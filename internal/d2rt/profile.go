@@ -278,9 +278,34 @@ func (w *profileWalker) values(f *fieldMeta, fv reflect.Value, member ProfileMem
 	if empty(fv) {
 		return
 	}
+	// An optional element whose whole content restricting removes (e.g. an extension that held
+	// only a member the profile leaves out) would be written as an empty element: it is removed
+	// too. Only a class whose members are all optional qualifies: a zero value of a required
+	// member, such as a latitude of 0, is content.
+	prunable := w.restrict && member.Min == 0 && fv.Kind() == reflect.Pointer && fv.Elem().Kind() == reflect.Struct &&
+		!fv.Elem().IsZero() && w.allOptional(fv.Elem().Type())
 	if !w.value(f, fv, member) && w.restrict {
 		fv.Set(reflect.Zero(fv.Type()))
+		return
 	}
+	if prunable && fv.Elem().IsZero() {
+		fv.Set(reflect.Zero(fv.Type()))
+	}
+}
+
+// allOptional reports whether every member of a class is optional, so that a value without any
+// member set carries nothing. It is false for a type that is not a class.
+func (w *profileWalker) allOptional(t reflect.Type) bool {
+	m, err := w.r.meta(t)
+	if err != nil {
+		return false
+	}
+	for _, f := range m.fields {
+		if f.req {
+			return false
+		}
+	}
+	return true
 }
 
 // value checks one value; false means it is not allowed (or lacks required content).

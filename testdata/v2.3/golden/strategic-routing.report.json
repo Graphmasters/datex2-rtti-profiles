@@ -72,6 +72,14 @@
     {
       "code": "convert.dropped-member",
       "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[2]/additionalManagement[1]",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "additionalManagementReference SR-1-b dropped: a v3.7 route description has no reference to the record"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
       "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/generalNetworkManagementExtension/generalNetworkManagementExtended/route[3]/itinerary/locationContainedInItinerary/location/linearExtension/extendedLinear/additonalLinearWithinLinearElement[1]",
       "situationId": "SR-1",
       "recordId": "SR-1-a",
@@ -118,12 +126,28 @@
       "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
     },
     {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/_networkManagementExtension/reroutingManagementEnhanced/alternativeRoute/capacityManagementMeasure",
+      "situationId": "SR-1",
+      "recordId": "SR-1-a",
+      "message": "rer:capacityManagementMeasure is not allowed"
+    },
+    {
       "code": "profile.class-demoted",
       "severity": "warning",
       "path": "payload/situation/situationRecord/_networkManagementExtension/reroutingManagementEnhanced/alternativeRoute/itinerary/locationContainedInItinerary/location",
       "situationId": "SR-1",
       "recordId": "SR-1-a",
       "message": "class loc:SingleRoadLinearLocation is not allowed, kept as loc:LinearLocation without linearWithinLinearElement"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payload/situation/situationRecord/_networkManagementExtension/capacityManagement",
+      "situationId": "SR-1",
+      "recordId": "SR-1-b",
+      "message": "sit:capacityManagement is not allowed"
     }
   ],
   "dropped": []

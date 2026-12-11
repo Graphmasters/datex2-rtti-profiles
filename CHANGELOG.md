@@ -22,7 +22,9 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 ### Go module
 
 - `datex2v3`: DATEX II v3.7 structs, XML decoder and encoder with fixed namespace prefixes, JSON
-  decoder and encoder; `datex2v3/rtti` restricts a payload to the profile and checks it.
+  decoder and encoder; `datex2v3/rtti` restricts a payload to the profile and checks it. The
+  restriction also removes an optional element that it leaves without content, such as an extension
+  that held only a removed member.
 - `datex2v2`: DATEX II v2.3 structs, decode only, for the vanilla model and the German profiles MDM
   Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and
   StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile. The decoders
@@ -49,7 +51,9 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   Verkehrsmeldungen. The v2.3 confidentiality values
   `restrictedToAuthoritiesTrafficOperatorsAndPublishers` and
   `restrictedToAuthoritiesTrafficOperatorsAndVms`, which v3.7 does not have, become `_extended` with
-  the v2.3 value.
+  the v2.3 value. A StrategicRouting `TrafficSignalManagement` becomes a v3.7 `CapacityManagement`
+  with a signal measure, and the `additionalManagement` of a route becomes capacity measures of the
+  route. The RTTI profile leaves both out.
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
 - `cmd/datex2convert`: command-line converter from v2.3 XML to v3.7 XML or JSON. Inputs may be

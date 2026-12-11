@@ -17,6 +17,7 @@ var (
 	tMultilingual = reflect.TypeOf(datex2v3.MultilingualString{})
 	tLocation     = reflect.TypeOf((*datex2v3.LocationG)(nil)).Elem()
 	tItinerary    = reflect.TypeOf((*datex2v3.ItineraryG)(nil)).Elem()
+	tPoint        = reflect.TypeOf((*datex2v3.PointLocationG)(nil)).Elem()
 	tVehicleChars = reflect.TypeOf(datex2v3.VehicleCharacteristics{})
 )
 
@@ -52,10 +53,55 @@ func generalNetworkManagementExtended(c *d2rt.MapCtx, src, dst reflect.Value) {
 		}
 		d.NetworkManagementExtension.ReroutingManagementEnhanced = strategicRoutes(c, e)
 	case *datex2v2.TrafficSignalManagement:
-		issuef(c, d2rt.CodeDroppedExtension, diag.Warning, "TrafficSignalManagement dropped: v3.7 has no traffic signal management")
+		if d.NetworkManagementExtension == nil {
+			d.NetworkManagementExtension = &datex2v3.NetworkManagementExtension{}
+		}
+		d.NetworkManagementExtension.CapacityManagement = trafficSignalManagement(c, e)
 	default:
 		issuef(c, d2rt.CodeDroppedExtension, diag.Warning, "%T dropped: not converted", e)
 	}
+}
+
+// signalActions maps the type of a traffic signal management onto the action of a v3.7 capacity
+// management measure.
+var signalActions = map[datex2v2.TrafficSignalManagementTypeEnum]datex2v3.CapacityManagementActionEnum{
+	datex2v2.TrafficSignalManagementTypeExtendedGreenPeriod:        datex2v3.CapacityManagementActionModifiedGreenPeriod,
+	datex2v2.TrafficSignalManagementTypeSynchronizedTrafficSignals: datex2v3.CapacityManagementActionSynchronizedTrafficSignals,
+	datex2v2.TrafficSignalManagementTypeOther:                      datex2v3.CapacityManagementActionOther,
+}
+
+// trafficSignalManagement converts a TrafficSignalManagement into a v3.7 capacity management with
+// one signal measure. Both models give green times in seconds and speeds in km/h.
+func trafficSignalManagement(c *d2rt.MapCtx, s *datex2v2.TrafficSignalManagement) *datex2v3.CapacityManagement {
+	m := datex2v3.CapacityManagementMeasure{
+		Measure:                    datex2v3.Ext[datex2v3.CapacityManagementMeasureEnum]{Value: datex2v3.CapacityManagementMeasureSignalMeasures},
+		DefaultGreenTimeAdjustment: s.AdditionalGreenTime,
+		RecommendedSpeed:           s.RecommendedSpeed,
+	}
+	if a, ok := signalActions[s.TrafficSignalManagementType]; ok {
+		m.Action = []datex2v3.Ext[datex2v3.CapacityManagementActionEnum]{{Value: a}}
+	} else {
+		c.Push("trafficSignalManagementType")
+		issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of TrafficSignalManagementTypeEnum", string(s.TrafficSignalManagementType))
+		c.Pop()
+	}
+	for i := range s.TrafficSignal {
+		ts := &s.TrafficSignal[i].TrafficSignal
+		c.Push(fmt.Sprintf("trafficSignal[%d]/trafficSignal", i+1))
+		sig := datex2v3.TrafficSignal{Index: s.TrafficSignal[i].Index, GreenTimeAdjustmentOverride: ts.AdditionalGreenTimeOverwrite}
+		if ts.MidpointOfJunction != nil {
+			c.Push("midpointOfJunction")
+			if v := c.Convert(reflect.ValueOf(ts.MidpointOfJunction), tPoint); v.IsValid() {
+				sig.NotionalMidPoint = as[datex2v3.PointLocationG](v)
+			}
+			c.Pop()
+		}
+		extensionDropped(c, "trafficSignalExtension", ts.TrafficSignalExtension)
+		m.TrafficSignal = append(m.TrafficSignal, sig)
+		c.Pop()
+	}
+	extensionDropped(c, "trafficSignalManagementExtension", s.TrafficSignalManagementExtension)
+	return &datex2v3.CapacityManagement{CapacityManagementMeasure: []datex2v3.CapacityManagementMeasure{m}}
 }
 
 // strategicRoutes converts a StrategicRouteManagement into the enhanced rerouting of v3.7.
@@ -107,6 +153,19 @@ func triggers(c *d2rt.MapCtx, member string, ts []datex2v2.Trigger) []datex2v3.L
 	return out
 }
 
+// routeMeasures maps the types of the additional management of a route onto the capacity
+// management measures of a v3.7 route description; capacitiesAvailable is a member of the route
+// description itself.
+var routeMeasures = map[datex2v2.AdditionalManagementTypeEnum]struct {
+	measure datex2v3.CapacityManagementMeasureEnum
+	action  datex2v3.CapacityManagementActionEnum
+}{
+	datex2v2.AdditionalManagementTypeExtendedGreenPeriod:        {datex2v3.CapacityManagementMeasureSignalMeasures, datex2v3.CapacityManagementActionModifiedGreenPeriod},
+	datex2v2.AdditionalManagementTypeSynchronisedTrafficSignals: {datex2v3.CapacityManagementMeasureSignalMeasures, datex2v3.CapacityManagementActionSynchronizedTrafficSignals},
+	datex2v2.AdditionalManagementTypeOpenedExtraLane:            {datex2v3.CapacityManagementMeasureCapacityIncrease, datex2v3.CapacityManagementActionOpenedExtraLane},
+	datex2v2.AdditionalManagementTypeOther:                      {datex2v3.CapacityManagementMeasureOther, ""},
+}
+
 // routeDescription converts a route.
 func routeDescription(c *d2rt.MapCtx, rt *datex2v2.Route) *datex2v3.RouteDescription {
 	rd := &datex2v3.RouteDescription{}
@@ -124,8 +183,16 @@ func routeDescription(c *d2rt.MapCtx, rt *datex2v2.Route) *datex2v3.RouteDescrip
 		c.Push(fmt.Sprintf("additionalManagement[%d]", i+1))
 		if am.AdditionalManagementType == datex2v2.AdditionalManagementTypeCapacitiesAvailable {
 			rd.CapacityAvailable = datex2v3.Ptr(true)
+		} else if m, ok := routeMeasures[am.AdditionalManagementType]; ok {
+			cm := datex2v3.CapacityManagementMeasure{Measure: datex2v3.Ext[datex2v3.CapacityManagementMeasureEnum]{Value: m.measure}}
+			if m.action != "" {
+				cm.Action = []datex2v3.Ext[datex2v3.CapacityManagementActionEnum]{{Value: m.action}}
+			}
+			rd.CapacityManagementMeasure = append(rd.CapacityManagementMeasure, cm)
 		} else {
-			issuef(c, d2rt.CodeDroppedMember, diag.Warning, "additionalManagementType %s dropped: a v3.7 route description has no member for it", am.AdditionalManagementType)
+			c.Push("additionalManagementType")
+			issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of AdditionalManagementTypeEnum", string(am.AdditionalManagementType))
+			c.Pop()
 		}
 		if am.AdditionalManagementReference != nil {
 			issuef(c, d2rt.CodeDroppedMember, diag.Info, "additionalManagementReference %s dropped: a v3.7 route description has no reference to the record", am.AdditionalManagementReference.ID)

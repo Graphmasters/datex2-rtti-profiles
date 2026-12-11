@@ -433,6 +433,18 @@
                               }
                             }
                           }
+                        ],
+                        "capacityManagementMeasure": [
+                          {
+                            "measure": {
+                              "value": "signalMeasures"
+                            },
+                            "action": [
+                              {
+                                "value": "modifiedGreenPeriod"
+                              }
+                            ]
+                          }
                         ]
                       },
                       {
@@ -549,6 +561,85 @@
                                         "value": "car"
                                       }
                                     ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "sitGeneralNetworkManagement": {
+                "idG": "SR-1-b",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "complianceOption": {
+                  "value": "advisory"
+                },
+                "generalNetworkManagementType": {
+                  "value": "other"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T00:00:00+01:00",
+                    "overallEndTime": "2027-01-31T23:59:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "SR-1-a",
+                      "versionG": "2"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 54.3,
+                        "longitude": 9.59
+                      }
+                    }
+                  }
+                },
+                "sitNetworkManagementExtensionG": {
+                  "CapacityManagement": {
+                    "capacityManagementMeasure": [
+                      {
+                        "measure": {
+                          "value": "signalMeasures"
+                        },
+                        "action": [
+                          {
+                            "value": "modifiedGreenPeriod"
+                          }
+                        ],
+                        "defaultGreenTimeAdjustment": 10,
+                        "recommendedSpeed": 50,
+                        "trafficSignal": [
+                          {
+                            "index": 0,
+                            "greenTimeAdjustmentOverride": 15,
+                            "notionalMidPoint": {
+                              "locPointLocation": {
+                                "pointByCoordinates": {
+                                  "pointCoordinates": {
+                                    "latitude": 54.3,
+                                    "longitude": 9.59
                                   }
                                 }
                               }
