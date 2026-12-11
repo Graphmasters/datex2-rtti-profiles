@@ -82,7 +82,7 @@ func trafficSignalManagement(c *d2rt.MapCtx, s *datex2v2.TrafficSignalManagement
 		m.Action = []datex2v3.Ext[datex2v3.CapacityManagementActionEnum]{{Value: a}}
 	} else {
 		c.Push("trafficSignalManagementType")
-		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "trafficSignalManagementType %q dropped: unknown value", s.TrafficSignalManagementType)
+		issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of TrafficSignalManagementTypeEnum", string(s.TrafficSignalManagementType))
 		c.Pop()
 	}
 	for i := range s.TrafficSignal {
@@ -190,7 +190,9 @@ func routeDescription(c *d2rt.MapCtx, rt *datex2v2.Route) *datex2v3.RouteDescrip
 			}
 			rd.CapacityManagementMeasure = append(rd.CapacityManagementMeasure, cm)
 		} else {
-			issuef(c, d2rt.CodeDroppedMember, diag.Warning, "additionalManagementType %q dropped: unknown value", am.AdditionalManagementType)
+			c.Push("additionalManagementType")
+			issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of AdditionalManagementTypeEnum", string(am.AdditionalManagementType))
+			c.Pop()
 		}
 		if am.AdditionalManagementReference != nil {
 			issuef(c, d2rt.CodeDroppedMember, diag.Info, "additionalManagementReference %s dropped: a v3.7 route description has no reference to the record", am.AdditionalManagementReference.ID)

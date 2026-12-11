@@ -71,27 +71,33 @@ alternative routes that `ReroutingManagement/alternativeRoute` describes.
 | `route/nameOfRoute` | `nameOfRoute` | |
 | `route/itinerary` | `itinerary` | Its locations convert by the core rules; a line is drawn through the points of the linear elements (see [Line through the points](mapping-v2.3.md#line-through-the-points)). |
 | `route/additionalManagement` `capacitiesAvailable` | `capacityAvailable` `true` | |
-| `route/additionalManagement` `extendedGreenPeriod`, `synchronisedTrafficSignals`, `openedExtraLane`, `other` | `capacityManagementMeasure` with `measure` and `action` `signalMeasures` `modifiedGreenPeriod`, `signalMeasures` `synchronizedTrafficSignals`, `capacityIncrease` `openedExtraLane`, `other` without action | One measure per entry. |
+| `route/additionalManagement` `extendedGreenPeriod` | `capacityManagementMeasure`: `measure` `signalMeasures`, `action` `modifiedGreenPeriod` | One measure per entry. |
+| `route/additionalManagement` `synchronisedTrafficSignals` | `capacityManagementMeasure`: `measure` `signalMeasures`, `action` `synchronizedTrafficSignals` | As above. |
+| `route/additionalManagement` `openedExtraLane` | `capacityManagementMeasure`: `measure` `capacityIncrease`, `action` `openedExtraLane` | As above. |
+| `route/additionalManagement` `other` | `capacityManagementMeasure`: `measure` `other`, no `action` | As above. |
+| `route/additionalManagement` with any other type | — | An error (`convert.enum-value`). |
 | `route/additionalManagement/additionalManagementReference` | — | Dropped (info): a route description has no reference to the record. |
 | `route/travelTimeData` | — | Dropped (warning): not converted. |
 
 The RTTI profile keeps routes and routing areas only with a location method of the profile: the
 restriction removes a routing area or a location of an itinerary that has none, and an itinerary
-left without locations (`profile.no-geometry`). It selects neither `capacityAvailable` nor
+left without locations (`profile.no-geometry`). The profile selects neither `capacityAvailable` nor
 `capacityManagementMeasure` of a route: the restriction removes them (warning
 `profile.member-not-allowed`); `datex2convert -full` keeps them.
 
 ## Traffic signals
 
 A record whose extension holds a `TrafficSignalManagement` (longer green periods or a green wave
-along a route) gets a v3.7 `CapacityManagement` in `_networkManagementExtension/capacityManagement`
-of the same record, with one `CapacityManagementMeasure`. Both models give green times in seconds
-and speeds in km/h.
+along a route) gets a v3.7 `CapacityManagement` with one `CapacityManagementMeasure`. The importer
+puts it into `_networkManagementExtension/capacityManagement` of the same record. Both models give
+green times in seconds and speeds in km/h.
 
 | StrategicRouting | v3.7 | Rule |
 |---|---|---|
 | `generalNetworkManagementExtended` (`TrafficSignalManagement`) | `_networkManagementExtension/capacityManagement/capacityManagementMeasure` | `measure` is `signalMeasures`. |
-| `trafficSignalManagementType` `extendedGreenPeriod`, `synchronizedTrafficSignals`, `other` | `action` `modifiedGreenPeriod`, `synchronizedTrafficSignals`, `other` | |
+| `trafficSignalManagementType` `extendedGreenPeriod` | `action` `modifiedGreenPeriod` | |
+| `trafficSignalManagementType` `synchronizedTrafficSignals`, `other` | `action` with the same value | |
+| `trafficSignalManagementType` with any other value | — | An error (`convert.enum-value`). |
 | `additionalGreenTime` | `defaultGreenTimeAdjustment` | |
 | `recommendedSpeed` | `recommendedSpeed` | |
 | `trafficSignal` | `trafficSignal` | Same `index`. |

@@ -262,6 +262,35 @@ func TestRestrictRemovesEmptiedElement(t *testing.T) {
 	validateXML(t, out.Bytes())
 }
 
+// Coordinates of 0 are content: restricting keeps a point at latitude 0 and longitude 0, although
+// its coordinates are zero values.
+func TestRestrictKeepsZeroCoordinates(t *testing.T) {
+	b, err := os.ReadFile("../../testdata/v3.7/road-closure-alternative-route.xml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := strings.Replace(string(b), "<loc:latitude>52.2551</loc:latitude>", "<loc:latitude>0</loc:latitude>", 1)
+	doc = strings.Replace(doc, "<loc:longitude>10.529</loc:longitude>", "<loc:longitude>0</loc:longitude>", 1)
+	if doc == string(b) {
+		t.Fatal("the example has no point to change")
+	}
+	p, issues, err := datex2v3.DecodeXML(strings.NewReader(doc))
+	if err != nil || len(issues) > 0 {
+		t.Fatalf("decode: %v %v", err, issues)
+	}
+	if issues := rtti.Restrict(p); len(issues) > 0 {
+		t.Errorf("issues: %v", issues)
+	}
+	var out bytes.Buffer
+	if _, err := datex2v3.EncodeXML(&out, p); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "<loc:latitude>0</loc:latitude>") || !strings.Contains(out.String(), "<loc:longitude>0</loc:longitude>") {
+		t.Errorf("point at 0, 0 removed:\n%s", out.String())
+	}
+	validateXML(t, out.Bytes())
+}
+
 // validateXML validates against the profile XSD with xmllint, if installed.
 func validateXML(t *testing.T, doc []byte) {
 	t.Helper()

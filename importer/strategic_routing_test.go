@@ -370,9 +370,43 @@ func TestTrafficSignalActions(t *testing.T) {
 		if g.NetworkManagementExtension == nil || g.NetworkManagementExtension.CapacityManagement == nil {
 			t.Fatalf("%s: no capacity management", typ)
 		}
-		m := g.NetworkManagementExtension.CapacityManagement.CapacityManagementMeasure[0]
+		ms := g.NetworkManagementExtension.CapacityManagement.CapacityManagementMeasure
+		if len(ms) != 1 {
+			t.Fatalf("%s: %d measures, want 1", typ, len(ms))
+		}
+		m := ms[0]
 		if m.Measure.Value != datex2v3.CapacityManagementMeasureSignalMeasures || len(m.Action) != 1 || m.Action[0].Value != want {
 			t.Errorf("%s: measure %q, actions %v; want signalMeasures/%s", typ, m.Measure.Value, m.Action, want)
+		}
+	}
+}
+
+// A management type that is not a literal of its enumeration fails the import, as other invalid
+// literals do.
+func TestInvalidManagementTypes(t *testing.T) {
+	signals := `<generalNetworkManagementExtended xsi:type="TrafficSignalManagement">` +
+		`<trafficSignalManagementType>bogus</trafficSignalManagementType></generalNetworkManagementExtended>`
+	route := srRoutes(
+		route{name: "Original", original: true, shares: []share{{"0", []string{"car"}, nil}}},
+		route{name: "U1", shares: []share{{"100", []string{"car"}, nil}},
+			extra: `<additionalManagement><additionalManagementType>bogus</additionalManagementType></additionalManagement>`},
+	)
+	for _, tc := range []struct{ name, ext, path string }{
+		{"signals", signals, "/trafficSignalManagementType"},
+		{"route", route, "/additionalManagementType"},
+	} {
+		_, rep, err := importAll(t, newImporter(t, ProfileStrategicRouting, nil), srDoc(srRecord("", tc.ext)))
+		if err == nil {
+			t.Errorf("%s: imported without error", tc.name)
+		}
+		n := 0
+		for _, i := range issuesOf(rep, d2rt.CodeConvertEnum) {
+			if i.Severity == diag.Error && strings.HasSuffix(i.Path, tc.path) && strings.Contains(i.Message, `"bogus"`) {
+				n++
+			}
+		}
+		if n != 1 {
+			t.Errorf("%s: want one error on %s; got %v", tc.name, tc.path, rep.Issues)
 		}
 	}
 }
