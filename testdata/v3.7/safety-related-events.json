@@ -120,7 +120,7 @@
                 "abnormalTrafficType": {
                   "value": "queuingTraffic"
                 },
-                "queueLength": 3000,
+                "queueLength": 4300,
                 "validity": {
                   "validityStatus": {
                     "value": "active"

@@ -129,13 +129,43 @@ func TestJSONExamplesValidate(t *testing.T) {
 	}
 }
 
+// recordDoc returns a publication with one complete record of the class, which has the type member
+// typ. Only the class and its type member vary, so a rejection is about the class.
+func recordDoc(class, typ string) string {
+	return `{"payload":{"modelBaseVersionG":"3","sitSituationPublication":{"lang":"en","publicationTime":"2026-12-01T08:00:00Z",` +
+		`"publicationCreator":{"country":"DE","nationalIdentifier":"X"},"situation":[{"idG":"s","headerInformation":{"informationStatus":{"value":"real"}},` +
+		`"situationRecord":[{"` + class + `":{"idG":"r","versionG":"1","situationRecordCreationTime":"2026-12-01T07:52:00Z",` +
+		`"situationRecordVersionTime":"2026-12-01T07:52:00Z","probabilityOfOccurrence":{"value":"certain"},` + typ + `,` +
+		`"validity":{"validityStatus":{"value":"active"},"validityTimeSpecification":{"overallStartTime":"2026-12-01T07:50:00Z"}},` +
+		`"locationReference":{"locLinearLocation":{"gmlLineString":{"locGmlLineString":{"srsName":"EPSG:4326","posList":"52.33 9.61 52.34 9.63"}}}}}}]}]}}}`
+}
+
+// TestRecordDocIsComplete keeps the case "record not in profile" of TestInvalidJSONIsRejected
+// honest: the same record is valid as a vehicle obstruction in the profile, and as a public event
+// in the whole v3.7 model.
+func TestRecordDocIsComplete(t *testing.T) {
+	for _, c := range []struct{ set, class, typ string }{
+		{"profile/rtti-situation-v3.7", "sitVehicleObstruction", `"vehicleObstructionType":{"value":"vehicleOnWrongCarriageway"}`},
+		{"schemas/v3.7-model", "sitPublicEvent", `"publicEventType":{"value":"majorEvent"}`},
+	} {
+		schema := compile(t, filepath.Join(root, c.set, "json"))
+		inst, err := jsonschema.UnmarshalJSON(strings.NewReader(recordDoc(c.class, c.typ)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := schema.Validate(inst); err != nil {
+			t.Errorf("%s in %s: %v", c.class, c.set, err)
+		}
+	}
+}
+
 // TestInvalidJSONIsRejected guards against a validator setup that accepts everything.
 func TestInvalidJSONIsRejected(t *testing.T) {
 	schema := compile(t, filepath.Join(root, schemaSets[0], "json"))
 	for name, doc := range map[string]string{
 		"unknown enum value":    `{"payload":{"modelBaseVersionG":"3","sitSituationPublication":{"lang":"en","publicationTime":"2026-12-01T08:00:00Z","publicationCreator":{"country":"DE","nationalIdentifier":"X"},"situation":[{"idG":"s","headerInformation":{"informationStatus":{"value":"sure"}},"situationRecord":[]}]}}}`,
 		"bad date-time":         `{"payload":{"modelBaseVersionG":"3","sitSituationPublication":{"lang":"en","publicationTime":"yesterday","publicationCreator":{"country":"DE","nationalIdentifier":"X"}}}}`,
-		"record not in profile": `{"payload":{"modelBaseVersionG":"3","sitSituationPublication":{"lang":"en","publicationTime":"2026-12-01T08:00:00Z","publicationCreator":{"country":"DE","nationalIdentifier":"X"},"situation":[{"idG":"s","headerInformation":{"informationStatus":{"value":"real"}},"situationRecord":[{"sitPublicEvent":{}}]}]}}}`,
+		"record not in profile": recordDoc("sitPublicEvent", `"publicEventType":{"value":"majorEvent"}`),
 	} {
 		inst, err := jsonschema.UnmarshalJSON(strings.NewReader(doc))
 		if err != nil {

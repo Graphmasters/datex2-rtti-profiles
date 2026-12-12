@@ -20,15 +20,16 @@ func TestTrafficMessagesTypes(t *testing.T) {
 	cases := []struct {
 		name, typ, tail string
 		want            string // v3.7 class
+		kept            bool   // the RTTI profile keeps the record
 	}{
-		{"queue", "AbnormalTraffic", `<abnormalTrafficType>stationaryTraffic</abnormalTrafficType>`, "AbnormalTraffic"},
-		{"accident", "Accident", `<accidentType>accident</accidentType>`, "Accident"},
-		{"driving conditions", "Conditions", `<drivingConditionType>hazardous</drivingConditionType>`, "Conditions"},
-		{"event", "PublicEvent", `<publicEventType>majorEvent</publicEventType>`, "PublicEvent"},
-		{"closure", "RoadOrCarriagewayOrLaneManagement", `<complianceOption>mandatory</complianceOption><roadOrCarriagewayOrLaneManagementType>roadClosed</roadOrCarriagewayOrLaneManagementType>`, "RoadOrCarriagewayOrLaneManagement"},
-		{"works", "ConstructionWorks", `<constructionWorkType>constructionWork</constructionWorkType>`, "ConstructionWorks"},
-		{"other traffic", "AbnormalTraffic", `<abnormalTrafficType>other</abnormalTrafficType>`, "AbnormalTraffic"},
-		{"other message", "OperatorAction", ``, "GenericSituationRecord"},
+		{"queue", "AbnormalTraffic", `<abnormalTrafficType>stationaryTraffic</abnormalTrafficType>`, "AbnormalTraffic", true},
+		{"accident", "Accident", `<accidentType>accident</accidentType>`, "Accident", true},
+		{"driving conditions", "Conditions", `<drivingConditionType>hazardous</drivingConditionType>`, "Conditions", true},
+		{"event", "PublicEvent", `<publicEventType>majorEvent</publicEventType>`, "PublicEvent", false},
+		{"closure", "RoadOrCarriagewayOrLaneManagement", `<complianceOption>mandatory</complianceOption><roadOrCarriagewayOrLaneManagementType>roadClosed</roadOrCarriagewayOrLaneManagementType>`, "RoadOrCarriagewayOrLaneManagement", true},
+		{"works", "ConstructionWorks", `<constructionWorkType>constructionWork</constructionWorkType>`, "ConstructionWorks", true},
+		{"other traffic", "AbnormalTraffic", `<abnormalTrafficType>other</abnormalTrafficType>`, "AbnormalTraffic", true},
+		{"other message", "OperatorAction", ``, "GenericSituationRecord", false},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -43,6 +44,31 @@ func TestTrafficMessagesTypes(t *testing.T) {
 			}
 			if got := fmt.Sprintf("%T", firstRecord(t, p)); got != "*datex2v3."+c.want {
 				t.Errorf("record %s, want %s", got, c.want)
+			}
+
+			// The RTTI profile keeps the record or removes it, as the mapping page says.
+			im, err := New(Config{Profile: ProfileTrafficMessages})
+			if err != nil {
+				t.Fatal(err)
+			}
+			p, rep, err = importAll(t, im, tmDoc(rec{typ: c.typ, id: "r1", tail: c.tail}.String()))
+			if err != nil {
+				t.Fatalf("restricted: %v\n%v", err, rep.Issues)
+			}
+			pub, ok := p.Publication.(*datex2v3.SituationPublication)
+			if !ok {
+				t.Fatalf("restricted: publication is %T", p.Publication)
+			}
+			records := 0
+			for _, s := range pub.Situation {
+				records += len(s.SituationRecord)
+			}
+			dropped := len(issuesOf(rep, d2rt.CodeDroppedRecord))
+			if c.kept && (records != 1 || dropped != 0) {
+				t.Errorf("restricted: %d records, %d dropped, want the record kept\n%v", records, dropped, rep.Issues)
+			}
+			if !c.kept && (records != 0 || dropped != 1) {
+				t.Errorf("restricted: %d records, %d dropped, want the record removed\n%v", records, dropped, rep.Issues)
 			}
 		})
 	}

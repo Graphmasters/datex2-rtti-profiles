@@ -78,7 +78,7 @@
         </loc:gmlLineString>
       </sit:locationReference>
       <sit:abnormalTrafficType>queuingTraffic</sit:abnormalTrafficType>
-      <sit:queueLength>3000</sit:queueLength>
+      <sit:queueLength>4300</sit:queueLength>
     </sit:situationRecord>
   </sit:situation>
   <sit:situation id="example-5">
