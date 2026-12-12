@@ -32,27 +32,27 @@ supports:
 
 description:
   en:
-    shortDescription: "DATEX II v3.7 profile for roadworks, closures, alternative routes and traffic events, and a Go module that converts DATEX II v2.3 into it."
+    shortDescription: "DATEX II v3.7 profile for roadworks, closures, alternative routes, and traffic and safety-related events, and a Go module that converts v2.3 into it."
     longDescription: |
-      datex2-rtti-profiles contains a DATEX II v3.7 profile for roadworks (including lane closures), road closures, recommended alternative routes, and traffic and safety-related events such as accidents, queues, wrong-way drivers and poor road conditions. It is built with the DATEX II webtool from the RTTI and SRTI Recommended Reference Profiles and the Part 8 enhanced rerouting, limits locations to methods without location tables (coordinates, GML linestrings, OpenLR and GML multipolygons), and is aimed at the TISA RTTI 5-Star Rating.
+      datex2-rtti-profiles contains a DATEX II v3.7 profile for roadworks (including lane closures), road closures, recommended alternative routes, and traffic and safety-related events such as accidents, queues, wrong-way drivers and poor road or weather conditions. It is built with the DATEX II webtool from the Recommended Reference Profiles (RRPs) of RTTI and of safety-related traffic information (SRTI) and the Part 8 enhanced rerouting. The RTTI RRPs for roadworks and closures are binding; the others are optional content, without their mandatory members. The profile limits locations to methods without location tables (coordinates, GML linestrings, OpenLR and GML multipolygons), and is aimed at the TISA RTTI 5-Star Rating.
 
       The Go module provides DATEX II v3.7 structs with XML and JSON encoders, DATEX II v2.3 structs for the vanilla model and four German profiles, a strict importer from v2.3 to v3.7 with per-feed flags, and a command-line converter.
     documentation: "https://graphmasters.github.io/datex2-rtti-profiles/"
     features:
-      - "DATEX II v3.7 profile (XSD and JSON Schema) for roadworks, closures, alternative routes and traffic events"
+      - "DATEX II v3.7 profile (XSD and JSON Schema) for roadworks, closures, alternative routes, and traffic and safety-related events"
       - "DATEX II v3.7 structs with XML (namespace prefixes) and JSON encoders"
       - "DATEX II v2.3 structs for the vanilla model, MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and StrategicRouting 01-00-00"
       - "Strict v2.3 to v3.7 importer with extensible per-feed flags"
       - "Command-line converter with XML or JSON output"
   de:
-    shortDescription: "DATEX-II-v3.7-Profil für Baustellen, Sperrungen, Alternativrouten und Verkehrsereignisse sowie ein Go-Modul, das DATEX II v2.3 dorthin umwandelt."
+    shortDescription: "DATEX-II-v3.7-Profil für Baustellen, Sperrungen, Alternativrouten sowie verkehrs- und sicherheitsrelevante Ereignisse und ein Go-Konverter für v2.3."
     longDescription: |
-      datex2-rtti-profiles enthält ein DATEX-II-v3.7-Profil für Baustellen (auch Fahrstreifensperrungen), Straßensperrungen, empfohlene Alternativrouten sowie verkehrs- und sicherheitsrelevante Ereignisse wie Unfälle, Staus, Falschfahrer und schlechte Straßenverhältnisse. Es ist mit dem DATEX II Webtool aus den RTTI und SRTI Recommended Reference Profiles und dem erweiterten Rerouting aus Teil 8 erstellt, beschränkt Ortsangaben auf Verfahren ohne Location-Tabelle (Koordinaten, GML-Linestrings, OpenLR und GML-Multipolygone) und zielt auf das TISA RTTI 5-Star Rating.
+      datex2-rtti-profiles enthält ein DATEX-II-v3.7-Profil für Baustellen (auch Fahrstreifensperrungen), Straßensperrungen, empfohlene Alternativrouten sowie verkehrs- und sicherheitsrelevante Ereignisse wie Unfälle, Staus, Falschfahrer und schlechte Straßen- oder Wetterverhältnisse. Es ist mit dem DATEX II Webtool aus den Recommended Reference Profiles (RRPs) von RTTI und von sicherheitsrelevanten Verkehrsinformationen (SRTI) und dem erweiterten Rerouting aus Teil 8 erstellt. Die RTTI-RRPs für Baustellen und Sperrungen sind verbindlich, die übrigen optionaler Inhalt ohne ihre Pflichtattribute. Das Profil beschränkt Ortsangaben auf Verfahren ohne Location-Tabelle (Koordinaten, GML-Linestrings, OpenLR und GML-Multipolygone) und zielt auf das TISA RTTI 5-Star Rating.
 
       Das Go-Modul bietet Structs für DATEX II v3.7 mit XML- und JSON-Encodern, Structs für DATEX II v2.3 (Grundmodell und vier deutsche Profile), einen strengen Importer von v2.3 nach v3.7 mit Flags pro Feed und einen Kommandozeilen-Konverter.
     documentation: "https://graphmasters.github.io/datex2-rtti-profiles/"
     features:
-      - "DATEX-II-v3.7-Profil (XSD und JSON Schema) für Baustellen, Sperrungen, Alternativrouten und Verkehrsereignisse"
+      - "DATEX-II-v3.7-Profil (XSD und JSON Schema) für Baustellen, Sperrungen, Alternativrouten sowie verkehrs- und sicherheitsrelevante Ereignisse"
       - "Structs für DATEX II v3.7 mit XML- (Namespace-Präfixe) und JSON-Encodern"
       - "Structs für DATEX II v2.3: Grundmodell, MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 und StrategicRouting 01-00-00"
       - "Strenger Importer von v2.3 nach v3.7 mit erweiterbaren Flags pro Feed"

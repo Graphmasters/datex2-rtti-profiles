@@ -26,53 +26,78 @@ profile combines what roadworks and traffic message feeds carry into one Situati
 - **No dedicated RRP for alternative routes.** The RRP "Temporary traffic management measures"
   covers `ReroutingManagement` with alternative routes; "Traffic circulation plans" is not worked
   out. The profile therefore takes alternative routes from that RRP and adds the Part 8 extension.
-- **Traffic and safety-related events.** Besides the RRPs for roadworks and closures, the profile
-  includes the RTTI RRPs Accidents and incidents, Traffic queues, Poor road conditions and Weather
-  conditions affecting road surface and visibility, and all eight RRPs of the SRTI regulation
-  (Delegated Regulation (EU) 886/2013): Temporary slippery road; Animal, people, obstacles, debris
-  on the road; Unprotected accident area; Short-term road works; Reduced visibility; Wrong-way
-  driver; Unmanaged blockage of a road; Exceptional weather conditions. So one feed can carry
-  roadworks, closures and traffic messages, and `safetyRelatedMessage` marks a safety-related
-  record. Public events (`PublicEvent`) and records of no particular type
-  (`GenericSituationRecord`) stay out.
-- **Location as in the TISA rating.** Only location methods that need no location table, with
-  geodetic coordinates (ETRS89 or WGS84): coordinates, OpenLR and polylines as GML linestrings, as
-  the TISA rating names them, and GML multipolygons for the routing areas of alternative routes.
-  ALERT-C (TMC) is left out: the rating names it for four stars, but it needs the publisher's
-  location tables. TPEG-Loc is left out: it needs no table, but the rating does not name it.
-  Linear referencing is left out: it needs the publisher's road network.
+- **Traffic and safety-related events.** The profile also includes the RRPs for accidents, queues
+  and poor road or weather conditions, and the RRPs for safety-related traffic information
+  (SRTI), as optional content (see [Binding and optional RRPs](#binding-and-optional-rrps)). So one
+  feed can carry roadworks, closures, and traffic and safety-related events, and
+  `safetyRelatedMessage` marks a safety-related record. Public events (`PublicEvent`) and records
+  of no particular type (`GenericSituationRecord`) stay out.
+- **Location as in the TISA rating.** The profile has only location methods that need no location
+  table and use geodetic coordinates (ETRS89 or WGS84). These are the methods that the TISA rating
+  names (coordinates, OpenLR, and polylines as GML linestrings), plus GML multipolygons for the
+  routing areas of alternative routes. ALERT-C (TMC) is left out: the rating names it for four
+  stars, but it needs the publisher's location tables. TPEG-Loc is left out: it needs no table, but
+  the rating does not name it. Linear referencing is left out: it needs the publisher's road
+  network.
 - **More than the TISA rating.** The TISA rating covers speed limits, roadworks and road closures.
   Alternative routes and the traffic and safety-related events go beyond it.
 
+## Binding and optional RRPs
+
+The profile includes these RTTI Recommended Reference Profiles (Delegated Regulation (EU)
+2015/962, Situation) as binding. It has their classes and members, and what they make mandatory
+stays mandatory:
+
+- Roadworks
+- Lane closures
+- Road closures
+- Bridge closures
+- Temporary traffic management measures
+
+So every `VehicleCharacteristics` needs a `vehicleType`: a closure has to say which vehicles it
+applies to.
+
+The profile includes these RRPs as optional content. It has their classes and members, but a
+member is mandatory only where the DATEX II model or a binding RRP makes it mandatory:
+
+- RTTI: Accidents and incidents; Traffic queues; Poor road conditions; Weather conditions affecting
+  road surface and visibility
+- SRTI, safety-related traffic information (Delegated Regulation (EU) 886/2013): Temporary
+  slippery road; Animal, people, obstacles, debris on the road; Unprotected accident area;
+  Short-term road works; Reduced visibility; Wrong-way driver; Unmanaged blockage of a road;
+  Exceptional weather conditions
+
+The SRTI RRPs make `safetyRelatedMessage` and `trafficConstrictionType` mandatory and leave
+`vehicleType` optional. The profile takes the bounds of the binding RRPs, else those of the
+DATEX II model: the first two stay optional, and `vehicleType` stays mandatory.
+
 ## How it was made
 
-1. **RRP selection** (`selection-rrp.sel`, made by `scripts/webtool.sh rrp`): wizard step 1
-   "V3.7 DATEX II", step 3 the RTTI Recommended Reference Profiles (Delegated Regulation (EU)
-   2015/962, Situation) *Roadworks*, *Lane closures*, *Road closures*, *Bridge closures*,
-   *Temporary traffic management measures*, *Accidents and incidents*, *Traffic queues*, *Poor road
-   conditions* and *Weather conditions affecting road surface and visibility*, and all eight SRTI
-   Recommended Reference Profiles (Delegated Regulation (EU) 886/2013, Situation), step 4 the
-   location profiles *GML LineString*, *OpenLR Linear*, *Point by coordinates*, *OpenLR Point* and
-   *GML multipolygon*.
-2. **Broad selection** (`selection-broad.sel`): the RRP selection plus the classes and members
+1. **RRP selections**, made by `scripts/webtool.sh rrp`: wizard step 1 "V3.7 DATEX II", step 3
+   the RRPs, step 4 the location profiles *GML LineString*, *OpenLR Linear*, *Point by
+   coordinates*, *OpenLR Point* and *GML multipolygon*. `selection-rrp.sel` holds the binding RRPs,
+   `selection-rrp-optional.sel` the optional ones.
+2. **Broad selection** (`selection-broad.sel`): the RRP selections plus the classes and members
    listed in `keep.txt`, ticked in wizard step 5. Ticking a relation pulls in all subclasses of its
    target with all their members, so this selection is far too large (310 classes).
-3. **Narrowing** (`selection.sel`): the tool `internal/tools/sel` keeps every element of the RRP
-   selection, adds only what `keep.txt` names and switches everything else off. It also checks
-   that mandatory members, relation targets and supertypes stay selected, and fails if the broad
-   selection lacks an element of the RRP selection.
+3. **Narrowing** (`selection.sel`): the tool `internal/tools/sel` keeps every element of both RRP
+   selections, adds only what `keep.txt` names and switches everything else off. A member gets the
+   bounds of the binding RRPs, else those of the model; the tool lists the bounds of the optional
+   RRPs it does not take. It also checks that mandatory members, relation targets and supertypes
+   stay selected, and fails if the broad selection lacks an element of an RRP selection.
 4. **Schemas**: `selection.sel` uploaded to the webtool, XML Schema and JSON Schema generated with
    definitions. `elements.txt` lists the selected classes and members.
 5. **Checks**: `checklist.txt` names what the importer writes, what the TISA criteria ask for,
    the classes of the traffic and safety-related events, the allowed namespaces and the excluded
-   classes. `go test ./...` checks `selection.sel` against
-   it and keeps `elements.txt` current.
+   classes. `go test ./...` checks `selection.sel` against it and against the bounds of the RRP
+   selections, and keeps `elements.txt` current.
 
 Rebuild:
 
 ```bash
 scripts/webtool.sh rrp profile/rtti-situation-v3.7   # only when the list of RRPs changes
 go run ./internal/tools/sel -base profile/rtti-situation-v3.7/selection-rrp.sel \
+  -optional profile/rtti-situation-v3.7/selection-rrp-optional.sel \
   -in profile/rtti-situation-v3.7/selection-broad.sel -keep profile/rtti-situation-v3.7/keep.txt \
   -out profile/rtti-situation-v3.7/selection.sel
 scripts/webtool.sh generate profile/rtti-situation-v3.7/selection.sel profile/rtti-situation-v3.7
@@ -83,7 +108,7 @@ scripts/webtool.sh generate profile/rtti-situation-v3.7/selection.sel profile/rt
 
 ## Content
 
-106 classes in the namespaces `com`, `loc`, `sit` and `rer`. The
+The profile has 107 classes in the namespaces `com`, `loc`, `sit` and `rer`. The
 [DATEX II v3.7 model](models-v3.7.md) shows them as UML class diagrams.
 
 | Area | Classes and members |
@@ -99,16 +124,16 @@ scripts/webtool.sh generate profile/rtti-situation-v3.7/selection.sel profile/rt
 | Locations | `LinearLocation` with `gmlLineString` or `openlrLinear`; `PointLocation` with `pointByCoordinates` or OpenLR point; `AreaLocation` with `gmlMultiPolygon` (for routing areas); `ItineraryByIndexedLocations`, `LocationGroupByList`, `SupplementaryPositionalDescription` (`lengthAffected`, `carriageway`, `roadInformation`, `sequentialRampNumber`, `infrastructureDescriptor`); `coordinatesForDisplay` |
 | Time | `Validity` with `overrunning`, overall period, valid and exception periods with `periodName`, recurring times of day, days of the week and the n-th instance of a weekday in a month (`InstanceOfDayWithinMonth`) |
 
-Some RRP elements that roadworks data rarely needs (for example `Fault`, `Emissions`) stay in the
+Some RRP elements that feeds rarely need (for example `Fault`, `Emissions`) stay in the
 profile because the narrowing never removes RRP content.
 
 ## JSON shape
 
 A DATEX II v3 JSON Schema wraps a property in `{"<prefix><Class>": {…}}` when the property's type
 has subclasses in the schema set. For every property of this profile the wrapper keys are the same
-as in the broad DATEX II v3.7 JSON Schema, so one JSON document validates against both. Only the
-type names of the extension slots differ (`ExtensionTypeG` here, typed slots there), with the same
-property keys.
+as in the whole-model DATEX II v3.7 JSON Schema, so one JSON document validates against both. Only
+the type names of the extension slots differ (`ExtensionTypeG` here, typed slots there), with the
+same property keys.
 
 The examples in `testdata/v3.7` check this: each JSON file validates against this profile's JSON
 Schema, the whole-model JSON Schema and the JSON Schema bundled with

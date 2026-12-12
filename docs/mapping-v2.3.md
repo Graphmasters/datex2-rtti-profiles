@@ -119,7 +119,7 @@ classDiagram
 | `affectedCarriagewayAndLanes` | `carriageway` | One carriageway each. `lane1`…`lane9` become lane numbers, other lane values a lane usage; `allLanesCompleteCarriageway` is the carriageway without lanes. `lengthAffected` moves to the positional description; `footpath` is dropped (info). |
 
 A record whose location has no coordinates (for example only ALERT-C or reference markers) stays in
-the full model. The RTTI profile requires a location method of the profile (a GML line string or
+the full model. The RTTI profile requires a location method of the profile (a GML linestring or
 OpenLR line, coordinates or an OpenLR point, a GML multipolygon), so the restriction removes the
 record and reports it (`profile.dropped-record`). A feed that writes its lines as a raw coordinate
 list into `linearExtension` needs flag

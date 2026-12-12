@@ -103,8 +103,8 @@ Nur in `rtti-situation-v3.7`: `Situation/situationSummary`, `situationVersionTim
 die Angaben zur Baustelle.
 
 Strenger in `rtti-situation-v3.7`: Jede `VehicleCharacteristics` braucht einen `vehicleType`. Das
-stammt aus den RTTI- und SRTI-Referenzprofilen, von denen das Profil ausgeht. Strategien erlaubt
-auch eine Bedingung allein über die Ladung oder das Gewicht.
+stammt aus den RTTI-Referenzprofilen für Baustellen und Sperrungen: Eine Sperrung sagt, für welche
+Fahrzeuge sie gilt. Strategien erlaubt auch eine Bedingung allein über die Ladung oder das Gewicht.
 
 ## Ortsangaben
 

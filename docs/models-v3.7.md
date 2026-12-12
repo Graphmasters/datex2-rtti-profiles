@@ -26,11 +26,12 @@ In Go, each class is a struct of the same name. A class with subclasses also has
 
 A `SituationPublication` holds situations; each situation holds one or more situation records.
 The profile allows roadworks (`MaintenanceWorks`, `ConstructionWorks`), network management
-(closures and lane restrictions, speed limits, general measures such as temporary traffic lights,
-alternative routes, instructions to road users) and the records of traffic and safety-related
-events (accidents, queues, obstructions, poor road and weather conditions). The diagram shows the
-records of roadworks and the main kinds of network management; [The profile](profile.md#content)
-lists all records.
+(closures and lane restrictions, speed limits, alternative routes, instructions to road users, and
+general measures such as temporary traffic lights) and the records of traffic and safety-related
+events (accidents, queues, obstructions, poor road or weather conditions). The diagram shows the
+records of roadworks and four records of network management (`RoadOrCarriagewayOrLaneManagement`,
+`SpeedManagement`, `ReroutingManagement`, `GeneralNetworkManagement`).
+[The profile](profile.md#content) lists all records.
 
 <!-- BEGIN GENERATED view situation-records -->
 ```mermaid
@@ -232,9 +233,10 @@ classDiagram
 
 ## Location referencing
 
-The profile allows three location methods: GML line strings and OpenLR for linear locations,
-coordinates for points. GML polygons are only used for the areas of alternative routes (see
-below). `supplementaryPositionalDescription` adds the road, the carriageway and the lanes.
+The profile allows four location methods: GML linestrings and OpenLR for linear locations,
+coordinates and OpenLR for points, and GML multipolygons, which are only used for the areas of
+alternative routes (see below). `supplementaryPositionalDescription` adds the road, the carriageway
+and the lanes.
 
 <!-- BEGIN GENERATED view location-referencing -->
 ```mermaid

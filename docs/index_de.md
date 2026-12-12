@@ -2,9 +2,10 @@
 
 English: [Overview](index.md)
 
-Diese Seite dokumentiert ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen, Alternativrouten und
-Verkehrsereignisse** und das Go-Modul, das DATEX-II-v2.3-Daten dorthin umwandelt. Sie erklärt die
-Datenmodelle und wie jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
+Diese Seite dokumentiert ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen, Alternativrouten
+sowie verkehrs- und sicherheitsrelevante Ereignisse** und das Go-Modul, das DATEX-II-v2.3-Daten
+dorthin umwandelt. Sie erklärt die Datenmodelle und wie jedes v2.3-Modell auf v3.7 abgebildet wird,
+mit UML-Klassendiagrammen.
 
 ## Inhalt des Repositorys
 

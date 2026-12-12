@@ -7,10 +7,10 @@ made up; no publisher's data is included.
 
 | Example | Content |
 |---|---|
-| `roadworks-lane-closure` | Overnight resurfacing (`MaintenanceWorks`) on recurring weekdays, one of two lanes closed, with a derived lane closure and a derived 60 km/h speed limit linked by `cause.managedCause`; GML line string |
+| `roadworks-lane-closure` | Overnight resurfacing (`MaintenanceWorks`) on recurring weekdays, one of two lanes closed, with a derived lane closure and a derived 60 km/h speed limit linked by `cause.managedCause`; GML linestring |
 | `road-closure-alternative-route` | Bridge works (`ConstructionWorks`) with a road closure, a 7.5 t weight limit for lorries and a signed alternative route (`ReroutingManagement` with itinerary and destination); the Part 8 extension adds the original route, the route share per vehicle class and the routing origin as a GML polygon |
-| `openlr-situation-summary` | Roadworks located by OpenLR and a GML line string, temporary traffic lights at a point (coordinates and OpenLR), and a `situationSummary` that groups both locations |
-| `safety-related-events` | Traffic and safety-related events: a collision (`Accident`) with blocked lanes, its unprotected accident area (`GeneralObstruction`) and the queue behind it (`AbnormalTraffic` with `queueLength`, linked by `cause.managedCause`); a wrong-way driver (`VehicleObstruction` `vehicleOnWrongCarriageway`); black ice (`WeatherRelatedRoadConditions`) and dense fog at a point (`PoorEnvironmentConditions`). The safety-related records carry `safetyRelatedMessage`; GML line strings and coordinates |
+| `openlr-situation-summary` | Roadworks located by OpenLR and a GML linestring, temporary traffic lights at a point (coordinates and OpenLR), and a `situationSummary` that groups both locations |
+| `safety-related-events` | Traffic and safety-related events: a collision (`Accident`) with blocked lanes, its unprotected accident area (`GeneralObstruction`) and the queue behind it (`AbnormalTraffic` with `queueLength`, linked by `cause.managedCause`); a wrong-way driver (`VehicleObstruction` `vehicleOnWrongCarriageway`); black ice (`WeatherRelatedRoadConditions`) and dense fog at a point (`PoorEnvironmentConditions`); the safety-related records carry `safetyRelatedMessage`; GML linestrings and coordinates |
 
 Each example exists as XML and JSON with the same content. `internal/schemacheck` validates them
 against the profile and the whole-model schemas; CI also runs the

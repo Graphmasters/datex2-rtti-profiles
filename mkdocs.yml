@@ -4,8 +4,8 @@
 # Build without them: MKDOCS_EXPORTER_PDF=false .venv/bin/mkdocs build
 site_name: DATEX II RTTI Profiles
 site_description: >-
-  DATEX II v3.7 profile for roadworks, closures, alternative routes and traffic events, and a Go
-  module that converts DATEX II v2.3 into it. Data models and mappings explained with UML diagrams.
+  DATEX II v3.7 profile for roadworks, closures, alternative routes, and traffic and safety-related
+  events, and a Go module that converts DATEX II v2.3 into it. Data models and mappings explained with UML diagrams.
 site_url: https://graphmasters.github.io/datex2-rtti-profiles/
 site_author: Graphmasters GmbH
 repo_url: https://github.com/Graphmasters/datex2-rtti-profiles
@@ -110,8 +110,9 @@ plugins:
               metadata:
                 title: DATEX II RTTI Profiles (Deutsch)
                 subject: >-
-                  DATEX-II-v3.7-Profil für Baustellen, Sperrungen, Alternativrouten und
-                  Verkehrsereignisse sowie ein Go-Modul, das DATEX II v2.3 dorthin umwandelt.
+                  DATEX-II-v3.7-Profil für Baustellen, Sperrungen, Alternativrouten sowie verkehrs-
+                  und sicherheitsrelevante Ereignisse und ein Go-Modul, das DATEX II v2.3 dorthin
+                  umwandelt.
               toc:
                 enabled: true
                 title: Inhalt

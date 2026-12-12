@@ -27,11 +27,12 @@ Namensregeln stehen in der Paketdokumentation von `datex2v3`.
 Eine `SituationPublication` enthält Situationen, jede Situation eine oder mehrere
 Situationsmeldungen (`SituationRecord`). Das Profil erlaubt Baustellen (`MaintenanceWorks`,
 `ConstructionWorks`), Verkehrsmaßnahmen (Sperrungen und Fahrstreifeneinschränkungen,
-Geschwindigkeitsbegrenzungen, allgemeine Maßnahmen wie Baustellenampeln, Alternativrouten,
-Hinweise an Verkehrsteilnehmer) und die Meldungen verkehrs- und sicherheitsrelevanter Ereignisse
-(Unfälle, Staus, Hindernisse, schlechte Straßen- und Wetterverhältnisse). Das Diagramm zeigt die
-Meldungen für Baustellen und die wichtigsten Verkehrsmaßnahmen; [Das Profil](profile_de.md#inhalt)
-listet alle Meldungen.
+Geschwindigkeitsbeschränkungen, Alternativrouten, Hinweise an Verkehrsteilnehmer und allgemeine
+Maßnahmen wie Baustellenampeln) und die Meldungen verkehrs- und sicherheitsrelevanter Ereignisse
+(Unfälle, Staus, Hindernisse, schlechte Straßen- oder Wetterverhältnisse). Das Diagramm zeigt die
+Meldungen für Baustellen und vier Meldungen für Verkehrsmaßnahmen
+(`RoadOrCarriagewayOrLaneManagement`, `SpeedManagement`, `ReroutingManagement`,
+`GeneralNetworkManagement`). [Das Profil](profile_de.md#inhalt) listet alle Meldungen.
 
 <!-- BEGIN GENERATED view situation-records -->
 ```mermaid
@@ -130,7 +131,7 @@ classDiagram
 ## Einzelheiten einer Meldung
 
 Jede Meldung hat eine Gültigkeit, eine Eintrittswahrscheinlichkeit und einen Ort.
-`Cause.managedCause` verbindet eine Verkehrsmaßnahme (etwa eine Geschwindigkeitsbegrenzung) mit
+`Cause.managedCause` verbindet eine Verkehrsmaßnahme (etwa eine Geschwindigkeitsbeschränkung) mit
 der Baustelle, die sie verursacht.
 
 <!-- BEGIN GENERATED view record-details -->
@@ -234,9 +235,9 @@ classDiagram
 
 ## Ortsreferenzierung
 
-Das Profil erlaubt drei Verfahren: GML-Linien und OpenLR für Strecken, Koordinaten für Punkte.
-GML-Polygone dienen nur für die Gebiete von Alternativrouten (siehe unten).
-`supplementaryPositionalDescription` ergänzt Straße, Fahrbahn und Fahrstreifen.
+Das Profil erlaubt vier Verfahren: GML-Linestrings und OpenLR für Strecken, Koordinaten und
+OpenLR für Punkte sowie GML-Multipolygone, die nur die Gebiete von Alternativrouten beschreiben
+(siehe unten). `supplementaryPositionalDescription` ergänzt Straße, Fahrbahn und Fahrstreifen.
 
 <!-- BEGIN GENERATED view location-referencing -->
 ```mermaid

@@ -4,40 +4,68 @@ German: [README_de.md](README_de.md)
 
 A DATEX II v3.7 SituationPublication profile for **roadworks (including lane closures), road
 closures, recommended alternative routes, and traffic and safety-related events** (accidents,
-queues, wrong-way drivers, obstructions, poor road and weather conditions), generated with the
+queues, wrong-way drivers, obstructions, poor road or weather conditions), generated with the
 [DATEX II webtool](https://webtool.datex2.eu/wizard). It is free of licence restrictions.
+
+## Binding and optional RRPs
+
+Binding: the profile keeps the classes and members of these RTTI Recommended Reference Profiles
+(Delegated Regulation (EU) 2015/962, Situation), and what they make mandatory stays mandatory:
+
+- Roadworks
+- Lane closures
+- Road closures
+- Bridge closures
+- Temporary traffic management measures
+
+So every `VehicleCharacteristics` needs a `vehicleType`: a closure has to say which vehicles it
+applies to.
+
+Optional: the profile has the classes and members of these RRPs, but makes a member mandatory only
+where the DATEX II model or a binding RRP does:
+
+- RTTI: Accidents and incidents; Traffic queues; Poor road conditions; Weather conditions affecting
+  road surface and visibility
+- SRTI, safety-related traffic information (Delegated Regulation (EU) 886/2013): Temporary
+  slippery road; Animal, people, obstacles, debris on the road; Unprotected accident area;
+  Short-term road works; Reduced visibility; Wrong-way driver; Unmanaged blockage of a road;
+  Exceptional weather conditions
+
+The SRTI RRPs make `safetyRelatedMessage` and `trafficConstrictionType` mandatory and leave
+`vehicleType` optional. In this profile the first two stay optional, and `vehicleType` stays
+mandatory.
 
 ## How it was made
 
-1. **RRP selection** (`selection-rrp.sel`, made by `scripts/webtool.sh rrp`): wizard step 1
-   "V3.7 DATEX II", step 3 the RTTI Recommended Reference Profiles (Delegated Regulation (EU)
-   2015/962, Situation) *Roadworks*, *Lane closures*, *Road closures*, *Bridge closures*,
-   *Temporary traffic management measures*, *Accidents and incidents*, *Traffic queues*, *Poor road
-   conditions* and *Weather conditions affecting road surface and visibility*, and all eight SRTI
-   Recommended Reference Profiles (Delegated Regulation (EU) 886/2013, Situation), step 4 the
-   location profiles *GML LineString*, *OpenLR Linear*, *Point by coordinates*, *OpenLR Point* and
-   *GML multipolygon*.
-2. **Broad selection** (`selection-broad.sel`): the RRP selection plus the classes and members
+1. **RRP selections**, made by `scripts/webtool.sh rrp`: wizard step 1 "V3.7 DATEX II", step 3
+   the RRPs, step 4 the location profiles *GML LineString*, *OpenLR Linear*, *Point by
+   coordinates*, *OpenLR Point* and *GML multipolygon*. `selection-rrp.sel` holds the binding RRPs,
+   `selection-rrp-optional.sel` the optional ones.
+2. **Broad selection** (`selection-broad.sel`): the RRP selections plus the classes and members
    listed in [`keep.txt`](keep.txt), ticked in wizard step 5. Ticking a relation pulls in all
    subclasses of its target with all their members, so this selection is far too large
    (310 classes).
 3. **Narrowing** (`selection.sel`): [`internal/tools/sel`](../../internal/tools/sel) keeps every
-   element of the RRP selection, adds only what `keep.txt` names and switches everything else off.
-   It also checks that mandatory members, relation targets and supertypes stay selected, and
-   fails if the broad selection lacks an element of the RRP selection.
+   element of both RRP selections, adds only what `keep.txt` names and switches everything else
+   off. A member gets the bounds of the binding RRPs, else those of the model; the tool lists the
+   bounds of the optional RRPs it does not take. It also checks that mandatory members, relation
+   targets and supertypes stay selected, and fails if the broad selection lacks an element of an
+   RRP selection.
 4. **Schemas**: `selection.sel` uploaded to the webtool, XML Schema and JSON Schema generated with
    definitions (`xsd/`, `json/`). `elements.txt` lists the selected classes and members.
 5. **Checks**: [`checklist.txt`](checklist.txt) names what the importer writes, what the TISA
-   RTTI criteria ask for and the classes of the traffic and safety-related events, the allowed
+   RTTI criteria ask for, the classes of the traffic and safety-related events, the allowed
    namespaces and the excluded classes (ALERT-C, TPEG, linear referencing, public events, records
    of no particular type, variable message signs, winter driving management). `go test ./...`
-   checks `selection.sel` against it and keeps `elements.txt` current.
+   checks `selection.sel` against it and against the bounds of the RRP selections, and keeps
+   `elements.txt` current.
 
 Rebuild:
 
 ```bash
 scripts/webtool.sh rrp profile/rtti-situation-v3.7   # only when the list of RRPs changes
 go run ./internal/tools/sel -base profile/rtti-situation-v3.7/selection-rrp.sel \
+  -optional profile/rtti-situation-v3.7/selection-rrp-optional.sel \
   -in profile/rtti-situation-v3.7/selection-broad.sel -keep profile/rtti-situation-v3.7/keep.txt \
   -out profile/rtti-situation-v3.7/selection.sel
 scripts/webtool.sh generate profile/rtti-situation-v3.7/selection.sel profile/rtti-situation-v3.7
@@ -49,7 +77,7 @@ it at the end.
 
 ## Content
 
-106 classes in the namespaces `com`, `loc`, `sit` and `rer`:
+The profile has 107 classes in the namespaces `com`, `loc`, `sit` and `rer`:
 
 | Area | Classes and members |
 |---|---|
@@ -70,8 +98,8 @@ profile because the narrowing never removes RRP content.
 ## JSON shape
 
 A DATEX II v3 JSON Schema wraps a property in `{"<prefix><Class>": {…}}` when the property's type
-has subclasses in the schema set. For every property of this profile the wrapper keys are the
-same as in the broad DATEX II v3.7 JSON Schema, so one JSON document validates against both. Only
+has subclasses in the schema set. For every property of this profile the wrapper keys are the same
+as in the whole-model DATEX II v3.7 JSON Schema, so one JSON document validates against both. Only
 the type names of the extension slots differ (`ExtensionTypeG` here, typed slots there), with the
 same property keys.
 

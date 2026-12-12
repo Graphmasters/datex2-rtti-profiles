@@ -29,55 +29,81 @@ Verkehrsmeldungs-Feeds tragen, in einer SituationPublication zusammen:
   deckt `ReroutingManagement` mit Alternativrouten ab; „Traffic circulation plans“ ist nicht
   ausgearbeitet. Das Profil nimmt die Alternativrouten deshalb aus diesem RRP und ergänzt die
   Erweiterung aus Teil 8.
-- **Verkehrs- und sicherheitsrelevante Ereignisse.** Neben den RRPs für Baustellen und Sperrungen
-  enthält das Profil die RTTI-RRPs Accidents and incidents, Traffic queues, Poor road conditions
-  und Weather conditions affecting road surface and visibility sowie alle acht RRPs der
-  SRTI-Verordnung (Delegierte Verordnung (EU) 886/2013): Temporary slippery road; Animal, people,
-  obstacles, debris on the road; Unprotected accident area; Short-term road works; Reduced
-  visibility; Wrong-way driver; Unmanaged blockage of a road; Exceptional weather conditions. Ein
-  Feed kann so Baustellen, Sperrungen und Verkehrsmeldungen tragen, und `safetyRelatedMessage`
-  kennzeichnet eine sicherheitsrelevante Meldung. Veranstaltungen (`PublicEvent`) und Meldungen
-  ohne bestimmten Typ (`GenericSituationRecord`) fehlen.
-- **Verortung wie in der TISA-Bewertung.** Nur Ortsangaben ohne Location-Tabelle, mit
-  geodätischen Koordinaten (ETRS89 oder WGS84): Koordinaten, OpenLR und Polylinien als
-  GML-Linestrings, wie die TISA-Bewertung sie nennt, und GML-Multipolygone für die Routing-Gebiete
-  von Alternativrouten. ALERT-C (TMC) fehlt: Die Bewertung nennt es für vier Sterne, es braucht
-  aber die Location-Tabellen des Herausgebers. TPEG-Loc fehlt: Es braucht keine Tabelle, die
-  Bewertung nennt es aber nicht. Lineare Referenzierung fehlt: Sie braucht das Straßennetz des
-  Herausgebers.
+- **Verkehrs- und sicherheitsrelevante Ereignisse.** Das Profil enthält außerdem die RRPs für
+  Unfälle, Staus und schlechte Straßen- oder Wetterverhältnisse sowie die RRPs für
+  sicherheitsrelevante Verkehrsinformationen (SRTI) als optionalen Inhalt (siehe
+  [Verbindliche und optionale RRPs](#verbindliche-und-optionale-rrps)). Ein Feed kann so
+  Baustellen, Sperrungen sowie verkehrs- und sicherheitsrelevante Ereignisse tragen, und
+  `safetyRelatedMessage` kennzeichnet eine sicherheitsrelevante Meldung. Veranstaltungen
+  (`PublicEvent`) und Meldungen ohne bestimmten Typ (`GenericSituationRecord`) fehlen.
+- **Ortsangaben wie in der TISA-Bewertung.** Das Profil hat nur Ortsangaben, die keine
+  Location-Tabelle brauchen und geodätische Koordinaten nutzen (ETRS89 oder WGS84). Das sind die
+  Verfahren, die die TISA-Bewertung nennt (Koordinaten, OpenLR und Polylinien als
+  GML-Linestrings), dazu GML-Multipolygone für die Routing-Gebiete von Alternativrouten. ALERT-C
+  (TMC) fehlt: Die Bewertung nennt es für vier Sterne, es braucht aber die Location-Tabellen des
+  Herausgebers. TPEG-Loc fehlt: Es braucht keine Tabelle, die Bewertung nennt es aber nicht.
+  Lineare Referenzierung fehlt: Sie braucht das Straßennetz des Herausgebers.
 - **Mehr als die TISA-Bewertung.** Die TISA-Bewertung deckt Geschwindigkeitsbeschränkungen,
   Baustellen und Straßensperrungen ab. Alternativrouten und die verkehrs- und
   sicherheitsrelevanten Ereignisse gehen darüber hinaus.
 
+## Verbindliche und optionale RRPs
+
+Das Profil enthält diese RTTI Recommended Reference Profiles (Delegierte Verordnung (EU) 2015/962,
+Situation) verbindlich. Es hat ihre Klassen und Attribute, und was sie zur Pflicht machen, bleibt
+Pflicht:
+
+- Roadworks
+- Lane closures
+- Road closures
+- Bridge closures
+- Temporary traffic management measures
+
+Deshalb braucht jede `VehicleCharacteristics` einen `vehicleType`: Eine Sperrung muss sagen, für
+welche Fahrzeuge sie gilt.
+
+Diese RRPs enthält das Profil als optionalen Inhalt. Es hat ihre Klassen und Attribute, aber ein
+Attribut ist nur Pflicht, wo das DATEX-II-Modell oder ein verbindliches RRP es zur Pflicht macht:
+
+- RTTI: Accidents and incidents; Traffic queues; Poor road conditions; Weather conditions affecting
+  road surface and visibility
+- SRTI, sicherheitsrelevante Verkehrsinformationen (Delegierte Verordnung (EU) 886/2013):
+  Temporary slippery road; Animal, people, obstacles, debris on the road; Unprotected accident
+  area; Short-term road works; Reduced visibility; Wrong-way driver; Unmanaged blockage of a road;
+  Exceptional weather conditions
+
+Die SRTI-RRPs machen `safetyRelatedMessage` und `trafficConstrictionType` zur Pflicht und lassen
+`vehicleType` optional. Das Profil übernimmt die Kardinalitäten der verbindlichen RRPs, sonst die
+des DATEX-II-Modells: Die ersten beiden bleiben optional, `vehicleType` bleibt Pflicht.
+
 ## Entstehung
 
-1. **RRP-Auswahl** (`selection-rrp.sel`, erzeugt von `scripts/webtool.sh rrp`): Wizard-Schritt 1
-   „V3.7 DATEX II“, Schritt 3 die RTTI Recommended Reference Profiles (Delegierte Verordnung (EU)
-   2015/962, Situation) *Roadworks*, *Lane closures*, *Road closures*, *Bridge closures*,
-   *Temporary traffic management measures*, *Accidents and incidents*, *Traffic queues*, *Poor road
-   conditions* und *Weather conditions affecting road surface and visibility* sowie alle acht SRTI
-   Recommended Reference Profiles (Delegierte Verordnung (EU) 886/2013, Situation), Schritt 4 die
-   Ortsprofile *GML LineString*, *OpenLR Linear*, *Point by coordinates*, *OpenLR Point* und *GML
-   multipolygon*.
-2. **Breite Auswahl** (`selection-broad.sel`): die RRP-Auswahl plus die Klassen und Attribute aus
+1. **RRP-Auswahlen**, erzeugt von `scripts/webtool.sh rrp`: Wizard-Schritt 1 „V3.7 DATEX II“,
+   Schritt 3 die RRPs, Schritt 4 die Ortsprofile *GML LineString*, *OpenLR Linear*, *Point by
+   coordinates*, *OpenLR Point* und *GML multipolygon*. `selection-rrp.sel` enthält die
+   verbindlichen RRPs, `selection-rrp-optional.sel` die optionalen.
+2. **Breite Auswahl** (`selection-broad.sel`): die RRP-Auswahlen plus die Klassen und Attribute aus
    `keep.txt`, angehakt in Wizard-Schritt 5. Wer eine Relation anhakt, bekommt alle Unterklassen
    ihres Ziels mit allen Attributen dazu; diese Auswahl ist deshalb viel zu groß (310 Klassen).
-3. **Eingrenzen** (`selection.sel`): Das Werkzeug `internal/tools/sel` behält jedes Element der
-   RRP-Auswahl, fügt nur hinzu, was `keep.txt` nennt, und schaltet alles andere ab. Es prüft
-   außerdem, dass Pflichtattribute, Ziele von Relationen und Oberklassen ausgewählt bleiben, und
-   bricht ab, wenn der breiten Auswahl ein Element der RRP-Auswahl fehlt.
+3. **Eingrenzen** (`selection.sel`): Das Werkzeug `internal/tools/sel` behält jedes Element beider
+   RRP-Auswahlen, fügt nur hinzu, was `keep.txt` nennt, und schaltet alles andere ab. Ein Attribut
+   bekommt die Kardinalität der verbindlichen RRPs, sonst die des Modells; das Werkzeug listet die
+   Kardinalitäten der optionalen RRPs, die es nicht übernimmt. Es prüft außerdem, dass
+   Pflichtattribute, Ziele von Relationen und Oberklassen ausgewählt bleiben, und bricht ab, wenn
+   der breiten Auswahl ein Element einer RRP-Auswahl fehlt.
 4. **Schemas**: `selection.sel` ins Webtool hochgeladen, XML Schema und JSON Schema mit
    Definitionen erzeugt. `elements.txt` listet die ausgewählten Klassen und Attribute.
 5. **Prüfungen**: `checklist.txt` nennt, was der Importer schreibt, was die TISA-Kriterien
    verlangen, die Klassen der verkehrs- und sicherheitsrelevanten Ereignisse, die erlaubten
-   Namespaces und die ausgeschlossenen Klassen. `go test ./...` prüft
-   `selection.sel` dagegen und hält `elements.txt` aktuell.
+   Namespaces und die ausgeschlossenen Klassen. `go test ./...` prüft `selection.sel` dagegen und
+   gegen die Kardinalitäten der RRP-Auswahlen und hält `elements.txt` aktuell.
 
 Neu erzeugen:
 
 ```bash
 scripts/webtool.sh rrp profile/rtti-situation-v3.7   # nur wenn sich die Liste der RRPs ändert
 go run ./internal/tools/sel -base profile/rtti-situation-v3.7/selection-rrp.sel \
+  -optional profile/rtti-situation-v3.7/selection-rrp-optional.sel \
   -in profile/rtti-situation-v3.7/selection-broad.sel -keep profile/rtti-situation-v3.7/keep.txt \
   -out profile/rtti-situation-v3.7/selection.sel
 scripts/webtool.sh generate profile/rtti-situation-v3.7/selection.sel profile/rtti-situation-v3.7
@@ -89,7 +115,7 @@ Ende.
 
 ## Inhalt
 
-106 Klassen in den Namespaces `com`, `loc`, `sit` und `rer`. Das
+Das Profil hat 107 Klassen in den Namespaces `com`, `loc`, `sit` und `rer`. Das
 [DATEX-II-v3.7-Modell](models-v3.7_de.md) zeigt sie als UML-Klassendiagramme.
 
 | Bereich | Klassen und Attribute |
@@ -105,16 +131,16 @@ Ende.
 | Ortsangaben | `LinearLocation` mit `gmlLineString` oder `openlrLinear`; `PointLocation` mit `pointByCoordinates` oder OpenLR-Punkt; `AreaLocation` mit `gmlMultiPolygon` (für Routing-Gebiete); `ItineraryByIndexedLocations`, `LocationGroupByList`, `SupplementaryPositionalDescription` (`lengthAffected`, `carriageway`, `roadInformation`, `sequentialRampNumber`, `infrastructureDescriptor`); `coordinatesForDisplay` |
 | Zeit | `Validity` mit `overrunning`, Gesamtzeitraum, Gültigkeits- und Ausnahmezeiträumen mit `periodName`, wiederkehrenden Tageszeiten, Wochentagen und dem n-ten Vorkommen eines Wochentags im Monat (`InstanceOfDayWithinMonth`) |
 
-Einige RRP-Elemente, die Baustellendaten selten brauchen (etwa `Fault`, `Emissions`), bleiben im
+Einige RRP-Elemente, die Feeds selten brauchen (etwa `Fault`, `Emissions`), bleiben im
 Profil, weil das Eingrenzen nie RRP-Inhalte entfernt.
 
 ## JSON-Form
 
 Ein DATEX-II-v3-JSON-Schema verpackt eine Eigenschaft in `{"<Präfix><Klasse>": {…}}`, wenn ihr Typ
 im Schema-Satz Unterklassen hat. Für jede Eigenschaft dieses Profils sind die Schlüssel dieselben
-wie im breiten DATEX-II-v3.7-JSON-Schema; ein JSON-Dokument ist also gegen beide gültig. Nur die
-Typnamen der Erweiterungsplätze unterscheiden sich (`ExtensionTypeG` hier, eigene Typen dort), bei
-gleichen Schlüsseln.
+wie im JSON Schema des gesamten DATEX-II-v3.7-Modells; ein JSON-Dokument ist also gegen beide
+gültig. Nur die Typnamen der Erweiterungsplätze unterscheiden sich (`ExtensionTypeG` hier, eigene
+Typen dort), bei gleichen Schlüsseln.
 
 Die Beispiele in `testdata/v3.7` prüfen das: Jede JSON-Datei ist gültig gegen das JSON Schema
 dieses Profils, das JSON Schema des Gesamtmodells und das JSON Schema, das
