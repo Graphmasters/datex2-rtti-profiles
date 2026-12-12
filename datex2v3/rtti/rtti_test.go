@@ -223,6 +223,43 @@ func TestRestrict(t *testing.T) {
 	validateXML(t, out.Bytes())
 }
 
+// An element of a list that restricting leaves without content is removed too: a vehicle that holds
+// only its status, which the profile leaves out, is not written as an empty vehicleInvolved.
+func TestRestrictRemovesEmptiedListElement(t *testing.T) {
+	p := decode(t, "../../testdata/v3.7/safety-related-events.xml")
+	pub, ok := p.Publication.(*datex2v3.SituationPublication)
+	if !ok {
+		t.Fatalf("publication is %T", p.Publication)
+	}
+	var acc *datex2v3.Accident
+	for _, s := range pub.Situation {
+		for _, r := range s.SituationRecord {
+			if a, ok := r.(*datex2v3.Accident); ok && acc == nil {
+				acc = a
+			}
+		}
+	}
+	if acc == nil {
+		t.Fatal("the example has no accident")
+	}
+	acc.VehicleInvolved = []datex2v3.Vehicle{
+		{VehicleStatus: datex2v3.E(datex2v3.VehicleStatusAbandoned)},
+		{VehicleCharacteristics: &datex2v3.VehicleCharacteristics{VehicleType: []datex2v3.Ext[datex2v3.VehicleTypeEnum]{datex2v3.E(datex2v3.VehicleTypeCar)}}},
+	}
+	rtti.Restrict(p)
+	if len(acc.VehicleInvolved) != 1 || acc.VehicleInvolved[0].VehicleCharacteristics == nil {
+		t.Fatalf("vehicles %+v, want only the one with characteristics", acc.VehicleInvolved)
+	}
+	var out bytes.Buffer
+	if _, err := datex2v3.EncodeXML(&out, p); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(out.String(), "<sit:vehicleInvolved />") {
+		t.Errorf("empty vehicle written:\n%s", out.String())
+	}
+	validateXML(t, out.Bytes())
+}
+
 // An optional element that restricting leaves without content is removed: an extension that holds
 // only a capacity management, which the profile leaves out, is not written as an empty element.
 func TestRestrictRemovesEmptiedElement(t *testing.T) {
