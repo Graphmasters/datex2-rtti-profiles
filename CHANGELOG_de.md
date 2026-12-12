@@ -6,11 +6,12 @@ English: [CHANGELOG.md](CHANGELOG.md)
 
 ### Profil
 
-- DATEX-II-v3.7-Profil `rtti-situation-v3.7` für Baustellen, Sperrungen und Alternativrouten,
-  erstellt mit dem DATEX II Webtool aus den RTTI Recommended Reference Profiles und der erweiterten
-  Umleitung aus Teil 8. Ortsangaben sind Koordinaten, GML-Linestrings, OpenLR und, für
-  Routing-Gebiete, GML-Multipolygone. Ausgerichtet auf das TISA RTTI 5-Star Rating; frei von
-  Lizenzbeschränkungen.
+- DATEX-II-v3.7-Profil `rtti-situation-v3.7` für Baustellen, Sperrungen, Alternativrouten sowie
+  verkehrs- und sicherheitsrelevante Ereignisse. Es ist mit dem DATEX II Webtool erstellt, aus den
+  Recommended Reference Profiles (RRPs) von RTTI und von sicherheitsrelevanten
+  Verkehrsinformationen (SRTI) und der erweiterten Umleitung aus Teil 8. Ortsangaben sind
+  Koordinaten, GML-Linestrings, OpenLR und, für Routing-Gebiete, GML-Multipolygone. Ausgerichtet
+  auf das TISA RTTI 5-Star Rating; frei von Lizenzbeschränkungen.
 - Das Profil hat die optionalen Attribute `Situation/relatedSituation` (ein Verweis auf eine
   verwandte Situation) und `ReroutingManagementEnhanced/preventiveMeasure`, die auch das deutsche
   Profil „DATEX II Profil Strategien“ nutzt. Der Importer übernimmt ein `relatedSituation` aus v2.3.
@@ -19,13 +20,25 @@ English: [CHANGELOG.md](CHANGELOG.md)
   `Validity/overrunning`, `Period/periodName`, `Location/coordinatesForDisplay` und
   `SupplementaryPositionalDescription/sequentialRampNumber`, damit die Beschränkung auf das Profil
   diese Inhalte von v2.3-Feeds behält.
+- Das Profil enthält die RTTI-RRPs Accidents and incidents, Traffic queues, Poor road conditions
+  und Weather conditions affecting road surface and visibility sowie alle acht SRTI-RRPs
+  (Delegierte Verordnung (EU) 886/2013). Die Beschränkung behält daher Unfälle, Staus, Hindernisse,
+  Falschfahrer und schlechte Straßen- oder Wetterverhältnisse;
+  `SituationRecord/safetyRelatedMessage` kennzeichnet eine sicherheitsrelevante Meldung.
+  Veranstaltungen (`PublicEvent`) und `GenericSituationRecord` fehlen. Das Profil hat außerdem
+  `Conditions/drivingConditionType` für die schlechten Fahrbedingungen aus MDM Verkehrsmeldungen.
+- Verbindlich sind nur die fünf RTTI-RRPs für Baustellen und Sperrungen: Was sie zur Pflicht
+  machen, bleibt Pflicht, etwa `vehicleType` in `VehicleCharacteristics`. Die übrigen RRPs sind
+  optionaler Inhalt: Das Profil hat ihre Klassen und Attribute, aber nicht ihre Pflichtattribute.
+  `safetyRelatedMessage` und `trafficConstrictionType`, die die SRTI-RRPs verlangen, bleiben daher
+  optional.
 
 ### Go-Modul
 
 - `datex2v3`: Structs für DATEX II v3.7, XML-Decoder und -Encoder mit festen Namespace-Präfixen,
   JSON-Decoder und -Encoder; `datex2v3/rtti` schränkt eine Payload auf das Profil ein und prüft sie.
-  Die Einschränkung entfernt auch ein optionales Element, das sie ohne Inhalt zurücklässt, etwa eine
-  Erweiterung, die nur ein entferntes Attribut enthielt.
+  Die Einschränkung entfernt auch optionale Elemente und Listeneinträge, die sie ohne Inhalt
+  zurücklässt, etwa eine Erweiterung, die nur ein entferntes Attribut enthielt.
 - `datex2v2`: Structs für DATEX II v2.3, nur zum Dekodieren, für das Grundmodell und die deutschen
   Profile MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00
   und StrategicRouting 01-00-00; `datex2v2/profile` prüft ein Dokument gegen sein Profil. Die
@@ -45,9 +58,9 @@ English: [CHANGELOG.md](CHANGELOG.md)
   (`InstanceOfDayWithinMonth`) und behält `trafficConstrictionType` bei Verkehrselement-Meldungen.
   Aus dem MDM-Attribut `minLaneWidth` macht er `residualLaneWidth`. Ohne lesbaren
   MDM-Fahrstreifencode wird ein gesperrter Standstreifen zu einer `lane` mit `laneUsage`
-  `hardShoulder` und `lanesRestricted` `false` zu `numberOfLanesRestricted` 0. Der Importer meldet
-  die Fahrstreifen-Attribute, die er nicht umwandeln kann, und `minimumSpeedLimit` mit dem Grund,
-  warum er sie verwirft. Im Profil BaustellenInfo digital sagt der Fehler zu einer einfachen
+  `hardShoulder`, und `lanesRestricted` `false` wird zu `numberOfLanesRestricted` 0. Der Importer
+  meldet die Fahrstreifen-Attribute, die er nicht umwandeln kann, und `minimumSpeedLimit` mit dem
+  Grund, warum er sie verwirft. Im Profil BaustellenInfo digital sagt der Fehler zu einer einfachen
   `OperatorAction`, dass das Profil keine Maßnahmencodes hat. Die Straßennamen und -nummern der
   linearen Referenzierung schreibt der Importer auch in die Straßeninformation des Orts, damit die
   auf das Profil beschränkte Ausgabe sie behält, zum Beispiel bei MDM Verkehrsmeldungen. Die

@@ -46,6 +46,7 @@
       </sit:generalPublicComment>
       <sit:locationReference xsi:type="loc:PointLocation">
         <loc:supplementaryPositionalDescription>
+          <loc:infrastructureDescriptor>onBridge</loc:infrastructureDescriptor>
           <loc:lengthAffected>400</loc:lengthAffected>
           <loc:carriageway>
             <loc:carriageway>mainCarriageway</loc:carriageway>
@@ -157,6 +158,26 @@
       </sit:locationReference>
       <sit:operatorActionStatus>requested</sit:operatorActionStatus>
       <sit:roadMaintenanceType>roadworks</sit:roadMaintenanceType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:Accident" id="V-2-b" version="1">
+      <sit:situationRecordCreationTime>2026-12-01T08:40:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T08:40:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-01T08:30:00Z</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>51.315</loc:latitude>
+            <loc:longitude>10.525</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+      </sit:locationReference>
+      <sit:accidentType>collision</sit:accidentType>
     </sit:situationRecord>
     <sit:relatedSituation>
       <sit:objectReference id="V-1" version="3" targetClass="sit:Situation" />

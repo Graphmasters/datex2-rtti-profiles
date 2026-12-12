@@ -3725,5 +3725,3306 @@
       <definition>Base class used to hold data about a reference point.</definition>
     </D2Component>
   </d2Components>
-  <d2Types />
+  <d2Types>
+    <D2Enumeration>
+      <name>EmissionClassificationEuroEnumExtended</name>
+      <definition>Extension of the EmissionClassificationEuroEnum</definition>
+      <id>EAID_22D30222_8881_43bd_99A1_74D24B0AE7AB</id>
+      <isGenerated>true</isGenerated>
+      <package>
+        <name>Final</name>
+        <ID>EAPK_BFB45E1D_4803_4d62_8363_44979D34EAF7</ID>
+        <generate>false</generate>
+        <definition>Common extension elements that have reached their final stable forms for the current major revision of DATEX II</definition>
+        <NamespaceName>CommonExtension</NamespaceName>
+      </package>
+      <NamespaceName>CommonExtension</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>euro0</name>
+          <definition>Euro 0.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_C433CA10_4E36_47bf_BA00_CE60A62F2C61</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euro1</name>
+          <definition>Euro1.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_D8088CB1_1536_40ae_A64C_F77963FDA93F</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euro2</name>
+          <definition>Euro2.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_1135F044_FE6C_4212_B8AF_9D304BCBABE5</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euro3</name>
+          <definition>Euro3.</definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_3583B522_1E80_4bcd_B6B0_859222E601B6</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euro4</name>
+          <definition>Euro 4.</definition>
+          <order>4</order>
+          <generate>false</generate>
+          <ID>EAID_8F6B5776_64B7_4490_8874_8CD2F531A7A7</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euro6d</name>
+          <definition>Euro 6d.</definition>
+          <order>5</order>
+          <generate>false</generate>
+          <ID>EAID_B0A94D4E_3373_47e5_A6BA_A526305B9232</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euro6dTemp</name>
+          <definition>Euro 6d-TEMP.</definition>
+          <order>6</order>
+          <generate>false</generate>
+          <ID>EAID_1F6E10BD_36DF_4c5b_9A01_81C5CC9C39DA</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euroIV</name>
+          <definition>Euro IV.</definition>
+          <order>7</order>
+          <generate>false</generate>
+          <ID>EAID_13F57E07_06F2_4380_ABB7_6D3746A5B8B7</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euroUnknown</name>
+          <definition>euro qualification of engine unknown</definition>
+          <order>8</order>
+          <generate>false</generate>
+          <ID>EAID_A7BD7126_F536_48e5_96F0_A01790A17ACA</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euroI</name>
+          <definition>euro 1</definition>
+          <order>9</order>
+          <generate>false</generate>
+          <ID>EAID_8071D5B0_3AD7_4526_BD04_3F430997336D</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euroII</name>
+          <definition>euro 2</definition>
+          <order>10</order>
+          <generate>false</generate>
+          <ID>EAID_EA517B09_B8C1_40fc_AE23_434A1C0C1C7F</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>euroIII</name>
+          <definition>euro 3</definition>
+          <order>11</order>
+          <generate>false</generate>
+          <ID>EAID_65D41A3E_08F5_474d_98E2_1C2D889B6395</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_DEEE3710_D194_4573_A36B_676555AE1B03</SuperD2Enum>
+      <superD2EnumObject>
+        <name>EmissionClassificationEuroEnum</name>
+        <definition>Classification of emission according to the Euro emission classification (based on serveral amendments on 1970 Directive 70/220/EEC). Note htat vehicleType as well as fuelType are mandatory to provide to make this classification explicit.</definition>
+        <id>EAID_DEEE3710_D194_4573_A36B_676555AE1B03</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_B491E67F_A42E_44a8_AC75_A17AC2E6D898</ID>
+          <generate>true</generate>
+          <definition>A collection of lists of enumeration values used throughout the DATEX II model.</definition>
+          <NamespaceName>Common</NamespaceName>
+        </package>
+        <NamespaceName>Common</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>euro5</name>
+            <definition>Euro 5.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_C7F37528_A6E5_4f20_870C_2FE479AC1B79</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>euro5a</name>
+            <definition>Euro 5a.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_96E99E71_A92E_419a_BEAB_9464E1F5F400</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>euro5b</name>
+            <definition>Euro 5b.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_4723F8F6_7C77_478f_95C9_F0B64C76825B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>euro6</name>
+            <definition>Euro 6.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_6F1812E9_CDD8_48dd_9C62_6FA7B6BC8D65</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>euro6a</name>
+            <definition>Euro 6a.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_7CFEDC12_11C6_48e6_86CF_F35D3C7D6EF8</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>euro6b</name>
+            <definition>Euro 6b.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_5DC9269F_DA49_4571_8548_26B39BBC913B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>euro6c</name>
+            <definition>Euro 6c.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_5D00B44A_5283_4541_9E47_5F79F18F3983</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>euroV</name>
+            <definition>Euro V.</definition>
+            <order>15</order>
+            <generate>true</generate>
+            <ID>EAID_1BBE6755_4ADB_403d_9188_CD82B2036AA2</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>euroVI</name>
+            <definition>Euro VI.</definition>
+            <order>16</order>
+            <generate>true</generate>
+            <ID>EAID_D9E1EE86_4AC8_41a6_92EF_0035537C15DB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Any other level.</definition>
+            <order>99</order>
+            <generate>true</generate>
+            <ID>EAID_E8585C85_5CE0_486d_9A5B_A825175BB568</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>VehicleEquipmentEnumExtended</name>
+      <definition>Extension of types of vehicle equipment in use or on board.</definition>
+      <id>EAID_2CF3E6E5_D095_4db2_ABBA_5BCD9082FE87</id>
+      <isGenerated>true</isGenerated>
+      <package>
+        <name>Final</name>
+        <ID>EAPK_BFB45E1D_4803_4d62_8363_44979D34EAF7</ID>
+        <generate>false</generate>
+        <definition>Common extension elements that have reached their final stable forms for the current major revision of DATEX II</definition>
+        <NamespaceName>CommonExtension</NamespaceName>
+      </package>
+      <NamespaceName>CommonExtension</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>dippedHeadlightsInUse</name>
+          <definition>Vehicles with dipped headlights in use.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_59243263_EF43_4be3_8B91_36BF0DFA662A</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>electronicTollEquipment</name>
+          <definition>Vehicle is provided with electronic toll equipment.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_D89759A0_0A36_4510_8C93_1D67ED986E82</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>filterInUse</name>
+          <definition>A device composed of fibrous, or porous materials which removes solid particulates such as dust, pollen, mold, and bacteria from the air.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_E79A5A0F_6B16_4f43_8B84_74B03BB0555A</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>speedLimiterInUse</name>
+          <definition>Vehicle with a speed limiter in use.</definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_0FD03CCF_124C_42e6_8B28_4697F2A41E8D</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>studdedTyresInUse</name>
+          <definition>Vehicle using studded tyres.</definition>
+          <order>4</order>
+          <generate>false</generate>
+          <ID>EAID_98B1D7A8_25FB_48d7_A47C_8EEE4B42F261</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>weelchairSystem</name>
+          <definition>Vehicle is fitted with a wheelchair system.</definition>
+          <order>5</order>
+          <generate>false</generate>
+          <ID>EAID_B255A957_33D3_4a41_98F8_FF3A730A69F3</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_08CCC1C0_8CA8_403c_AAD4_682A731FA3CD</SuperD2Enum>
+      <superD2EnumObject>
+        <name>VehicleEquipmentEnum</name>
+        <definition>Types of vehicle equipment in use or on board.</definition>
+        <id>EAID_08CCC1C0_8CA8_403c_AAD4_682A731FA3CD</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_B491E67F_A42E_44a8_AC75_A17AC2E6D898</ID>
+          <generate>true</generate>
+          <definition>A collection of lists of enumeration values used throughout the DATEX II model.</definition>
+          <NamespaceName>Common</NamespaceName>
+        </package>
+        <NamespaceName>Common</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>notUsingSnowChains</name>
+            <definition>Vehicle not using snow chains.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_C0396469_D00B_4b43_AE20_8CBFD75610D0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>notUsingSnowChainsOrTyres</name>
+            <definition>Vehicle not using either snow tyres or snow chains.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_1E708C98_F9FA_4e1d_93CC_C9F4B9455ECC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>snowChainsInUse</name>
+            <definition>Vehicle using snow chains.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_83A253E1_8F50_4c3e_AA59_22FACCB73BFC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>snowTyresInUse</name>
+            <definition>Vehicle using snow tyres.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_A1A781D5_8B44_4667_83BF_E0811DA27396</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>snowChainsOrTyresInUse</name>
+            <definition>Vehicle using snow tyres or snow chains.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_DCA62B44_B3CC_4cf7_890F_D6EF2CA548C4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>withoutSnowTyresOrChainsOnBoard</name>
+            <definition>Vehicle which is not carrying on board snow tyres or chains.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_B1D7AA48_A431_4a46_8AD0_3F26CC8446F2</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>LoadTypeEnumExtended</name>
+      <definition>Extension of types of load carried by a vehicle.</definition>
+      <id>EAID_3ACC7A79_98FF_414b_BE43_7D32E82A98DC</id>
+      <isGenerated>true</isGenerated>
+      <package>
+        <name>Final</name>
+        <ID>EAPK_BFB45E1D_4803_4d62_8363_44979D34EAF7</ID>
+        <generate>false</generate>
+        <definition>Common extension elements that have reached their final stable forms for the current major revision of DATEX II</definition>
+        <NamespaceName>CommonExtension</NamespaceName>
+      </package>
+      <NamespaceName>CommonExtension</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>dangerousGoods</name>
+          <definition>Dangerous goods, for which special plating is required,</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_E784ECFB_7F2D_448c_B9DF_CF47BAA3CC63</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>mail</name>
+          <definition>Mail items means a letter, large letter or a packet.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_48F17790_B11F_4340_B54B_8A7625ABC37B</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>medicalSupplies</name>
+          <definition>Medical items that are suitable for use in a health care or in the home and that are disposable or semi-disposable and are non-reusable.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_8EFAC0CE_8AD5_45ba_BF5D_1D86C15EC6C5</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>moneyAndValuables</name>
+          <definition>Money or goods of high value.</definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_84975164_649A_4508_86DC_52AC3B8BC31C</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>passenger</name>
+          <definition>Passenger.</definition>
+          <order>4</order>
+          <generate>false</generate>
+          <ID>EAID_BC46FE48_FF0B_45eb_BA41_CAA20DE72708</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>personWithDisability</name>
+          <definition>Vehicle for the transport of persons with disabilities.</definition>
+          <order>5</order>
+          <generate>false</generate>
+          <ID>EAID_66EFE4FE_74C5_4893_84F5_3B1C990C8BFC</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_1C112154_300E_4645_A522_E6FA0D29AB51</SuperD2Enum>
+      <superD2EnumObject>
+        <name>LoadTypeEnum</name>
+        <definition>Types of load carried by a vehicle.</definition>
+        <id>EAID_1C112154_300E_4645_A522_E6FA0D29AB51</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_B491E67F_A42E_44a8_AC75_A17AC2E6D898</ID>
+          <generate>true</generate>
+          <definition>A collection of lists of enumeration values used throughout the DATEX II model.</definition>
+          <NamespaceName>Common</NamespaceName>
+        </package>
+        <NamespaceName>Common</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>abnormalLoad</name>
+            <definition>A load that exceeds normal vehicle dimensions in terms of height, length, width, gross vehicle weight or axle weight or any combination of these. Generally termed an "abnormal load".</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_A326131A_85CE_4652_ABCA_F1987C2A9C1E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>ammunition</name>
+            <definition>Ammunition.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_1EB2046B_0E54_4b7c_AD3E_267AA39252C3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>chemicals</name>
+            <definition>Chemicals of unspecified type.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_F72EC389_DF8D_4fad_BD06_91261074AAB6</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>combustibleMaterials</name>
+            <definition>Combustible materials of unspecified type.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_5B2F30D4_0144_4733_A39D_9DFF415B79D9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>corrosiveMaterials</name>
+            <definition>Corrosive materials of unspecified type.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_F7E71899_7335_4bd4_961D_CA97A09DC49D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>debris</name>
+            <definition>Debris of unspecified type.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_774EF418_75F2_4288_8357_882BE09D765C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>empty</name>
+            <definition>No load.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_915C840C_4F5D_46f6_B50C_E98C950CFCD1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>explosiveMaterials</name>
+            <definition>Explosive materials of unspecified type.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_5DA783B1_9645_417a_B887_81632F1014E0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>extraHighLoad</name>
+            <definition>A load of exceptional height.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_9BDFE4D6_80AF_4ac2_9FFB_87C1855A6CF1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>extraLongLoad</name>
+            <definition>A load of exceptional length.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_9A0F5E93_5F65_4831_B34B_B719872C3EC3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>extraWideLoad</name>
+            <definition>A load of exceptional width.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_9D13C016_3E88_4a17_94B7_42E10EDEC230</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>fuel</name>
+            <definition>Fuel of unspecified type.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_A0DA6FA8_F3E8_4bba_9818_416AF68A517A</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>glass</name>
+            <definition>Glass.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_2159DEF2_1525_4233_90DE_A5AE131CB4D5</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>goods</name>
+            <definition>Any goods of a commercial nature.</definition>
+            <order>13</order>
+            <generate>true</generate>
+            <ID>EAID_D9F007A3_A44C_449e_9FDC_879B2C73B320</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>hazardousMaterials</name>
+            <definition>Materials classed as being of a hazardous nature.</definition>
+            <order>14</order>
+            <generate>true</generate>
+            <ID>EAID_C30DDCB0_5D75_4bd9_A2AC_B5E148413E75</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>liquid</name>
+            <definition>Liquid of an unspecified nature.</definition>
+            <order>15</order>
+            <generate>true</generate>
+            <ID>EAID_AF093328_B6FD_453a_AC05_3E356E21468A</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>livestock</name>
+            <definition>Livestock.</definition>
+            <order>16</order>
+            <generate>true</generate>
+            <ID>EAID_D5EAF96E_7F33_4bd8_B415_1F03B1BCE72E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>materials</name>
+            <definition>General materials of unspecified type.</definition>
+            <order>17</order>
+            <generate>true</generate>
+            <ID>EAID_000251FB_0547_475c_88AB_4A9536EB6991</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>materialsDangerousForPeople</name>
+            <definition>Materials classed as being of a danger to people or animals.</definition>
+            <order>18</order>
+            <generate>true</generate>
+            <ID>EAID_1A1BA78B_5D48_4c1e_90C3_4E83B2431CAB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>materialsDangerousForTheEnvironment</name>
+            <definition>Materials classed as being potentially dangerous to the environment.</definition>
+            <order>19</order>
+            <generate>true</generate>
+            <ID>EAID_BF5F102E_1932_4f8f_B680_7266D9913648</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>materialsDangerousForWater</name>
+            <definition>Materials classed as being dangerous when exposed to water (e.g. materials which may react exothermically with water).</definition>
+            <order>20</order>
+            <generate>true</generate>
+            <ID>EAID_8BFA2152_FA75_443d_B95D_1E30938A499A</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>oil</name>
+            <definition>Oil.</definition>
+            <order>21</order>
+            <generate>true</generate>
+            <ID>EAID_7D66BD72_145F_4e55_B4EF_6C52DB8CADF3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>ordinary</name>
+            <definition>Materials that present limited environmental or health risk. Non-combustible, non-toxic, non-corrosive.</definition>
+            <order>22</order>
+            <generate>true</generate>
+            <ID>EAID_8BBF9BE0_2330_46ae_9BD2_567C9F41267B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>perishableProducts</name>
+            <definition>Products or produce that will significantly degrade in quality or freshness over a short period of time.</definition>
+            <order>23</order>
+            <generate>true</generate>
+            <ID>EAID_1378DBFA_59B7_43ea_977B_3E90B20A54AF</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>petrol</name>
+            <definition>Petrol or petroleum.</definition>
+            <order>24</order>
+            <generate>true</generate>
+            <ID>EAID_FDA33689_00BC_40f9_B5DE_96632BC3DA72</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>pharmaceuticalMaterials</name>
+            <definition>Pharmaceutical materials.</definition>
+            <order>25</order>
+            <generate>true</generate>
+            <ID>EAID_B017A5C8_1B47_42ba_B749_D3348EB87B0C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>radioactiveMaterials</name>
+            <definition>Materials that emit significant quantities of electro-magnetic radiation that may present a risk to people, animals or the environment.</definition>
+            <order>26</order>
+            <generate>true</generate>
+            <ID>EAID_A47904C4_E3E6_418a_81FE_9AA256BCE143</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>refrigeratedGoods</name>
+            <definition>Refrigerated goods.</definition>
+            <order>27</order>
+            <generate>true</generate>
+            <ID>EAID_A014447F_C821_4faa_8ED6_E8444DF8F61C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>refuse</name>
+            <definition>Refuse.</definition>
+            <order>28</order>
+            <generate>true</generate>
+            <ID>EAID_464518DB_5AB2_4464_96BD_E9C5C3238F33</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>toxicMaterials</name>
+            <definition>Materials of a toxic nature which may damage the environment or endanger public health.</definition>
+            <order>29</order>
+            <generate>true</generate>
+            <ID>EAID_4056DD7B_EF69_4d15_BD93_D00113C748C5</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicles</name>
+            <definition>Vehicles of any type which are being transported.</definition>
+            <order>30</order>
+            <generate>true</generate>
+            <ID>EAID_76CF149A_7F63_4013_83EC_DAF8086AB1D9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Other than as defined in this enumeration.</definition>
+            <order>100</order>
+            <generate>true</generate>
+            <ID>EAID_64CDE770_2DCC_420d_B3A6_BFD4445D39C2</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>LaneEnumExtendedUrban</name>
+      <definition>Urban extensions for lanes.</definition>
+      <id>EAID_4DA4353B_6D76_46bb_B72B_180C2F6B7698</id>
+      <isGenerated>true</isGenerated>
+      <package xsi:type="D2Namespace">
+        <name>UrbanExtensions</name>
+        <ID>EAPK_C0F61B42_B9B1_4795_90CD_E748A4EA7B84</ID>
+        <generate>false</generate>
+        <definition>Urban extensions</definition>
+        <NamespaceName>UrbanExtensions</NamespaceName>
+        <prefix>ubx</prefix>
+        <version>02-00-00</version>
+      </package>
+      <NamespaceName>UrbanExtensions</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>advisoryCycleLane</name>
+          <definition>Part of the carriageway distinguished by longitudinal road markings which do not directly imply restrictions on road users. Motor traffic is allowed to enter. Can indicate the space cyclists need or the recommended position of cyclists on the carriageway.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_4054D218_427E_4356_8E53_F1E7B7B47D95</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>bridlePath</name>
+          <definition>A path for horses.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_3B955C1E_7E91_461d_96B4_A44430A3FDC5</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>busAndCycleLane</name>
+          <definition>Lane reserved for (public transport) buses and cycles.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_4C79974B_9390_4d86_A855_5E2CF84B8F86</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>footAndCyclePath</name>
+          <definition>A path for pedestrian and bicycles.</definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_E9158834_A353_4b12_800D_FE8716960903</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>guidedBusWay</name>
+          <definition>A separated bus lane.</definition>
+          <order>4</order>
+          <generate>false</generate>
+          <ID>EAID_6E0D8256_087D_4d75_9280_C37C79BEF17B</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>taxiLane</name>
+          <definition>A lane for taxis.</definition>
+          <order>5</order>
+          <generate>false</generate>
+          <ID>EAID_4E258505_3331_4b10_B8B5_148CCFAD52C0</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>taxiRank</name>
+          <definition>A waiting area for taxis.</definition>
+          <order>6</order>
+          <generate>false</generate>
+          <ID>EAID_19CA9276_FF9B_4735_AC31_41B5CEC452D4</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>tollLane</name>
+          <definition>A lane which is tolled.</definition>
+          <order>7</order>
+          <generate>false</generate>
+          <ID>EAID_1EC532B3_AF84_4762_B856_A006A47AA8CE</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>trolleyBusLane</name>
+          <definition>A lane for trolley buses, i.e. with electric overhead line.</definition>
+          <order>8</order>
+          <generate>false</generate>
+          <ID>EAID_E0B4AB78_622E_4a5c_AD7D_9276D7EBC611</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_54E375E2_2F62_4ebe_B81C_1EEBA7EC487F</SuperD2Enum>
+      <superD2EnumObject>
+        <name>LaneEnum</name>
+        <definition>List of descriptors identifying specific lanes.</definition>
+        <id>EAID_54E375E2_2F62_4ebe_B81C_1EEBA7EC487F</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_1FC76BEE_DA3B_4218_8202_40BD7A4D6445</ID>
+          <generate>true</generate>
+          <definition>A collection of enumerations that are used LocationReferencing package of the DATEX II model.</definition>
+          <NamespaceName>LocationReferencing</NamespaceName>
+        </package>
+        <NamespaceName>LocationReferencing</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>allLanesCompleteCarriageway</name>
+            <definition>In all lanes of the carriageway.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_1187AA6C_5960_42da_B44D_EE589FF4A087</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>busLane</name>
+            <definition>In the bus lane.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_EE252D2A_1B27_4d91_BB79_DC0406DDD639</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>busStop</name>
+            <definition>In the bus stop lane.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_5392482E_F5D2_4223_BA5C_8D4DAF30E2CF</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>carPoolLane</name>
+            <definition>In the carpool lane.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_05D8759B_59EA_456b_A925_66AF591527ED</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>centralReservation</name>
+            <definition>On the central reservation separating the two directional carriageways of the highway.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_249C293B_D502_4f7f_8A1B_58BB710A7911</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>crawlerLane</name>
+            <definition>In the crawler lane - a lane that should be used by slower vehicles.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_370FFF46_99AC_4fcf_B5BF_3A33AADAAA4F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>cycleLane</name>
+            <definition>Part of a carriageway designated for cycles. A cycle lane is distinguished from the rest of the carriageway by longitudinal road markings.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_4AAAE47F_C13D_457c_866D_E4E5412753F9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>emergencyLane</name>
+            <definition>In the emergency lane.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_CFD43A54_C2EA_4516_9C27_4FD733F0BD29</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>escapeLane</name>
+            <definition>In the escape lane.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_F3C49316_D0EB_4b77_8B96_D9B085C85CAA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>expressLane</name>
+            <definition>In the express lane.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_41A3D23B_8049_4be3_8E47_1E9CE2C697DD</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>hardShoulder</name>
+            <definition>On the hard shoulder.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_349682A1_661D_4065_A4C5_2849EE7D39AB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heavyVehicleLane</name>
+            <definition>In the heavy vehicle lane.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_7F8B514D_7C77_4b21_8EC9_230FBCCD08A7</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>layBy</name>
+            <definition>In a lay-by.</definition>
+            <order>21</order>
+            <generate>true</generate>
+            <ID>EAID_A302BD01_856F_4d86_BD8E_21F830E90139</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>leftHandTurningLane</name>
+            <definition>In the left hand turning lane.</definition>
+            <order>22</order>
+            <generate>true</generate>
+            <ID>EAID_C5EF8407_02D8_4b60_B919_63E06C9AD189</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>leftLane</name>
+            <definition>In the left lane.</definition>
+            <order>23</order>
+            <generate>true</generate>
+            <ID>EAID_645E6F97_4505_4d98_B06B_A41951B7D4A5</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>localTrafficLane</name>
+            <definition>In the local traffic lane.</definition>
+            <order>24</order>
+            <generate>true</generate>
+            <ID>EAID_A1E64600_6F7D_40eb_8DAD_F15EA357018D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>middleLane</name>
+            <definition>In the middle lane.</definition>
+            <order>25</order>
+            <generate>true</generate>
+            <ID>EAID_867EBEDA_0FB7_4647_B8B1_B81F84A6984A</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>overtakingLane</name>
+            <definition>In the overtaking lane.</definition>
+            <order>27</order>
+            <generate>true</generate>
+            <ID>EAID_E2672550_80ED_4aed_ADF9_749C9692C330</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>rightHandTurningLane</name>
+            <definition>In the right hand turning lane.</definition>
+            <order>28</order>
+            <generate>true</generate>
+            <ID>EAID_02CD4C00_6225_4bee_A19B_7E23A5131F31</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>rightLane</name>
+            <definition>In the right lane.</definition>
+            <order>29</order>
+            <generate>true</generate>
+            <ID>EAID_F324859C_B7C2_4d53_8B1A_B219CD3F750B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>rushHourLane</name>
+            <definition>In the lane dedicated for use during the rush (peak) hour.</definition>
+            <order>30</order>
+            <generate>true</generate>
+            <ID>EAID_4F376AF9_BCA5_4bd3_8635_D55B19201821</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>setDownArea</name>
+            <definition>In the area/lane reserved for passenger pick-up or set-down.</definition>
+            <order>31</order>
+            <generate>true</generate>
+            <ID>EAID_F46C4894_8704_44e1_89BA_12342B4A5039</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>slowVehicleLane</name>
+            <definition>In a lane dedicated to vehicles that are not permitted to exceed a fixed slow speed.</definition>
+            <order>32</order>
+            <generate>true</generate>
+            <ID>EAID_950D3E0A_5E99_499e_94CA_15B1782FFEF9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>throughTrafficLane</name>
+            <definition>In the through traffic lane.</definition>
+            <order>33</order>
+            <generate>true</generate>
+            <ID>EAID_ADFA9F3E_DF90_452b_A506_9A8027DFDB12</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>tidalFlowLane</name>
+            <definition>In the lane dedicated for use as a tidal flow lane.</definition>
+            <order>34</order>
+            <generate>true</generate>
+            <ID>EAID_BA03F904_2695_427e_9F55_1910C34BBA1B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>turningLane</name>
+            <definition>In the turning lane.</definition>
+            <order>35</order>
+            <generate>true</generate>
+            <ID>EAID_720EE939_3E6B_4791_994D_08AA49AD495E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>verge</name>
+            <definition>On the verge.</definition>
+            <order>36</order>
+            <generate>true</generate>
+            <ID>EAID_95D786D8_5B0C_4f33_A223_6F315F519A7E</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>InfrastructureDescriptorEnumExtendedUrban</name>
+      <definition>Urban extensions for infrastructure description.</definition>
+      <id>EAID_590F644B_31AF_4742_9836_DEED208F170C</id>
+      <isGenerated>false</isGenerated>
+      <package xsi:type="D2Namespace">
+        <name>UrbanExtensions</name>
+        <ID>EAPK_C0F61B42_B9B1_4795_90CD_E748A4EA7B84</ID>
+        <generate>false</generate>
+        <definition>Urban extensions</definition>
+        <NamespaceName>UrbanExtensions</NamespaceName>
+        <prefix>ubx</prefix>
+        <version>02-00-00</version>
+      </package>
+      <NamespaceName>UrbanExtensions</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>inBicycleUnderpass</name>
+          <definition>In an underpass specifically used by bicycles.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_5B5FE268_3EAC_4b79_8D7C_76A0AF1D530A</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>inNonVehicularUnderpass</name>
+          <definition>In an underpass open to several modes of travel, but not vehicles.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_911AFE00_07C6_492d_A1BC_325A0003E151</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>inPedestrianUnderpass</name>
+          <definition>In an underpass specifically used by pedestrians.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_923A35B0_67BE_4869_81E1_84DCC764DCFC</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onBicycleBridge</name>
+          <definition>On a bridge specifically used by bicycles.</definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_744EF044_BF6C_4129_9E09_FC9B96456702</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onBicycleCrossing</name>
+          <definition>On crossing specifically used by bicycles.</definition>
+          <order>4</order>
+          <generate>false</generate>
+          <ID>EAID_C585FBC5_A006_4c40_AC8D_500DEB333ADB</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onFootBridge</name>
+          <definition>On a bridge specifically used by pedestrians.</definition>
+          <order>5</order>
+          <generate>false</generate>
+          <ID>EAID_963FF090_95CB_46a7_BA9D_0ECEDA880D58</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onGuidedBusWayCrossing</name>
+          <definition>On crossing with a physically separated guided bus way.</definition>
+          <order>6</order>
+          <generate>false</generate>
+          <ID>EAID_C85DCC7D_DADA_4a17_B085_385612B91923</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onHorseCrossing</name>
+          <definition>On crossing with a bridle path.</definition>
+          <order>7</order>
+          <generate>false</generate>
+          <ID>EAID_907BB903_4C35_4650_ADEC_6EC515291B78</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onLightRailCrossing</name>
+          <definition>On crossing with light rail tracks.</definition>
+          <order>8</order>
+          <generate>false</generate>
+          <ID>EAID_B708DE47_E192_4dce_8AD2_11D166416826</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onMixedUseCrossing</name>
+          <definition>On crossing of multimodal usage.</definition>
+          <order>10</order>
+          <generate>false</generate>
+          <ID>EAID_217240C2_4164_4742_9DC9_CF681E02B304</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onNonVehicularBridge</name>
+          <definition>On a bridge open to several modes of travel, but not vehicles.</definition>
+          <order>9</order>
+          <generate>false</generate>
+          <ID>EAID_145B4E57_D707_4994_A6C4_78CDB7F37231</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onPedestrianCrossing</name>
+          <definition>On crossing specifically used by pedestrians.</definition>
+          <order>11</order>
+          <generate>false</generate>
+          <ID>EAID_2D5C6639_BDD6_44ea_96EF_65B0BC58EC5B</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>onTramCrossing</name>
+          <definition>On crossing with tram tracks (includes both: vehicles that run on rails and rubber-tired trams).</definition>
+          <order>12</order>
+          <generate>false</generate>
+          <ID>EAID_483151B4_844D_4724_88BC_DEC013741899</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_F070917E_B59F_4a5a_9149_65A8B936DF20</SuperD2Enum>
+      <superD2EnumObject>
+        <name>InfrastructureDescriptorEnum</name>
+        <definition>Descriptor identifying infrastructure to help to identify a specific location.</definition>
+        <id>EAID_F070917E_B59F_4a5a_9149_65A8B936DF20</id>
+        <isGenerated>false</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_1FC76BEE_DA3B_4218_8202_40BD7A4D6445</ID>
+          <generate>true</generate>
+          <definition>A collection of enumerations that are used LocationReferencing package of the DATEX II model.</definition>
+          <NamespaceName>LocationReferencing</NamespaceName>
+        </package>
+        <NamespaceName>LocationReferencing</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>atMotorwayInterchange</name>
+            <definition>At a motorway interchange.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_623F143B_D3F5_4046_AC4C_8C2488032328</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>atRestArea</name>
+            <definition>At rest area off the carriageway.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_DD8DC5C4_F164_4340_8F96_C65C03C08943</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>atServiceArea</name>
+            <definition>At service area.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_96DE6DD6_049C_46f2_A94D_ED2426DA91B3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>atTollPlaza</name>
+            <definition>At toll plaza.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_6EABED3A_A297_4af6_8EE3_3C888BE899BB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>atTunnelEntryOrExit</name>
+            <definition>At entry or exit of tunnel.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_1688BE02_BD21_4e19_8095_AD5AC7E33399</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>inGallery</name>
+            <definition>In gallery.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_D8F84ED6_7E5A_4e35_B594_2284DAE8D0F9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>inTunnel</name>
+            <definition>In tunnel.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_99307DAF_3451_4c9c_BA4D_BF74EA81B05F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onBridge</name>
+            <definition>On bridge.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_AE08B4A2_9EA8_4374_AD69_C14AB958F5E7</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onConnector</name>
+            <definition>On connecting carriageway between two different roads or road sections.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_F2FFCD75_20A6_4eb1_9375_8281938A83E8</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onElevatedSection</name>
+            <definition>On elevated section of road.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_9FF1E42F_64A7_47a7_A6AB_AEBC09021B25</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onFlyover</name>
+            <definition>On flyover, i.e. on section of road over another road.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_BDAD6BB7_B047_45f0_871A_84B827B53A9D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onIceRoad</name>
+            <definition>On ice road.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_AB6ABAB5_F05C_474e_8B9A_CEB8C1BE0746</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onLevelCrossing</name>
+            <definition>On level-crossing.</definition>
+            <order>13</order>
+            <generate>true</generate>
+            <ID>EAID_B00B1553_14E9_4c3a_B2A7_134681DD5E58</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onLinkRoad</name>
+            <definition>On road section linking two different roads.</definition>
+            <order>14</order>
+            <generate>true</generate>
+            <ID>EAID_284A470B_6894_411a_BB73_4F86D6B8666D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onRoundabout</name>
+            <definition>On roundabout.</definition>
+            <order>15</order>
+            <generate>true</generate>
+            <ID>EAID_3DE72FBF_72D3_408d_AA8B_3255F85D2CCC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onTheRoadway</name>
+            <definition>On the roadway.</definition>
+            <order>16</order>
+            <generate>true</generate>
+            <ID>EAID_44F839ED_E3E8_4b19_B2E8_ED10D73CE1B1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onUndergroundSection</name>
+            <definition>On underground section of road.</definition>
+            <order>17</order>
+            <generate>true</generate>
+            <ID>EAID_EB81E797_41B5_481f_84DB_B79EB1A5B4E8</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onUnderpass</name>
+            <definition>On underpass, i.e. section of road which passes under another road.</definition>
+            <order>18</order>
+            <generate>true</generate>
+            <ID>EAID_DFABB3B2_347A_4d32_9A67_C4A1F64CF0FD</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>withinJunction</name>
+            <definition>On the main carriageway within a junction between exit slip road and entry slip road.</definition>
+            <order>19</order>
+            <generate>true</generate>
+            <ID>EAID_ED90336C_924F_49ba_8D71_DBE364C8A344</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>RoadOrCarriageWayOrLaneManagementTypeEnumExtendedUrban</name>
+      <definition>Urban extensions for road or carriageway or lane management.</definition>
+      <id>EAID_6D07C90C_680B_4080_A3DA_FECE5C904B22</id>
+      <isGenerated>true</isGenerated>
+      <package xsi:type="D2Namespace">
+        <name>UrbanExtensions</name>
+        <ID>EAPK_C0F61B42_B9B1_4795_90CD_E748A4EA7B84</ID>
+        <generate>false</generate>
+        <definition>Urban extensions</definition>
+        <NamespaceName>UrbanExtensions</NamespaceName>
+        <prefix>ubx</prefix>
+        <version>02-00-00</version>
+      </package>
+      <NamespaceName>UrbanExtensions</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>createOneDirectionWay</name>
+          <definition>Different from previous situation, the road is used in only one traffic direction now.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_565263D5_6A8B_4815_B9D4_917EA0F8FE36</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>createTwoDirectionWay</name>
+          <definition>Different from previous situation, the road is used in two traffic directions now.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_9CEF3BC7_10EC_4a48_BCC5_6331741AA839</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>laneInOperation</name>
+          <definition>The specified lane(s) are in operation and can be used according to its regular functionality.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_C5EA72C1_96EA_41c0_8466_690242FC9B4F</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>laneMoved</name>
+          <definition>The specified lane(s) have been moved, i.e. they are at a new location (for example cycle lane moved on the other side of the road). In contrast to lanesDeviated, laneMoved indicates extended and permanent changes in road layout. </definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_FEBAEB96_3B3F_41d9_AE56_20202DE5C1E5</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>laneNotInOperation</name>
+          <definition>The specified lane(s) are not in operation, for example a bus lane or a car pool lane which is no longer reserved specifically for these modes. This does not automatically imply a lane closure.</definition>
+          <order>4</order>
+          <generate>false</generate>
+          <ID>EAID_417A8E5A_72DF_4523_8AAA_037223937DCB</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>laneRestrictionInOperation</name>
+          <definition>Some restrictions are in operation for the specified lane(s).</definition>
+          <order>5</order>
+          <generate>false</generate>
+          <ID>EAID_4FEE4234_534C_4506_A0A4_7C6CA4C714EF</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>parkingProhibitionInOperation</name>
+          <definition>Parking (i.e. with driver not being inside the vehicle) is not allowed.</definition>
+          <order>6</order>
+          <generate>false</generate>
+          <ID>EAID_1FF1B519_422A_4d73_AC63_85E5FF805494</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>reverseTrafficDirection</name>
+          <definition>The traffic direction on the road has changed. This could affect a one-way road or a separated one-way carriageway.</definition>
+          <order>7</order>
+          <generate>false</generate>
+          <ID>EAID_81C0E459_B71B_4460_AD3A_4AE9AFD3C1DA</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>waitingProhibitionInOperation</name>
+          <definition>Waiting (i.e. with driver being still inside or in attendance of its vehicle) or parking is not allowed.</definition>
+          <order>8</order>
+          <generate>false</generate>
+          <ID>EAID_864401DD_EB18_4c0c_B9B5_12971F72A993</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_C76C4E19_C7D9_4938_8BA5_8B5CDD35137A</SuperD2Enum>
+      <superD2EnumObject>
+        <name>RoadOrCarriagewayOrLaneManagementTypeEnum</name>
+        <definition>Management actions relating to road, carriageway or lane usage.</definition>
+        <id>EAID_C76C4E19_C7D9_4938_8BA5_8B5CDD35137A</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_9E2307F1_3590_4d2f_9EAA_0904DFD104E6</ID>
+          <generate>true</generate>
+          <definition>A collection of enumerations that are used only in the Situation package of the DATEX II model.</definition>
+          <NamespaceName>Situation</NamespaceName>
+        </package>
+        <NamespaceName>Situation</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>carPoolLaneInOperation</name>
+            <definition>Dedicated car pool lane(s) are in operation for vehicles carrying at least the specified number of occupants.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_6F3D31E7_15F9_4708_B69D_0A9BDD6D120E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>carriagewayClosures</name>
+            <definition>Carriageway closures are in operation at the specified location.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_CCF0C92B_4739_4b2d_8EC2_3D5D31B97351</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>clearALaneForEmergencyVehicles</name>
+            <definition>Clear a lane for emergency vehicles.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_80F2CE0F_6A0E_45f1_BD5F_C65C1C6E19E2</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>clearALaneForSnowploughsAndGrittingVehicles</name>
+            <definition>Clear a lane for snow ploughs and gritting vehicles.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_14EF4906_44B1_48da_A7A3_F1B113903F1F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>closedPermanentlyForTheWinter</name>
+            <definition>The road is closed to vehicles with the specified characteristics or all, if none defined, for the duration of the winter.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_66FE187D_B8EC_4b81_ADD7_383B22725745</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>contraflow</name>
+            <definition>Two-way traffic is temporarily sharing a single carriageway.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_76C4830C_6F2C_46cb_AC30_5C9CBF867780</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>doNotUseSpecifiedLanesOrCarriageways</name>
+            <definition>Do not use the specified lane(s) or carriageway(s).</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_BD1F5C34_6B70_45b1_9931_1BDB231443C2</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>hardShoulderRunningInOperation</name>
+            <definition>The hard shoulder is open as an operational lane.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_1D79CADD_2366_43e7_99D4_2705FDAD3EC0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>hardShoulderRunningNotInOperation</name>
+            <definition>the hardshoulder used for dynamic hardshoulder management is closed to vehicles i.e. not running</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_49D5F076_9F56_4ea3_B94A_048CFF2FF767</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heightRestrictionInOperation</name>
+            <definition>A height restriction is in operation.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_5CF159B0_77B1_4955_BBA8_0710AD903B52</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>intermittentShortTermClosures</name>
+            <definition>Road closures occur intermittently on the specified road in the specified direction for short durations.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_446E1439_DAF1_4686_9501_E6264B83A536</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>keepToTheLeft</name>
+            <definition>Keep to the left.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_62DB52B3_9D6A_4a62_A6D6_A5AF88F01576</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>keepToTheRight</name>
+            <definition>Keep to the right.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_5872818B_18F4_425c_A4D7_E32E24397218</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>laneClosures</name>
+            <definition>Lane closures are in operation at the specified location for vehicles with the specified characteristics or all, if none defined, in the specified direction.</definition>
+            <order>13</order>
+            <generate>true</generate>
+            <ID>EAID_0B615AC6_2725_4ce5_836C_D50D38E4528B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>lanesDeviated</name>
+            <definition>Lane deviations are in operation at the specified location.</definition>
+            <order>14</order>
+            <generate>true</generate>
+            <ID>EAID_2B8A1DB7_9E75_470f_AB60_E7BFF1400910</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>narrowLanes</name>
+            <definition>Normal lane widths are temporarily reduced.</definition>
+            <order>15</order>
+            <generate>true</generate>
+            <ID>EAID_2B80FA26_4DE6_47fd_A903_6135738D4893</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>newRoadworksLayout</name>
+            <definition>A new layout of lanes/carriageway has been implemented associated with roadworks.</definition>
+            <order>16</order>
+            <generate>true</generate>
+            <ID>EAID_19476918_3C4D_4e70_B388_C00E9F6738D4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>overnightClosures</name>
+            <definition>Every night the road is closed to vehicles with the specified characteristics or all, if none defined, in the specified direction by decision of the appropriate authorities.</definition>
+            <order>17</order>
+            <generate>true</generate>
+            <ID>EAID_650FE410_2974_48f0_8A8D_86572B7C9CE1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>roadCleared</name>
+            <definition>The road has been cleared of earlier reported problems.</definition>
+            <order>18</order>
+            <generate>true</generate>
+            <ID>EAID_AE0022B4_CA53_4bf1_B846_B338AA7616AA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>roadClosed</name>
+            <definition>The road is closed to vehicles with the specified characteristics or all, if none defined, in the specified direction.</definition>
+            <order>19</order>
+            <generate>true</generate>
+            <ID>EAID_6E985227_D510_44fd_A9C7_AE803ADC4668</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>rollingRoadBlock</name>
+            <definition>Traffic officers or police are driving slowly in front of a queue of traffic to create a gap in the traffic to allow for clearance activities to take place in safety on the road ahead.</definition>
+            <order>20</order>
+            <generate>true</generate>
+            <ID>EAID_FEB10522_3182_46b2_9BC5_5D54D04FC048</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>rushHourLaneInOperation</name>
+            <definition>Dedicated rush (peak) hour lane(s) are in operation.</definition>
+            <order>21</order>
+            <generate>true</generate>
+            <ID>EAID_47CD1635_41BD_4987_BAFB_C523F053F97D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>singleAlternateLineTraffic</name>
+            <definition>Traffic is being controlled to move in alternate single lines. This control may be undertaken by traffic lights or flagman.</definition>
+            <order>22</order>
+            <generate>true</generate>
+            <ID>EAID_A7A4F56B_3005_4479_A0B6_D90583C82EE6</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>tidalFlowLaneInOperation</name>
+            <definition>Dedicated tidal flow lane(s) are in operation in the specified direction.</definition>
+            <order>23</order>
+            <generate>true</generate>
+            <ID>EAID_920443F2_3344_4128_9C83_E0191E10FBCD</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>turnAroundInOperation</name>
+            <definition>Traffic is being directed back down the opposite carriageway, possibly requiring the temporary removal of the central crash barrier.</definition>
+            <order>24</order>
+            <generate>true</generate>
+            <ID>EAID_CBE1979F_86F5_4a30_AA4A_2762F9B5BC22</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>useOfSpecifiedLanesOrCarriagewaysAllowed</name>
+            <definition>The specified lane(s) or carriageway(s) may be used. The normal lane(s) or carriageway(s) restrictions are not currently in force.</definition>
+            <order>25</order>
+            <generate>true</generate>
+            <ID>EAID_6251DCAE_7B8E_473b_8804_F94F7B37D91F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>useSpecifiedLanesOrCarriageways</name>
+            <definition>Use the specified lane(s) or carriageway(s).</definition>
+            <order>26</order>
+            <generate>true</generate>
+            <ID>EAID_1E2B3E28_4BE0_44fd_8B37_49422FA3A3EC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicleStorageInOperation</name>
+            <definition>Vehicles are being stored on the roadway and/or at a rest area or service area at the specified location.</definition>
+            <order>27</order>
+            <generate>true</generate>
+            <ID>EAID_890A3E1B_08F4_4fe7_93D4_2B1A011D9682</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>weightRestrictionInOperation</name>
+            <definition>A weight restriction is in operation.</definition>
+            <order>28</order>
+            <generate>true</generate>
+            <ID>EAID_02572BE3_0274_4b25_BC99_03C654A5E473</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Other than as defined in this enumeration.</definition>
+            <order>29</order>
+            <generate>true</generate>
+            <ID>EAID_D4156426_9FC7_4dad_85AB_DEA760F77CA2</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>ComplianceOptionEnumExtended</name>
+      <definition>Extension for ComplianceOptionEnum</definition>
+      <id>EAID_7374A6A4_97F4_42f0_82AC_5F2CDBCBFA59</id>
+      <isGenerated>true</isGenerated>
+      <package>
+        <name>Enumerations</name>
+        <ID>EAPK_CF04F591_EA7A_4fb1_9D26_8201FD21C6CF</ID>
+        <generate>true</generate>
+        <definition>Enumerations</definition>
+        <NamespaceName>ReroutingManagementEnhanced</NamespaceName>
+      </package>
+      <NamespaceName>ReroutingManagementEnhanced</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>information</name>
+          <definition>This is only an information about some network management.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_61567C23_9F0E_4873_AC05_4E2596E5B5E2</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>unknown</name>
+          <definition>The type of compliance is unknown.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_481C7D58_A1A1_414b_8675_04552DD7B673</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_BF6940B6_8455_4b78_923A_A7B17B4CCF8E</SuperD2Enum>
+      <superD2EnumObject>
+        <name>ComplianceOptionEnum</name>
+        <definition>Types of compliance.</definition>
+        <id>EAID_BF6940B6_8455_4b78_923A_A7B17B4CCF8E</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_9E2307F1_3590_4d2f_9EAA_0904DFD104E6</ID>
+          <generate>true</generate>
+          <definition>A collection of enumerations that are used only in the Situation package of the DATEX II model.</definition>
+          <NamespaceName>Situation</NamespaceName>
+        </package>
+        <NamespaceName>Situation</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>advisory</name>
+            <definition>Advisory compliance.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_D26C79F7_613B_49bf_978A_6EA445054FF9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>mandatory</name>
+            <definition>Mandatory compliance.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_1D80CE99_7979_4f64_95A5_4BFC0235E0F8</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>TrafficTypeEnumExtended</name>
+      <definition>Types of traffic</definition>
+      <id>EAID_74C34E82_4A15_421c_9DE0_254018D95460</id>
+      <isGenerated>false</isGenerated>
+      <package>
+        <name>Enumerations</name>
+        <ID>EAPK_CF04F591_EA7A_4fb1_9D26_8201FD21C6CF</ID>
+        <generate>true</generate>
+        <definition>Enumerations</definition>
+        <NamespaceName>ReroutingManagementEnhanced</NamespaceName>
+      </package>
+      <NamespaceName>ReroutingManagementEnhanced</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>commuterTraffic</name>
+          <definition>Commuter traffic.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_3CECC934_BA8C_4f0b_B875_2C81D0A7B2D7</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>deliveryTraffic</name>
+          <definition>Delivery traffic.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_CE8296F1_D77E_464c_A383_8122486D9F81</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>eventTraffic</name>
+          <definition>Event related traffic.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_25F142F1_39B6_4e35_842D_A8113055E7B4</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>haulageCompany</name>
+          <definition>Traffic related to a haulage company.</definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_52621B90_B578_4d50_B523_135CC408D219</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>parkSearchTraffic</name>
+          <definition>Traffic related to searching parking spaces.</definition>
+          <order>4</order>
+          <generate>false</generate>
+          <ID>EAID_9496D65A_0E45_493e_8AA4_6F670ADFB61D</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>specialTraffic</name>
+          <definition>Traffic for special purposes.</definition>
+          <order>5</order>
+          <generate>false</generate>
+          <ID>EAID_B7577103_D731_49f7_8BD0_B0C7960F42E4</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_27EF8926_626E_4109_99D7_A0BFB39A2AB9</SuperD2Enum>
+      <superD2EnumObject>
+        <name>TrafficTypeEnum</name>
+        <definition>Types of traffic, mostly classified by its destination type.</definition>
+        <id>EAID_27EF8926_626E_4109_99D7_A0BFB39A2AB9</id>
+        <isGenerated>false</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_9E2307F1_3590_4d2f_9EAA_0904DFD104E6</ID>
+          <generate>true</generate>
+          <definition>A collection of enumerations that are used only in the Situation package of the DATEX II model.</definition>
+          <NamespaceName>Situation</NamespaceName>
+        </package>
+        <NamespaceName>Situation</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>accessOnlyTraffic</name>
+            <definition>Traffic destined for local access only.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_88677F9B_3213_4840_886B_187232AFD418</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>destinedForAirport</name>
+            <definition>Traffic destined for the airport.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_60184BC7_5CF0_4bae_AB27_9502B05BF43C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>destinedForAirportArrivals</name>
+            <definition>Traffic destined for airport arrivals.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_75638EE8_A12F_4e9a_910E_7CB19944F73B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>destinedForAirportDepartures</name>
+            <definition>Traffic destined for airport departures.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_C2803DED_F4CC_400a_B392_BA8AE0529524</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>destinedForFerryService</name>
+            <definition>Traffic destined for the ferry service.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_12DD0659_FF8D_47f0_B7DA_5AE7AB98DF45</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>destinedForRailService</name>
+            <definition>Traffic destined for the rail service.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_D2D3F2D7_D8CC_4c64_BC83_AA143A6CF9B4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>holidayTraffic</name>
+            <definition>Traffic heading towards holiday destinations.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_FFBC8E17_3BA4_4004_9865_427BF48D224B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>localTraffic</name>
+            <definition>Traffic heading towards local destinations.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_4B08D9DB_DCD9_4aad_8589_327015616B3B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>longDistanceTraffic</name>
+            <definition>Traffic heading towards destinations which are a long distance away.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_83050600_A1C8_4f81_98FF_21E1ECC2D6EC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>regionalTraffic</name>
+            <definition>Traffic heading towards local regional destinations.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_099D096B_21CC_409a_8013_F21CE672BA48</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>residentsOnlyTraffic</name>
+            <definition>Local residents only traffic.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_5C90440F_1D52_478f_8543_0D978ED33A88</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>throughTraffic</name>
+            <definition>Traffic which is not for local access, i.e. traffic not destined for local town, city or built up area but for transit though the area.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_1B5563B7_4A1F_4a84_83A3_BB9FA7F183B9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>visitorTraffic</name>
+            <definition>Traffic heading towards local visitor attraction.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_4A0F8032_DDDD_4b82_852A_EEA108072250</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>WeightTypeEnumExtended</name>
+      <definition>Extension of weight type enum.</definition>
+      <id>EAID_7E26D151_E1F3_4cbd_980D_B8E3DEDCF373</id>
+      <isGenerated>true</isGenerated>
+      <package>
+        <name>Final</name>
+        <ID>EAPK_BFB45E1D_4803_4d62_8363_44979D34EAF7</ID>
+        <generate>false</generate>
+        <definition>Common extension elements that have reached their final stable forms for the current major revision of DATEX II</definition>
+        <NamespaceName>CommonExtension</NamespaceName>
+      </package>
+      <NamespaceName>CommonExtension</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>combinedMaximumPermitted</name>
+          <definition>Combined maximum weight permitted (i.e. including trailers and semi-trailers weight).</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_23249A6F_BC9D_450d_AE2D_07844F766261</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>unladen</name>
+          <definition>Weight of vehicle when it’s not carrying any passengers, goods or other items.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_8A2B3A6B_9043_4159_B990_0C59B2F22858</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_24EC9188_E53D_47b2_AB55_8BD8242C60CE</SuperD2Enum>
+      <superD2EnumObject>
+        <name>WeightTypeEnum</name>
+        <definition>Type of weight - describing the meaning of a vehicle weight value</definition>
+        <id>EAID_24EC9188_E53D_47b2_AB55_8BD8242C60CE</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_B491E67F_A42E_44a8_AC75_A17AC2E6D898</ID>
+          <generate>true</generate>
+          <definition>A collection of lists of enumeration values used throughout the DATEX II model.</definition>
+          <NamespaceName>Common</NamespaceName>
+        </package>
+        <NamespaceName>Common</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>actual</name>
+            <definition>The weight is the actual weight of a specific vehicle</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_0BB82C8C_CF9A_4873_95DD_D12A957AA263</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>maximumPermitted</name>
+            <definition>The weight is the maximum permitted weight for a vehicle</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_587A7A06_1C6F_447b_8760_C7D2CFCC293B</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>VehicleTypeExtendedUrban</name>
+      <definition>Urban extension for vehicle types.</definition>
+      <id>EAID_84C49848_0DF1_4cc2_960B_891ED265D34F</id>
+      <isGenerated>true</isGenerated>
+      <package xsi:type="D2Namespace">
+        <name>UrbanExtensions</name>
+        <ID>EAPK_C0F61B42_B9B1_4795_90CD_E748A4EA7B84</ID>
+        <generate>false</generate>
+        <definition>Urban extensions</definition>
+        <NamespaceName>UrbanExtensions</NamespaceName>
+        <prefix>ubx</prefix>
+        <version>02-00-00</version>
+      </package>
+      <NamespaceName>UrbanExtensions</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>electricBike</name>
+          <definition>A bicycle with electric motor support.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_F6C04087_3C55_4d56_953A_4EBA73287630</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>electricScooter</name>
+          <definition>A two-wheeled device with handlebars and a floorboard that is powered by a motor.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_F6E2F298_3380_414b_917C_01B8EA855D1F</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>personalLightElectricVehicle</name>
+          <definition>Small electronic vehicle where the rider stands on a base between the wheels and holds onto a bar at waist height. It also includes other personal light electric vehicles like kick scooters, self-balancing unicycles, self-balancing scooters.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_EBA58D3D_53E9_4a31_B230_7B5FCB6CF518</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_61FF4543_14D3_4a72_8934_72AECC1EC99C</SuperD2Enum>
+      <superD2EnumObject>
+        <name>VehicleTypeEnum</name>
+        <definition>Types of vehicle.</definition>
+        <id>EAID_61FF4543_14D3_4a72_8934_72AECC1EC99C</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_B491E67F_A42E_44a8_AC75_A17AC2E6D898</ID>
+          <generate>true</generate>
+          <definition>A collection of lists of enumeration values used throughout the DATEX II model.</definition>
+          <NamespaceName>Common</NamespaceName>
+        </package>
+        <NamespaceName>Common</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>agriculturalVehicle</name>
+            <definition>Vehicle normally used for agricultural purposes, e.g. tractor, combined harvester etc.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_93C98B7E_B473_45ac_8E20_0D8ED6A8F4D2</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>anyVehicle</name>
+            <definition>Vehicle of any type.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_D8209F4D_8B30_495d_A58C_B637D23007CA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>articulatedBus</name>
+            <definition>Articulated bus</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_E3651E09_20E1_439d_A137_6EC8086838C1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>articulatedTrolleyBus</name>
+            <definition>Articulated trolley bus</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_8D416E72_781C_4467_9CFE_AA625716E782</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>articulatedVehicle</name>
+            <definition>Articulated vehicle.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_61ACAC61_DEDE_4c9e_8C1B_E1C0CD9FB89D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>bicycle</name>
+            <definition>Bicycle.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_21DBB12B_3638_41e6_BE4A_919C1867A047</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>bus</name>
+            <definition>Bus.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_1162D797_4061_48b1_9701_EEBC4337960C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>car</name>
+            <definition>Vehicles designed and constructed for the carriage of passengers and comprising no more than eight seats in addition to the driver’s seat, and having a maximum mass (“technically permissible maximum laden mass”) not exceeding 3.5 tons (M1).</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_92349491_7AAE_4089_9DE8_2A4E74F7DB8C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>caravan</name>
+            <definition>Caravan.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_477A07B6_C822_4472_BAF4_49F7103BFE46</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>carOrLightVehicle</name>
+            <definition>Car or light vehicle.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_0FD582CF_77FC_41f5_B34F_A9BEF5C40C4E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>carWithCaravan</name>
+            <definition>Car towing a caravan.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_FE9D9504_C6B6_4acd_A29B_A8DDD21A4544</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>carWithTrailer</name>
+            <definition>Car towing a trailer.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_A38C3334_25B2_42b6_A159_2D08D3848256</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>constructionOrMaintenanceVehicle</name>
+            <definition>Vehicle normally used for construction or maintenance purposes, e.g. digger, excavator, bulldozer, lorry mounted crane etc.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_FF174F9D_0F75_43d2_A992_5345E864DF1E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>fourWheelDrive</name>
+            <definition>Four wheel drive vehicle.</definition>
+            <order>13</order>
+            <generate>true</generate>
+            <ID>EAID_13616ECF_30F6_4315_8477_50BCD0D10A1F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heavyGoodsVehicle</name>
+            <definition>Vehicles with a total weight above 3,500 kg (vehicle and load).</definition>
+            <order>14</order>
+            <generate>true</generate>
+            <ID>EAID_40818879_5219_49c0_A867_FA22E4B21D49</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heavyGoodsVehicleWithTrailer</name>
+            <definition>Heavy goods vehicle with trailer</definition>
+            <order>15</order>
+            <generate>true</generate>
+            <ID>EAID_FE2460AD_6F85_4580_A071_A8ECAAD7D5FD</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heavyDutyTransporter</name>
+            <definition>A transporter for heavy duty (usually with abnormal dimensions).</definition>
+            <order>16</order>
+            <generate>true</generate>
+            <ID>EAID_C047C5D8_6A7E_4d01_9A94_A16CAEB7689C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heavyVehicle</name>
+            <definition>Vehicle whose weight means it should be classed as a heavy vehicle</definition>
+            <order>17</order>
+            <generate>true</generate>
+            <ID>EAID_696F71A8_BFAC_4584_8356_6228CA9B1897</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>highSidedVehicle</name>
+            <definition>High sided vehicle.</definition>
+            <order>18</order>
+            <generate>true</generate>
+            <ID>EAID_F953E080_6203_42a8_A68C_E9D187856337</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>lightCommercialVehicle</name>
+            <definition>Vehicles for the carriage of goods and having a maximum mass not exceeding 3.5 tonnes (class N1).</definition>
+            <order>19</order>
+            <generate>true</generate>
+            <ID>EAID_B6FB1D01_A3E3_460e_ACCE_A957E4018EBB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>largeCar</name>
+            <definition>Large car</definition>
+            <order>20</order>
+            <generate>true</generate>
+            <ID>EAID_505A9113_ADF0_4c69_8EBB_040229798E43</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>largeGoodsVehicle</name>
+            <definition>Vehicles for the carriage of goods and having a maximum mass exceeding 3.5 tonnes (belonging to class N2 when not exceeding 12 tonnes, otherwise class N3).</definition>
+            <order>21</order>
+            <generate>true</generate>
+            <ID>EAID_6FBBEBF9_D98D_433d_AAC3_B4BCE1A62164</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>lightCommercialVehicleWithTrailer</name>
+            <definition>Light goods vehicle with trailer</definition>
+            <order>22</order>
+            <generate>true</generate>
+            <ID>EAID_E5D75FBE_EA03_43f3_955B_AF39CF2093AC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>longHeavyLorry</name>
+            <definition>A heavy lorry that is longer than normal.</definition>
+            <order>23</order>
+            <generate>true</generate>
+            <ID>EAID_C5EE7BAA_6A36_40bb_B21D_DEBACA8D1576</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>lorry</name>
+            <definition>Lorry of any type.</definition>
+            <order>24</order>
+            <generate>true</generate>
+            <ID>EAID_FF621D50_740C_4db5_AC7D_55F1F1FE4586</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>metro</name>
+            <definition>Metro</definition>
+            <order>25</order>
+            <generate>true</generate>
+            <ID>EAID_5AE9F130_C060_487b_9368_25B50FE139F6</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>minibus</name>
+            <definition>Vehicles designed and constructed for the carriage of passengers, comprising more than eight seats in addition to the driver’s seat, and having a maximum mass not exceeding 5 tonnes (class M2).</definition>
+            <order>26</order>
+            <generate>true</generate>
+            <ID>EAID_36716019_F8F6_4297_8C10_0D2CD7942E45</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>moped</name>
+            <definition>Moped (a two wheeled motor vehicle characterized by a small engine typically less than 50cc and by normally having pedals).</definition>
+            <order>27</order>
+            <generate>true</generate>
+            <ID>EAID_B8A7830A_6BE1_4a3d_B8B7_532D4EDD1837</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>motorcycle</name>
+            <definition>Motorcycle.</definition>
+            <order>28</order>
+            <generate>true</generate>
+            <ID>EAID_9E41CE47_75CF_4e70_AF4D_27169E150CB6</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>motorcycleWithSideCar</name>
+            <definition>Three wheeled vehicle comprising a motorcycle with an attached side car.</definition>
+            <order>29</order>
+            <generate>true</generate>
+            <ID>EAID_604699A2_31E5_405b_A57A_3E1FA1BB49EA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>motorhome</name>
+            <definition>Motorhome</definition>
+            <order>30</order>
+            <generate>true</generate>
+            <ID>EAID_8F24091B_DF0E_4042_9132_4BF62EF70ED3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>motorscooter</name>
+            <definition>Motorscooter (a two wheeled motor vehicle characterized by a step-through frame and small diameter wheels).</definition>
+            <order>31</order>
+            <generate>true</generate>
+            <ID>EAID_B9E4BBDF_89DB_47c1_BA79_1ECC8A3FC8AF</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>passengerCar</name>
+            <definition>Passenger car</definition>
+            <order>32</order>
+            <generate>true</generate>
+            <ID>EAID_0931F00E_2FF2_4a21_8058_BCFE242F8AE0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>smallCar</name>
+            <definition>Small car</definition>
+            <order>33</order>
+            <generate>true</generate>
+            <ID>EAID_5DB96992_23A9_443d_96BB_73D33E6CDD74</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>tanker</name>
+            <definition>Vehicle with large tank for carrying bulk liquids.</definition>
+            <order>34</order>
+            <generate>true</generate>
+            <ID>EAID_55CEEE62_BEB6_467c_9553_2C6575D6F594</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>threeWheeledVehicle</name>
+            <definition>Three wheeled vehicle of unspecified type.</definition>
+            <order>35</order>
+            <generate>true</generate>
+            <ID>EAID_F1AA2C26_3ED7_497d_B09A_3683ABCF81C0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>trailer</name>
+            <definition>Trailer.</definition>
+            <order>36</order>
+            <generate>true</generate>
+            <ID>EAID_7E1C3A67_CCAB_436c_9DD9_968C9D84ED0F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>tram</name>
+            <definition>Tram.</definition>
+            <order>37</order>
+            <generate>true</generate>
+            <ID>EAID_0F890CA0_24CE_427d_9289_8161B81D99C6</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>trolleyBus</name>
+            <definition>Trolley bus</definition>
+            <order>38</order>
+            <generate>true</generate>
+            <ID>EAID_62E3D48F_3C0C_4755_9DC8_931A55BF3088</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>twoWheeledVehicle</name>
+            <definition>Two wheeled vehicle of unspecified type.</definition>
+            <order>39</order>
+            <generate>true</generate>
+            <ID>EAID_32A5B25D_6277_48e7_B60C_AA0E7A2B149C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>van</name>
+            <definition>Van.</definition>
+            <order>40</order>
+            <generate>true</generate>
+            <ID>EAID_F648CDFE_004B_4148_A98D_18C9A3E3EECE</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicleWithCaravan</name>
+            <definition>Vehicle (of unspecified type) towing a caravan.</definition>
+            <order>41</order>
+            <generate>true</generate>
+            <ID>EAID_BB5D6AE7_819E_4312_A2C8_54F682DCFF14</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicleWithCatalyticConverter</name>
+            <definition>Vehicle with catalytic converter.</definition>
+            <order>42</order>
+            <generate>true</generate>
+            <ID>EAID_03FB80B3_E9E7_421c_B128_A821B269669C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicleWithoutCatalyticConverter</name>
+            <definition>Vehicle without catalytic converter.</definition>
+            <order>43</order>
+            <generate>true</generate>
+            <ID>EAID_25FCE113_3D80_4df0_B31B_4BBFF1189037</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicleWithTrailer</name>
+            <definition>Vehicle (of unspecified type) towing a trailer.</definition>
+            <order>44</order>
+            <generate>true</generate>
+            <ID>EAID_DA9E4CDE_955E_4276_A329_49D8DDE62A2E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>withEvenNumberedRegistrationPlates</name>
+            <definition>Vehicle with even numbered registration plate.</definition>
+            <order>45</order>
+            <generate>true</generate>
+            <ID>EAID_7E449750_52E3_447d_9C0D_A06AAB2A78FA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>withOddNumberedRegistrationPlates</name>
+            <definition>Vehicle with odd numbered registration plate.</definition>
+            <order>46</order>
+            <generate>true</generate>
+            <ID>EAID_624A9F43_74C4_4405_B116_00D9E40AC343</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>unknown</name>
+            <definition>Unknown.</definition>
+            <order>99</order>
+            <generate>true</generate>
+            <ID>EAID_546BD71D_28A5_45c7_AE6D_2157F9ECDB98</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Other than as defined in this enumeration.</definition>
+            <order>100</order>
+            <generate>true</generate>
+            <ID>EAID_9F5B881F_D6CB_42aa_8A0E_CCA5DE08798D</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>VehicleTypeEnumExtended</name>
+      <definition>Extension for type of vehicles.</definition>
+      <id>EAID_88328E8D_3350_451f_9169_021683730885</id>
+      <isGenerated>true</isGenerated>
+      <package>
+        <name>Final</name>
+        <ID>EAPK_BFB45E1D_4803_4d62_8363_44979D34EAF7</ID>
+        <generate>false</generate>
+        <definition>Common extension elements that have reached their final stable forms for the current major revision of DATEX II</definition>
+        <NamespaceName>CommonExtension</NamespaceName>
+      </package>
+      <NamespaceName>CommonExtension</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>agriculturalAndForestryVehicle</name>
+          <definition>Vehicle normally used for agricultural, horticultural, cattle breeding, forestry or fishing purposes, e.g. tractor with a max construction speed of 40 km/h.</definition>
+          <order>101</order>
+          <generate>false</generate>
+          <ID>EAID_0F815962_4983_4b1b_9EA4_565817565F04</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>animalDrawnVehicles</name>
+          <definition>Animal drawn vehicles.</definition>
+          <order>102</order>
+          <generate>false</generate>
+          <ID>EAID_E7E509D7_BF56_40dd_9D77_E7354114864A</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>coach</name>
+          <definition>A single-decker bus used for longer journeys.</definition>
+          <order>103</order>
+          <generate>false</generate>
+          <ID>EAID_CA34766B_99E1_4215_AC83_A7A3991904DB</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>electricVehicles</name>
+          <definition>Electrically powered vehicles.</definition>
+          <order>104</order>
+          <generate>false</generate>
+          <ID>EAID_FF58ABC8_EF6C_4805_AD15_60402A7F9DD3</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>extendedCabDualPurposePickup</name>
+          <definition>Extended-cab dual purpose pickup.</definition>
+          <order>105</order>
+          <generate>false</generate>
+          <ID>EAID_71642745_A3C7_43d0_A3AA_08552EDF2D08</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>fireEngine</name>
+          <definition>A large vehicle that carries firefighters and their equipment to a fire.</definition>
+          <order>106</order>
+          <generate>false</generate>
+          <ID>EAID_99AE4318_307B_4778_AA3E_4CD74DAEA153</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>forestryVehicle</name>
+          <definition>Vehicle normally used for forestry purposes, e.g. tractor with max contruction speed of 40 km/h.</definition>
+          <order>107</order>
+          <generate>false</generate>
+          <ID>EAID_A07498BB_7ECF_4efe_A3DF_8A1DE2FFD107</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>fourStrokeEngineVehicle</name>
+          <definition>Vehicle with four-stroke engine.</definition>
+          <order>108</order>
+          <generate>false</generate>
+          <ID>EAID_63D34227_2475_44c1_976D_03598D52CFEB</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>fourWheeledVehicle</name>
+          <definition>Four wheeled vehicle of unspecified type.</definition>
+          <order>109</order>
+          <generate>false</generate>
+          <ID>EAID_D5102034_4580_4d7e_B96E_C92525E07D54</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>goodsVehicles</name>
+          <definition>Goods vehicles.</definition>
+          <order>110</order>
+          <generate>false</generate>
+          <ID>EAID_FE89899F_FB50_4c48_A56E_7B5DBC589E94</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>gritter</name>
+          <definition>A vehicle for spreading grit or salt on roads in icy or potentially icy weather.</definition>
+          <order>111</order>
+          <generate>false</generate>
+          <ID>EAID_D16889C1_EB96_470c_A731_A0E74FDB134A</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>handcarts</name>
+          <definition>Handcarts.</definition>
+          <order>112</order>
+          <generate>false</generate>
+          <ID>EAID_60CF6CC7_3094_4a7c_9C5D_DBE4883B51BC</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>lowspeedDisabledVehicle</name>
+          <definition>Motorised vehicle designed for the transport of people with a disability. Vehicle usually has limited sizes and speed restrictions apply depending on the road/sidewalk in or outside. The vehicle has a maximum construction speed of 45 km/h.</definition>
+          <order>113</order>
+          <generate>false</generate>
+          <ID>EAID_8E282BF2_A54A_4b07_9AA8_94E6FEE9F038</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>lowSpeedMotorisedVehicle</name>
+          <definition>Vehicle designed to execute specific tasks with a maximum construction speed of 25 or 45 km/h and do not require a license plate.</definition>
+          <order>114</order>
+          <generate>false</generate>
+          <ID>EAID_66E1D208_3AD9_4568_97E4_E561340436C1</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>microcar</name>
+          <definition>Moped with more than 2 wheels (usually with a maximum construction speed of 45 km/h).</definition>
+          <order>115</order>
+          <generate>false</generate>
+          <ID>EAID_12AB425E_64AF_4cfd_B722_1DADF9CF6890</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>mobileMachines</name>
+          <definition>Motorised vehicle designed to execute specific tasks and not constructed for the transport of people and good via road.</definition>
+          <order>116</order>
+          <generate>false</generate>
+          <ID>EAID_DC26D4BD_70A8_4988_8943_C35F72FA4537</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>motorisedHorseBox</name>
+          <definition>Motorised horse box.</definition>
+          <order>117</order>
+          <generate>false</generate>
+          <ID>EAID_62A87AED_DAF3_4878_9DD0_F5C340454FDA</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>motorisedPersonalTransportDevices</name>
+          <definition>Motorised personal transport devices like kick scooter, e-scooter, gyropod, etc.</definition>
+          <order>118</order>
+          <generate>false</generate>
+          <ID>EAID_B28C4CEA_3729_4aad_AE13_D36F2A4AD339</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>motorizedVehicles</name>
+          <definition>Motorized vehicles.</definition>
+          <order>119</order>
+          <generate>false</generate>
+          <ID>EAID_4C98C5F8_D8EA_4a2c_80C4_7D1D4E2471D1</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>motorizedVehiclesWithoutNumberPlate</name>
+          <definition>Motorized vehicles without number plate.</definition>
+          <order>120</order>
+          <generate>false</generate>
+          <ID>EAID_EB2D9387_E01E_4858_A7EC_5B2E819B659C</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>motorQuadricycles</name>
+          <definition>Motor quadricycles.</definition>
+          <order>121</order>
+          <generate>false</generate>
+          <ID>EAID_D5AE7949_EFF8_4584_9871_722B1F75F185</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>nonMotorizedVehicles</name>
+          <definition>Non motorized vehicles.</definition>
+          <order>122</order>
+          <generate>false</generate>
+          <ID>EAID_5F6A7A20_6C01_446f_B5EB_F21BC3C96689</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>passengerCarWithTrailer</name>
+          <definition>Passenger car towing a trailer.</definition>
+          <order>123</order>
+          <generate>false</generate>
+          <ID>EAID_72194E43_EA35_4b68_B2E8_5C8F895075FF</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>pickup</name>
+          <definition>A light-duty truck having an enclosed cab and an open cargo area with low sides and tailgate.</definition>
+          <order>124</order>
+          <generate>false</generate>
+          <ID>EAID_F4B2EE56_66D2_40dc_AFFC_966F891D0258</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>quadricycle</name>
+          <definition>Quadricycle.</definition>
+          <order>125</order>
+          <generate>false</generate>
+          <ID>EAID_828E5599_5AF1_44d6_BC40_1B2B845615F8</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>snowPlough</name>
+          <definition>Snow plough.</definition>
+          <order>126</order>
+          <generate>false</generate>
+          <ID>EAID_8581C7E1_6F63_480f_9151_85B6D9D350DF</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>soloMotorcycle</name>
+          <definition>Two-wheeled motorcycles, excluding motorcycles with side cars.</definition>
+          <order>127</order>
+          <generate>false</generate>
+          <ID>EAID_E0C5BCCB_AF99_4a74_9881_6D8313FCC270</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>tipper</name>
+          <definition>A truck having a rear platform which can be raised at its front end, thus enabling a load to be discharged.</definition>
+          <order>128</order>
+          <generate>false</generate>
+          <ID>EAID_DB911682_D070_4b64_B948_CC2000F870CE</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>tractor</name>
+          <definition>Tractor.</definition>
+          <order>129</order>
+          <generate>false</generate>
+          <ID>EAID_DEDC0F04_5D4B_4aab_B424_4A1CEFAA1761</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>twoStrokeEngineVehicle</name>
+          <definition>Vehicle with two-stroke engine.</definition>
+          <order>130</order>
+          <generate>false</generate>
+          <ID>EAID_8182DD87_28DA_4b0b_A950_CEF2257AC96D</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>withEvenFirstNumberRegistrationPlate</name>
+          <definition>Registration plate starting with an even number.</definition>
+          <order>131</order>
+          <generate>false</generate>
+          <ID>EAID_A24D6C9C_C1FC_40f9_8B5D_6600125BA7D7</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>withOddFirstNumberRegistrationPlate</name>
+          <definition>Registration plate starting with an odd number.</definition>
+          <order>132</order>
+          <generate>false</generate>
+          <ID>EAID_DAB5ED4A_1134_44e8_B49E_944291AA46B6</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_61FF4543_14D3_4a72_8934_72AECC1EC99C</SuperD2Enum>
+      <superD2EnumObject>
+        <name>VehicleTypeEnum</name>
+        <definition>Types of vehicle.</definition>
+        <id>EAID_61FF4543_14D3_4a72_8934_72AECC1EC99C</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_B491E67F_A42E_44a8_AC75_A17AC2E6D898</ID>
+          <generate>true</generate>
+          <definition>A collection of lists of enumeration values used throughout the DATEX II model.</definition>
+          <NamespaceName>Common</NamespaceName>
+        </package>
+        <NamespaceName>Common</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>agriculturalVehicle</name>
+            <definition>Vehicle normally used for agricultural purposes, e.g. tractor, combined harvester etc.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_93C98B7E_B473_45ac_8E20_0D8ED6A8F4D2</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>anyVehicle</name>
+            <definition>Vehicle of any type.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_D8209F4D_8B30_495d_A58C_B637D23007CA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>articulatedBus</name>
+            <definition>Articulated bus</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_E3651E09_20E1_439d_A137_6EC8086838C1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>articulatedTrolleyBus</name>
+            <definition>Articulated trolley bus</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_8D416E72_781C_4467_9CFE_AA625716E782</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>articulatedVehicle</name>
+            <definition>Articulated vehicle.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_61ACAC61_DEDE_4c9e_8C1B_E1C0CD9FB89D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>bicycle</name>
+            <definition>Bicycle.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_21DBB12B_3638_41e6_BE4A_919C1867A047</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>bus</name>
+            <definition>Bus.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_1162D797_4061_48b1_9701_EEBC4337960C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>car</name>
+            <definition>Vehicles designed and constructed for the carriage of passengers and comprising no more than eight seats in addition to the driver’s seat, and having a maximum mass (“technically permissible maximum laden mass”) not exceeding 3.5 tons (M1).</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_92349491_7AAE_4089_9DE8_2A4E74F7DB8C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>caravan</name>
+            <definition>Caravan.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_477A07B6_C822_4472_BAF4_49F7103BFE46</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>carOrLightVehicle</name>
+            <definition>Car or light vehicle.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_0FD582CF_77FC_41f5_B34F_A9BEF5C40C4E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>carWithCaravan</name>
+            <definition>Car towing a caravan.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_FE9D9504_C6B6_4acd_A29B_A8DDD21A4544</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>carWithTrailer</name>
+            <definition>Car towing a trailer.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_A38C3334_25B2_42b6_A159_2D08D3848256</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>constructionOrMaintenanceVehicle</name>
+            <definition>Vehicle normally used for construction or maintenance purposes, e.g. digger, excavator, bulldozer, lorry mounted crane etc.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_FF174F9D_0F75_43d2_A992_5345E864DF1E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>fourWheelDrive</name>
+            <definition>Four wheel drive vehicle.</definition>
+            <order>13</order>
+            <generate>true</generate>
+            <ID>EAID_13616ECF_30F6_4315_8477_50BCD0D10A1F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heavyGoodsVehicle</name>
+            <definition>Vehicles with a total weight above 3,500 kg (vehicle and load).</definition>
+            <order>14</order>
+            <generate>true</generate>
+            <ID>EAID_40818879_5219_49c0_A867_FA22E4B21D49</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heavyGoodsVehicleWithTrailer</name>
+            <definition>Heavy goods vehicle with trailer</definition>
+            <order>15</order>
+            <generate>true</generate>
+            <ID>EAID_FE2460AD_6F85_4580_A071_A8ECAAD7D5FD</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heavyDutyTransporter</name>
+            <definition>A transporter for heavy duty (usually with abnormal dimensions).</definition>
+            <order>16</order>
+            <generate>true</generate>
+            <ID>EAID_C047C5D8_6A7E_4d01_9A94_A16CAEB7689C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>heavyVehicle</name>
+            <definition>Vehicle whose weight means it should be classed as a heavy vehicle</definition>
+            <order>17</order>
+            <generate>true</generate>
+            <ID>EAID_696F71A8_BFAC_4584_8356_6228CA9B1897</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>highSidedVehicle</name>
+            <definition>High sided vehicle.</definition>
+            <order>18</order>
+            <generate>true</generate>
+            <ID>EAID_F953E080_6203_42a8_A68C_E9D187856337</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>lightCommercialVehicle</name>
+            <definition>Vehicles for the carriage of goods and having a maximum mass not exceeding 3.5 tonnes (class N1).</definition>
+            <order>19</order>
+            <generate>true</generate>
+            <ID>EAID_B6FB1D01_A3E3_460e_ACCE_A957E4018EBB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>largeCar</name>
+            <definition>Large car</definition>
+            <order>20</order>
+            <generate>true</generate>
+            <ID>EAID_505A9113_ADF0_4c69_8EBB_040229798E43</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>largeGoodsVehicle</name>
+            <definition>Vehicles for the carriage of goods and having a maximum mass exceeding 3.5 tonnes (belonging to class N2 when not exceeding 12 tonnes, otherwise class N3).</definition>
+            <order>21</order>
+            <generate>true</generate>
+            <ID>EAID_6FBBEBF9_D98D_433d_AAC3_B4BCE1A62164</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>lightCommercialVehicleWithTrailer</name>
+            <definition>Light goods vehicle with trailer</definition>
+            <order>22</order>
+            <generate>true</generate>
+            <ID>EAID_E5D75FBE_EA03_43f3_955B_AF39CF2093AC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>longHeavyLorry</name>
+            <definition>A heavy lorry that is longer than normal.</definition>
+            <order>23</order>
+            <generate>true</generate>
+            <ID>EAID_C5EE7BAA_6A36_40bb_B21D_DEBACA8D1576</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>lorry</name>
+            <definition>Lorry of any type.</definition>
+            <order>24</order>
+            <generate>true</generate>
+            <ID>EAID_FF621D50_740C_4db5_AC7D_55F1F1FE4586</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>metro</name>
+            <definition>Metro</definition>
+            <order>25</order>
+            <generate>true</generate>
+            <ID>EAID_5AE9F130_C060_487b_9368_25B50FE139F6</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>minibus</name>
+            <definition>Vehicles designed and constructed for the carriage of passengers, comprising more than eight seats in addition to the driver’s seat, and having a maximum mass not exceeding 5 tonnes (class M2).</definition>
+            <order>26</order>
+            <generate>true</generate>
+            <ID>EAID_36716019_F8F6_4297_8C10_0D2CD7942E45</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>moped</name>
+            <definition>Moped (a two wheeled motor vehicle characterized by a small engine typically less than 50cc and by normally having pedals).</definition>
+            <order>27</order>
+            <generate>true</generate>
+            <ID>EAID_B8A7830A_6BE1_4a3d_B8B7_532D4EDD1837</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>motorcycle</name>
+            <definition>Motorcycle.</definition>
+            <order>28</order>
+            <generate>true</generate>
+            <ID>EAID_9E41CE47_75CF_4e70_AF4D_27169E150CB6</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>motorcycleWithSideCar</name>
+            <definition>Three wheeled vehicle comprising a motorcycle with an attached side car.</definition>
+            <order>29</order>
+            <generate>true</generate>
+            <ID>EAID_604699A2_31E5_405b_A57A_3E1FA1BB49EA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>motorhome</name>
+            <definition>Motorhome</definition>
+            <order>30</order>
+            <generate>true</generate>
+            <ID>EAID_8F24091B_DF0E_4042_9132_4BF62EF70ED3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>motorscooter</name>
+            <definition>Motorscooter (a two wheeled motor vehicle characterized by a step-through frame and small diameter wheels).</definition>
+            <order>31</order>
+            <generate>true</generate>
+            <ID>EAID_B9E4BBDF_89DB_47c1_BA79_1ECC8A3FC8AF</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>passengerCar</name>
+            <definition>Passenger car</definition>
+            <order>32</order>
+            <generate>true</generate>
+            <ID>EAID_0931F00E_2FF2_4a21_8058_BCFE242F8AE0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>smallCar</name>
+            <definition>Small car</definition>
+            <order>33</order>
+            <generate>true</generate>
+            <ID>EAID_5DB96992_23A9_443d_96BB_73D33E6CDD74</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>tanker</name>
+            <definition>Vehicle with large tank for carrying bulk liquids.</definition>
+            <order>34</order>
+            <generate>true</generate>
+            <ID>EAID_55CEEE62_BEB6_467c_9553_2C6575D6F594</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>threeWheeledVehicle</name>
+            <definition>Three wheeled vehicle of unspecified type.</definition>
+            <order>35</order>
+            <generate>true</generate>
+            <ID>EAID_F1AA2C26_3ED7_497d_B09A_3683ABCF81C0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>trailer</name>
+            <definition>Trailer.</definition>
+            <order>36</order>
+            <generate>true</generate>
+            <ID>EAID_7E1C3A67_CCAB_436c_9DD9_968C9D84ED0F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>tram</name>
+            <definition>Tram.</definition>
+            <order>37</order>
+            <generate>true</generate>
+            <ID>EAID_0F890CA0_24CE_427d_9289_8161B81D99C6</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>trolleyBus</name>
+            <definition>Trolley bus</definition>
+            <order>38</order>
+            <generate>true</generate>
+            <ID>EAID_62E3D48F_3C0C_4755_9DC8_931A55BF3088</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>twoWheeledVehicle</name>
+            <definition>Two wheeled vehicle of unspecified type.</definition>
+            <order>39</order>
+            <generate>true</generate>
+            <ID>EAID_32A5B25D_6277_48e7_B60C_AA0E7A2B149C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>van</name>
+            <definition>Van.</definition>
+            <order>40</order>
+            <generate>true</generate>
+            <ID>EAID_F648CDFE_004B_4148_A98D_18C9A3E3EECE</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicleWithCaravan</name>
+            <definition>Vehicle (of unspecified type) towing a caravan.</definition>
+            <order>41</order>
+            <generate>true</generate>
+            <ID>EAID_BB5D6AE7_819E_4312_A2C8_54F682DCFF14</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicleWithCatalyticConverter</name>
+            <definition>Vehicle with catalytic converter.</definition>
+            <order>42</order>
+            <generate>true</generate>
+            <ID>EAID_03FB80B3_E9E7_421c_B128_A821B269669C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicleWithoutCatalyticConverter</name>
+            <definition>Vehicle without catalytic converter.</definition>
+            <order>43</order>
+            <generate>true</generate>
+            <ID>EAID_25FCE113_3D80_4df0_B31B_4BBFF1189037</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>vehicleWithTrailer</name>
+            <definition>Vehicle (of unspecified type) towing a trailer.</definition>
+            <order>44</order>
+            <generate>true</generate>
+            <ID>EAID_DA9E4CDE_955E_4276_A329_49D8DDE62A2E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>withEvenNumberedRegistrationPlates</name>
+            <definition>Vehicle with even numbered registration plate.</definition>
+            <order>45</order>
+            <generate>true</generate>
+            <ID>EAID_7E449750_52E3_447d_9C0D_A06AAB2A78FA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>withOddNumberedRegistrationPlates</name>
+            <definition>Vehicle with odd numbered registration plate.</definition>
+            <order>46</order>
+            <generate>true</generate>
+            <ID>EAID_624A9F43_74C4_4405_B116_00D9E40AC343</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>unknown</name>
+            <definition>Unknown.</definition>
+            <order>99</order>
+            <generate>true</generate>
+            <ID>EAID_546BD71D_28A5_45c7_AE6D_2157F9ECDB98</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Other than as defined in this enumeration.</definition>
+            <order>100</order>
+            <generate>true</generate>
+            <ID>EAID_9F5B881F_D6CB_42aa_8A0E_CCA5DE08798D</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>GeneralNetworkManagementTypeEnumExtendedUrban</name>
+      <definition>Urban extensions for network management types.</definition>
+      <id>EAID_A8880854_A817_464b_BE3F_DE1E23900529</id>
+      <isGenerated>true</isGenerated>
+      <package xsi:type="D2Namespace">
+        <name>UrbanExtensions</name>
+        <ID>EAPK_C0F61B42_B9B1_4795_90CD_E748A4EA7B84</ID>
+        <generate>false</generate>
+        <definition>Urban extensions</definition>
+        <NamespaceName>UrbanExtensions</NamespaceName>
+        <prefix>ubx</prefix>
+        <version>02-00-00</version>
+      </package>
+      <NamespaceName>UrbanExtensions</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>restrictedAreasAccessInOperation</name>
+          <definition>Restrictions in the specified area (for example on pollution, dangerous goods traffic, for congestion charging, during events, in low emission zones, ….) are in operation</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_5435189D_8258_4689_A335_6F91039B722E</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>tollingInOperation</name>
+          <definition>Road charging (toll) is in operation.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_E6F44CB2_2209_4c33_85F7_2343F4BA8212</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>tollingNotInOperation</name>
+          <definition>Road charging (toll) is not in operation. </definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_6B889143_E194_43d2_8E82_A9C89A10CB69</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_C077F57A_C187_4550_AA1C_1E44BEA12828</SuperD2Enum>
+      <superD2EnumObject>
+        <name>GeneralNetworkManagementTypeEnum</name>
+        <definition>Types of network management actions.</definition>
+        <id>EAID_C077F57A_C187_4550_AA1C_1E44BEA12828</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_9E2307F1_3590_4d2f_9EAA_0904DFD104E6</ID>
+          <generate>true</generate>
+          <definition>A collection of enumerations that are used only in the Situation package of the DATEX II model.</definition>
+          <NamespaceName>Situation</NamespaceName>
+        </package>
+        <NamespaceName>Situation</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>bridgeSwingInOperation</name>
+            <definition>The bridge at the specified location has swung or lifted and is therefore temporarily closed to traffic.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_0E48255C_8572_4b9e_932D_12F742DA577B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>convoyService</name>
+            <definition>A vehicle convoy service is in operation, for example with a snowplough running ahead due to bad weather conditions.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_708F673C_BEDE_4187_8C85_D00121B28CE3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>obstacleSignalling</name>
+            <definition>Signs are being put out before or around an obstacle to protect drivers.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_B51183DF_C9D4_4bbe_ACFA_3BACA23C6D36</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>rampMeteringInOperation</name>
+            <definition>Ramp metering is now active at the specified location.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_EBBC062F_4A92_4e51_A45C_A5CA1C854D47</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>temporaryTrafficLights</name>
+            <definition>Traffic is being controlled by temporary traffic lights (red-yellow-green or red-green).</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_06631D33_5FEA_4114_879A_FE12291930D2</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>tollGatesOpen</name>
+            <definition>Toll gates are open with no fee collection at the specified location.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_6127B782_757F_4449_B807_CF104B688DA5</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>trafficBeingManuallyDirected</name>
+            <definition>Traffic is being manually directed.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_41AB49A0_F0C0_4ba1_B178_B903BEC2D0CB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>trafficHeld</name>
+            <definition>Traffic in the specified direction is temporarily held up due to an unplanned event (e.g. for clearance of wreckage following an accident).</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_84E35AC7_7C3E_417a_BC04_0293172BE1BA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Other than as defined in this enumeration.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_68F226D9_C60F_4beb_9F32_7636EE7820A1</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>VehicleUsageExtended</name>
+      <definition>Extension of the vehicleUsageEnum</definition>
+      <id>EAID_AC308F8F_4B1F_4fcc_9966_A277E3B022A7</id>
+      <isGenerated>true</isGenerated>
+      <package>
+        <name>Final</name>
+        <ID>EAPK_BFB45E1D_4803_4d62_8363_44979D34EAF7</ID>
+        <generate>false</generate>
+        <definition>Common extension elements that have reached their final stable forms for the current major revision of DATEX II</definition>
+        <NamespaceName>CommonExtension</NamespaceName>
+      </package>
+      <NamespaceName>CommonExtension</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>deliveryServices</name>
+          <definition>Vehicle used for delivering goods or other items.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_6D8A361D_28D8_47da_81D5_0E91A75C1011</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>funeralProcession</name>
+          <definition>Vehicle used in a funeral procession.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_14B4EEAD_A301_4b51_881B_82895229991B</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>government</name>
+          <definition>Vehicle used by government authority.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_41B7932D_7A86_42dc_95D0_9546E3F5180D</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>marketVehicle</name>
+          <definition>Vehicle used as market vehicle.</definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_4CB2EE46_9B36_4a8d_B96D_A3D2542FC544</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>nightlySurveillance</name>
+          <definition>Careful watching of a person or place at night, because of a crime that has happened or is expected.</definition>
+          <order>4</order>
+          <generate>false</generate>
+          <ID>EAID_27EFFD72_E311_478b_A465_DC0B07BE3FED</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>publicTransportation</name>
+          <definition>Vehicle which are available to the public, charge set fares and run on fixed routes.</definition>
+          <order>5</order>
+          <generate>false</generate>
+          <ID>EAID_4171F23E_F93E_40ad_812F_646A06AC027F</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>removals</name>
+          <definition>Vehicle equipped for removals.</definition>
+          <order>6</order>
+          <generate>false</generate>
+          <ID>EAID_E609D316_7175_45af_A7E3_6495630FD907</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>schoolBus</name>
+          <definition>Dedicated bus service for schools.</definition>
+          <order>9</order>
+          <generate>false</generate>
+          <ID>EAID_99148CFF_F6FD_4db3_A598_F5EBF07911D4</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>transportOfPeopleWithDisabilities</name>
+          <definition>Vehicle that has a permit for transporting people with disabilities.</definition>
+          <order>7</order>
+          <generate>false</generate>
+          <ID>EAID_2450DDF9_9450_4f26_AD98_C6A981145F6A</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>entertainment</name>
+          <definition>Vehicle used for entertainment purposes.</definition>
+          <order>8</order>
+          <generate>false</generate>
+          <ID>EAID_2E174E2B_4693_4c3a_8CAD_DC3446F83A40</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_90DDE5F1_B273_4918_9BA3_BD93BA6823B9</SuperD2Enum>
+      <superD2EnumObject>
+        <name>VehicleUsageEnum</name>
+        <definition>Types of usage of a vehicle.</definition>
+        <id>EAID_90DDE5F1_B273_4918_9BA3_BD93BA6823B9</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_B491E67F_A42E_44a8_AC75_A17AC2E6D898</ID>
+          <generate>true</generate>
+          <definition>A collection of lists of enumeration values used throughout the DATEX II model.</definition>
+          <NamespaceName>Common</NamespaceName>
+        </package>
+        <NamespaceName>Common</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>agricultural</name>
+            <definition>Vehicle used for agricultural purposes.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_38C1F70A_BFC9_400d_8586_1C11264899FB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>carSharing</name>
+            <definition>Vehicles operated by a car-sharing company.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_8096BE40_841A_4248_96F2_78DFA67AFCD4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>cityLogistics</name>
+            <definition>Vehicles that are used to deliver goods in a city area.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_DF4DD7FA_75BD_48b7_95F5_FCF640A264D0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>commercial</name>
+            <definition>Vehicle which is limited to non-private usage or public transport usage.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_0F7CDD91_C97B_4992_B264_DB945033B827</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>emergencyServices</name>
+            <definition>Vehicle used by the emergency services.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_42F12C21_7D0D_48bf_A9D4_865C5DA28080</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>military</name>
+            <definition>Vehicle used by the military.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_FE951ADD_3AA2_4cc7_82AA_4807A59FB8B9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>nonCommercial</name>
+            <definition>Vehicle used for non-commercial or private purposes.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_1785002D_1D71_4836_B4A5_1ADB8EFCACA9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>patrol</name>
+            <definition>Vehicle used as part of a patrol service, e.g. road operator or automobile association patrol vehicle.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_DD2CD33F_FD64_483d_8CB1_E70289ED49DA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>recoveryServices</name>
+            <definition>Vehicle used to provide a recovery service.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_2FA01B65_1AC8_4c5d_B0A6_735157AE042F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>roadMaintenanceOrConstruction</name>
+            <definition>Vehicle used for road maintenance or construction work purposes.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_1C7588AE_FF40_4e28_A984_8AAA9783B912</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>roadOperator</name>
+            <definition>Vehicle used by the road operator.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_ABFC47C6_4442_4684_9EA8_45E4CC0DC073</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>taxi</name>
+            <definition>Vehicle used to provide an authorised taxi service.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_D3641269_C67F_4d26_8A2B_3FB98F816D9E</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>FuelTypeEnumExtended</name>
+      <definition>Extension of the FuelTypeEnum.</definition>
+      <id>EAID_B593C670_BD97_45bc_9ECE_890654E85295</id>
+      <isGenerated>true</isGenerated>
+      <package>
+        <name>Final</name>
+        <ID>EAPK_BFB45E1D_4803_4d62_8363_44979D34EAF7</ID>
+        <generate>false</generate>
+        <definition>Common extension elements that have reached their final stable forms for the current major revision of DATEX II</definition>
+        <NamespaceName>CommonExtension</NamespaceName>
+      </package>
+      <NamespaceName>CommonExtension</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>cng</name>
+          <definition>Compressed natural gas.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_51005798_5D7C_4c5a_9719_3CE53431470C</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>fuelCell</name>
+          <definition>Electrochemical fuel cell.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_D27E73DC_E116_4ea4_A0DE_EBCCCCA7A204</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>ng</name>
+          <definition>Natural gas.</definition>
+          <order>2</order>
+          <generate>false</generate>
+          <ID>EAID_4045F641_6E16_4f7b_9028_4E05E1F38138</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>phev</name>
+          <definition>Plug in Hybrid Electric Vehicle.</definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_06E16A67_FF4D_4762_B267_0236AC52F7CE</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>reev</name>
+          <definition>Battery driven with fuel based auxiliary power unit.</definition>
+          <order>4</order>
+          <generate>false</generate>
+          <ID>EAID_AABEA4A5_7227_4082_A931_19864E2E1CF5</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_8F754A80_0133_47c2_A2E5_6DC872C3F4BE</SuperD2Enum>
+      <superD2EnumObject>
+        <name>FuelTypeEnum</name>
+        <definition>Type of fuel used by a vehicle.</definition>
+        <id>EAID_8F754A80_0133_47c2_A2E5_6DC872C3F4BE</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_B491E67F_A42E_44a8_AC75_A17AC2E6D898</ID>
+          <generate>true</generate>
+          <definition>A collection of lists of enumeration values used throughout the DATEX II model.</definition>
+          <NamespaceName>Common</NamespaceName>
+        </package>
+        <NamespaceName>Common</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>all</name>
+            <definition>All sort of fuel is accepted.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_15F2A520_56F6_4fba_9FBF_A6DC35227495</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>battery</name>
+            <definition>Battery.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_0227D7D4_F7AC_49c6_B6DA_94AFAB69DC61</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>biodiesel</name>
+            <definition>Biodiesel.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_B319395C_AB3E_4423_BB69_234C675DF814</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>diesel</name>
+            <definition>Fuel used for compression-ignition (CI) engines.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_8604B146_03E2_4a80_87CF_C3B23C3E9627</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>dieselBatteryHybrid</name>
+            <definition>Diesel and battery hybrid.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_E013B6F4_54AE_4358_BF2F_F235D7DA9EC5</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>ethanol</name>
+            <definition>Ethanol.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_18AF8C02_7DA4_4517_B1ED_BC243EE7EED1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>hydrogen</name>
+            <definition>Hydrogen.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_97DC7D67_44A5_4e7e_8D61_B9B0619789F4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>liquidGas</name>
+            <definition>Liquid gas of any type including LPG.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_91738D31_2998_435b_9885_A3FAD16CA74C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>lpg</name>
+            <definition>Liquid petroleum gas.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_1463BBED_8EF2_4bd1_A3C6_A4CA92BFFB23</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>methane</name>
+            <definition>Methane gas.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_0C5FD48D_1C3E_48c0_9416_81F414F69142</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>petrol</name>
+            <definition>Fuel used for positive-ignition (PI) engines.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_0A8FB872_DCAB_41a6_B5B1_F835070993E1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>petrol95Octane</name>
+            <definition>Petrol with 95 octane.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_2497D6E4_98D8_4e29_926D_7474DB0DB7E4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>petrol98Octane</name>
+            <definition>Petrol with 98 octane.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_263FB170_D701_4b66_9D27_723D1CA2E3D7</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>petrolBatteryHybrid</name>
+            <definition>Petrol and battery hybrid.</definition>
+            <order>13</order>
+            <generate>true</generate>
+            <ID>EAID_74847D3B_E0F3_490c_9856_C546F1FBACB8</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>petrolLeaded</name>
+            <definition>Leaded petrol.</definition>
+            <order>14</order>
+            <generate>true</generate>
+            <ID>EAID_7125673F_2AF2_4995_9192_5968D0DD1D5A</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>petrolUnleaded</name>
+            <definition>Unleaded petrol.</definition>
+            <order>15</order>
+            <generate>true</generate>
+            <ID>EAID_33EDBE6D_54B7_4cb1_9B80_9A73906BF449</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>unknown</name>
+            <definition>The sort of fuel is not known.</definition>
+            <order>99</order>
+            <generate>true</generate>
+            <ID>EAID_275B3216_4EF7_43c7_9C10_2A23B7481A22</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Other.</definition>
+            <order>100</order>
+            <generate>true</generate>
+            <ID>EAID_D3E8A8F4_D97A_4c45_989D_517819B05D69</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+  </d2Types>
 </Selection>

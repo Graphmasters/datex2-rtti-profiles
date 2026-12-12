@@ -16,8 +16,8 @@ selected for this profile?
 | | DATEX II Profil Strategien | `rtti-situation-v3.7` |
 |---|---|---|
 | DATEX II version | 3.4 | 3.7 |
-| Content | Route strategies and alternative routes, capacity measures, public transport and parking at the end of a route | Roadworks, lane closures, road closures, speed limits, alternative routes |
-| Record types | `GeneralNetworkManagement` only | `ConstructionWorks`, `MaintenanceWorks`, `RoadOrCarriagewayOrLaneManagement`, `SpeedManagement`, `ReroutingManagement`, `GeneralNetworkManagement` |
+| Content | Route strategies and alternative routes, capacity measures, public transport and parking at the end of a route | Roadworks, lane closures, road closures, speed limits, alternative routes, and traffic and safety-related events |
+| Record types | `GeneralNetworkManagement` only | `ConstructionWorks`, `MaintenanceWorks`, `RoadOrCarriagewayOrLaneManagement`, `SpeedManagement`, `ReroutingManagement`, `GeneralNetworkManagement`, `GeneralInstructionOrMessageToRoadUsers` and the records of traffic and safety-related events, such as `Accident`, `AbnormalTraffic`, `VehicleObstruction` and `WeatherRelatedRoadConditions` |
 | Location methods | Coordinates, GML linestring, OpenLR (lines, points, areas), ALERT-C, linear referencing, named areas, references to predefined locations | Coordinates, GML linestring, GML multipolygon, OpenLR line and point |
 | Further data | Travel times and traffic status of a route (namespace `roadTrafficData`) | — |
 | Delta deliveries | A second schema set with the Exchange 2020 message container | Payload only |
@@ -34,8 +34,8 @@ recommended or for information.
 
 `rtti-situation-v3.7` allows the same record and the same place for the routes; the importer maps
 StrategicRouting 01-00-00 this way ([Mapping StrategicRouting](mapping-strategic-routing.md)). It
-also has the records for roadworks, closures, speed limits and the Part 3 alternative routes, which
-Strategien does not have.
+also has the records for roadworks, closures, speed limits, the Part 3 alternative routes, and
+traffic and safety-related events, which Strategien does not have.
 
 The path to the routes differs. In DATEX II 3.4 the enhanced rerouting is technically an extension,
 so `_networkManagementExtension` wraps it in `networkManagementExtendedRerouting`, and the German
@@ -56,7 +56,8 @@ flowchart LR
 
 ## Alternative routes
 
-Where the content of Strategien goes in v3.7, and whether `rtti-situation-v3.7` has it.
+The table shows where the content of Strategien goes in v3.7, and whether `rtti-situation-v3.7`
+has it.
 "Extension" marks a German extension class of DATEX II 3.4.
 
 | Strategien (3.4) | v3.7 | In this profile |
@@ -100,8 +101,8 @@ Only in `rtti-situation-v3.7`: `Situation/situationSummary`, `situationVersionTi
 roadworks details.
 
 Stricter in `rtti-situation-v3.7`: every `VehicleCharacteristics` needs a `vehicleType`. This comes
-from the RTTI reference profiles that the profile starts from. Strategien also allows a condition
-given by load type or weight alone.
+from the RTTI reference profiles for roadworks and closures: a closure says which vehicles it
+applies to. Strategien also allows a condition given by load type or weight alone.
 
 ## Locations
 

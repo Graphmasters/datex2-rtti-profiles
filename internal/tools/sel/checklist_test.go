@@ -83,7 +83,7 @@ func TestProfileChecklist(t *testing.T) {
 // TestElementsListIsCurrent keeps elements.txt in step with selection.sel.
 func TestElementsListIsCurrent(t *testing.T) {
 	var got bytes.Buffer
-	if err := run("", filepath.Join(profileDir, "selection.sel"), "", "", true, &got); err != nil {
+	if err := run("", "", filepath.Join(profileDir, "selection.sel"), "", "", true, &got); err != nil {
 		t.Fatal(err)
 	}
 	want, err := os.ReadFile(filepath.Join(profileDir, "elements.txt"))
@@ -92,5 +92,62 @@ func TestElementsListIsCurrent(t *testing.T) {
 	}
 	if got.String() != string(want) {
 		t.Error("elements.txt is out of date; regenerate with: go run ./internal/tools/sel -in profile/rtti-situation-v3.7/selection.sel -print > profile/rtti-situation-v3.7/elements.txt")
+	}
+}
+
+// TestProfileBounds checks that the profile takes its bounds from the binding RRPs alone: a member
+// that selection-rrp.sel selects has its bounds there, every other member the bounds of the model.
+// The optional RRPs (selection-rrp-optional.sel) only contribute classes and members.
+func TestProfileBounds(t *testing.T) {
+	load := func(name string) *selection {
+		s, err := loadSelection(filepath.Join(profileDir, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return s
+	}
+	profile, binding, optional := load("selection.sel"), load("selection-rrp.sel"), load("selection-rrp-optional.sel")
+	want := map[string]bounds{}
+	for _, c := range binding.comps {
+		for _, m := range c.members {
+			if c.on() && m.on() {
+				want[c.id+"/"+m.id] = m.effective()
+			}
+		}
+	}
+	selected := map[string]bool{}
+	for _, c := range profile.comps {
+		if !c.on() {
+			continue
+		}
+		selected[c.id] = true
+		for _, m := range c.members {
+			if !m.on() {
+				continue
+			}
+			selected[c.id+"/"+m.id] = true
+			b, ok := want[c.id+"/"+m.id]
+			if !ok {
+				b = m.uml()
+			}
+			if got := m.effective(); got != b {
+				t.Errorf("%s.%s has bounds %s, want %s", c.qualified(), m.name, got, b)
+			}
+		}
+	}
+	for _, s := range []*selection{binding, optional} {
+		for _, c := range s.comps {
+			if !c.on() {
+				continue
+			}
+			if !selected[c.id] {
+				t.Errorf("RRP class %s is not selected", c.qualified())
+			}
+			for _, m := range c.members {
+				if m.on() && !selected[c.id+"/"+m.id] {
+					t.Errorf("RRP member %s.%s is not selected", c.qualified(), m.name)
+				}
+			}
+		}
 	}
 }

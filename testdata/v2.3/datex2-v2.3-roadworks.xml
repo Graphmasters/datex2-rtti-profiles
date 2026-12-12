@@ -127,7 +127,7 @@
         </groupOfLocations>
         <operatorActionStatus>requested</operatorActionStatus>
       </situationRecord>
-      <!-- An accident: part of the full v3.7 model, not of the RTTI profile. -->
+      <!-- An accident: part of the RTTI profile since it includes the RRP "Accidents and incidents". -->
       <situationRecord xsi:type="Accident" id="V-2-b" version="1">
         <situationRecordCreationTime>2026-12-01T08:40:00Z</situationRecordCreationTime>
         <situationRecordVersionTime>2026-12-01T08:40:00Z</situationRecordVersionTime>

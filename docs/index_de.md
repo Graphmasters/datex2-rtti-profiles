@@ -2,9 +2,10 @@
 
 English: [Overview](index.md)
 
-Diese Seite dokumentiert ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen und Alternativrouten**
-und das Go-Modul, das DATEX-II-v2.3-Daten dorthin umwandelt. Sie erklärt die Datenmodelle und wie
-jedes v2.3-Modell auf v3.7 abgebildet wird, mit UML-Klassendiagrammen.
+Diese Seite dokumentiert ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen, Alternativrouten
+sowie verkehrs- und sicherheitsrelevante Ereignisse** und das Go-Modul, das DATEX-II-v2.3-Daten
+dorthin umwandelt. Sie erklärt die Datenmodelle und wie jedes v2.3-Modell auf v3.7 abgebildet wird,
+mit UML-Klassendiagrammen.
 
 ## Inhalt des Repositorys
 
@@ -48,7 +49,7 @@ Quellcode: <https://github.com/Graphmasters/datex2-rtti-profiles> (Apache Licens
 Der Code und diese Dokumentation sind von Claude erzeugt, dem KI-Modell von Anthropic, mit
 [Claude Code](https://claude.com/claude-code). Jede Commit-Nachricht und jede
 Pull-Request-Beschreibung im Repository sagt das. Nicht von Claude erzeugt ist Material aus anderen
-Quellen: das Profil und das vollständige v3.7-Modell, die das DATEX-II-Webtool erzeugt, Schemas, die
+Quellen: das Profil und das vollständige v3.7-Modell, die das DATEX II Webtool erzeugt, Schemas, die
 andere veröffentlichen, und die mitgelieferte Mermaid-Bibliothek.
 [ATTRIBUTION_de.md](https://github.com/Graphmasters/datex2-rtti-profiles/blob/main/ATTRIBUTION_de.md)
 führt sie auf.

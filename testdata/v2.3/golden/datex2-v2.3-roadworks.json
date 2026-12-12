@@ -99,6 +99,9 @@
                 "locationReference": {
                   "locPointLocation": {
                     "supplementaryPositionalDescription": {
+                      "infrastructureDescriptor": {
+                        "value": "onBridge"
+                      },
                       "lengthAffected": 400,
                       "carriageway": [
                         {
@@ -280,6 +283,40 @@
                       "pointCoordinates": {
                         "latitude": 51.31,
                         "longitude": 10.52
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitAccident": {
+                "idG": "V-2-b",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-12-01T08:40:00Z",
+                "situationRecordVersionTime": "2026-12-01T08:40:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "accidentType": [
+                  {
+                    "value": "collision"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-01T08:30:00Z"
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 51.315,
+                        "longitude": 10.525
                       }
                     }
                   }

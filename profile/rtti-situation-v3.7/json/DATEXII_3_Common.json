@@ -1224,6 +1224,22 @@
         "value"
       ]
     },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Details of an individual vehicle.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vehicleCharacteristics": {
+          "title": "vehicleCharacteristics",
+          "$ref": "DATEXII_3_Common.json#/$defs/VehicleCharacteristics"
+        },
+        "comVehicleExtensionG": {
+          "title": "comVehicleExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      }
+    },
     "VehicleCharacteristics": {
       "title": "VehicleCharacteristics",
       "description": "The characteristics of a vehicle, e.g. lorry of gross weight greater than 30 tonnes.",
@@ -1574,6 +1590,62 @@
       },
       "required": [
         "idG"
+      ]
+    },
+    "WeatherRelatedRoadConditionTypeEnum": {
+      "title": "WeatherRelatedRoadConditionTypeEnum",
+      "description": "Types of road surface conditions which are related to the weather.",
+      "type": "string",
+      "enum": [
+        "blackIce",
+        "deepSnow",
+        "dry",
+        "freezingOfWetRoads",
+        "freezingPavements",
+        "freezingRain",
+        "freshSnow",
+        "glaze",
+        "ice",
+        "iceBuildUp",
+        "iceWithWheelBarTracks",
+        "icyPatches",
+        "looseSnow",
+        "moist",
+        "normalWinterConditionsForPedestrians",
+        "notDry",
+        "packedSnow",
+        "rime",
+        "roadSurfaceMelting",
+        "slippery",
+        "slushOnRoad",
+        "slushStrings",
+        "snow",
+        "snowDrifts",
+        "snowOnPavement",
+        "wetAndIcyRoad",
+        "snowOnTheRoad",
+        "wetIcyPavement",
+        "streamingWater",
+        "surfaceWater",
+        "wet",
+        "other",
+        "extendedG"
+      ]
+    },
+    "WeatherRelatedRoadConditionTypeEnumG": {
+      "title": "WeatherRelatedRoadConditionTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Common.json#/$defs/WeatherRelatedRoadConditionTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
       ]
     },
     "WeightTypeEnum": {

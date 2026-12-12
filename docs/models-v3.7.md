@@ -25,9 +25,13 @@ In Go, each class is a struct of the same name. A class with subclasses also has
 ## Situation records
 
 A `SituationPublication` holds situations; each situation holds one or more situation records.
-The profile allows six record types: roadworks (`MaintenanceWorks`, `ConstructionWorks`) and four
-kinds of network management (closures and lane restrictions, speed limits, general measures such
-as temporary traffic lights, alternative routes).
+The profile allows roadworks (`MaintenanceWorks`, `ConstructionWorks`), network management
+(closures and lane restrictions, speed limits, alternative routes, instructions to road users, and
+general measures such as temporary traffic lights) and the records of traffic and safety-related
+events (accidents, queues, obstructions, poor road or weather conditions). The diagram shows the
+records of roadworks and four records of network management (`RoadOrCarriagewayOrLaneManagement`,
+`SpeedManagement`, `ReroutingManagement`, `GeneralNetworkManagement`).
+[The profile](profile.md#content) lists all records.
 
 <!-- BEGIN GENERATED view situation-records -->
 ```mermaid
@@ -49,6 +53,7 @@ classDiagram
     +situationRecordVersionTime : DateTime [1]
     +probabilityOfOccurrence : ProbabilityOfOccurrenceEnum [1]
     +severity : SeverityEnum [0..1]
+    +safetyRelatedMessage : Boolean [0..1]
     +source : Source [0..1]
     +validity : Validity [1]
     +impact : Impact [0..1]
@@ -71,6 +76,7 @@ classDiagram
     +urgentRoadworks : Boolean [0..1]
     +mobility : Mobility [0..1]
     +subjects : Subjects [0..1]
+    +maintenanceVehicles : MaintenanceVehicles [0..1]
   }
   class MaintenanceWorks {
     +roadMaintenanceType : RoadMaintenanceTypeEnum [1..*]
@@ -138,6 +144,7 @@ classDiagram
     +situationRecordVersionTime : DateTime [1]
     +probabilityOfOccurrence : ProbabilityOfOccurrenceEnum [1]
     +severity : SeverityEnum [0..1]
+    +safetyRelatedMessage : Boolean [0..1]
     +urlLink : UrlLink [0..*]
     +locationReference : LocationReference [1]
   }
@@ -226,9 +233,10 @@ classDiagram
 
 ## Location referencing
 
-The profile allows three location methods: GML line strings and OpenLR for linear locations,
-coordinates for points. GML polygons are only used for the areas of alternative routes (see
-below). `supplementaryPositionalDescription` adds the road, the carriageway and the lanes.
+The profile allows four location methods: GML linestrings and OpenLR for linear locations,
+coordinates and OpenLR for points, and GML multipolygons, which are only used for the areas of
+alternative routes (see below). `supplementaryPositionalDescription` adds the road, the carriageway
+and the lanes.
 
 <!-- BEGIN GENERATED view location-referencing -->
 ```mermaid
@@ -272,6 +280,7 @@ classDiagram
     +gmlPolygon : GmlPolygon [1..*]
   }
   class SupplementaryPositionalDescription {
+    +infrastructureDescriptor : InfrastructureDescriptorEnum [0..1]
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
     +sequentialRampNumber : NonNegativeInteger [0..1]
@@ -305,6 +314,7 @@ hard shoulder. The RTTI reference profile counts driving lanes without the hard 
 classDiagram
   direction TB
   class SupplementaryPositionalDescription {
+    +infrastructureDescriptor : InfrastructureDescriptorEnum [0..1]
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
     +sequentialRampNumber : NonNegativeInteger [0..1]

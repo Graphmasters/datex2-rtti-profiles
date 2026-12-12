@@ -59,7 +59,7 @@ classDiagram
 |---|---|---|
 | `d2LogicalModel/exchange` | — | Nicht umgewandelt: Eine v3.7-Payload hat keinen Exchange-Kopf. |
 | `SituationPublication` `lang`, `publicationTime`, `publicationCreator` | dieselben | Kopiert. |
-| `lang` der Publikation und jedes Textwerts | dasselbe | In Kleinbuchstaben geschrieben (Info `text.language`): Das JSON-Schema von v3.7 erlaubt nur Sprachcodes in Kleinbuchstaben, und Sprachcodes hängen nicht von der Schreibung ab. |
+| `lang` der Publikation und jedes Textwerts | dasselbe | In Kleinbuchstaben geschrieben (Info `text.language`): Das JSON Schema von v3.7 erlaubt nur Sprachcodes in Kleinbuchstaben, und Sprachcodes hängen nicht von der Schreibung ab. |
 | `Situation/@version` | — | Verworfen (Info): Eine Situation in v3.7 hat keine Version. |
 | `Situation/relatedSituation` | `relatedSituation/objectReference` | v3.7 verpackt den Verweis auf die andere Situation mit `id` und `version` in eine `SituationReference`. |
 | `headerInformation/urgency`, `areaOfInterest` | — | Verworfen (Info): v3.7 hat beides nicht. |
@@ -72,7 +72,7 @@ classDiagram
 | `ManagedCause`, `NonManagedCause` | `Cause` | Eine Klasse in v3.7. Eine `ManagedCause` behält ihren Verweis auf die Meldung. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Verschoben auf die Hauptfahrbahn jedes Straßenorts. |
 | `Impact/trafficConstrictionType` | `trafficConstrictionType` der Meldung | v3.7 hat es nur bei Verkehrselement-Meldungen (`TrafficElement`, zum Beispiel `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); der Importer übernimmt es dort. Bei anderen Meldungen wird es verworfen (Warnung). |
-| Meldungstypen außerhalb des RTTI-Profils (zum Beispiel `Accident`) | dieselben | Ins vollständige Modell umgewandelt; die Profilbeschränkung entfernt sie. |
+| Meldungstypen außerhalb des RTTI-Profils (zum Beispiel `PublicEvent`) | dieselben | Ins vollständige Modell umgewandelt; die Profilbeschränkung entfernt sie. |
 
 ## Orte
 

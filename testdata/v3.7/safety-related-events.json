@@ -1,0 +1,301 @@
+{
+  "payload": {
+    "modelBaseVersionG": "3",
+    "sitSituationPublication": {
+      "lang": "en",
+      "publicationTime": "2026-12-01T08:00:00Z",
+      "publicationCreator": {
+        "country": "DE",
+        "nationalIdentifier": "EXAMPLE-ROAD-AUTHORITY"
+      },
+      "situation": [
+        {
+          "idG": "example-4",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitAccident": {
+                "idG": "example-4-accident",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-12-01T07:40:00Z",
+                "situationRecordVersionTime": "2026-12-01T07:40:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "severity": {
+                  "value": "high"
+                },
+                "trafficConstrictionType": {
+                  "value": "lanesBlocked"
+                },
+                "accidentType": [
+                  {
+                    "value": "collision"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-01T07:35:00Z"
+                  }
+                },
+                "impact": {
+                  "numberOfLanesRestricted": 1,
+                  "numberOfOperationalLanes": 1
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.4101 9.8102 52.4123 9.8160"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitGeneralObstruction": {
+                "idG": "example-4-unprotected",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-12-01T07:40:00Z",
+                "situationRecordVersionTime": "2026-12-01T07:40:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "severity": {
+                  "value": "highest"
+                },
+                "safetyRelatedMessage": true,
+                "obstructionType": [
+                  {
+                    "value": "unprotectedAccidentArea"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-01T07:35:00Z"
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.4101 9.8102 52.4123 9.8160"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitAbnormalTraffic": {
+                "idG": "example-4-queue",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-12-01T07:45:00Z",
+                "situationRecordVersionTime": "2026-12-01T07:58:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "abnormalTrafficType": {
+                  "value": "queuingTraffic"
+                },
+                "queueLength": 4300,
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-01T07:45:00Z"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "example-4-accident",
+                      "versionG": "1"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3902 9.7551 52.4005 9.7840 52.4101 9.8102"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "idG": "example-5",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitVehicleObstruction": {
+                "idG": "example-5-wrong-way",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-12-01T07:52:00Z",
+                "situationRecordVersionTime": "2026-12-01T07:52:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "severity": {
+                  "value": "highest"
+                },
+                "safetyRelatedMessage": true,
+                "vehicleObstructionType": {
+                  "value": "vehicleOnWrongCarriageway"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-01T07:50:00Z"
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadNumber": "A98"
+                          }
+                        }
+                      ]
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3302 9.6101 52.3398 9.6305 52.3471 9.6512"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "idG": "example-6",
+          "headerInformation": {
+            "informationStatus": {
+              "value": "real"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitWeatherRelatedRoadConditions": {
+                "idG": "example-6-black-ice",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-12-01T05:10:00Z",
+                "situationRecordVersionTime": "2026-12-01T05:10:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "probable"
+                },
+                "severity": {
+                  "value": "high"
+                },
+                "safetyRelatedMessage": true,
+                "weatherRelatedRoadConditionType": [
+                  {
+                    "value": "blackIce"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-01T05:00:00Z",
+                    "overallEndTime": "2026-12-01T10:00:00Z"
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.2601 10.5201 52.2611 10.5243 52.2640 10.5312"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitPoorEnvironmentConditions": {
+                "idG": "example-6-fog",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-12-01T05:10:00Z",
+                "situationRecordVersionTime": "2026-12-01T05:10:00Z",
+                "probabilityOfOccurrence": {
+                  "value": "probable"
+                },
+                "severity": {
+                  "value": "medium"
+                },
+                "safetyRelatedMessage": true,
+                "poorEnvironmentType": [
+                  {
+                    "value": "denseFog"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-01T05:00:00Z",
+                    "overallEndTime": "2026-12-01T10:00:00Z"
+                  }
+                },
+                "locationReference": {
+                  "locPointLocation": {
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 52.262,
+                        "longitude": 10.527
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

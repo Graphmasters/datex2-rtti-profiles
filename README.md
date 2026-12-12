@@ -4,14 +4,18 @@ German: [README_de.md](README_de.md) · Documentation: <https://graphmasters.git
 · PDF: [English](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-en.pdf),
 [German](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-de.pdf)
 
-A DATEX II v3.7 profile for **roadworks, closures and alternative routes**, and a Go module that
-reads DATEX II v2.3 data and writes it as v3.7 XML or JSON that follows this profile.
+A DATEX II v3.7 profile for **roadworks, closures, alternative routes, and traffic and
+safety-related events**, and a Go module that reads DATEX II v2.3 data and writes it as v3.7 XML or
+JSON that follows this profile.
 
 - **Profile** (`profile/rtti-situation-v3.7/`): built with the [DATEX II webtool](https://webtool.datex2.eu/wizard)
-  from the RTTI Recommended Reference Profiles (roadworks, lane closures, road closures, bridge
-  closures, temporary traffic management) and the Part 8 enhanced rerouting. Locations are
-  coordinates, GML linestrings and OpenLR only. It is aimed at the TISA RTTI 5-Star Rating and is
-  free of licence restrictions.
+  from the RTTI Recommended Reference Profiles for roadworks, lane closures, road closures, bridge
+  closures and temporary traffic management, which are binding, and the Part 8 enhanced rerouting.
+  As optional content, without their mandatory members, it has the RTTI Recommended Reference
+  Profiles for accidents and incidents, traffic queues, poor road conditions and weather
+  conditions, and the Recommended Reference Profiles for safety-related traffic information
+  (SRTI). Locations need no location table: coordinates, GML linestrings, OpenLR and GML
+  multipolygons. It is aimed at the TISA RTTI 5-Star Rating and is free of licence restrictions.
 - **Go module** (`github.com/Graphmasters/datex2-rtti-profiles`):
   - `datex2v3`: DATEX II v3.7 structs with an XML encoder (namespace prefixes) and a JSON encoder;
   - `datex2v2`: DATEX II v2.3 structs for the vanilla model and the German profiles MDM Baustellen

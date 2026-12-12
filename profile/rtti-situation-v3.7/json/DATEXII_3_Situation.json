@@ -1,6 +1,466 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "AbnormalTraffic": {
+      "title": "AbnormalTraffic",
+      "description": "A traffic condition which is not normal.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "abnormalTrafficType": {
+          "title": "abnormalTrafficType",
+          "description": "A characterization of the nature of abnormal traffic flow, i.e. specifically relating to the nature of the traffic movement, implying a level of service.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/AbnormalTrafficTypeEnumG"
+        },
+        "queueLength": {
+          "title": "queueLength",
+          "description": "The length of a queue or the average length of queues in separate lanes due to a situation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/MetresAsNonNegativeInteger"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitAbnormalTrafficExtensionG": {
+          "title": "sitAbnormalTrafficExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "AbnormalTrafficTypeEnum": {
+      "title": "AbnormalTrafficTypeEnum",
+      "description": "Descriptive terms for abnormal traffic conditions specifically relating to the nature of the traffic movement, implying levels of service.",
+      "type": "string",
+      "enum": [
+        "stationaryTraffic",
+        "queuingTraffic",
+        "slowTraffic",
+        "heavyTraffic",
+        "unspecifiedAbnormalTraffic",
+        "other",
+        "extendedG"
+      ]
+    },
+    "AbnormalTrafficTypeEnumG": {
+      "title": "AbnormalTrafficTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/AbnormalTrafficTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "Accident": {
+      "title": "Accident",
+      "description": "Accidents are events where one or more vehicles are involved in collisions or in leaving the roadway. These include collisions between vehicles or with other road users or obstacles.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "accidentType": {
+          "title": "accidentType",
+          "description": "A characterization of the nature of the accident.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/AccidentTypeEnumG"
+          },
+          "minItems": 1
+        },
+        "collisionType": {
+          "title": "collisionType",
+          "description": "Identifies a type of collision",
+          "$ref": "DATEXII_3_Situation.json#/$defs/CollisionTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "vehicleInvolved": {
+          "title": "vehicleInvolved",
+          "description": "The vehicle involved in the accident.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/Vehicle"
+          },
+          "minItems": 0
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitAccidentExtensionG": {
+          "title": "sitAccidentExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "accidentType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "AccidentTypeEnum": {
+      "title": "AccidentTypeEnum",
+      "description": "Collection of descriptive terms for types of accidents.",
+      "type": "string",
+      "enum": [
+        "accident",
+        "accidentInvolvingHazardousMaterials",
+        "accidentInvolvingHeavyLorries",
+        "accidentInvolvingMassTransitVehicle",
+        "accidentInvolvingPublicTransport",
+        "accidentInvolvingRadioactiveMaterial",
+        "accidentInvolvingTrain",
+        "collision",
+        "multipleVehicleAccident",
+        "secondaryAccident",
+        "seriousInjuryOrFatalAccident",
+        "vehicleStuckUnderBridge",
+        "other",
+        "extendedG"
+      ]
+    },
+    "AccidentTypeEnumG": {
+      "title": "AccidentTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/AccidentTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ActivityG": {
+      "title": "ActivityG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitDisturbanceActivity": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/DisturbanceActivity"
+        }
+      }
+    },
+    "AnimalPresenceObstruction": {
+      "title": "AnimalPresenceObstruction",
+      "description": "An obstruction on the road resulting from the presence of animals.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "animalPresenceType": {
+          "title": "animalPresenceType",
+          "description": "Indicates the nature of animals present on or near the roadway.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/AnimalPresenceTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitObstructionExtensionG": {
+          "title": "sitObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitAnimalPresenceObstructionExtensionG": {
+          "title": "sitAnimalPresenceObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "animalPresenceType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "AnimalPresenceTypeEnum": {
+      "title": "AnimalPresenceTypeEnum",
+      "description": "Types of animal presence.",
+      "type": "string",
+      "enum": [
+        "animalsOnTheRoad",
+        "herdOfAnimalsOnTheRoad",
+        "largeAnimalsOnTheRoad",
+        "smallAnimalsOnTheRoad",
+        "wildAnimalsOnTheRoad",
+        "extendedG"
+      ]
+    },
+    "AnimalPresenceTypeEnumG": {
+      "title": "AnimalPresenceTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/AnimalPresenceTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "Cause": {
       "title": "Cause",
       "description": "Contains details of the cause of a record within a situation",
@@ -88,6 +548,38 @@
         },
         "extendedValueG": {
           "$ref": "DATEXII_3_Situation.json#/$defs/CauseTypeEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "CollisionTypeEnum": {
+      "title": "CollisionTypeEnum",
+      "description": "Identifies a type of collision",
+      "type": "string",
+      "enum": [
+        "collisionWithAnimal",
+        "collisionWithObstacle",
+        "collisionWithPerson",
+        "headOnCollision",
+        "headOnOrSideCollision",
+        "multipleVehicleCollision",
+        "rearCollision",
+        "sideCollision",
+        "extendedG"
+      ]
+    },
+    "CollisionTypeEnumG": {
+      "title": "CollisionTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/CollisionTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
         }
       },
       "required": [
@@ -189,6 +681,134 @@
         "value"
       ]
     },
+    "Conditions": {
+      "title": "Conditions",
+      "description": "Any conditions which have the potential to degrade normal driving conditions.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "drivingConditionType": {
+          "title": "drivingConditionType",
+          "description": "Description of the driving conditions at the specified location.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/DrivingConditionTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitConditionsExtensionG": {
+          "title": "sitConditionsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "ConditionsG": {
+      "title": "ConditionsG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/Conditions"
+        },
+        "sitNonWeatherRelatedRoadConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/NonWeatherRelatedRoadConditions"
+        },
+        "sitWeatherRelatedRoadConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/WeatherRelatedRoadConditions"
+        },
+        "sitPoorEnvironmentConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/PoorEnvironmentConditions"
+        }
+      }
+    },
     "ConstructionWorks": {
       "title": "ConstructionWorks",
       "description": "Roadworks involving the construction of new infrastructure.",
@@ -220,6 +840,11 @@
           "title": "severity",
           "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
           "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
         },
         "actionPlanIdentifier": {
           "title": "actionPlanIdentifier",
@@ -307,6 +932,10 @@
           "title": "subjects",
           "$ref": "DATEXII_3_Situation.json#/$defs/Subjects"
         },
+        "maintenanceVehicles": {
+          "title": "maintenanceVehicles",
+          "$ref": "DATEXII_3_Situation.json#/$defs/MaintenanceVehicles"
+        },
         "sitSituationRecordExtensionG": {
           "title": "sitSituationRecordExtensionG",
           "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
@@ -364,6 +993,585 @@
         "value"
       ]
     },
+    "DisturbanceActivity": {
+      "title": "DisturbanceActivity",
+      "description": "Deliberate human action of either a public disorder nature or of a situation alert type which could disrupt traffic.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "disturbanceActivityType": {
+          "title": "disturbanceActivityType",
+          "description": "Includes all situations of a public disorder type or of an alert type, with potential to disrupt traffic.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/DisturbanceActivityTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitActivityExtensionG": {
+          "title": "sitActivityExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitDisturbanceActivityExtensionG": {
+          "title": "sitDisturbanceActivityExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "disturbanceActivityType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "DisturbanceActivityTypeEnum": {
+      "title": "DisturbanceActivityTypeEnum",
+      "description": "Types of disturbance activities.",
+      "type": "string",
+      "enum": [
+        "airRaid",
+        "altercationOfVehicleOccupants",
+        "assault",
+        "assetDestruction",
+        "attack",
+        "attackOnVehicle",
+        "blockadeOrBarrier",
+        "bombAlert",
+        "crowd",
+        "demonstration",
+        "evacuation",
+        "filterBlockade",
+        "goSlowOperation",
+        "gunfireOnRoadway",
+        "illVehicleOccupants",
+        "march",
+        "peopleThrowingObjectsOnTheRoad",
+        "publicDisturbance",
+        "radioactiveLeakAlert",
+        "riot",
+        "sabotage",
+        "securityAlert",
+        "securityIncident",
+        "sightseersObstructingAccess",
+        "strike",
+        "terroristIncident",
+        "theft",
+        "toxicCloudAlert",
+        "unspecifiedAlert",
+        "other",
+        "extendedG"
+      ]
+    },
+    "DisturbanceActivityTypeEnumG": {
+      "title": "DisturbanceActivityTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/DisturbanceActivityTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "DrivingConditionTypeEnum": {
+      "title": "DrivingConditionTypeEnum",
+      "description": "Types of the perceived driving conditions.",
+      "type": "string",
+      "enum": [
+        "impossible",
+        "hazardous",
+        "normal",
+        "passableWithCare",
+        "unknown",
+        "veryHazardous",
+        "winterConditions",
+        "other",
+        "extendedG"
+      ]
+    },
+    "DrivingConditionTypeEnumG": {
+      "title": "DrivingConditionTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/DrivingConditionTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "EnvironmentalObstruction": {
+      "title": "EnvironmentalObstruction",
+      "description": "An obstruction on the road resulting from an environmental cause.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "environmentalObstructionType": {
+          "title": "environmentalObstructionType",
+          "description": "Characterization of an obstruction on the road resulting from an environmental cause.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/EnvironmentalObstructionTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitObstructionExtensionG": {
+          "title": "sitObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitEnvironmentalObstructionExtensionG": {
+          "title": "sitEnvironmentalObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "environmentalObstructionType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "EnvironmentalObstructionTypeEnum": {
+      "title": "EnvironmentalObstructionTypeEnum",
+      "description": "Types of environmental obstructions.",
+      "type": "string",
+      "enum": [
+        "avalanches",
+        "earthquakeDamage",
+        "fallenTrees",
+        "fallingIce",
+        "fallingLightIceOrSnow",
+        "flashFloods",
+        "flooding",
+        "forestFire",
+        "grassFire",
+        "landslips",
+        "mudSlide",
+        "sewerOverflow",
+        "rockfalls",
+        "seriousFire",
+        "smokeOrFumes",
+        "stormDamage",
+        "subsidence",
+        "other",
+        "extendedG"
+      ]
+    },
+    "EnvironmentalObstructionTypeEnumG": {
+      "title": "EnvironmentalObstructionTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/EnvironmentalObstructionTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "GeneralInstructionOrMessageToRoadUsers": {
+      "title": "GeneralInstructionOrMessageToRoadUsers",
+      "description": "General instruction and/or message that is issued by the network/road operator which is applicable to drivers and sometimes passengers.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "actionPlanIdentifier": {
+          "title": "actionPlanIdentifier",
+          "description": "The identifier of the traffic management action plan to which this action relates.",
+          "$ref": "DATEXII_3_Common.json#/$defs/String"
+        },
+        "operatorActionStatus": {
+          "title": "operatorActionStatus",
+          "description": "The status of the defined operator action.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/OperatorActionStatusEnumG"
+        },
+        "complianceOption": {
+          "title": "complianceOption",
+          "description": "Defines whether the network management instruction or the control resulting from a network management action is advisory or mandatory.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ComplianceOptionEnumG"
+        },
+        "applicableForTrafficDirection": {
+          "title": "applicableForTrafficDirection",
+          "description": "The ultimate traffic direction to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_LocationReferencing.json#/$defs/DirectionEnumG"
+          },
+          "minItems": 0
+        },
+        "applicableForTrafficType": {
+          "title": "applicableForTrafficType",
+          "description": "The type of traffic to which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/TrafficTypeEnumG"
+          },
+          "minItems": 0
+        },
+        "generalInstructionToRoadUsersType": {
+          "title": "generalInstructionToRoadUsersType",
+          "description": "General instruction that is issued by the network/road operator which is applicable to drivers and sometimes passengers.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralInstructionToRoadUsersTypeEnumG"
+        },
+        "generalMessageToRoadUsers": {
+          "title": "generalMessageToRoadUsers",
+          "description": "General message that is issued by the network/road operator which is applicable to drivers and sometimes passengers, e.g. details about an amber alert (missing or abducted child alert).",
+          "$ref": "DATEXII_3_Common.json#/$defs/MultilingualString"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "forVehiclesWithCharacteristicsOf": {
+          "title": "forVehiclesWithCharacteristicsOf",
+          "description": "The characteristics of those vehicles for which the network management is applicable.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/VehicleCharacteristics"
+          },
+          "minItems": 0
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitOperatorActionExtensionG": {
+          "title": "sitOperatorActionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitNetworkManagementExtensionG": {
+          "title": "sitNetworkManagementExtensionG",
+          "$ref": "DATEXII_3_Situation.json#/$defs/NetworkManagementExtensionTypeG"
+        },
+        "sitGeneralInstructionOrMessageToRoadUsersExtensionG": {
+          "title": "sitGeneralInstructionOrMessageToRoadUsersExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "complianceOption",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "GeneralInstructionToRoadUsersTypeEnum": {
+      "title": "GeneralInstructionToRoadUsersTypeEnum",
+      "description": "General instructions that may be issued to road users (specifically drivers and sometimes passengers) by an operator or operational system in support of network management activities or emergency situations.",
+      "type": "string",
+      "enum": [
+        "allowEmergencyVehiclesToPass",
+        "approachWithCare",
+        "avoidTheArea",
+        "closeAllWindowsTurnOffHeaterAndVents",
+        "crossJunctionWithCare",
+        "doNotAllowUnnecessaryGaps",
+        "doNotLeaveYourVehicle",
+        "doNotThrowOutAnyBurningObjects",
+        "doNotUseNavigationSystems",
+        "driveCarefully",
+        "driveWithExtremeCaution",
+        "flashYourLights",
+        "followTheVehicleInFrontSmoothly",
+        "increaseNormalFollowingDistance",
+        "inEmergencyWaitForPatrolService",
+        "keepYourDistance",
+        "leaveYourVehicleProceedToNextSafePlace",
+        "noNakedFlames",
+        "noOvertaking",
+        "noSmoking",
+        "noStopping",
+        "noUturns",
+        "observeAmberAlert",
+        "observeSignals",
+        "observeSigns",
+        "onlyTravelIfAbsolutelyNecessary",
+        "overtakeWithCare",
+        "pullOverToTheEdgeOfTheRoadway",
+        "stopAtNextSafePlace",
+        "stopAtNextServiceArea",
+        "switchOffEngine",
+        "switchOffMobilePhonesAndTwoWayRadios",
+        "testYourBrakes",
+        "useBusService",
+        "useFogLights",
+        "useHazardWarningLights",
+        "useHeadlights",
+        "useRailService",
+        "useTramService",
+        "useUndergroundService",
+        "waitForEscortVehicle",
+        "other",
+        "extendedG"
+      ]
+    },
+    "GeneralInstructionToRoadUsersTypeEnumExtensionTypeG": {
+      "title": "GeneralInstructionToRoadUsersTypeEnumExtensionTypeG",
+      "type": "string"
+    },
+    "GeneralInstructionToRoadUsersTypeEnumG": {
+      "title": "GeneralInstructionToRoadUsersTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralInstructionToRoadUsersTypeEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralInstructionToRoadUsersTypeEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "GeneralNetworkManagement": {
       "title": "GeneralNetworkManagement",
       "description": "Network management action that is instigated either manually or automatically by the network/road operator.  Compliance with any resulting control may be advisory or mandatory.",
@@ -395,6 +1603,11 @@
           "title": "severity",
           "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
           "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
         },
         "actionPlanIdentifier": {
           "title": "actionPlanIdentifier",
@@ -547,6 +1760,123 @@
         "value"
       ]
     },
+    "GeneralObstruction": {
+      "title": "GeneralObstruction",
+      "description": "Any stationary or moving obstacle of a physical nature, other than of an animal, vehicle, environmental, or damaged equipment nature.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "obstructionType": {
+          "title": "obstructionType",
+          "description": "Characterization of the type of general obstruction.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/ObstructionTypeEnumG"
+          },
+          "minItems": 1
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitObstructionExtensionG": {
+          "title": "sitObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitGeneralObstructionExtensionG": {
+          "title": "sitGeneralObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "obstructionType",
+        "validity",
+        "locationReference"
+      ]
+    },
     "Impact": {
       "title": "Impact",
       "description": "An assessment of the impact that an event or operator action defined by the situation record has on the driving conditions.",
@@ -584,6 +1914,211 @@
         }
       }
     },
+    "InfrastructureDamageObstruction": {
+      "title": "InfrastructureDamageObstruction",
+      "description": "An obstruction on the road resulting from the failure or damage of infrastructure on, under, above or close to the road.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "infrastructureDamageType": {
+          "title": "infrastructureDamageType",
+          "description": "Characterization of an obstruction on the road resulting from the failure or damage of infrastructure on, under, above or close to the road.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/InfrastructureDamageTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitObstructionExtensionG": {
+          "title": "sitObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitInfrastructureDamageObstructionExtensionG": {
+          "title": "sitInfrastructureDamageObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "infrastructureDamageType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "InfrastructureDamageTypeEnum": {
+      "title": "InfrastructureDamageTypeEnum",
+      "description": "Types of infrastructure damage which may have an effect on the road network.",
+      "type": "string",
+      "enum": [
+        "burstPipe",
+        "burstWaterMain",
+        "collapsedSewer",
+        "damagedBridge",
+        "damagedCrashBarrier",
+        "damagedFlyover",
+        "damagedGallery",
+        "damagedGantry",
+        "damagedRoadSurface",
+        "damagedTunnel",
+        "damagedViaduct",
+        "fallenPowerCables",
+        "gasLeak",
+        "weakBridge",
+        "other",
+        "extendedG"
+      ]
+    },
+    "InfrastructureDamageTypeEnumExtensionTypeG": {
+      "title": "InfrastructureDamageTypeEnumExtensionTypeG",
+      "type": "string"
+    },
+    "InfrastructureDamageTypeEnumG": {
+      "title": "InfrastructureDamageTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/InfrastructureDamageTypeEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/InfrastructureDamageTypeEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "MaintenanceVehicleActionsEnum": {
+      "title": "MaintenanceVehicleActionsEnum",
+      "description": "Types of maintenance vehicle actions associated with roadworks.",
+      "type": "string",
+      "enum": [
+        "maintenanceAction",
+        "maintenanceVehiclesMergingIntoTrafficFlow",
+        "slowMoving",
+        "stoppingToServiceEquipments",
+        "extendedG"
+      ]
+    },
+    "MaintenanceVehicleActionsEnumG": {
+      "title": "MaintenanceVehicleActionsEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/MaintenanceVehicleActionsEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "MaintenanceVehicles": {
+      "title": "MaintenanceVehicles",
+      "description": "Details of the maintenance vehicles involved in the roadworks activity.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maintenanceVehicleActions": {
+          "title": "maintenanceVehicleActions",
+          "description": "The actions of the maintenance vehicles associated with the roadworks activities.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/MaintenanceVehicleActionsEnumG"
+          },
+          "minItems": 0
+        },
+        "sitMaintenanceVehiclesExtensionG": {
+          "title": "sitMaintenanceVehiclesExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      }
+    },
     "MaintenanceWorks": {
       "title": "MaintenanceWorks",
       "description": "Roadworks involving the maintenance or installation of infrastructure.",
@@ -615,6 +2150,11 @@
           "title": "severity",
           "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
           "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
         },
         "actionPlanIdentifier": {
           "title": "actionPlanIdentifier",
@@ -705,6 +2245,10 @@
         "subjects": {
           "title": "subjects",
           "$ref": "DATEXII_3_Situation.json#/$defs/Subjects"
+        },
+        "maintenanceVehicles": {
+          "title": "maintenanceVehicles",
+          "$ref": "DATEXII_3_Situation.json#/$defs/MaintenanceVehicles"
         },
         "sitSituationRecordExtensionG": {
           "title": "sitSituationRecordExtensionG",
@@ -807,10 +2351,249 @@
         "sitSpeedManagement": {
           "$ref": "DATEXII_3_Situation.json#/$defs/SpeedManagement"
         },
+        "sitGeneralInstructionOrMessageToRoadUsers": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralInstructionOrMessageToRoadUsers"
+        },
         "sitGeneralNetworkManagement": {
           "$ref": "DATEXII_3_Situation.json#/$defs/GeneralNetworkManagement"
         }
       }
+    },
+    "NonWeatherRelatedRoadConditions": {
+      "title": "NonWeatherRelatedRoadConditions",
+      "description": "Road surface conditions that are not related to the weather but which may affect driving conditions.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "drivingConditionType": {
+          "title": "drivingConditionType",
+          "description": "Description of the driving conditions at the specified location.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/DrivingConditionTypeEnumG"
+        },
+        "nonWeatherRelatedRoadConditionType": {
+          "title": "nonWeatherRelatedRoadConditionType",
+          "description": "The type of road conditions which are not related to the weather.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/NonWeatherRelatedRoadConditionTypeEnumG"
+          },
+          "minItems": 1
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitConditionsExtensionG": {
+          "title": "sitConditionsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitRoadSurfaceConditionsExtensionG": {
+          "title": "sitRoadSurfaceConditionsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitNonWeatherRelatedRoadConditionsExtensionG": {
+          "title": "sitNonWeatherRelatedRoadConditionsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "nonWeatherRelatedRoadConditionType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "NonWeatherRelatedRoadConditionTypeEnum": {
+      "title": "NonWeatherRelatedRoadConditionTypeEnum",
+      "description": "Types of road surface conditions which are not related to the weather.",
+      "type": "string",
+      "enum": [
+        "dieselOnRoad",
+        "leavesOnRoad",
+        "looseChippings",
+        "looseSandOnRoad",
+        "mudOnRoad",
+        "oilOnRoad",
+        "petrolOnRoad",
+        "roadMarkingNotPresent",
+        "roadSurfaceInPoorCondition",
+        "slipperyRoad",
+        "other",
+        "extendedG"
+      ]
+    },
+    "NonWeatherRelatedRoadConditionTypeEnumG": {
+      "title": "NonWeatherRelatedRoadConditionTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/NonWeatherRelatedRoadConditionTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "ObstructionG": {
+      "title": "ObstructionG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitInfrastructureDamageObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/InfrastructureDamageObstruction"
+        },
+        "sitEnvironmentalObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/EnvironmentalObstruction"
+        },
+        "sitAnimalPresenceObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/AnimalPresenceObstruction"
+        },
+        "sitGeneralObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralObstruction"
+        },
+        "sitVehicleObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/VehicleObstruction"
+        }
+      }
+    },
+    "ObstructionTypeEnum": {
+      "title": "ObstructionTypeEnum",
+      "description": "Types of obstructions on the roadway.",
+      "type": "string",
+      "enum": [
+        "airCrash",
+        "childrenOnRoadway",
+        "clearanceWork",
+        "craneOperating",
+        "cyclistsOnRoadway",
+        "debris",
+        "explosion",
+        "explosionHazard",
+        "hazardsOnTheRoad",
+        "incident",
+        "industrialAccident",
+        "objectOnTheRoad",
+        "objectsFallingFromMovingVehicle",
+        "obstructionOnTheRoad",
+        "peopleOnRoadway",
+        "railCrash",
+        "rescueAndRecoveryWork",
+        "severeFrostDamagedRoadway",
+        "shedLoad",
+        "snowAndIceDebris",
+        "spillageOccurringFromMovingVehicle",
+        "spillageOnTheRoad",
+        "unprotectedAccidentArea",
+        "other",
+        "extendedG"
+      ]
+    },
+    "ObstructionTypeEnumExtensionTypeG": {
+      "title": "ObstructionTypeEnumExtensionTypeG",
+      "type": "string"
+    },
+    "ObstructionTypeEnumG": {
+      "title": "ObstructionTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ObstructionTypeEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/ObstructionTypeEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
     },
     "OperatorActionG": {
       "title": "OperatorActionG",
@@ -826,6 +2609,9 @@
         },
         "sitSpeedManagement": {
           "$ref": "DATEXII_3_Situation.json#/$defs/SpeedManagement"
+        },
+        "sitGeneralInstructionOrMessageToRoadUsers": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralInstructionOrMessageToRoadUsers"
         },
         "sitGeneralNetworkManagement": {
           "$ref": "DATEXII_3_Situation.json#/$defs/GeneralNetworkManagement"
@@ -860,6 +2646,203 @@
       "properties": {
         "value": {
           "$ref": "DATEXII_3_Situation.json#/$defs/OperatorActionStatusEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "PoorEnvironmentConditions": {
+      "title": "PoorEnvironmentConditions",
+      "description": "Any environmental conditions which may be affecting the driving conditions on the road.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "drivingConditionType": {
+          "title": "drivingConditionType",
+          "description": "Description of the driving conditions at the specified location.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/DrivingConditionTypeEnumG"
+        },
+        "poorEnvironmentType": {
+          "title": "poorEnvironmentType",
+          "description": "The type of environment condition which is affecting driving conditions.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/PoorEnvironmentTypeEnumG"
+          },
+          "minItems": 1
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitConditionsExtensionG": {
+          "title": "sitConditionsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitPoorEnvironmentConditionsExtensionG": {
+          "title": "sitPoorEnvironmentConditionsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "poorEnvironmentType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "PoorEnvironmentTypeEnum": {
+      "title": "PoorEnvironmentTypeEnum",
+      "description": "Types of poor environmental conditions.",
+      "type": "string",
+      "enum": [
+        "badWeather",
+        "blizzard",
+        "blowingDust",
+        "blowingSnow",
+        "crosswinds",
+        "damagingHail",
+        "denseFog",
+        "eclipse",
+        "extremeCold",
+        "extremeHeat",
+        "fog",
+        "freezingFog",
+        "frost",
+        "gales",
+        "gustyWinds",
+        "hail",
+        "heavyFrost",
+        "heavyRain",
+        "heavySnowfall",
+        "hurricaneForceWinds",
+        "lowSunGlare",
+        "moderateFog",
+        "nearbyFire",
+        "nearbyFlooding",
+        "ozonePollution",
+        "pollution",
+        "patchyFog",
+        "precipitationInTheArea",
+        "rain",
+        "rainChangingToSnow",
+        "sandStorms",
+        "severeExhaustPollution",
+        "severeSmog",
+        "showers",
+        "sleet",
+        "smogAlert",
+        "smokeHazard",
+        "snowChangingToRain",
+        "snowfall",
+        "sprayHazard",
+        "stormForceWinds",
+        "strongGustsOfWind",
+        "strongWinds",
+        "swarmsOfInsects",
+        "temperatureFalling",
+        "thunderstorms",
+        "tornadoes",
+        "veryStrongGustsOfWind",
+        "visibilityReduced",
+        "whiteOut",
+        "winterStorm",
+        "extendedG"
+      ]
+    },
+    "PoorEnvironmentTypeEnumG": {
+      "title": "PoorEnvironmentTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/PoorEnvironmentTypeEnum"
         },
         "extendedValueG": {
           "type": "string"
@@ -927,6 +2910,11 @@
           "title": "severity",
           "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
           "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
         },
         "actionPlanIdentifier": {
           "title": "actionPlanIdentifier",
@@ -1201,6 +3189,11 @@
           "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
           "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
         },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
         "actionPlanIdentifier": {
           "title": "actionPlanIdentifier",
           "description": "The identifier of the traffic management action plan to which this action relates.",
@@ -1372,6 +3365,20 @@
       "required": [
         "value"
       ]
+    },
+    "RoadSurfaceConditionsG": {
+      "title": "RoadSurfaceConditionsG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitNonWeatherRelatedRoadConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/NonWeatherRelatedRoadConditions"
+        },
+        "sitWeatherRelatedRoadConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/WeatherRelatedRoadConditions"
+        }
+      }
     },
     "RoadworksDurationEnum": {
       "title": "RoadworksDurationEnum",
@@ -1578,6 +3585,42 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "sitInfrastructureDamageObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/InfrastructureDamageObstruction"
+        },
+        "sitEnvironmentalObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/EnvironmentalObstruction"
+        },
+        "sitAnimalPresenceObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/AnimalPresenceObstruction"
+        },
+        "sitGeneralObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralObstruction"
+        },
+        "sitVehicleObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/VehicleObstruction"
+        },
+        "sitDisturbanceActivity": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/DisturbanceActivity"
+        },
+        "sitAbnormalTraffic": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/AbnormalTraffic"
+        },
+        "sitAccident": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/Accident"
+        },
+        "sitConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/Conditions"
+        },
+        "sitNonWeatherRelatedRoadConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/NonWeatherRelatedRoadConditions"
+        },
+        "sitWeatherRelatedRoadConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/WeatherRelatedRoadConditions"
+        },
+        "sitPoorEnvironmentConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/PoorEnvironmentConditions"
+        },
         "sitReroutingManagement": {
           "$ref": "DATEXII_3_Situation.json#/$defs/ReroutingManagement"
         },
@@ -1586,6 +3629,9 @@
         },
         "sitSpeedManagement": {
           "$ref": "DATEXII_3_Situation.json#/$defs/SpeedManagement"
+        },
+        "sitGeneralInstructionOrMessageToRoadUsers": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralInstructionOrMessageToRoadUsers"
         },
         "sitGeneralNetworkManagement": {
           "$ref": "DATEXII_3_Situation.json#/$defs/GeneralNetworkManagement"
@@ -1717,6 +3763,11 @@
           "title": "severity",
           "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
           "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
         },
         "actionPlanIdentifier": {
           "title": "actionPlanIdentifier",
@@ -1951,6 +4002,80 @@
         "value"
       ]
     },
+    "TrafficConstrictionTypeEnum": {
+      "title": "TrafficConstrictionTypeEnum",
+      "description": "Types of constriction to which traffic is subjected as a result of an event.",
+      "type": "string",
+      "enum": [
+        "carriagewayBlocked",
+        "carriagewayPartiallyObstructed",
+        "lanesBlocked",
+        "lanesPartiallyObstructed",
+        "roadBlocked",
+        "roadPartiallyObstructed",
+        "extendedG"
+      ]
+    },
+    "TrafficConstrictionTypeEnumG": {
+      "title": "TrafficConstrictionTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "TrafficElementG": {
+      "title": "TrafficElementG",
+      "description": "Only one of the properties shall be used in an instance.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sitInfrastructureDamageObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/InfrastructureDamageObstruction"
+        },
+        "sitEnvironmentalObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/EnvironmentalObstruction"
+        },
+        "sitAnimalPresenceObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/AnimalPresenceObstruction"
+        },
+        "sitGeneralObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/GeneralObstruction"
+        },
+        "sitVehicleObstruction": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/VehicleObstruction"
+        },
+        "sitDisturbanceActivity": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/DisturbanceActivity"
+        },
+        "sitAbnormalTraffic": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/AbnormalTraffic"
+        },
+        "sitAccident": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/Accident"
+        },
+        "sitConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/Conditions"
+        },
+        "sitNonWeatherRelatedRoadConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/NonWeatherRelatedRoadConditions"
+        },
+        "sitWeatherRelatedRoadConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/WeatherRelatedRoadConditions"
+        },
+        "sitPoorEnvironmentConditions": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/PoorEnvironmentConditions"
+        }
+      }
+    },
     "TrafficTypeEnum": {
       "title": "TrafficTypeEnum",
       "description": "Types of traffic, mostly classified by its destination type.",
@@ -1990,6 +4115,302 @@
       },
       "required": [
         "value"
+      ]
+    },
+    "VehicleObstruction": {
+      "title": "VehicleObstruction",
+      "description": "An obstruction on the road caused by one or more vehicles.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "vehicleObstructionType": {
+          "title": "vehicleObstructionType",
+          "description": "Characterization of an obstruction on the road caused by one or more vehicles.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/VehicleObstructionTypeEnumG"
+        },
+        "involvedVehicleType": {
+          "title": "involvedVehicleType",
+          "description": "Type of vehicle involved",
+          "$ref": "DATEXII_3_Common.json#/$defs/VehicleTypeEnumG"
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitObstructionExtensionG": {
+          "title": "sitObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitVehicleObstructionExtensionG": {
+          "title": "sitVehicleObstructionExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "vehicleObstructionType",
+        "validity",
+        "locationReference"
+      ]
+    },
+    "VehicleObstructionTypeEnum": {
+      "title": "VehicleObstructionTypeEnum",
+      "description": "Types of obstructions involving vehicles.",
+      "type": "string",
+      "enum": [
+        "abandonedVehicle",
+        "abnormalLoad",
+        "brokenDownVehicle",
+        "convoy",
+        "damagedVehicle",
+        "dangerousSlowMovingVehicle",
+        "emergencyVehicle",
+        "highSpeedEmergencyVehicle",
+        "longLoad",
+        "highSpeedChase",
+        "medicalEmergency",
+        "militaryConvoy",
+        "overheightVehicle",
+        "prohibitedVehicleOnTheRoad",
+        "recklessDriver",
+        "slowVehicle",
+        "specialPermitTransport",
+        "trackedVehicle",
+        "unlitVehicleOnTheRoad",
+        "vehicleOnFire",
+        "vehicleCarryingHazardousMaterials",
+        "vehicleInDifficulty",
+        "vehicleOnWrongCarriageway",
+        "vehicleStuck",
+        "vehicleWithOverheightLoad",
+        "vehicleWithOverwideLoad",
+        "winterMaintetanceVehicleInTransfer",
+        "other",
+        "extendedG"
+      ]
+    },
+    "VehicleObstructionTypeEnumG": {
+      "title": "VehicleObstructionTypeEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_Situation.json#/$defs/VehicleObstructionTypeEnum"
+        },
+        "extendedValueG": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "WeatherRelatedRoadConditions": {
+      "title": "WeatherRelatedRoadConditions",
+      "description": "Road surface conditions that are related to the weather which may affect the driving conditions, such as ice, snow or water.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idG": {
+          "type": "string"
+        },
+        "versionG": {
+          "type": "string"
+        },
+        "situationRecordCreationTime": {
+          "title": "situationRecordCreationTime",
+          "description": "The date/time that the SituationRecord object (the first version of the record) was created by the original supplier.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "situationRecordVersionTime": {
+          "title": "situationRecordVersionTime",
+          "description": "The date/time that this current version of the SituationRecord within the situation was written into the database of the supplier which is involved in the data exchange. Identity and version of record are defined by the class stereotype implementation.",
+          "$ref": "DATEXII_3_Common.json#/$defs/DateTime"
+        },
+        "probabilityOfOccurrence": {
+          "title": "probabilityOfOccurrence",
+          "description": "An assessment of the degree of likelihood that the reported event will occur.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/ProbabilityOfOccurrenceEnumG"
+        },
+        "severity": {
+          "title": "severity",
+          "description": "The assessment of the impact (in terms of severity) that this element of the situation is having, or will have, on the traffic flow as perceived by the supplier.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/SeverityEnumG"
+        },
+        "safetyRelatedMessage": {
+          "title": "safetyRelatedMessage",
+          "description": "Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.",
+          "$ref": "DATEXII_3_Common.json#/$defs/Boolean"
+        },
+        "trafficConstrictionType": {
+          "title": "trafficConstrictionType",
+          "description": "The type of constriction to which traffic is subjected as a result of an unplanned event",
+          "$ref": "DATEXII_3_Situation.json#/$defs/TrafficConstrictionTypeEnumG"
+        },
+        "drivingConditionType": {
+          "title": "drivingConditionType",
+          "description": "Description of the driving conditions at the specified location.",
+          "$ref": "DATEXII_3_Situation.json#/$defs/DrivingConditionTypeEnumG"
+        },
+        "weatherRelatedRoadConditionType": {
+          "title": "weatherRelatedRoadConditionType",
+          "description": "The type of road surface condition that is related to the weather which is affecting the driving conditions.",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/WeatherRelatedRoadConditionTypeEnumG"
+          },
+          "minItems": 1
+        },
+        "source": {
+          "title": "source",
+          "$ref": "DATEXII_3_Common.json#/$defs/Source"
+        },
+        "validity": {
+          "title": "validity",
+          "$ref": "DATEXII_3_Common.json#/$defs/Validity"
+        },
+        "impact": {
+          "title": "impact",
+          "description": "Impact of the situation element",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Impact"
+        },
+        "cause": {
+          "title": "cause",
+          "$ref": "DATEXII_3_Situation.json#/$defs/Cause"
+        },
+        "generalPublicComment": {
+          "title": "generalPublicComment",
+          "description": "A comment which may be freely distributed to the general public",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Situation.json#/$defs/Comment"
+          },
+          "minItems": 0
+        },
+        "urlLink": {
+          "title": "urlLink",
+          "type": "array",
+          "items": {
+            "$ref": "DATEXII_3_Common.json#/$defs/UrlLink"
+          },
+          "minItems": 0
+        },
+        "locationReference": {
+          "title": "locationReference",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/LocationReferenceG"
+        },
+        "sitSituationRecordExtensionG": {
+          "title": "sitSituationRecordExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitTrafficElementExtensionG": {
+          "title": "sitTrafficElementExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitConditionsExtensionG": {
+          "title": "sitConditionsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitRoadSurfaceConditionsExtensionG": {
+          "title": "sitRoadSurfaceConditionsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        },
+        "sitWeatherRelatedRoadConditionsExtensionG": {
+          "title": "sitWeatherRelatedRoadConditionsExtensionG",
+          "$ref": "DATEXII_3_Common.json#/$defs/ExtensionTypeG"
+        }
+      },
+      "required": [
+        "idG",
+        "versionG",
+        "probabilityOfOccurrence",
+        "situationRecordCreationTime",
+        "situationRecordVersionTime",
+        "weatherRelatedRoadConditionType",
+        "validity",
+        "locationReference"
       ]
     }
   }

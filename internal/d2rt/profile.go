@@ -261,9 +261,18 @@ func (w *profileWalker) holdsScalar(t reflect.Type) bool {
 // values checks the values of a member; in restrict mode it removes those that are not allowed.
 func (w *profileWalker) values(f *fieldMeta, fv reflect.Value, member ProfileMember) {
 	if f.slice {
+		// An element of an all-optional class that restricting leaves without content is removed,
+		// as below for a single element.
+		prunable := w.restrict && member.Min == 0 && f.elem.Kind() == reflect.Struct && w.allOptional(f.elem)
 		kept := reflect.MakeSlice(fv.Type(), 0, fv.Len())
 		for i := 0; i < fv.Len(); i++ {
-			if w.value(f, fv.Index(i), member) || !w.restrict {
+			ev := reflect.Indirect(fv.Index(i)) // invalid for a nil pointer
+			hadContent := prunable && ev.IsValid() && !ev.IsZero()
+			ok := w.value(f, fv.Index(i), member)
+			if hadContent && ev.IsZero() {
+				ok = false
+			}
+			if ok || !w.restrict {
 				kept = reflect.Append(kept, fv.Index(i))
 			}
 		}

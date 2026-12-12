@@ -448,6 +448,53 @@
         "value"
       ]
     },
+    "InfrastructureDescriptorEnum": {
+      "title": "InfrastructureDescriptorEnum",
+      "description": "Descriptor identifying infrastructure to help to identify a specific location.",
+      "type": "string",
+      "enum": [
+        "atMotorwayInterchange",
+        "atRestArea",
+        "atServiceArea",
+        "atTollPlaza",
+        "atTunnelEntryOrExit",
+        "inGallery",
+        "inTunnel",
+        "onBridge",
+        "onConnector",
+        "onElevatedSection",
+        "onFlyover",
+        "onIceRoad",
+        "onLevelCrossing",
+        "onLinkRoad",
+        "onRoundabout",
+        "onTheRoadway",
+        "onUndergroundSection",
+        "onUnderpass",
+        "withinJunction",
+        "extendedG"
+      ]
+    },
+    "InfrastructureDescriptorEnumExtensionTypeG": {
+      "title": "InfrastructureDescriptorEnumExtensionTypeG",
+      "type": "string"
+    },
+    "InfrastructureDescriptorEnumG": {
+      "title": "InfrastructureDescriptorEnumG",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/InfrastructureDescriptorEnum"
+        },
+        "extendedValueG": {
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/InfrastructureDescriptorEnumExtensionTypeG"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
     "ItineraryByIndexedLocations": {
       "title": "ItineraryByIndexedLocations",
       "description": "Multiple physically separate locations arranged as an ordered set that defines an itinerary or route. The index qualifier indicates the order.",
@@ -1481,6 +1528,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "infrastructureDescriptor": {
+          "title": "infrastructureDescriptor",
+          "description": "Descriptor which identifies infrastructure to help identify the specific location.",
+          "$ref": "DATEXII_3_LocationReferencing.json#/$defs/InfrastructureDescriptorEnumG"
+        },
         "lengthAffected": {
           "title": "lengthAffected",
           "description": "This indicates the length (measured in metres) of carriageway (and lanes) affected by the associated traffic element.",

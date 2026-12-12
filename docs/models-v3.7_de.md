@@ -3,7 +3,7 @@
 English: [DATEX II v3.7 model of the profile](models-v3.7.md)
 
 Die Diagramme zeigen die Klassen des Profils `rtti-situation-v3.7` und die Attribute, die das
-Profil erlaubt. `internal/gen` erzeugt sie aus dem XML-Schema des Profils. Sie passen deshalb immer
+Profil erlaubt. `internal/gen` erzeugt sie aus dem XML Schema des Profils. Sie passen deshalb immer
 zu den Go-Typen in `datex2v3` und zur Profiltabelle in `datex2v3/rtti`. Ein Test schlägt fehl, wenn
 ein Diagramm veraltet ist.
 
@@ -25,10 +25,14 @@ Namensregeln stehen in der Paketdokumentation von `datex2v3`.
 ## Situationsmeldungen
 
 Eine `SituationPublication` enthält Situationen, jede Situation eine oder mehrere
-Situationsmeldungen (`SituationRecord`). Das Profil erlaubt sechs Meldungsarten: Baustellen
-(`MaintenanceWorks`, `ConstructionWorks`) und vier Arten von Verkehrsmaßnahmen (Sperrungen und
-Fahrstreifeneinschränkungen, Geschwindigkeitsbegrenzungen, allgemeine Maßnahmen wie
-Baustellenampeln, Alternativrouten).
+Situationsmeldungen (`SituationRecord`). Das Profil erlaubt Baustellen (`MaintenanceWorks`,
+`ConstructionWorks`), Verkehrsmaßnahmen (Sperrungen und Fahrstreifeneinschränkungen,
+Geschwindigkeitsbeschränkungen, Alternativrouten, Hinweise an Verkehrsteilnehmer und allgemeine
+Maßnahmen wie Baustellenampeln) und die Meldungen verkehrs- und sicherheitsrelevanter Ereignisse
+(Unfälle, Staus, Hindernisse, schlechte Straßen- oder Wetterverhältnisse). Das Diagramm zeigt die
+Meldungen für Baustellen und vier Meldungen für Verkehrsmaßnahmen
+(`RoadOrCarriagewayOrLaneManagement`, `SpeedManagement`, `ReroutingManagement`,
+`GeneralNetworkManagement`). [Das Profil](profile_de.md#inhalt) listet alle Meldungen.
 
 <!-- BEGIN GENERATED view situation-records -->
 ```mermaid
@@ -50,6 +54,7 @@ classDiagram
     +situationRecordVersionTime : DateTime [1]
     +probabilityOfOccurrence : ProbabilityOfOccurrenceEnum [1]
     +severity : SeverityEnum [0..1]
+    +safetyRelatedMessage : Boolean [0..1]
     +source : Source [0..1]
     +validity : Validity [1]
     +impact : Impact [0..1]
@@ -72,6 +77,7 @@ classDiagram
     +urgentRoadworks : Boolean [0..1]
     +mobility : Mobility [0..1]
     +subjects : Subjects [0..1]
+    +maintenanceVehicles : MaintenanceVehicles [0..1]
   }
   class MaintenanceWorks {
     +roadMaintenanceType : RoadMaintenanceTypeEnum [1..*]
@@ -125,7 +131,7 @@ classDiagram
 ## Einzelheiten einer Meldung
 
 Jede Meldung hat eine Gültigkeit, eine Eintrittswahrscheinlichkeit und einen Ort.
-`Cause.managedCause` verbindet eine Verkehrsmaßnahme (etwa eine Geschwindigkeitsbegrenzung) mit
+`Cause.managedCause` verbindet eine Verkehrsmaßnahme (etwa eine Geschwindigkeitsbeschränkung) mit
 der Baustelle, die sie verursacht.
 
 <!-- BEGIN GENERATED view record-details -->
@@ -140,6 +146,7 @@ classDiagram
     +situationRecordVersionTime : DateTime [1]
     +probabilityOfOccurrence : ProbabilityOfOccurrenceEnum [1]
     +severity : SeverityEnum [0..1]
+    +safetyRelatedMessage : Boolean [0..1]
     +urlLink : UrlLink [0..*]
     +locationReference : LocationReference [1]
   }
@@ -228,9 +235,9 @@ classDiagram
 
 ## Ortsreferenzierung
 
-Das Profil erlaubt drei Verfahren: GML-Linien und OpenLR für Strecken, Koordinaten für Punkte.
-GML-Polygone dienen nur für die Gebiete von Alternativrouten (siehe unten).
-`supplementaryPositionalDescription` ergänzt Straße, Fahrbahn und Fahrstreifen.
+Das Profil erlaubt vier Verfahren: GML-Linestrings und OpenLR für Strecken, Koordinaten und
+OpenLR für Punkte sowie GML-Multipolygone, die nur die Gebiete von Alternativrouten beschreiben
+(siehe unten). `supplementaryPositionalDescription` ergänzt Straße, Fahrbahn und Fahrstreifen.
 
 <!-- BEGIN GENERATED view location-referencing -->
 ```mermaid
@@ -274,6 +281,7 @@ classDiagram
     +gmlPolygon : GmlPolygon [1..*]
   }
   class SupplementaryPositionalDescription {
+    +infrastructureDescriptor : InfrastructureDescriptorEnum [0..1]
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
     +sequentialRampNumber : NonNegativeInteger [0..1]
@@ -307,6 +315,7 @@ Eine `lane` für ihn trägt nur `laneUsage` `hardShoulder`.
 classDiagram
   direction TB
   class SupplementaryPositionalDescription {
+    +infrastructureDescriptor : InfrastructureDescriptorEnum [0..1]
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
     +sequentialRampNumber : NonNegativeInteger [0..1]

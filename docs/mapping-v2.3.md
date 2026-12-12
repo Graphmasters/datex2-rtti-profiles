@@ -69,7 +69,7 @@ classDiagram
 | `ManagedCause`, `NonManagedCause` | `Cause` | One v3.7 class. A managed cause keeps its reference to the record. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Moved to the main carriageway of each road location. |
 | `Impact/trafficConstrictionType` | `trafficConstrictionType` of the record | v3.7 has it only on traffic element records (`TrafficElement`, for example `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); the importer copies it there. On other records it is dropped (warning). |
-| record types outside the RTTI profile (for example `Accident`) | the same | Converted into the full model; the profile restriction removes them. |
+| record types outside the RTTI profile (for example `PublicEvent`) | the same | Converted into the full model; the profile restriction removes them. |
 
 ## Locations
 
@@ -119,7 +119,7 @@ classDiagram
 | `affectedCarriagewayAndLanes` | `carriageway` | One carriageway each. `lane1`…`lane9` become lane numbers, other lane values a lane usage; `allLanesCompleteCarriageway` is the carriageway without lanes. `lengthAffected` moves to the positional description; `footpath` is dropped (info). |
 
 A record whose location has no coordinates (for example only ALERT-C or reference markers) stays in
-the full model. The RTTI profile requires a location method of the profile (a GML line string or
+the full model. The RTTI profile requires a location method of the profile (a GML linestring or
 OpenLR line, coordinates or an OpenLR point, a GML multipolygon), so the restriction removes the
 record and reports it (`profile.dropped-record`). A feed that writes its lines as a raw coordinate
 list into `linearExtension` needs flag

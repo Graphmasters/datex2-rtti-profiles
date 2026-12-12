@@ -1,8 +1,12 @@
-# Keep-list for internal/tools/sel: what the profile adds to the RTTI RRP selection
-# (Roadworks, Lane closures, Road closures, Bridge closures, Temporary traffic
-# management measures) and the location profiles (GML LineString, OpenLR Linear,
-# Point by coordinates, OpenLR Point, GML multipolygon). Everything the RRP
-# selection contains is kept anyway; this list names only the additions.
+# Keep-list for internal/tools/sel: what the profile adds to the RRP selections and the
+# location profiles (GML LineString, OpenLR Linear, Point by coordinates, OpenLR Point,
+# GML multipolygon). The binding RRPs (selection-rrp.sel) are the RTTI RRPs Roadworks, Lane
+# closures, Road closures, Bridge closures and Temporary traffic management measures; the
+# profile keeps their mandatory fields. The optional RRPs (selection-rrp-optional.sel) are the
+# RTTI RRPs Accidents and incidents, Traffic queues, Poor road conditions and Weather
+# conditions affecting road surface and visibility, and all eight of SRTI; the profile keeps
+# their classes and members but not their mandatory fields. See scripts/webtool.sh.
+# Everything the RRP selections contain is kept anyway; this list names only the additions.
 # One line per class: Namespace:Class member member ...
 
 # Situation and record metadata
@@ -24,6 +28,9 @@ Situation:OperatorAction            actionPlanIdentifier operatorActionStatus
 Situation:Roadworks                 roadworksDurationClassification roadworksIdentifier roadworksScale underTraffic subjects mobility
 Situation:Mobility                  mobilityType
 Situation:Subjects                  subjectTypeOfWorks numberOfSubjects
+
+# Traffic messages: MDM Verkehrsmeldungen gives poor driving conditions as Conditions
+Situation:Conditions                drivingConditionType
 
 # Network management: speed limits, alternative routes
 Situation:NetworkManagement         applicableForTrafficDirection applicableForTrafficType

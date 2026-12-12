@@ -47,7 +47,7 @@ flowchart LR
 | `geo` | Liest GML-`srsName`-Werte und rechnet UTM-Koordinaten (Zonen auf ETRS89 und WGS84) in Breite und Länge um. |
 | `cmd/datex2convert` | Der [Kommandozeilen-Konverter](cli_de.md). |
 | `internal/d2rt` | Die Laufzeit, die die erzeugten Pakete teilen: XML- und JSON-Codecs, gesteuert über Struct-Tags, der Mapper, der v2.3 über die Namen nach v3.7 kopiert, und die Prüfung, die ein Dokument gegen eine Profiltabelle prüft oder auf sie beschränkt. |
-| `internal/gen` | Der Code-Generator: liest XML-Schema und JSON-Schema, schreibt die Modellpakete, die Profiltabellen und die Diagramme der Modellseiten. |
+| `internal/gen` | Der Code-Generator: liest XML Schema und JSON Schema, schreibt die Modellpakete, die Profiltabellen und die Diagramme der Modellseiten. |
 
 Die Modellpakete sind erzeugt und passen deshalb immer zu den Schemas. Ein Test erzeugt sie neu und
 schlägt fehl, wenn eine eingecheckte Datei abweicht.

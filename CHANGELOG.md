@@ -6,10 +6,11 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 
 ### Profile
 
-- DATEX II v3.7 profile `rtti-situation-v3.7` for roadworks, closures and alternative routes, built
-  with the DATEX II webtool from the RTTI Recommended Reference Profiles plus the Part 8 enhanced
-  rerouting. Locations are coordinates, GML linestrings, OpenLR and, for routing areas, GML
-  multipolygons. Aimed at the TISA RTTI 5-Star Rating; free of licence restrictions.
+- DATEX II v3.7 profile `rtti-situation-v3.7` for roadworks, closures, alternative routes, and
+  traffic and safety-related events. It is built with the DATEX II webtool from the Recommended
+  Reference Profiles (RRPs) of RTTI and of safety-related traffic information (SRTI), plus the
+  Part 8 enhanced rerouting. Locations are coordinates, GML linestrings, OpenLR and, for routing
+  areas, GML multipolygons. Aimed at the TISA RTTI 5-Star Rating; free of licence restrictions.
 - The profile has the optional members `Situation/relatedSituation` (a link to a related situation)
   and `ReroutingManagementEnhanced/preventiveMeasure`, which the German profile "DATEX II Profil
   Strategien" also uses. The importer converts a v2.3 `relatedSituation`.
@@ -18,13 +19,24 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   `Validity/overrunning`, `Period/periodName`, `Location/coordinatesForDisplay` and
   `SupplementaryPositionalDescription/sequentialRampNumber`, so that the restriction to the profile
   keeps this content of v2.3 feeds.
+- The profile includes the RTTI RRPs Accidents and incidents, Traffic queues, Poor road conditions
+  and Weather conditions affecting road surface and visibility, and all eight SRTI RRPs (Delegated
+  Regulation (EU) 886/2013). The restriction therefore keeps accidents, queues, obstructions,
+  wrong-way drivers and poor road or weather conditions; `SituationRecord/safetyRelatedMessage`
+  marks a safety-related record. Public events (`PublicEvent`) and `GenericSituationRecord` stay
+  out. The profile also has `Conditions/drivingConditionType` for the poor driving conditions of
+  MDM Verkehrsmeldungen.
+- Only the five RTTI RRPs for roadworks and closures are binding: what they make mandatory stays
+  mandatory, such as `vehicleType` in `VehicleCharacteristics`. The other RRPs are optional
+  content: the profile has their classes and members, but not their mandatory members. So
+  `safetyRelatedMessage` and `trafficConstrictionType`, which the SRTI RRPs require, stay optional.
 
 ### Go module
 
 - `datex2v3`: DATEX II v3.7 structs, XML decoder and encoder with fixed namespace prefixes, JSON
   decoder and encoder; `datex2v3/rtti` restricts a payload to the profile and checks it. The
-  restriction also removes an optional element that it leaves without content, such as an extension
-  that held only a removed member.
+  restriction also removes optional elements and list entries that it leaves without content, such
+  as an extension that held only a removed member.
 - `datex2v2`: DATEX II v2.3 structs, decode only, for the vanilla model and the German profiles MDM
   Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and
   StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile. The decoders
