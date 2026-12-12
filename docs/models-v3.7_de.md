@@ -3,7 +3,7 @@
 English: [DATEX II v3.7 model of the profile](models-v3.7.md)
 
 Die Diagramme zeigen die Klassen des Profils `rtti-situation-v3.7` und die Attribute, die das
-Profil erlaubt. `internal/gen` erzeugt sie aus dem XML-Schema des Profils. Sie passen deshalb immer
+Profil erlaubt. `internal/gen` erzeugt sie aus dem XML Schema des Profils. Sie passen deshalb immer
 zu den Go-Typen in `datex2v3` und zur Profiltabelle in `datex2v3/rtti`. Ein Test schlägt fehl, wenn
 ein Diagramm veraltet ist.
 

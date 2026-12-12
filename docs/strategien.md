@@ -56,7 +56,8 @@ flowchart LR
 
 ## Alternative routes
 
-Where the content of Strategien goes in v3.7, and whether `rtti-situation-v3.7` has it.
+The table shows where the content of Strategien goes in v3.7, and whether `rtti-situation-v3.7`
+has it.
 "Extension" marks a German extension class of DATEX II 3.4.
 
 | Strategien (3.4) | v3.7 | In this profile |

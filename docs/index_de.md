@@ -49,7 +49,7 @@ Quellcode: <https://github.com/Graphmasters/datex2-rtti-profiles> (Apache Licens
 Der Code und diese Dokumentation sind von Claude erzeugt, dem KI-Modell von Anthropic, mit
 [Claude Code](https://claude.com/claude-code). Jede Commit-Nachricht und jede
 Pull-Request-Beschreibung im Repository sagt das. Nicht von Claude erzeugt ist Material aus anderen
-Quellen: das Profil und das vollständige v3.7-Modell, die das DATEX-II-Webtool erzeugt, Schemas, die
+Quellen: das Profil und das vollständige v3.7-Modell, die das DATEX II Webtool erzeugt, Schemas, die
 andere veröffentlichen, und die mitgelieferte Mermaid-Bibliothek.
 [ATTRIBUTION_de.md](https://github.com/Graphmasters/datex2-rtti-profiles/blob/main/ATTRIBUTION_de.md)
 führt sie auf.

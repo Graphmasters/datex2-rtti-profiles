@@ -59,7 +59,7 @@ classDiagram
 |---|---|---|
 | `d2LogicalModel/exchange` | — | Nicht umgewandelt: Eine v3.7-Payload hat keinen Exchange-Kopf. |
 | `SituationPublication` `lang`, `publicationTime`, `publicationCreator` | dieselben | Kopiert. |
-| `lang` der Publikation und jedes Textwerts | dasselbe | In Kleinbuchstaben geschrieben (Info `text.language`): Das JSON-Schema von v3.7 erlaubt nur Sprachcodes in Kleinbuchstaben, und Sprachcodes hängen nicht von der Schreibung ab. |
+| `lang` der Publikation und jedes Textwerts | dasselbe | In Kleinbuchstaben geschrieben (Info `text.language`): Das JSON Schema von v3.7 erlaubt nur Sprachcodes in Kleinbuchstaben, und Sprachcodes hängen nicht von der Schreibung ab. |
 | `Situation/@version` | — | Verworfen (Info): Eine Situation in v3.7 hat keine Version. |
 | `Situation/relatedSituation` | `relatedSituation/objectReference` | v3.7 verpackt den Verweis auf die andere Situation mit `id` und `version` in eine `SituationReference`. |
 | `headerInformation/urgency`, `areaOfInterest` | — | Verworfen (Info): v3.7 hat beides nicht. |

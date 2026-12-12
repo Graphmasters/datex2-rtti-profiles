@@ -45,7 +45,7 @@ The TMC event of a situation has no counterpart in v3.7 (see [TMC event](#tmc-ev
 
 ## Message types
 
-The profile knows six message types and "other" (Sonstiges), each with exactly one type value. All
+The profile defines six message types and "other" (Sonstiges), each with exactly one type value. All
 of them convert into the full v3.7 model. The RTTI profile keeps all types but public events
 (Veranstaltung) and the "other" message that is not about traffic; the restriction removes those
 two and reports them (`profile.dropped-record`).
@@ -62,7 +62,7 @@ two and reports them (`profile.dropped-record`).
 | Sonstiges (other), anything else | an empty plain `OperatorAction` | `GenericSituationRecord`, `genericSituationRecordName` `other` | removed |
 
 A plain `OperatorAction` is abstract in v3.7. Under the MDM roadworks profile its action plan code
-gives the record type, elsewhere flag `operator-action-fallback` decides. This profile defines the
+gives the record type; elsewhere, flag `operator-action-fallback` decides. This profile defines the
 empty plain `OperatorAction` as an "other" message, so it becomes a `GenericSituationRecord` named
 `other` (info `operator-action.other`); the flag does not apply.
 

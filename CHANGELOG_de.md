@@ -58,9 +58,9 @@ English: [CHANGELOG.md](CHANGELOG.md)
   (`InstanceOfDayWithinMonth`) und behält `trafficConstrictionType` bei Verkehrselement-Meldungen.
   Aus dem MDM-Attribut `minLaneWidth` macht er `residualLaneWidth`. Ohne lesbaren
   MDM-Fahrstreifencode wird ein gesperrter Standstreifen zu einer `lane` mit `laneUsage`
-  `hardShoulder` und `lanesRestricted` `false` zu `numberOfLanesRestricted` 0. Der Importer meldet
-  die Fahrstreifen-Attribute, die er nicht umwandeln kann, und `minimumSpeedLimit` mit dem Grund,
-  warum er sie verwirft. Im Profil BaustellenInfo digital sagt der Fehler zu einer einfachen
+  `hardShoulder`, und `lanesRestricted` `false` wird zu `numberOfLanesRestricted` 0. Der Importer
+  meldet die Fahrstreifen-Attribute, die er nicht umwandeln kann, und `minimumSpeedLimit` mit dem
+  Grund, warum er sie verwirft. Im Profil BaustellenInfo digital sagt der Fehler zu einer einfachen
   `OperatorAction`, dass das Profil keine Maßnahmencodes hat. Die Straßennamen und -nummern der
   linearen Referenzierung schreibt der Importer auch in die Straßeninformation des Orts, damit die
   auf das Profil beschränkte Ausgabe sie behält, zum Beispiel bei MDM Verkehrsmeldungen. Die

@@ -59,7 +59,8 @@ flowchart LR
 
 ## Alternativrouten
 
-Wo der Inhalt von Strategien in v3.7 steht und ob `rtti-situation-v3.7` ihn enthält.
+Die Tabelle zeigt, wo der Inhalt von Strategien in v3.7 steht und ob `rtti-situation-v3.7` ihn
+enthält.
 „Erweiterung“ kennzeichnet eine deutsche Erweiterungsklasse von DATEX II 3.4.
 
 | Strategien (3.4) | v3.7 | In diesem Profil |
@@ -123,7 +124,7 @@ Strategien erlaubt zusätzlich zu den Ortsangaben dieses Profils:
 Beide Profile haben `coordinatesForDisplay` und `sequentialRampNumber`.
 
 Das Strategien-Dokument empfiehlt GML-Linestrings oder OpenLR. Dieses Profil lässt die übrigen
-Ortsangaben weg, weil Diensteanbieter sie ohne die Ortstabellen oder das Straßennetz des
+Ortsangaben weg, weil Diensteanbieter sie ohne die Location-Tabellen oder das Straßennetz des
 Herausgebers nicht nutzen können ([Das Profil](profile_de.md)).
 
 ## Regeln des Strategien-Dokuments

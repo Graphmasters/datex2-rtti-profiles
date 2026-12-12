@@ -3,11 +3,11 @@
 Deutsch: [TISA RTTI 5-Star Rating](tisa_de.md)
 
 The [RTTI 5-Star Rating Specification](https://tisa.org/rtti-5-star-rating-specification/) of TISA
-(version 1.0, October 2025) rates the quality of the data that road operators and public
-authorities deliver to service providers for real-time traffic information. It covers three use
-cases: speed limits, roadworks and road closures. Each criterion is rated from one to five stars,
-and service providers commit to use data that reaches three stars. This page summarises the
-criteria for roadworks and road closures in our own words; the specification is the reference.
+(version 1.0, October 2025) rates the quality of the data that road operators and public authorities
+deliver to service providers for real-time traffic information. It covers three use cases: speed
+limits, roadworks and road closures. Each criterion is rated from one to five stars, and service
+providers commit to using data that reaches three stars. This page summarises the criteria for
+roadworks and road closures in our own words; the specification is the reference.
 
 A rating belongs to a feed, not to a format. Most criteria measure how a publisher collects and
 delivers its data, and no profile or converter can meet them on the publisher's behalf. This
@@ -31,13 +31,13 @@ repository makes no claim of a rating. It provides what the format side of the c
 | Validity | Start and end times; for three stars and more, schedules such as nightly works | `Validity` with overall period, valid and exception periods, recurring times of day and days of the week. |
 | Road type (roadworks) | From generic roadworks up to which lane is closed, narrowed lanes and lane-level speed limits | MDM lane codes become the number of restricted and operational lanes, the closed lanes by number and a closed hard shoulder (see [Lane code](mapping-mdm.md#lane-code-lanestatuscoded)). Closed lanes become a `laneClosures` record (`roadClosed` when no lane stays open) unless the feed has one already; alternate one-lane traffic and contraflow become records of their own, and a temporary speed limit a `SpeedManagement` record (see [Derived records](mapping-mdm.md#derived-records)). |
 | Vehicle classification | The vehicle classes a roadworks message applies to; for closures, closures that apply to certain vehicles only, such as heavy goods vehicles | `forVehiclesWithCharacteristicsOf` with vehicle type, gross weight, height, width, length and axle weight, as the source gives them. MDM weight and height limits become restriction records. StrategicRouting route shares are kept per set of vehicles. |
-| Cause | For closures, the reason of the closure | The cause of a record is kept; a derived record points to its source through `managedCause`. The extended cause types of StrategicRouting are mapped (see [Causes](mapping-strategic-routing.md#causes)). |
+| Cause | For closures, the reason for the closure | The cause of a record is kept; a derived record points to its source through `managedCause`. The extended cause types of StrategicRouting are mapped (see [Causes](mapping-strategic-routing.md#causes)). |
 
 The profile has a member for each part of a well-defined roadworks message that the specification
 lists in an annex: OpenLR or polylines, start and end times, the impact, the lanes affected, a
 reduced width (`residualLaneWidth`, `residualRoadWidth`), contraflow, alternate traffic under a
 temporary traffic light (`singleAlternateLineTraffic`), speed limits and the direction. The
-importer fills them as far as the source has them; v2.3 knows the residual width of the road, not
+importer fills them as far as the source has them; v2.3 has the residual width of the road, not
 of a single lane.
 
 ## Criteria that stay with the publisher

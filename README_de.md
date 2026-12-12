@@ -46,8 +46,8 @@ Die Konfiguration nennt das Eingabeprofil und die Flags, die der Feed braucht, h
 UTM-Koordinaten des Beispiels. Das v3.7-Dokument geht nach stdout, der Bericht darüber, was
 umgewandelt, geändert oder verworfen wurde, nach stderr. Ohne `-output json` ist die Ausgabe XML.
 Alle Optionen beschreibt der
-[Kommandozeilen-Konverter](https://graphmasters.github.io/datex2-rtti-profiles/cli_de/), die
-Go-Pakete direkt zu nutzen die
+[Kommandozeilen-Konverter](https://graphmasters.github.io/datex2-rtti-profiles/cli_de/); wie man
+die Go-Pakete direkt nutzt, beschreibt die
 [Architektur](https://graphmasters.github.io/datex2-rtti-profiles/architecture_de/#das-modul-verwenden).
 
 ## Dokumentation
@@ -67,7 +67,7 @@ Der Code in diesem Repository ist von Claude erzeugt, dem KI-Modell von Anthropi
 [Claude Code](https://claude.com/claude-code): das Go-Modul, sein Codegenerator und seine Tests, die
 Skripte, die CI-Workflows und die Dokumentation. Jede Commit-Nachricht und jede
 Pull-Request-Beschreibung sagt das. Nicht von Claude erzeugt ist Material aus anderen Quellen: das
-Profil und das vollständige v3.7-Modell, die das DATEX-II-Webtool erzeugt, Schemas, die andere
+Profil und das vollständige v3.7-Modell, die das DATEX II Webtool erzeugt, Schemas, die andere
 veröffentlichen, und die mitgelieferte Mermaid-Bibliothek. [ATTRIBUTION_de.md](ATTRIBUTION_de.md)
 führt sie auf.
 
