@@ -47,17 +47,18 @@ classDiagram
 | `impactExtended/residualHeight` | yes | no |
 | `operatorActionExtended/minimumSpeedLimit` | yes | no |
 | `roadworksExtended/roadworksIdentifier` | yes | no |
-| `forVehiclesWithCharacteristicsOf/vehicleType` | all v2.3 values | `car`, `lorry` |
+| `forVehiclesWithCharacteristicsOf/vehicleType` | no (vehicle limits only per lane via `laneRestriction`) | `car`, `lorry` |
 | Distances along a linear element | from the start or from a referent | from a referent only |
 | `ReroutingManagement` | no | yes, located by the alternative route |
 
-The vehicle types `car` and `lorry` keep their names in v3.7. Everything the two profiles share
-converts by the [MDM rules](mapping-mdm.md): lane codes, derived records, speed limits, comments,
-coordinates and the overall situation. The one exception is the action plan table
-([Abbildung 20](mapping-mdm.md#plain-operatoraction-abbildung-20)): BaustellenInfo digital does not
-define the action plan codes, so a plain `OperatorAction` gets its type only from flag
-[`operator-action-fallback`](import-flags.md#operator-action-fallback); without it the record fails
-(`mdm.action-plan`).
+The vehicle types `car` and `lorry` keep their names in v3.7. MDM Baustellen has no
+`forVehiclesWithCharacteristicsOf`, so a `roadClosed` from an MDM feed always applies to all
+vehicles. Everything the two profiles share converts by the [MDM rules](mapping-mdm.md): lane codes,
+derived records, speed limits, comments, coordinates and the overall situation. The one exception is
+the action plan table ([Abbildung 20](mapping-mdm.md#plain-operatoraction-abbildung-20)):
+BaustellenInfo digital does not define the action plan codes, so a plain `OperatorAction` gets its
+type only from flag [`operator-action-fallback`](import-flags.md#operator-action-fallback); without
+it the record fails (`mdm.action-plan`).
 
 ## Alternative routes
 
