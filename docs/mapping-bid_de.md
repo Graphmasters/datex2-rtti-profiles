@@ -49,14 +49,15 @@ classDiagram
 | `impactExtended/residualHeight` | ja | nein |
 | `operatorActionExtended/minimumSpeedLimit` | ja | nein |
 | `roadworksExtended/roadworksIdentifier` | ja | nein |
-| `forVehiclesWithCharacteristicsOf/vehicleType` | alle Werte von v2.3 | `car`, `lorry` |
+| `forVehiclesWithCharacteristicsOf/vehicleType` | nein (Fahrzeuggrenzen nur je Fahrstreifen über `laneRestriction`) | `car`, `lorry` |
 | Abstände entlang eines linearen Elements | vom Anfang oder von einem Bezugspunkt | nur von einem Bezugspunkt |
 | `ReroutingManagement` | nein | ja, über die Alternativroute verortet |
 
-Die Fahrzeugtypen `car` und `lorry` behalten in v3.7 ihre Namen. Alles, was beide Profile teilen,
-wird nach den [MDM-Regeln](mapping-mdm_de.md) umgewandelt: Fahrstreifencodes, abgeleitete
-Meldungen, Geschwindigkeitsbeschränkungen, Kommentare, Koordinaten und die Gesamtsituation. Die
-einzige Ausnahme ist die Tabelle der Maßnahmencodes
+Die Fahrzeugtypen `car` und `lorry` behalten in v3.7 ihre Namen. MDM Baustellen kennt
+`forVehiclesWithCharacteristicsOf` nicht; ein `roadClosed` aus einem MDM-Feed gilt daher immer für
+alle Fahrzeuge. Alles, was beide Profile teilen, wird nach den [MDM-Regeln](mapping-mdm_de.md)
+umgewandelt: Fahrstreifencodes, abgeleitete Meldungen, Geschwindigkeitsbeschränkungen, Kommentare,
+Koordinaten und die Gesamtsituation. Die einzige Ausnahme ist die Tabelle der Maßnahmencodes
 ([Abbildung 20](mapping-mdm_de.md#einfache-operatoraction-abbildung-20)): BaustellenInfo digital
 legt die Maßnahmencodes nicht fest, daher erhält eine einfache `OperatorAction` ihren Typ nur über
 das Flag [`operator-action-fallback`](import-flags_de.md#operator-action-fallback); ohne das Flag
