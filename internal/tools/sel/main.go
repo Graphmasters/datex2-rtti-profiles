@@ -6,21 +6,27 @@
 // needed (all subclasses of a target, all their members). This tool narrows
 // such a broad selection again:
 //
-//   - every component and member that is selected in the base selection stays
-//     selected, so the result still contains everything of the RRPs the base
-//     was made from;
+//   - every component and member that is selected in the base selection (the
+//     binding RRPs) or in the optional selection (the optional RRPs) stays
+//     selected, so the result still contains everything of those RRPs;
 //   - of the rest, only the classes and members on the keep-list stay;
 //   - everything else gets <generate>false</generate>.
 //
-// A class or member that the base selects but the broad selection lacks is an
-// error: the result is made from the broad selection and would lose it.
+// The bounds of the result come from the base selection alone: a member the
+// base selects gets the base's bound, every other member the bound of the
+// model. The optional RRPs contribute classes and members but not their
+// mandatory fields; the tool prints each of their bounds it does not take.
+//
+// A class or member that the base or optional selection selects but the broad
+// selection lacks is an error: the result is made from the broad selection and
+// would lose it.
 //
 // The result is checked: mandatory members of selected classes, targets of
 // selected relations and supertypes of selected classes must be selected too.
 //
 // Usage:
 //
-//	go run ./internal/tools/sel -base rrp.sel -in broad.sel -keep keep.txt -out selection.sel
+//	go run ./internal/tools/sel -base rrp.sel -optional rrp-optional.sel -in broad.sel -keep keep.txt -out selection.sel
 //	go run ./internal/tools/sel -in selection.sel -print
 package main
 
@@ -38,19 +44,20 @@ import (
 )
 
 func main() {
-	base := flag.String("base", "", "selection whose selected elements are always kept (e.g. the RRP selection)")
+	base := flag.String("base", "", "selection whose selected elements and bounds are always kept (the binding RRPs)")
+	optional := flag.String("optional", "", "selection whose selected elements are kept, without its bounds (the optional RRPs)")
 	in := flag.String("in", "", "broad selection to narrow")
 	keep := flag.String("keep", "", "keep-list file: one line per class, 'Namespace:Class member member ...'")
 	out := flag.String("out", "", "narrowed selection to write")
 	print := flag.Bool("print", false, "print the selected classes and members of -in and exit")
 	flag.Parse()
-	if err := run(*base, *in, *keep, *out, *print, os.Stdout); err != nil {
+	if err := run(*base, *optional, *in, *keep, *out, *print, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, "sel:", err)
 		os.Exit(1)
 	}
 }
 
-func run(basePath, inPath, keepPath, outPath string, printOnly bool, stdout io.Writer) error {
+func run(basePath, optionalPath, inPath, keepPath, outPath string, printOnly bool, stdout io.Writer) error {
 	if inPath == "" {
 		return errors.New("-in is required")
 	}
@@ -68,6 +75,12 @@ func run(basePath, inPath, keepPath, outPath string, printOnly bool, stdout io.W
 	if err != nil {
 		return err
 	}
+	var optSel *selection
+	if optionalPath != "" {
+		if optSel, err = loadSelection(optionalPath); err != nil {
+			return err
+		}
+	}
 	keepData, err := os.ReadFile(keepPath)
 	if err != nil {
 		return err
@@ -76,8 +89,14 @@ func run(basePath, inPath, keepPath, outPath string, printOnly bool, stdout io.W
 	if err != nil {
 		return err
 	}
-	if err := narrow(broad, baseSel, keepList); err != nil {
+	notes, err := narrow(broad, baseSel, optSel, keepList)
+	if err != nil {
 		return err
+	}
+	for _, n := range notes {
+		if _, err := fmt.Fprintln(stdout, n); err != nil {
+			return err
+		}
 	}
 	if errs := broad.check(); len(errs) > 0 {
 		return fmt.Errorf("narrowed selection is inconsistent:\n  %s", strings.Join(errs, "\n  "))
@@ -114,6 +133,57 @@ type member struct {
 func (c *component) qualified() string { return c.ns + ":" + c.name }
 func (c *component) on() bool          { return c.n.value("generate") == "true" }
 func (m *member) on() bool             { return m.n.value("generate") == "true" }
+
+// bounds is the multiplicity of a member; an upper bound of -1 is unbounded.
+type bounds struct{ lo, hi int }
+
+func (b bounds) String() string {
+	if b.hi < 0 {
+		return strconv.Itoa(b.lo) + "..*"
+	}
+	return strconv.Itoa(b.lo) + ".." + strconv.Itoa(b.hi)
+}
+
+// uml returns the bounds of the member in the model.
+func (m *member) uml() bounds { return bounds{m.lower, atoi(m.n.value("upperBound"))} }
+
+// effective returns the bounds the member gets in the schemas: the selection's override
+// (newLowerBound, newUpperBound; -1 means none), else the bounds of the model.
+func (m *member) effective() bounds {
+	b := m.uml()
+	if v := m.n.value("newLowerBound"); v != "" && v != "-1" {
+		b.lo = atoi(v)
+	}
+	if v := m.n.value("newUpperBound"); v != "" && v != "-1" {
+		b.hi = atoi(v)
+	}
+	return b
+}
+
+// overridden reports whether the selection sets a bound of the member.
+func (m *member) overridden() bool {
+	lo, hi := m.n.value("newLowerBound"), m.n.value("newUpperBound")
+	return (lo != "" && lo != "-1") || (hi != "" && hi != "-1")
+}
+
+// setBounds overrides the bounds of the member, with no override where they equal the model's.
+// An RRP only narrows bounds, so an unbounded upper bound is always the model's.
+func (m *member) setBounds(b bounds) bool {
+	if m.n.child("newLowerBound") == nil || m.n.child("newUpperBound") == nil {
+		return false
+	}
+	u := m.uml()
+	lo, hi := "-1", "-1"
+	if b.lo != u.lo {
+		lo = strconv.Itoa(b.lo)
+	}
+	if b.hi != u.hi && b.hi >= 0 {
+		hi = strconv.Itoa(b.hi)
+	}
+	m.n.setValue("newLowerBound", lo)
+	m.n.setValue("newUpperBound", hi)
+	return true
+}
 
 func setOn(n *node, on bool) { n.setValue("generate", strconv.FormatBool(on)) }
 
@@ -198,38 +268,44 @@ func parseKeepList(r io.Reader) (keepList, error) {
 	return k, sc.Err()
 }
 
-func narrow(broad, base *selection, keep keepList) error {
-	baseOn := map[string]bool{} // component ID, or component ID + "/" + member ID
-	for _, c := range base.comps {
-		if !c.on() {
-			continue
-		}
-		baseOn[c.id] = true
-		for _, m := range c.members {
-			if m.on() {
-				baseOn[c.id+"/"+m.id] = true
-			}
-		}
-	}
-	// The result is the broad selection with switches changed, so an element that only the base
-	// has would be lost without notice. Such an element has to be ticked in the broad selection.
+// narrow switches the broad selection to the elements of base, optional and the keep-list, and
+// gives every selected member the bounds of base (or of the model). It returns one note for each
+// bound the optional selection sets that the result does not take.
+func narrow(broad, base, optional *selection, keep keepList) ([]string, error) {
+	sources := []struct {
+		label string
+		s     *selection
+	}{{"base", base}, {"optional", optional}}
+	selected := map[string]bool{} // component ID, or component ID + "/" + member ID
+	// The result is the broad selection with switches changed, so an element that only the base or
+	// the optional selection has would be lost without notice. It has to be ticked in the broad one.
 	var errs []string
-	for _, c := range base.comps {
-		if !c.on() {
+	for _, src := range sources {
+		if src.s == nil {
 			continue
 		}
-		bc := broad.byID[c.id]
-		if bc == nil {
-			errs = append(errs, fmt.Sprintf("base class %s is missing from the broad selection", c.qualified()))
-			continue
-		}
-		has := map[string]bool{}
-		for _, m := range bc.members {
-			has[m.id] = true
-		}
-		for _, m := range c.members {
-			if m.on() && !has[m.id] {
-				errs = append(errs, fmt.Sprintf("base member %s.%s is missing from the broad selection", c.qualified(), m.name))
+		for _, c := range src.s.comps {
+			if !c.on() {
+				continue
+			}
+			selected[c.id] = true
+			bc := broad.byID[c.id]
+			if bc == nil {
+				errs = append(errs, fmt.Sprintf("%s class %s is missing from the broad selection", src.label, c.qualified()))
+				continue
+			}
+			has := map[string]bool{}
+			for _, m := range bc.members {
+				has[m.id] = true
+			}
+			for _, m := range c.members {
+				if !m.on() {
+					continue
+				}
+				selected[c.id+"/"+m.id] = true
+				if !has[m.id] {
+					errs = append(errs, fmt.Sprintf("%s member %s.%s is missing from the broad selection", src.label, c.qualified(), m.name))
+				}
 			}
 		}
 	}
@@ -257,18 +333,64 @@ func narrow(broad, base *selection, keep keepList) error {
 		keepComp[c.id] = names
 	}
 	if len(errs) > 0 {
-		sort.Strings(errs)
-		return errors.New(strings.Join(errs, "\n"))
+		return nil, sortedError(errs)
+	}
+
+	want := map[string]bounds{} // bounds of the members the base selects
+	for _, c := range base.comps {
+		for _, m := range c.members {
+			if c.on() && m.on() {
+				want[c.id+"/"+m.id] = m.effective()
+			}
+		}
 	}
 	for _, c := range broad.comps {
 		keptMembers, kept := keepComp[c.id]
-		compOn := baseOn[c.id] || kept
+		compOn := selected[c.id] || kept
 		setOn(c.n, compOn)
 		for _, m := range c.members {
-			setOn(m.n, compOn && (baseOn[c.id+"/"+m.id] || keptMembers[m.name]))
+			key := c.id + "/" + m.id
+			on := compOn && (selected[key] || keptMembers[m.name])
+			setOn(m.n, on)
+			if !on {
+				continue
+			}
+			b, ok := want[key]
+			if !ok {
+				b = m.uml()
+			}
+			if m.effective() != b && !m.setBounds(b) {
+				errs = append(errs, fmt.Sprintf("%s.%s has no bound override to set %s", c.qualified(), m.name, b))
+			}
 		}
 	}
-	return nil
+	if len(errs) > 0 {
+		return nil, sortedError(errs)
+	}
+
+	var notes []string
+	if optional != nil {
+		for _, c := range optional.comps {
+			bc := broad.byID[c.id]
+			for _, m := range c.members {
+				if !c.on() || !m.on() || bc == nil {
+					continue
+				}
+				for _, bm := range bc.members {
+					if bm.id == m.id && m.overridden() && bm.effective() != m.effective() {
+						notes = append(notes, fmt.Sprintf("optional RRP bound not applied: %s.%s %s (profile %s)", c.qualified(), m.name, m.effective(), bm.effective()))
+					}
+				}
+			}
+		}
+	}
+	sort.Strings(notes)
+	return notes, nil
+}
+
+func sortedError(errs []string) error {
+	sort.Strings(errs)
+	return errors.New(strings.Join(errs, "\n"))
 }
 
 // check reports selected elements that cannot be generated consistently.

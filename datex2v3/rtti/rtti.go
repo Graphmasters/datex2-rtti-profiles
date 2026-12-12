@@ -6,7 +6,8 @@
 // coordinates.
 //
 // The profile allows a subset of the classes and members of the v3.7 model. It adds two
-// constraints of its own: VehicleCharacteristics.vehicleType is required, and the location of
+// constraints to the model. VehicleCharacteristics.vehicleType is required, as in the RTTI
+// reference profiles for closures: it names the vehicles a closure applies to. The location of
 // every situation record and situation summary must have a location method of the profile (a GML
 // line string or OpenLR line, coordinates or an OpenLR point, a GML multipolygon).
 package rtti
