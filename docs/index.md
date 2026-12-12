@@ -2,9 +2,9 @@
 
 Deutsch: [Überblick](index_de.md)
 
-This site documents a DATEX II v3.7 profile for **roadworks, closures and alternative routes** and
-the Go module that converts DATEX II v2.3 data into it. It explains the data models and how each
-v2.3 model is mapped onto v3.7, with UML class diagrams.
+This site documents a DATEX II v3.7 profile for **roadworks, closures, alternative routes and
+traffic events** and the Go module that converts DATEX II v2.3 data into it. It explains the data
+models and how each v2.3 model is mapped onto v3.7, with UML class diagrams.
 
 ## What is in the repository
 

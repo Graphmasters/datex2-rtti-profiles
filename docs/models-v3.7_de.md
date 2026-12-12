@@ -25,10 +25,13 @@ Namensregeln stehen in der Paketdokumentation von `datex2v3`.
 ## Situationsmeldungen
 
 Eine `SituationPublication` enthält Situationen, jede Situation eine oder mehrere
-Situationsmeldungen (`SituationRecord`). Das Profil erlaubt sechs Meldungsarten: Baustellen
-(`MaintenanceWorks`, `ConstructionWorks`) und vier Arten von Verkehrsmaßnahmen (Sperrungen und
-Fahrstreifeneinschränkungen, Geschwindigkeitsbegrenzungen, allgemeine Maßnahmen wie
-Baustellenampeln, Alternativrouten).
+Situationsmeldungen (`SituationRecord`). Das Profil erlaubt Baustellen (`MaintenanceWorks`,
+`ConstructionWorks`), Verkehrsmaßnahmen (Sperrungen und Fahrstreifeneinschränkungen,
+Geschwindigkeitsbegrenzungen, allgemeine Maßnahmen wie Baustellenampeln, Alternativrouten,
+Hinweise an Verkehrsteilnehmer) und die Meldungen verkehrs- und sicherheitsrelevanter Ereignisse
+(Unfälle, Staus, Hindernisse, schlechte Straßen- und Wetterverhältnisse). Das Diagramm zeigt die
+Meldungen für Baustellen und die wichtigsten Verkehrsmaßnahmen; [Das Profil](profile_de.md#inhalt)
+listet alle Meldungen.
 
 <!-- BEGIN GENERATED view situation-records -->
 ```mermaid
@@ -50,6 +53,7 @@ classDiagram
     +situationRecordVersionTime : DateTime [1]
     +probabilityOfOccurrence : ProbabilityOfOccurrenceEnum [1]
     +severity : SeverityEnum [0..1]
+    +safetyRelatedMessage : Boolean [0..1]
     +source : Source [0..1]
     +validity : Validity [1]
     +impact : Impact [0..1]
@@ -72,6 +76,7 @@ classDiagram
     +urgentRoadworks : Boolean [0..1]
     +mobility : Mobility [0..1]
     +subjects : Subjects [0..1]
+    +maintenanceVehicles : MaintenanceVehicles [0..1]
   }
   class MaintenanceWorks {
     +roadMaintenanceType : RoadMaintenanceTypeEnum [1..*]
@@ -140,6 +145,7 @@ classDiagram
     +situationRecordVersionTime : DateTime [1]
     +probabilityOfOccurrence : ProbabilityOfOccurrenceEnum [1]
     +severity : SeverityEnum [0..1]
+    +safetyRelatedMessage : Boolean [0..1]
     +urlLink : UrlLink [0..*]
     +locationReference : LocationReference [1]
   }
@@ -274,6 +280,7 @@ classDiagram
     +gmlPolygon : GmlPolygon [1..*]
   }
   class SupplementaryPositionalDescription {
+    +infrastructureDescriptor : InfrastructureDescriptorEnum [0..1]
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
     +sequentialRampNumber : NonNegativeInteger [0..1]
@@ -307,6 +314,7 @@ Eine `lane` für ihn trägt nur `laneUsage` `hardShoulder`.
 classDiagram
   direction TB
   class SupplementaryPositionalDescription {
+    +infrastructureDescriptor : InfrastructureDescriptorEnum [0..1]
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
     +sequentialRampNumber : NonNegativeInteger [0..1]

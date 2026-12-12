@@ -6,11 +6,11 @@ English: [CHANGELOG.md](CHANGELOG.md)
 
 ### Profil
 
-- DATEX-II-v3.7-Profil `rtti-situation-v3.7` für Baustellen, Sperrungen und Alternativrouten,
-  erstellt mit dem DATEX II Webtool aus den RTTI Recommended Reference Profiles und der erweiterten
-  Umleitung aus Teil 8. Ortsangaben sind Koordinaten, GML-Linestrings, OpenLR und, für
-  Routing-Gebiete, GML-Multipolygone. Ausgerichtet auf das TISA RTTI 5-Star Rating; frei von
-  Lizenzbeschränkungen.
+- DATEX-II-v3.7-Profil `rtti-situation-v3.7` für Baustellen, Sperrungen, Alternativrouten und
+  Verkehrsereignisse, erstellt mit dem DATEX II Webtool aus den RTTI und SRTI Recommended Reference
+  Profiles und der erweiterten Umleitung aus Teil 8. Ortsangaben sind Koordinaten, GML-Linestrings,
+  OpenLR und, für Routing-Gebiete, GML-Multipolygone. Ausgerichtet auf das TISA RTTI 5-Star Rating;
+  frei von Lizenzbeschränkungen.
 - Das Profil hat die optionalen Attribute `Situation/relatedSituation` (ein Verweis auf eine
   verwandte Situation) und `ReroutingManagementEnhanced/preventiveMeasure`, die auch das deutsche
   Profil „DATEX II Profil Strategien“ nutzt. Der Importer übernimmt ein `relatedSituation` aus v2.3.
@@ -19,6 +19,14 @@ English: [CHANGELOG.md](CHANGELOG.md)
   `Validity/overrunning`, `Period/periodName`, `Location/coordinatesForDisplay` und
   `SupplementaryPositionalDescription/sequentialRampNumber`, damit die Beschränkung auf das Profil
   diese Inhalte von v2.3-Feeds behält.
+- Das Profil enthält die RTTI Recommended Reference Profiles Accidents and incidents, Traffic
+  queues, Poor road conditions und Weather conditions affecting road surface and visibility sowie
+  alle acht SRTI Recommended Reference Profiles (Delegierte Verordnung (EU) 886/2013). Die
+  Beschränkung behält daher Unfälle, Staus, Hindernisse, Falschfahrer und schlechte Straßen- und
+  Wetterverhältnisse; `SituationRecord/safetyRelatedMessage` kennzeichnet eine
+  sicherheitsrelevante Meldung. Veranstaltungen (`PublicEvent`) und `GenericSituationRecord` fehlen.
+  Das Profil hat außerdem `Conditions/drivingConditionType` für die schlechten Fahrbedingungen aus
+  MDM Verkehrsmeldungen.
 
 ### Go-Modul
 

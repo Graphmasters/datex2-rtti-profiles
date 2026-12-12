@@ -13,8 +13,8 @@ A rating belongs to a feed, not to a format. Most criteria measure how a publish
 delivers its data, and no profile or converter can meet them on the publisher's behalf. This
 repository makes no claim of a rating. It provides what the format side of the criteria needs:
 
-- the profile `rtti-situation-v3.7` (DATEX II v3.7, built from the RTTI Recommended Reference
-  Profiles, see [The profile](profile.md));
+- the profile `rtti-situation-v3.7` (DATEX II v3.7, built from the RTTI and SRTI Recommended
+  Reference Profiles, see [The profile](profile.md));
 - the importer, which converts DATEX II v2.3 feeds into that profile and keeps the details the
   criteria ask for, such as lanes, vehicle limits and polylines.
 
@@ -22,7 +22,7 @@ repository makes no claim of a rating. It provides what the format side of the c
 
 | Criterion | What the rating looks for | In this repository |
 |---|---|---|
-| Data format | DATEX II; for the top rating v3 that complies with the reference profile of the data category | The profile is DATEX II v3.7 and keeps every element of the RTTI reference profiles it starts from. The output of the converter validates against the profile's XML Schema and JSON Schema. |
+| Data format | DATEX II; for the top rating v3 that complies with the reference profile of the data category | The profile is DATEX II v3.7 and keeps every element of the RTTI and SRTI reference profiles it starts from. The output of the converter validates against the profile's XML Schema and JSON Schema. |
 | Use of the specification | The reference profiles used consistently, not as loose guidance | The importer converts by the rules of the official v2 to v3 conversion guide and the national profiles, and reports every deviation (see [Mapping v2.3 to v3.7](mapping-v2.3.md)). Input that cannot be read safely by the standard, such as projected coordinates without a confirmed system, fails unless a [flag](import-flags.md) names the deviation. |
 | Location referencing | Coordinates at the lower levels, OpenLR at the top | Points by coordinates, OpenLR lines and points. v2.3 OpenLR is converted, with a check of the bearings (see [OpenLR](mapping-v2.3.md#openlr)). |
 | Linear referencing | Polylines | GML linestrings in WGS84. UTM coordinates are transformed, and a line is drawn through the points of linear elements (see [Line through the points](mapping-v2.3.md#line-through-the-points)). The profile restriction removes a record without a location method of the profile and reports it. |

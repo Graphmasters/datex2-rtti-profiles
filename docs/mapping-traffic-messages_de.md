@@ -47,18 +47,19 @@ Das TMC-Ereignis einer Situation hat in v3.7 kein Gegenstück (siehe [TMC-Ereign
 ## Meldungstypen
 
 Das Profil kennt sechs Meldungstypen und „Sonstiges“, jeden mit genau einem Typwert. Alle werden in
-das vollständige v3.7-Modell umgewandelt. Das RTTI-Profil behält Sperrungen und Baustellen; die
-Einschränkung entfernt die übrigen Typen und meldet sie (`profile.dropped-record`).
+das vollständige v3.7-Modell umgewandelt. Das RTTI-Profil behält alle Typen außer Veranstaltungen
+und „Sonstiges“ ohne Verkehrsbezug; die Einschränkung entfernt diese beiden und meldet sie
+(`profile.dropped-record`).
 
 | Meldungstyp (Profil) | v2.3-Meldung und Typwert | v3.7-Meldung | RTTI-Profil |
 |---|---|---|---|
-| Stau | `AbnormalTraffic`, `abnormalTrafficType` (zum Beispiel `stationaryTraffic`) | `AbnormalTraffic` | entfernt |
-| Unfall | `Accident`, `accidentType` `accident` | `Accident` | entfernt |
-| Schlechte Fahrbedingungen | `Conditions`, `drivingConditionType` `hazardous` | `Conditions` | entfernt |
+| Stau | `AbnormalTraffic`, `abnormalTrafficType` (zum Beispiel `stationaryTraffic`) | `AbnormalTraffic` | behalten |
+| Unfall | `Accident`, `accidentType` `accident` | `Accident` | behalten |
+| Schlechte Fahrbedingungen | `Conditions`, `drivingConditionType` `hazardous` | `Conditions` | behalten |
 | Veranstaltung | `PublicEvent`, `publicEventType` `majorEvent` | `PublicEvent` | entfernt |
 | Sperrung | `RoadOrCarriagewayOrLaneManagement`, `roadClosed`, `complianceOption` `mandatory` | `RoadOrCarriagewayOrLaneManagement` | behalten |
 | Baustelle | `ConstructionWorks`, `constructionWorkType` `constructionWork` | `ConstructionWorks` | behalten |
-| Sonstiges, verkehrlich | `AbnormalTraffic`, `abnormalTrafficType` `other` | `AbnormalTraffic` | entfernt |
+| Sonstiges, verkehrlich | `AbnormalTraffic`, `abnormalTrafficType` `other` | `AbnormalTraffic` | behalten |
 | Sonstiges, alles andere | eine leere einfache `OperatorAction` | `GenericSituationRecord`, `genericSituationRecordName` `other` | entfernt |
 
 Eine einfache `OperatorAction` ist in v3.7 abstrakt. Im MDM-Baustellenprofil gibt ihr

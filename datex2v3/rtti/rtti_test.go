@@ -49,7 +49,7 @@ func codes(issues []diag.Issue) []string {
 	return out
 }
 
-// nonConforming adds to the closure example what the profile does not allow: an Accident
+// nonConforming adds to the closure example what the profile does not allow: a PublicEvent
 // record, a record located only by a location method outside the profile, and a member outside the profile.
 func nonConforming(t *testing.T) *datex2v3.Payload {
 	t.Helper()
@@ -65,14 +65,14 @@ func nonConforming(t *testing.T) *datex2v3.Payload {
 	}
 	works.SituationRecordFirstSupplierVersionTime = &datex2v3.DateTime{Time: time.Date(2026, 11, 1, 0, 0, 0, 0, time.UTC)}
 
-	accident := &datex2v3.Accident{}
-	accident.ID, accident.Version = "accident-1", "1"
-	accident.SituationRecordCreationTime = works.SituationRecordCreationTime
-	accident.SituationRecordVersionTime = works.SituationRecordVersionTime
-	accident.ProbabilityOfOccurrence = works.ProbabilityOfOccurrence
-	accident.Validity = works.Validity
-	accident.LocationReference = works.LocationReference
-	accident.AccidentType = []datex2v3.Ext[datex2v3.AccidentTypeEnum]{datex2v3.E(datex2v3.AccidentTypeAccident)}
+	event := &datex2v3.PublicEvent{}
+	event.ID, event.Version = "event-1", "1"
+	event.SituationRecordCreationTime = works.SituationRecordCreationTime
+	event.SituationRecordVersionTime = works.SituationRecordVersionTime
+	event.ProbabilityOfOccurrence = works.ProbabilityOfOccurrence
+	event.Validity = works.Validity
+	event.LocationReference = works.LocationReference
+	event.PublicEventType = datex2v3.E(datex2v3.PublicEventTypeMajorEvent)
 
 	otherLoc := &datex2v3.MaintenanceWorks{}
 	otherLoc.ID, otherLoc.Version = "other-location-only", "1"
@@ -83,7 +83,7 @@ func nonConforming(t *testing.T) *datex2v3.Payload {
 	otherLoc.RoadMaintenanceType = []datex2v3.Ext[datex2v3.RoadMaintenanceTypeEnum]{datex2v3.E(datex2v3.RoadMaintenanceTypeRoadworks)}
 	otherLoc.LocationReference = &datex2v3.SingleRoadLinearLocation{} // stands for a location method outside the profile
 
-	sit.SituationRecord = append(sit.SituationRecord, accident, otherLoc)
+	sit.SituationRecord = append(sit.SituationRecord, event, otherLoc)
 	// A second situation with only such a record: restricting drops the whole situation.
 	only := datex2v3.Situation{ID: "situation-other-location", HeaderInformation: sit.HeaderInformation}
 	copied := *otherLoc
@@ -95,7 +95,7 @@ func nonConforming(t *testing.T) *datex2v3.Payload {
 func TestCheckReportsViolations(t *testing.T) {
 	got := codes(rtti.Check(nonConforming(t)))
 	want := []string{
-		"profile.class-not-allowed example-2/accident-1 payload/situation/situationRecord",
+		"profile.class-not-allowed example-2/event-1 payload/situation/situationRecord",
 		"profile.class-not-allowed situation-other-location/other-location-only payload/situation/situationRecord/locationReference",
 		"profile.class-not-allowed example-2/other-location-only payload/situation/situationRecord/locationReference",
 		"profile.member-not-allowed example-2/example-2-works payload/situation/situationRecord/situationRecordFirstSupplierVersionTime",
@@ -195,7 +195,7 @@ func TestRestrict(t *testing.T) {
 	want := []string{
 		"profile.class-not-allowed example-2/other-location-only payload/situation/situationRecord/locationReference",
 		"profile.class-not-allowed situation-other-location/other-location-only payload/situation/situationRecord/locationReference",
-		"profile.dropped-record example-2/accident-1 payload/situation/situationRecord",
+		"profile.dropped-record example-2/event-1 payload/situation/situationRecord",
 		"profile.dropped-record example-2/other-location-only payload/situation/situationRecord",
 		"profile.dropped-record situation-other-location/other-location-only payload/situation/situationRecord",
 		"profile.dropped-situation situation-other-location/ payload/situation",

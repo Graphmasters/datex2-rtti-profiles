@@ -572,19 +572,21 @@ func TestConvertedFlags(t *testing.T) {
 	}
 }
 
-// Without WithFullModel the output is restricted to the RTTI profile.
+// Without WithFullModel the output is restricted to the RTTI profile: an accident is part of it,
+// a public event is not.
 func TestRestrictedByDefault(t *testing.T) {
 	accident := rec{typ: "Accident", id: "r2", tail: `<accidentType>collision</accidentType>`}.String()
+	event := rec{typ: "PublicEvent", id: "r3", tail: `<publicEventType>majorEvent</publicEventType>`}.String()
 	im, err := New(Config{Profile: ProfileV23})
 	if err != nil {
 		t.Fatal(err)
 	}
-	p, rep, err := im.Import(context.Background(), strings.NewReader(pub{situations: []string{situation("s1", works("r1"), accident)}}.String()))
+	p, rep, err := im.Import(context.Background(), strings.NewReader(pub{situations: []string{situation("s1", works("r1"), accident, event)}}.String()))
 	if err != nil {
 		t.Fatalf("%v\n%v", err, rep.Issues)
 	}
-	if got := strings.Join(ids(p), " "); got != "s1:r1" {
-		t.Errorf("%q, want the accident removed", got)
+	if got := strings.Join(ids(p), " "); got != "s1:r1,r2" {
+		t.Errorf("%q, want the accident kept and the public event removed", got)
 	}
 }
 

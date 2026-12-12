@@ -4,14 +4,18 @@ English: [README.md](README.md) · Dokumentation: <https://graphmasters.github.i
 · PDF: [Deutsch](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-de.pdf),
 [Englisch](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-en.pdf)
 
-Ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen und Alternativrouten** und ein Go-Modul, das
-DATEX-II-v2.3-Daten liest und sie als v3.7-XML oder -JSON nach diesem Profil schreibt.
+Ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen, Alternativrouten und Verkehrsereignisse**
+sowie ein Go-Modul, das DATEX-II-v2.3-Daten liest und sie als v3.7-XML oder -JSON nach diesem
+Profil schreibt.
 
 - **Profil** (`profile/rtti-situation-v3.7/`): erstellt mit dem [DATEX II Webtool](https://webtool.datex2.eu/wizard)
   aus den RTTI Recommended Reference Profiles (Baustellen, Fahrstreifensperrungen, Straßensperrungen,
-  Brückensperrungen, temporäres Verkehrsmanagement) und dem erweiterten Rerouting aus Teil 8.
-  Ortsangaben sind nur Koordinaten, GML-Linestrings und OpenLR. Es zielt auf das TISA RTTI 5-Star
-  Rating und ist frei von Lizenzbeschränkungen.
+  Brückensperrungen, temporäres Verkehrsmanagement, Unfälle und Vorfälle, Staus, schlechte
+  Straßenverhältnisse, Wetterverhältnisse), den SRTI Recommended Reference Profiles
+  (sicherheitsrelevante Verkehrsinformationen) und dem erweiterten Rerouting aus Teil 8.
+  Ortsangaben brauchen keine Location-Tabelle: Koordinaten, GML-Linestrings, OpenLR und
+  GML-Multipolygone. Es zielt auf das TISA RTTI 5-Star Rating und ist frei von
+  Lizenzbeschränkungen.
 - **Go-Modul** (`github.com/Graphmasters/datex2-rtti-profiles`):
   - `datex2v3`: Structs für DATEX II v3.7 mit XML-Encoder (Namespace-Präfixe) und JSON-Encoder;
   - `datex2v2`: Structs für DATEX II v2.3, für das Grundmodell und die deutschen Profile MDM

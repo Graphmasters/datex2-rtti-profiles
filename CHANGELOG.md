@@ -6,10 +6,11 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 
 ### Profile
 
-- DATEX II v3.7 profile `rtti-situation-v3.7` for roadworks, closures and alternative routes, built
-  with the DATEX II webtool from the RTTI Recommended Reference Profiles plus the Part 8 enhanced
-  rerouting. Locations are coordinates, GML linestrings, OpenLR and, for routing areas, GML
-  multipolygons. Aimed at the TISA RTTI 5-Star Rating; free of licence restrictions.
+- DATEX II v3.7 profile `rtti-situation-v3.7` for roadworks, closures, alternative routes and
+  traffic events, built with the DATEX II webtool from the RTTI and SRTI Recommended Reference
+  Profiles plus the Part 8 enhanced rerouting. Locations are coordinates, GML linestrings, OpenLR
+  and, for routing areas, GML multipolygons. Aimed at the TISA RTTI 5-Star Rating; free of licence
+  restrictions.
 - The profile has the optional members `Situation/relatedSituation` (a link to a related situation)
   and `ReroutingManagementEnhanced/preventiveMeasure`, which the German profile "DATEX II Profil
   Strategien" also uses. The importer converts a v2.3 `relatedSituation`.
@@ -18,6 +19,13 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   `Validity/overrunning`, `Period/periodName`, `Location/coordinatesForDisplay` and
   `SupplementaryPositionalDescription/sequentialRampNumber`, so that the restriction to the profile
   keeps this content of v2.3 feeds.
+- The profile includes the RTTI Recommended Reference Profiles Accidents and incidents, Traffic
+  queues, Poor road conditions and Weather conditions affecting road surface and visibility, and
+  all eight SRTI Recommended Reference Profiles (Delegated Regulation (EU) 886/2013). The
+  restriction therefore keeps accidents, queues, obstructions, wrong-way drivers and poor road and
+  weather conditions; `SituationRecord/safetyRelatedMessage` marks a safety-related record. Public
+  events (`PublicEvent`) and `GenericSituationRecord` stay out. The profile also has
+  `Conditions/drivingConditionType` for the poor driving conditions of MDM Verkehrsmeldungen.
 
 ### Go module
 

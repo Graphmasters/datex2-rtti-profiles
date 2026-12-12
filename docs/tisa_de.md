@@ -15,8 +15,8 @@ Herausgeber seine Daten erhebt und liefert, und kein Profil und kein Konverter k
 erfüllen. Dieses Repository beansprucht keine Bewertung. Es liefert, was die Formatseite der
 Kriterien braucht:
 
-- das Profil `rtti-situation-v3.7` (DATEX II v3.7, aus den RTTI Recommended Reference Profiles
-  erstellt, siehe [Das Profil](profile_de.md));
+- das Profil `rtti-situation-v3.7` (DATEX II v3.7, aus den RTTI und SRTI Recommended Reference
+  Profiles erstellt, siehe [Das Profil](profile_de.md));
 - den Importer, der DATEX-II-v2.3-Feeds in dieses Profil umwandelt und die Details behält, nach
   denen die Kriterien fragen, etwa Fahrstreifen, Fahrzeugbeschränkungen und Polylinien.
 
@@ -24,7 +24,7 @@ Kriterien braucht:
 
 | Kriterium | Worauf die Bewertung achtet | In diesem Repository |
 |---|---|---|
-| Datenformat | DATEX II; für die höchste Stufe v3 nach dem Referenzprofil der Datenkategorie | Das Profil ist DATEX II v3.7 und behält jedes Element der RTTI-Referenzprofile, von denen es ausgeht. Die Ausgabe des Konverters ist gültig gegen das XML Schema und das JSON Schema des Profils. |
+| Datenformat | DATEX II; für die höchste Stufe v3 nach dem Referenzprofil der Datenkategorie | Das Profil ist DATEX II v3.7 und behält jedes Element der RTTI- und SRTI-Referenzprofile, von denen es ausgeht. Die Ausgabe des Konverters ist gültig gegen das XML Schema und das JSON Schema des Profils. |
 | Nutzung der Spezifikation | Die Referenzprofile durchgängig angewendet, nicht nur als grobe Richtschnur | Der Importer wandelt nach den Regeln des offiziellen Leitfadens für die Umstellung von v2 auf v3 und der nationalen Profile um und meldet jede Abweichung (siehe [v2.3 auf v3.7 abbilden](mapping-v2.3_de.md)). Eingaben, die sich nach dem Standard nicht sicher lesen lassen, etwa projizierte Koordinaten ohne bestätigtes System, scheitern, außer ein [Flag](import-flags_de.md) benennt die Abweichung. |
 | Ortsreferenzierung | Koordinaten auf den unteren Stufen, OpenLR auf der höchsten | Punkte über Koordinaten, OpenLR-Linien und -Punkte. OpenLR aus v2.3 wird umgewandelt, mit einer Prüfung der Richtungswinkel (siehe [OpenLR](mapping-v2.3_de.md#openlr)). |
 | Lineare Referenzierung | Polylinien | GML-Linestrings in WGS84. UTM-Koordinaten werden umgerechnet, und durch die Punkte linearer Elemente wird eine Linie gezeichnet (siehe [Linie durch die Punkte](mapping-v2.3_de.md#linie-durch-die-punkte)). Die Einschränkung auf das Profil entfernt eine Meldung ohne Ortsangabe des Profils und meldet sie. |

@@ -4,13 +4,16 @@ German: [README_de.md](README_de.md) · Documentation: <https://graphmasters.git
 · PDF: [English](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-en.pdf),
 [German](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-de.pdf)
 
-A DATEX II v3.7 profile for **roadworks, closures and alternative routes**, and a Go module that
-reads DATEX II v2.3 data and writes it as v3.7 XML or JSON that follows this profile.
+A DATEX II v3.7 profile for **roadworks, closures, alternative routes and traffic events**, and a
+Go module that reads DATEX II v2.3 data and writes it as v3.7 XML or JSON that follows this
+profile.
 
 - **Profile** (`profile/rtti-situation-v3.7/`): built with the [DATEX II webtool](https://webtool.datex2.eu/wizard)
   from the RTTI Recommended Reference Profiles (roadworks, lane closures, road closures, bridge
-  closures, temporary traffic management) and the Part 8 enhanced rerouting. Locations are
-  coordinates, GML linestrings and OpenLR only. It is aimed at the TISA RTTI 5-Star Rating and is
+  closures, temporary traffic management, accidents and incidents, traffic queues, poor road
+  conditions, weather conditions), the SRTI Recommended Reference Profiles (safety-related traffic
+  information) and the Part 8 enhanced rerouting. Locations need no location table: coordinates,
+  GML linestrings, OpenLR and GML multipolygons. It is aimed at the TISA RTTI 5-Star Rating and is
   free of licence restrictions.
 - **Go module** (`github.com/Graphmasters/datex2-rtti-profiles`):
   - `datex2v3`: DATEX II v3.7 structs with an XML encoder (namespace prefixes) and a JSON encoder;

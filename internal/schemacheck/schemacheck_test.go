@@ -135,7 +135,7 @@ func TestInvalidJSONIsRejected(t *testing.T) {
 	for name, doc := range map[string]string{
 		"unknown enum value":    `{"payload":{"modelBaseVersionG":"3","sitSituationPublication":{"lang":"en","publicationTime":"2026-12-01T08:00:00Z","publicationCreator":{"country":"DE","nationalIdentifier":"X"},"situation":[{"idG":"s","headerInformation":{"informationStatus":{"value":"sure"}},"situationRecord":[]}]}}}`,
 		"bad date-time":         `{"payload":{"modelBaseVersionG":"3","sitSituationPublication":{"lang":"en","publicationTime":"yesterday","publicationCreator":{"country":"DE","nationalIdentifier":"X"}}}}`,
-		"record not in profile": `{"payload":{"modelBaseVersionG":"3","sitSituationPublication":{"lang":"en","publicationTime":"2026-12-01T08:00:00Z","publicationCreator":{"country":"DE","nationalIdentifier":"X"},"situation":[{"idG":"s","headerInformation":{"informationStatus":{"value":"real"}},"situationRecord":[{"sitAccident":{}}]}]}}}`,
+		"record not in profile": `{"payload":{"modelBaseVersionG":"3","sitSituationPublication":{"lang":"en","publicationTime":"2026-12-01T08:00:00Z","publicationCreator":{"country":"DE","nationalIdentifier":"X"},"situation":[{"idG":"s","headerInformation":{"informationStatus":{"value":"real"}},"situationRecord":[{"sitPublicEvent":{}}]}]}}}`,
 	} {
 		inst, err := jsonschema.UnmarshalJSON(strings.NewReader(doc))
 		if err != nil {

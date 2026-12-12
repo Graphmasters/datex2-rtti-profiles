@@ -16,8 +16,8 @@ Profil nicht ausgewählt?
 | | DATEX II Profil Strategien | `rtti-situation-v3.7` |
 |---|---|---|
 | DATEX-II-Version | 3.4 | 3.7 |
-| Inhalt | Routenstrategien und Alternativrouten, Kapazitätsmaßnahmen, ÖPNV und Parken am Ende einer Route | Baustellen, Fahrstreifensperrungen, Straßensperrungen, Geschwindigkeitsbeschränkungen, Alternativrouten |
-| Meldungstypen | nur `GeneralNetworkManagement` | `ConstructionWorks`, `MaintenanceWorks`, `RoadOrCarriagewayOrLaneManagement`, `SpeedManagement`, `ReroutingManagement`, `GeneralNetworkManagement` |
+| Inhalt | Routenstrategien und Alternativrouten, Kapazitätsmaßnahmen, ÖPNV und Parken am Ende einer Route | Baustellen, Fahrstreifensperrungen, Straßensperrungen, Geschwindigkeitsbeschränkungen, Alternativrouten, verkehrs- und sicherheitsrelevante Ereignisse |
+| Meldungstypen | nur `GeneralNetworkManagement` | `ConstructionWorks`, `MaintenanceWorks`, `RoadOrCarriagewayOrLaneManagement`, `SpeedManagement`, `ReroutingManagement`, `GeneralNetworkManagement`, `GeneralInstructionOrMessageToRoadUsers` und die Meldungen verkehrs- und sicherheitsrelevanter Ereignisse, etwa `Accident`, `AbnormalTraffic`, `VehicleObstruction` und `WeatherRelatedRoadConditions` |
 | Ortsangaben | Koordinaten, GML-Linestring, OpenLR (Linien, Punkte, Flächen), ALERT-C, lineare Referenzierung, benannte Gebiete, Verweise auf vordefinierte Orte | Koordinaten, GML-Linestring, GML-Multipolygon, OpenLR-Linie und -Punkt |
 | Weitere Daten | Reisezeiten und Verkehrslage einer Route (Namensraum `roadTrafficData`) | — |
 | Delta-Lieferungen | ein zweiter Schemasatz mit dem MessageContainer von Exchange 2020 | nur die Payload |
@@ -35,8 +35,9 @@ Information ist.
 
 `rtti-situation-v3.7` erlaubt dieselbe Meldung und denselben Platz für die Routen; der Importer bildet
 StrategicRouting 01-00-00 so ab ([StrategicRouting abbilden](mapping-strategic-routing_de.md)). Es
-hat außerdem die Meldungen für Baustellen, Sperrungen, Geschwindigkeitsbeschränkungen und die
-Alternativrouten aus Teil 3, die Strategien nicht hat.
+hat außerdem die Meldungen für Baustellen, Sperrungen, Geschwindigkeitsbeschränkungen, die
+Alternativrouten aus Teil 3 und verkehrs- und sicherheitsrelevante Ereignisse, die Strategien nicht
+hat.
 
 Der Pfad zu den Routen unterscheidet sich. In DATEX II 3.4 ist die erweiterte Umleitung technisch
 eine Erweiterung: `_networkManagementExtension` verpackt sie in `networkManagementExtendedRerouting`,
@@ -102,8 +103,8 @@ Nur in `rtti-situation-v3.7`: `Situation/situationSummary`, `situationVersionTim
 die Angaben zur Baustelle.
 
 Strenger in `rtti-situation-v3.7`: Jede `VehicleCharacteristics` braucht einen `vehicleType`. Das
-stammt aus den RTTI-Referenzprofilen, von denen das Profil ausgeht. Strategien erlaubt auch eine
-Bedingung allein über die Ladung oder das Gewicht.
+stammt aus den RTTI- und SRTI-Referenzprofilen, von denen das Profil ausgeht. Strategien erlaubt
+auch eine Bedingung allein über die Ladung oder das Gewicht.
 
 ## Ortsangaben
 

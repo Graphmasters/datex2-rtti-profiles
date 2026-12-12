@@ -21,6 +21,38 @@
       <definition>Multiple (i.e. more than one) physically separate locations which have no specific order.</definition>
     </D2Component>
     <D2Component>
+      <name>InfrastructureDamageObstruction</name>
+      <ID>EAID_02275838_484E_4cee_93A9_26B37AA40638</ID>
+      <package>
+        <name>Obstruction</name>
+        <ID>EAPK_E4C376AC_8DDA_4309_8798_CACE8CD3E33C</ID>
+        <generate>true</generate>
+        <definition>Information about obstacles or obstructions on or adjacent to the roadway, either of a stationary or moving nature, which may disrupt or endanger traffic.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_06C26D4D_40B4_4bf8_A09B_8D5EF25CD92B</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_37BB0679_B7EB_498a_B610_C8699D386524</ID>
+        <name>infrastructureDamageType</name>
+        <type>EAID_CB4CE3F6_900F_4724_A212_3B072403A478</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Characterization of an obstruction on the road resulting from the failure or damage of infrastructure on, under, above or close to the road.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>An obstruction on the road resulting from the failure or damage of infrastructure on, under, above or close to the road.</definition>
+    </D2Component>
+    <D2Component>
       <name>GlobalReference</name>
       <ID>EAID_02651E06_8A3F_454c_82D0_AA385779EE1F</ID>
       <package>
@@ -210,6 +242,83 @@
       <definition>Management information relating to the data contained within a publication.</definition>
     </D2Component>
     <D2Component>
+      <name>NonWeatherRelatedRoadConditions</name>
+      <ID>EAID_069946C2_9E6A_4caf_8628_B5A9A5CCB394</ID>
+      <package>
+        <name>Conditions</name>
+        <ID>EAPK_8B0C5197_AE37_4c72_8BF2_5453F57F4F42</ID>
+        <generate>true</generate>
+        <definition>A collection of information providing quantified measures that influence driving conditions, including metrological and road surface measures.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_2D569F87_3E1D_4280_A02A_2FF40D08244C</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_D9C3F2DA_7409_404c_BA85_A6D40A68000C</ID>
+        <name>nonWeatherRelatedRoadConditionType</name>
+        <type>EAID_FD58E3E5_77F1_4bff_916E_E4EB1292F00D</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>The type of road conditions which are not related to the weather.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Road surface conditions that are not related to the weather but which may affect driving conditions.</definition>
+    </D2Component>
+    <D2Component>
+      <name>Obstruction</name>
+      <ID>EAID_06C26D4D_40B4_4bf8_A09B_8D5EF25CD92B</ID>
+      <package>
+        <name>Obstruction</name>
+        <ID>EAPK_E4C376AC_8DDA_4309_8798_CACE8CD3E33C</ID>
+        <generate>true</generate>
+        <definition>Information about obstacles or obstructions on or adjacent to the roadway, either of a stationary or moving nature, which may disrupt or endanger traffic.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_A962FB42_54A3_4b15_AF47_C882AEBCF109</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>true</isAbstract>
+      <isExtension>false</isExtension>
+      <relations>
+        <ID>EAID_F237B30C_A593_4e65_925D_5EE2C8599CD0</ID>
+        <role>mobilityOfObstruction</role>
+        <target>EAID_DC471947_184F_49a4_BDEC_EB9734EFC519</target>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The mobility of the obstruction.</definition>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <attributes>
+        <ID>EAID_2BC5A196_ADF1_460c_A932_991A3470A9B4</ID>
+        <name>numberOfObstructions</name>
+        <type>EAID_FBC8547A_BFDA_44df_B881_4F6BF8DA58EF</type>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The number of obstructions that are partly or wholly blocking the road.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Any stationary or moving obstacle of a physical nature (e.g. obstacles or vehicles from an earlier accident, shed loads on carriageway, rock fall, abnormal or dangerous loads, or animals etc.) which could disrupt or endanger traffic.</definition>
+    </D2Component>
+    <D2Component>
       <name>SituationReference</name>
       <ID>EAID_122DD9E2_B021_47dd_BCBC_F3F5E765BC75</ID>
       <package>
@@ -241,6 +350,51 @@
         <newUpperBound>-1</newUpperBound>
       </attributes>
       <definition>Reference to a Situation</definition>
+    </D2Component>
+    <D2Component>
+      <name>MaintenanceVehicles</name>
+      <ID>EAID_122F8FEB_E126_4de9_A52B_5E096B134B2F</ID>
+      <package>
+        <name>Roadworks</name>
+        <ID>EAPK_C9DC2813_12E4_4c00_8706_5350B97B3576</ID>
+        <generate>true</generate>
+        <definition>Road maintenance, installation and construction activities, works in the road, or other construction or maintenance actions that may affect normal operation of a road.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_4CB77CAB_E9A2_432a_BF93_9DEA0E3EE4AA</ID>
+        <name>maintenanceVehicleActions</name>
+        <type>EAID_7A8518A0_C806_4325_AB28_E9E08EB3EFF1</type>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>The actions of the maintenance vehicles associated with the roadworks activities.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_2FFEE55D_9A47_4651_A1E2_F1A3400A5C95</ID>
+        <name>numberOfMaintenanceVehicles</name>
+        <type>EAID_FBC8547A_BFDA_44df_B881_4F6BF8DA58EF</type>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The number of maintenance vehicles associated with the roadworks activities at the specified location.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Details of the maintenance vehicles involved in the roadworks activity.</definition>
     </D2Component>
     <D2Component>
       <name>SituationRecord</name>
@@ -414,7 +568,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>Indicates whether this SituationRecord specifies a safety-related traffic situation. At least all traffic situations governed by Commission Delegated Regulation (EU) No 886/2013 shall be indicated.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <attribute>false</attribute>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
@@ -611,6 +765,52 @@
       <definition>Point along a line</definition>
     </D2Component>
     <D2Component>
+      <name>EnvironmentalObstruction</name>
+      <ID>EAID_25C75DED_0F0C_42e4_B3B1_8B36E2CE23F3</ID>
+      <package>
+        <name>Obstruction</name>
+        <ID>EAPK_E4C376AC_8DDA_4309_8798_CACE8CD3E33C</ID>
+        <generate>true</generate>
+        <definition>Information about obstacles or obstructions on or adjacent to the roadway, either of a stationary or moving nature, which may disrupt or endanger traffic.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_06C26D4D_40B4_4bf8_A09B_8D5EF25CD92B</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_8D1D5AA7_0D3C_42c6_9B34_34F2E5E18BED</ID>
+        <name>depth</name>
+        <type>EAID_5F90D438_ECAA_4f3c_940B_9FE694BC71FA</type>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The depth of flooding or of snow on the road.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_1CD70B2F_D624_456f_AF58_097C2DF4C6C9</ID>
+        <name>environmentalObstructionType</name>
+        <type>EAID_1383A063_FBEE_4ba5_9408_C2E30134F4BE</type>
+        <order>1</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Characterization of an obstruction on the road resulting from an environmental cause.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>An obstruction on the road resulting from an environmental cause.</definition>
+    </D2Component>
+    <D2Component>
       <name>LinearLocation</name>
       <ID>EAID_2802F386_8507_4c69_9706_A2015C78A5E2</ID>
       <package>
@@ -803,6 +1003,55 @@
         <newUpperBound>-1</newUpperBound>
       </attributes>
       <definition>Rerouting management action that is issued by the network/road operator.</definition>
+    </D2Component>
+    <D2Component>
+      <name>Activity</name>
+      <ID>EAID_2C96B423_AA20_44eb_A401_ACA82D096651</ID>
+      <package>
+        <name>Activity</name>
+        <ID>EAPK_A24B4CB8_7D40_46a9_B9E6_11FB5F33C573</ID>
+        <generate>true</generate>
+        <definition>A collection of information relating to human activities external to the traffic stream or roadway which could disrupt traffic.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_A962FB42_54A3_4b15_AF47_C882AEBCF109</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>true</isAbstract>
+      <isExtension>false</isExtension>
+      <relations>
+        <ID>EAID_CD67F4A8_8460_4060_8289_5911FDE61D85</ID>
+        <role>mobilityOfActivity</role>
+        <target>EAID_DC471947_184F_49a4_BDEC_EB9734EFC519</target>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Mobility of the activity.</definition>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <definition>Deliberate human action external to the traffic stream or roadway which could disrupt traffic.</definition>
+    </D2Component>
+    <D2Component>
+      <name>RoadSurfaceConditions</name>
+      <ID>EAID_2D569F87_3E1D_4280_A02A_2FF40D08244C</ID>
+      <package>
+        <name>Conditions</name>
+        <ID>EAPK_8B0C5197_AE37_4c72_8BF2_5453F57F4F42</ID>
+        <generate>true</generate>
+        <definition>A collection of information providing quantified measures that influence driving conditions, including metrological and road surface measures.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_B905A4D2_C256_415c_BF0B_C1CDBC60C279</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>true</isAbstract>
+      <isExtension>false</isExtension>
+      <definition>Conditions of the road surface which may affect driving conditions. These may be related to the weather (e.g. ice, snow etc.) or to other conditions (e.g. oil, mud, leaves etc. on the road)</definition>
     </D2Component>
     <D2Component>
       <name>RoadInformation</name>
@@ -1482,6 +1731,108 @@
         <newUpperBound>-1</newUpperBound>
       </attributes>
       <definition>Road, carriageway or lane management action that is instigated by the network/road operator.</definition>
+    </D2Component>
+    <D2Component>
+      <name>AbnormalTraffic</name>
+      <ID>EAID_3C5308BC_9926_49c9_8A47_5E3515088181</ID>
+      <package>
+        <name>TrafficElement</name>
+        <ID>EAPK_5A6E8EB0_9157_45af_8259_B755CCAE73F0</ID>
+        <generate>true</generate>
+        <definition>A collection of data providing information on an occurrence on the network on the network which is not planned by a traffic operator.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_A962FB42_54A3_4b15_AF47_C882AEBCF109</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_82ED78A5_066D_4622_99BB_5A6AFC8539CC</ID>
+        <name>abnormalTrafficType</name>
+        <type>EAID_5171B7C7_4F55_4526_B4C2_F173BF203431</type>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>A characterization of the nature of abnormal traffic flow, i.e. specifically relating to the nature of the traffic movement, implying a level of service.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_736151B8_DD27_4209_8479_E951186186F0</ID>
+        <name>numberOfVehiclesWaiting</name>
+        <type>EAID_FBC8547A_BFDA_44df_B881_4F6BF8DA58EF</type>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The number of vehicles waiting in a queue.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_89C76340_53C3_4b68_91FB_43F1E51C1DA1</ID>
+        <name>queueLength</name>
+        <type>EAID_16453DDC_C636_432b_A57A_B792035AD9C9</type>
+        <order>2</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The length of a queue or the average length of queues in separate lanes due to a situation.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_8281A670_10C8_4bfa_A5A7_F54E210F2CCD</ID>
+        <name>relativeTrafficFlow</name>
+        <type>EAID_AD279047_414C_45a6_B184_68D3B1FC275D</type>
+        <order>3</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Assessment of the traffic flow conditions relative to normally expected conditions at this date/time.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_79768B0B_38D7_4842_8016_9B7A09F46584</ID>
+        <name>trafficFlowCharacteristics</name>
+        <type>EAID_D3AAC8D1_D9DC_41e9_BA30_A409EBEBA639</type>
+        <order>4</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The consistency (steadiness) of the traffic flow.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_089913E6_3016_477b_8D9F_E07D4DDAE5D1</ID>
+        <name>trafficTrendType</name>
+        <type>EAID_F1ABFDD4_1E88_4f1c_A49D_7B504ADF4669</type>
+        <order>5</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>A characterization of the trend in the traffic conditions at the specified location and direction.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>A traffic condition which is not normal.</definition>
     </D2Component>
     <D2Component>
       <name>GmlLineString</name>
@@ -2337,6 +2688,52 @@
       <definition>Specifiying allocation by using a basic set of Conditions, but without using the TrafficRegulations namespace </definition>
     </D2Component>
     <D2Component>
+      <name>GeneralInstructionOrMessageToRoadUsers</name>
+      <ID>EAID_5DD50052_8D59_4db3_93DA_ECC76AA03C1C</ID>
+      <package>
+        <name>NetworkManagement</name>
+        <ID>EAPK_984D4994_0822_4f6f_A622_424056B40F28</ID>
+        <generate>true</generate>
+        <definition>Restrictions on road usage, whether by legal order or by operational decisions. It includes road and lane closures, weight and dimensional limits, banned turns, contraflows and alternate traffic operations.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_3A29F165_7446_41d0_8B69_EB2969C62870</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_B2F66B67_774B_48bd_8FFE_35981C62D56D</ID>
+        <name>generalInstructionToRoadUsersType</name>
+        <type>EAID_190234CA_6BF4_4c6f_BF65_AB4550B5A884</type>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>General instruction that is issued by the network/road operator which is applicable to drivers and sometimes passengers.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_25AEC8FC_D117_4421_896B_02BB54AC68EF</ID>
+        <name>generalMessageToRoadUsers</name>
+        <type>EAID_E9FD7AF8_362B_4b36_899F_2F827A73E908</type>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>General message that is issued by the network/road operator which is applicable to drivers and sometimes passengers, e.g. details about an amber alert (missing or abducted child alert).</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>General instruction and/or message that is issued by the network/road operator which is applicable to drivers and sometimes passengers.</definition>
+    </D2Component>
+    <D2Component>
       <name>PointLocation</name>
       <ID>EAID_600DDD49_C7B4_4f36_9D1B_E0151871D733</ID>
       <package>
@@ -2560,6 +2957,52 @@
       <definition>OpenLR line location reference</definition>
     </D2Component>
     <D2Component>
+      <name>AnimalPresenceObstruction</name>
+      <ID>EAID_6D1A4A0F_8676_47ca_8972_89E6880B0201</ID>
+      <package>
+        <name>Obstruction</name>
+        <ID>EAPK_E4C376AC_8DDA_4309_8798_CACE8CD3E33C</ID>
+        <generate>true</generate>
+        <definition>Information about obstacles or obstructions on or adjacent to the roadway, either of a stationary or moving nature, which may disrupt or endanger traffic.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_06C26D4D_40B4_4bf8_A09B_8D5EF25CD92B</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_A59F6252_B654_4200_94D9_D78730E7C406</ID>
+        <name>alive</name>
+        <type>EAID_009D010E_BE3D_49c1_86D8_34478683971E</type>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Indicates whether the identified animals are dead (immobile) or alive (potentially mobile).</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_DBB33266_054C_4d94_9FE3_9505877D77BD</ID>
+        <name>animalPresenceType</name>
+        <type>EAID_85585791_5FA9_4866_9E6B_0241DC4F8D86</type>
+        <order>1</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Indicates the nature of animals present on or near the roadway.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>An obstruction on the road resulting from the presence of animals.</definition>
+    </D2Component>
+    <D2Component>
       <name>PointDestination</name>
       <ID>EAID_70122122_82CF_4f9c_8489_7F881570C266</ID>
       <package>
@@ -2587,6 +3030,115 @@
         <newUpperBound>-1</newUpperBound>
       </relations>
       <definition>The specification of the destination of a defined route or itinerary which is a point.</definition>
+    </D2Component>
+    <D2Component>
+      <name>PoorEnvironmentConditions</name>
+      <ID>EAID_74635AFC_1DB7_4b30_B3F2_5BC900BE6EB1</ID>
+      <package>
+        <name>Conditions</name>
+        <ID>EAPK_8B0C5197_AE37_4c72_8BF2_5453F57F4F42</ID>
+        <generate>true</generate>
+        <definition>A collection of information providing quantified measures that influence driving conditions, including metrological and road surface measures.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_B905A4D2_C256_415c_BF0B_C1CDBC60C279</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <relations>
+        <ID>EAID_585882F9_26BF_4c2f_82A4_1CD269238AB2</ID>
+        <target>EAID_BB2C3753_BA09_4965_AFDD_1925A97A93BD</target>
+        <order>5</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_0E38FCEA_7968_4f7b_A81B_60BC13C0FF1B</ID>
+        <target>EAID_890BB8E3_8CFE_4524_9D3D_9DDE17CE1B1D</target>
+        <order>2</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_7C90589F_AD04_4ea8_A322_D6B6C5B31537</ID>
+        <target>EAID_B872D5C9_C377_442d_AE65_567002AFF4B7</target>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_9F3D22D7_6547_4ee6_85A2_26AE20C5E8F1</ID>
+        <target>EAID_0800E31F_41C0_4659_B57A_7333B3908D14</target>
+        <order>6</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_ECE603EB_CE98_4eae_A4CB_3C0CDA02C4D0</ID>
+        <target>EAID_621F65C2_F33C_4292_A924_F688035A0A81</target>
+        <order>3</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_73176412_AD93_4e84_938E_7D4E875941C8</ID>
+        <target>EAID_DD58245B_12C7_4a62_A002_99FA681D3CE3</target>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_45296866_08B5_4ee0_8639_C3C6B52B30C1</ID>
+        <target>EAID_556EDB50_CB4C_4c3c_8C3A_F47C128EC64D</target>
+        <order>4</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <attributes>
+        <ID>EAID_E0C0992B_9E0B_47b7_8B80_24A25C51AB98</ID>
+        <name>poorEnvironmentType</name>
+        <type>EAID_E1FE98BB_2680_422d_BD36_532AB800036C</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>The type of environment condition which is affecting driving conditions.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Any environmental conditions which may be affecting the driving conditions on the road.</definition>
     </D2Component>
     <D2Component>
       <name>MaintenanceWorks</name>
@@ -2764,6 +3316,49 @@
         <newUpperBound>-1</newUpperBound>
       </attributes>
       <definition>Details of the source from which the information was obtained.</definition>
+    </D2Component>
+    <D2Component>
+      <name>WeatherRelatedRoadConditions</name>
+      <ID>EAID_857DA823_C525_4814_96E4_C2E4FC3CC830</ID>
+      <package>
+        <name>Conditions</name>
+        <ID>EAPK_8B0C5197_AE37_4c72_8BF2_5453F57F4F42</ID>
+        <generate>true</generate>
+        <definition>A collection of information providing quantified measures that influence driving conditions, including metrological and road surface measures.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_2D569F87_3E1D_4280_A02A_2FF40D08244C</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <relations>
+        <ID>EAID_B47FB821_D8FB_4c04_A299_A64DDF569473</ID>
+        <target>EAID_C7A8510A_6710_4e1a_B423_D081E9524E8C</target>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <attributes>
+        <ID>EAID_3F5F1A82_B958_48fa_8CED_99D17DE01A3D</ID>
+        <name>weatherRelatedRoadConditionType</name>
+        <type>EAID_6B1CA617_8B38_4b04_A8F6_E7BFF5BFBDD4</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>The type of road surface condition that is related to the weather which is affecting the driving conditions.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Road surface conditions that are related to the weather which may affect the driving conditions, such as ice, snow or water.</definition>
     </D2Component>
     <D2Component>
       <name>HeightCharacteristic</name>
@@ -3482,6 +4077,129 @@
       <definition>The sequence of location reference points is terminated by a last location reference point.</definition>
     </D2Component>
     <D2Component>
+      <name>Accident</name>
+      <ID>EAID_A08FB439_5363_4a95_A3C6_1ED230053988</ID>
+      <package>
+        <name>Accident</name>
+        <ID>EAPK_93F1DAAF_34D1_4bc0_B1E4_84E3CD1225EB</ID>
+        <generate>true</generate>
+        <definition>Situations in which one or more vehicles lose control and do not recover. These include collisions between vehicle(s) or other road user(s), between vehicle(s) and obstacle(s), or the result of a vehicle running off the road.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_A962FB42_54A3_4b15_AF47_C882AEBCF109</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <relations>
+        <ID>EAID_466FA132_7CBA_4961_A39F_578397626185</ID>
+        <target>EAID_2B372237_03AA_40b2_9F77_23C368B1BAD6</target>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_08930D1C_716D_41e1_89B8_F0AAC1EC0BAD</ID>
+        <role>vehicleInvolved</role>
+        <target>EAID_EED11672_97F8_47f5_8EE7_D8F41C785480</target>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>The vehicle involved in the accident.</definition>
+        <generate>true</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_6CDD0B2A_8D4A_4ceb_9B66_28B61CC02FB8</ID>
+        <target>EAID_78796365_15FB_4f04_A1D1_37B0891D63D9</target>
+        <order>2</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <attributes>
+        <ID>EAID_FAD5B1F6_5AB4_418b_B57F_B554143E28D7</ID>
+        <name>accidentCause</name>
+        <type>EAID_EF4FE8B8_EC20_4519_A696_26CBCA55E099</type>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>A descriptor indicating the most significant factor causing an accident.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_78F8C932_34BF_4e16_A8B4_749691DCD16E</ID>
+        <name>accidentType</name>
+        <type>EAID_D13BE3BE_AF8F_4965_9124_6A2EAA72E49C</type>
+        <order>1</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>A characterization of the nature of the accident.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_3DEFB594_CDFD_4d8d_A2FD_335D6655E9D3</ID>
+        <name>collisionType</name>
+        <type>EAID_239B367D_425F_46d5_82E9_D6B8C48DB163</type>
+        <order>2</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Identifies a type of collision</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_850B2273_E993_4a73_A158_7F1E5F125EEE</ID>
+        <name>totalNumberOfPeopleInvolved</name>
+        <type>EAID_FBC8547A_BFDA_44df_B881_4F6BF8DA58EF</type>
+        <order>3</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The total number of people that are involved.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_09780058_BD64_47a1_A8A9_DD52241078EE</ID>
+        <name>totalNumberOfVehiclesInvolved</name>
+        <type>EAID_FBC8547A_BFDA_44df_B881_4F6BF8DA58EF</type>
+        <order>4</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The total number of vehicles that are involved.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Accidents are events where one or more vehicles are involved in collisions or in leaving the roadway. These include collisions between vehicles or with other road users or obstacles.</definition>
+    </D2Component>
+    <D2Component>
       <name>LocationReference</name>
       <ID>EAID_A2A4DD9E_C635_48e4_8143_F444A0A0C335</ID>
       <package>
@@ -3583,6 +4301,38 @@
       <definition>A line location reference is defined by an ordered sequence of location reference points and a terminating last location reference point.</definition>
     </D2Component>
     <D2Component>
+      <name>TrafficElement</name>
+      <ID>EAID_A962FB42_54A3_4b15_AF47_C882AEBCF109</ID>
+      <package>
+        <name>TrafficElement</name>
+        <ID>EAPK_5A6E8EB0_9157_45af_8259_B755CCAE73F0</ID>
+        <generate>true</generate>
+        <definition>A collection of data providing information on an occurrence on the network on the network which is not planned by a traffic operator.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_14358B9A_22CA_463c_ADA7_092CBB3D3E14</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>true</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_703ABC4D_37B2_434d_BF57_7A63DE2010BE</ID>
+        <name>trafficConstrictionType</name>
+        <type>EAID_AEEB7BF9_9838_4c71_9655_C8AA50BC0845</type>
+        <order>6</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The type of constriction to which traffic is subjected as a result of an unplanned event</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>An event which is not planned by the traffic operator, which is affecting, or has the potential to affect traffic flow.</definition>
+    </D2Component>
+    <D2Component>
       <name>UrlLink</name>
       <ID>EAID_AC5B3818_EB8B_48d5_AEE7_E3C6362C9096</ID>
       <package>
@@ -3640,6 +4390,38 @@
         <newUpperBound>-1</newUpperBound>
       </attributes>
       <definition>Details of a Uniform Resource Locator (URL) address pointing to a resource available on the Internet from where further relevant information may be obtained.</definition>
+    </D2Component>
+    <D2Component>
+      <name>DisturbanceActivity</name>
+      <ID>EAID_B0C2BA72_1523_4b45_B726_A225B90C720A</ID>
+      <package>
+        <name>Activity</name>
+        <ID>EAPK_A24B4CB8_7D40_46a9_B9E6_11FB5F33C573</ID>
+        <generate>true</generate>
+        <definition>A collection of information relating to human activities external to the traffic stream or roadway which could disrupt traffic.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_2C96B423_AA20_44eb_A401_ACA82D096651</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_7FED6F84_20B9_461f_89E0_24669725DFFE</ID>
+        <name>disturbanceActivityType</name>
+        <type>EAID_997A4339_FD4A_4e5a_8307_2E5F6BF17FE4</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Includes all situations of a public disorder type or of an alert type, with potential to disrupt traffic.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Deliberate human action of either a public disorder nature or of a situation alert type which could disrupt traffic.</definition>
     </D2Component>
     <D2Component>
       <name>SpeedValue</name>
@@ -3719,6 +4501,38 @@
       <definition>Specification of a continuous period of time within a 24 hour period. If endTime is before startTime then endTime should be interpreted as being in the following day.</definition>
     </D2Component>
     <D2Component>
+      <name>Conditions</name>
+      <ID>EAID_B905A4D2_C256_415c_BF0B_C1CDBC60C279</ID>
+      <package>
+        <name>Conditions</name>
+        <ID>EAPK_8B0C5197_AE37_4c72_8BF2_5453F57F4F42</ID>
+        <generate>true</generate>
+        <definition>A collection of information providing quantified measures that influence driving conditions, including metrological and road surface measures.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_A962FB42_54A3_4b15_AF47_C882AEBCF109</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <attributes>
+        <ID>EAID_9A4BFB7C_D027_479a_A740_10C78F98C6DD</ID>
+        <name>drivingConditionType</name>
+        <type>EAID_FA2F93D5_4CAB_4ea8_8473_8B2493935309</type>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Description of the driving conditions at the specified location.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Any conditions which have the potential to degrade normal driving conditions.</definition>
+    </D2Component>
+    <D2Component>
       <name>Roadworks</name>
       <ID>EAID_BA8CEA97_AE82_45c4_9347_5929CB1E4607</ID>
       <package>
@@ -3752,7 +4566,7 @@
         <lowerBound>0</lowerBound>
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
-        <generate>false</generate>
+        <generate>true</generate>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
       </relations>
@@ -3914,6 +4728,122 @@
         <newUpperBound>-1</newUpperBound>
       </relations>
       <definition>A publication containing zero or more traffic/travel situations.</definition>
+    </D2Component>
+    <D2Component>
+      <name>GeneralObstruction</name>
+      <ID>EAID_BDBB402C_BF26_470b_BBB8_6BFA94A22EE5</ID>
+      <package>
+        <name>Obstruction</name>
+        <ID>EAPK_E4C376AC_8DDA_4309_8798_CACE8CD3E33C</ID>
+        <generate>true</generate>
+        <definition>Information about obstacles or obstructions on or adjacent to the roadway, either of a stationary or moving nature, which may disrupt or endanger traffic.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_06C26D4D_40B4_4bf8_A09B_8D5EF25CD92B</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <relations>
+        <ID>EAID_7FB0ADCE_5195_4e57_A4B1_5ACCF65F09FD</ID>
+        <target>EAID_78796365_15FB_4f04_A1D1_37B0891D63D9</target>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <attributes>
+        <ID>EAID_D50CD604_FEE6_46b6_8C97_290A0CB8BCD4</ID>
+        <name>obstructionType</name>
+        <type>EAID_C2919DE7_121B_4857_B5C0_1707823BB4C7</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>Characterization of the type of general obstruction.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Any stationary or moving obstacle of a physical nature, other than of an animal, vehicle, environmental, or damaged equipment nature.</definition>
+    </D2Component>
+    <D2Component>
+      <name>VehicleObstruction</name>
+      <ID>EAID_BF63B7B2_BD33_4cd9_B316_452430C1EBFE</ID>
+      <package>
+        <name>Obstruction</name>
+        <ID>EAPK_E4C376AC_8DDA_4309_8798_CACE8CD3E33C</ID>
+        <generate>true</generate>
+        <definition>Information about obstacles or obstructions on or adjacent to the roadway, either of a stationary or moving nature, which may disrupt or endanger traffic.</definition>
+        <NamespaceName>Situation</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <SuperD2Component>EAID_06C26D4D_40B4_4bf8_A09B_8D5EF25CD92B</SuperD2Component>
+      <NamespaceName>Situation</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <relations>
+        <ID>EAID_64AF83A4_2F73_4f28_968E_8A5AFFA44778</ID>
+        <role>obstructingVehicle</role>
+        <target>EAID_EED11672_97F8_47f5_8EE7_D8F41C785480</target>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>The obstructing vehicle.</definition>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <attributes>
+        <ID>EAID_E2D64F0A_01D1_4ebf_A513_AA58A9183BD8</ID>
+        <name>involvedVehicleType</name>
+        <type>EAID_61FF4543_14D3_4a72_8934_72AECC1EC99C</type>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Type of vehicle involved</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_6E12294F_D2B2_4a50_974F_214EE4D6C26F</ID>
+        <name>vehicleObstructionType</name>
+        <type>EAID_64FC5DF5_9DA2_48c8_B6FF_A1299DD6EAE5</type>
+        <order>0</order>
+        <lowerBound>1</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Characterization of an obstruction on the road caused by one or more vehicles.</definition>
+        <generate>true</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_4E6C24D3_5E13_4d71_AE26_9CE33C280244</ID>
+        <name>vehicleProblemCause</name>
+        <type>EAID_D0CF2B5E_6EF6_4b7a_959B_E4ED9E302DDD</type>
+        <order>2</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The component of the vehicle that has the problem</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>An obstruction on the road caused by one or more vehicles.</definition>
     </D2Component>
     <D2Component>
       <name>PointByCoordinates</name>
@@ -4925,7 +5855,7 @@
         <upperBound>1</upperBound>
         <upperBoundUnlimited>false</upperBoundUnlimited>
         <definition>Descriptor which identifies infrastructure to help identify the specific location.</definition>
-        <generate>false</generate>
+        <generate>true</generate>
         <attribute>false</attribute>
         <newLowerBound>-1</newLowerBound>
         <newUpperBound>-1</newUpperBound>
@@ -5057,6 +5987,185 @@
         <newUpperBound>-1</newUpperBound>
       </attributes>
       <definition>Supplementary positional information which details carriageway and lane locations. Several instances may exist where the element being described extends over more than one carriageway.</definition>
+    </D2Component>
+    <D2Component>
+      <name>Vehicle</name>
+      <ID>EAID_EED11672_97F8_47f5_8EE7_D8F41C785480</ID>
+      <package>
+        <name>Vehicle</name>
+        <ID>EAPK_F0C29CC6_CD47_4adc_95CD_9E94BF291F1E</ID>
+        <generate>true</generate>
+        <definition>A collection of information providing measures relating to an individual vehicle.</definition>
+        <NamespaceName>Common</NamespaceName>
+      </package>
+      <generate>true</generate>
+      <isGenerated>true</isGenerated>
+      <NamespaceName>Common</NamespaceName>
+      <isAbstract>false</isAbstract>
+      <isExtension>false</isExtension>
+      <relations>
+        <ID>EAID_8B0AE2F8_B613_4adb_88A5_F11332E00FEA</ID>
+        <role>hazardousGoodsAssociatedWithVehicle</role>
+        <target>EAID_12EF50D5_57F3_44f0_AE26_3FE5078941B7</target>
+        <order>3</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Details of hazardous goods carried by the vehicle.</definition>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_5BC240DC_8685_4ee3_BBC8_F1D8FF005139</ID>
+        <role>axleSpacingOnVehicle</role>
+        <target>EAID_B456B531_C277_426b_A669_EBA0C3B69DAC</target>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>The spacing between axles on the vehicles.</definition>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_4D8E9444_0F3F_4c29_955E_F3CBB965D78B</ID>
+        <role>specificAxleWeight</role>
+        <target>EAID_2282EC07_36C2_431e_9FF0_511057C7E248</target>
+        <order>2</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>-1</upperBound>
+        <upperBoundUnlimited>true</upperBoundUnlimited>
+        <definition>The weight details relating to a specific axle on the vehicle.</definition>
+        <generate>false</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <relations>
+        <ID>EAID_D9971DA2_F614_4137_A408_08491122E62C</ID>
+        <target>EAID_3E56124E_0654_4d2a_B78E_2C7C6A470500</target>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <generate>true</generate>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </relations>
+      <attributes>
+        <ID>EAID_192527C6_461E_41b5_8455_B5F898ADE70F</ID>
+        <name>anonymizedVehicleReference</name>
+        <type>EAID_DD0FAA46_EDB3_4ba6_A191_377D87F4D303</type>
+        <order>0</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>A reference for a vehicle derived from vehicle properties such as registration number but encoded so that it does not allow a human to identify the vehicle directly from the encoded value</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_E1F26F0D_3389_4aff_8665_557B12193B74</ID>
+        <name>vehicleColour</name>
+        <type>EAID_E9FD7AF8_362B_4b36_899F_2F827A73E908</type>
+        <order>1</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>The colour of the vehicle.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_C473D797_F10D_422e_AEA4_2414ED53D774</ID>
+        <name>vehicleCountryOfOrigin</name>
+        <type>EAID_31321824_B48F_4b14_8739_481ABEA68F95</type>
+        <order>2</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Specification of the country in which the vehicle is registered. The code is the 2-alpha code as given in EN ISO 3166-1 which is updated by the ISO 3166 Maintenance Agency.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_E3AFC892_2F05_47f2_A5B4_BC6161E55062</ID>
+        <name>vehicleIdentifier</name>
+        <type>EAID_DD0FAA46_EDB3_4ba6_A191_377D87F4D303</type>
+        <order>3</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>A vehicle identification number (VIN) comprising 17 characters that is based on either ISO 3779 or ISO 3780 and uniquely identifies the individual vehicle. This is normally securely attached to the vehicle chassis.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_C878EF83_61EF_4f24_A6C3_E8D8C894CE10</ID>
+        <name>vehicleManufacturer</name>
+        <type>EAID_DD0FAA46_EDB3_4ba6_A191_377D87F4D303</type>
+        <order>4</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Indicates the stated manufacturer of the vehicle, e.g. Ford.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_38AE2967_2A37_4309_866E_8AC07B358E90</ID>
+        <name>vehicleModel</name>
+        <type>EAID_DD0FAA46_EDB3_4ba6_A191_377D87F4D303</type>
+        <order>5</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Indicates the model (or range name) of the vehicle, e.g. Mondeo.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_34FD9700_3E77_4c8e_A8F5_5BBA9B84EA40</ID>
+        <name>vehicleRegistrationPlateIdentifier</name>
+        <type>EAID_DD0FAA46_EDB3_4ba6_A191_377D87F4D303</type>
+        <order>6</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>An identifier or code displayed on a vehicle registration plate attached to the vehicle used for official identification purposes. The registration identifier is numeric or alphanumeric and is unique within the issuing authority's region.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <attributes>
+        <ID>EAID_01DF9474_9C96_4821_AEEC_438BC535B173</ID>
+        <name>vehicleStatus</name>
+        <type>EAID_8A84894F_80A5_4088_A946_78775E17664E</type>
+        <order>7</order>
+        <lowerBound>0</lowerBound>
+        <upperBound>1</upperBound>
+        <upperBoundUnlimited>false</upperBoundUnlimited>
+        <definition>Vehicle status.</definition>
+        <generate>false</generate>
+        <attribute>false</attribute>
+        <newLowerBound>-1</newLowerBound>
+        <newUpperBound>-1</newUpperBound>
+      </attributes>
+      <definition>Details of an individual vehicle.</definition>
     </D2Component>
     <D2Component>
       <name>GmlPolygon</name>
@@ -5407,6 +6516,157 @@
     </D2Component>
   </d2Components>
   <d2Types>
+    <D2Enumeration>
+      <name>InfrastructureDamageTypeEnumExtendedUrban</name>
+      <definition>Urban extensions for infrastructure damages.</definition>
+      <id>EAID_09C94994_2A01_4ff6_8465_23699D7C2018</id>
+      <isGenerated>true</isGenerated>
+      <package xsi:type="D2Namespace">
+        <name>UrbanExtensions</name>
+        <ID>EAPK_C0F61B42_B9B1_4795_90CD_E748A4EA7B84</ID>
+        <generate>false</generate>
+        <definition>Urban extensions</definition>
+        <NamespaceName>UrbanExtensions</NamespaceName>
+        <prefix>ubx</prefix>
+        <version>02-00-00</version>
+      </package>
+      <NamespaceName>UrbanExtensions</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>collapsedRoadSurface</name>
+          <definition>Parts of the road have been collapsed or sunken which makes it potentially impassable or dangerous to traffic. </definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_69B2D9F6_8AB4_42b5_B425_8A0F421F91D3</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_CB4CE3F6_900F_4724_A212_3B072403A478</SuperD2Enum>
+      <superD2EnumObject>
+        <name>InfrastructureDamageTypeEnum</name>
+        <definition>Types of infrastructure damage which may have an effect on the road network.</definition>
+        <id>EAID_CB4CE3F6_900F_4724_A212_3B072403A478</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_9E2307F1_3590_4d2f_9EAA_0904DFD104E6</ID>
+          <generate>false</generate>
+          <definition>A collection of enumerations that are used only in the Situation package of the DATEX II model.</definition>
+          <NamespaceName>Situation</NamespaceName>
+        </package>
+        <NamespaceName>Situation</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>burstPipe</name>
+            <definition>The road surface has sunken or collapsed in places due to burst pipes.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_DDB8688E_8EDC_4679_B045_F8C362513096</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>burstWaterMain</name>
+            <definition>Traffic may be disrupted due to local flooding and/or subsidence because of a broken water main.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_61282ED8_A8F2_4cce_A90B_E1E62ABB4F37</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>collapsedSewer</name>
+            <definition>The road surface has sunken or collapsed in places due to sewer failure.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_D2F60146_2D9E_48cf_B5A1_1DB097A1C22E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>damagedBridge</name>
+            <definition>Damage to a bridge that may cause traffic disruption.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_37F698B9_736B_48f7_A40A_1F6BC8C6EE06</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>damagedCrashBarrier</name>
+            <definition>Damage to a crash barrier that may cause traffic disruption.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_E677A560_032F_4902_9F4E_BC4B65040B11</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>damagedFlyover</name>
+            <definition>Damage to an elevated section of the carriageway over another carriageway that may cause traffic disruption.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_D08FB585_BCDF_4fd3_B531_FE6FC8138D2F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>damagedGallery</name>
+            <definition>Damage to a gallery that may cause traffic disruption.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_FDA9C6F6_E57F_425b_A273_CF4AEB37E6A9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>damagedGantry</name>
+            <definition>Damage to a gantry above the roadway that may cause traffic disruption.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_962B975E_DB6E_453b_B258_1DE841310F74</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>damagedRoadSurface</name>
+            <definition>Damage to the road surface that may cause traffic disruption.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_18C84D1E_40E9_46bd_85CE_02C5F1199819</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>damagedTunnel</name>
+            <definition>Damage to a tunnel that may cause traffic disruption.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_80319565_2C71_4855_846F_33AC5723EBC3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>damagedViaduct</name>
+            <definition>Damage to a viaduct that may cause traffic disruption.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_D52CEE09_878E_4c72_B3BB_ED3F573C2F3D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>fallenPowerCables</name>
+            <definition>The road is obstructed or partially obstructed by one or more fallen power cables.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_9A20F372_656F_4535_AB73_EFD77595437C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>gasLeak</name>
+            <definition>Traffic may be disrupted due to an explosion hazard from gas escaping in or near the roadway.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_137E17F6_41B9_4c17_9A14_BF0AB256BC79</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>weakBridge</name>
+            <definition>Weak bridge capable of carrying a reduced load, typically with a reduced weight limit restriction imposed.</definition>
+            <order>13</order>
+            <generate>true</generate>
+            <ID>EAID_EDAD1C9E_F54C_48e4_9B87_B70BD4C0A0C4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Other than as defined in this enumeration.</definition>
+            <order>14</order>
+            <generate>true</generate>
+            <ID>EAID_7EF8191B_BD2A_4219_9D47_FA974D8598FA</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
     <D2Enumeration>
       <name>EmissionClassificationEuroEnumExtended</name>
       <definition>Extension of the EmissionClassificationEuroEnum</definition>
@@ -6317,7 +7577,7 @@
       <name>InfrastructureDescriptorEnumExtendedUrban</name>
       <definition>Urban extensions for infrastructure description.</definition>
       <id>EAID_590F644B_31AF_4742_9836_DEED208F170C</id>
-      <isGenerated>false</isGenerated>
+      <isGenerated>true</isGenerated>
       <package xsi:type="D2Namespace">
         <name>UrbanExtensions</name>
         <ID>EAPK_C0F61B42_B9B1_4795_90CD_E748A4EA7B84</ID>
@@ -6428,7 +7688,7 @@
         <name>InfrastructureDescriptorEnum</name>
         <definition>Descriptor identifying infrastructure to help to identify a specific location.</definition>
         <id>EAID_F070917E_B59F_4a5a_9149_65A8B936DF20</id>
-        <isGenerated>false</isGenerated>
+        <isGenerated>true</isGenerated>
         <package>
           <name>Enumerations</name>
           <ID>EAPK_1FC76BEE_DA3B_4218_8202_40BD7A4D6445</ID>
@@ -6570,6 +7830,353 @@
             <order>19</order>
             <generate>true</generate>
             <ID>EAID_ED90336C_924F_49ba_8D71_DBE364C8A344</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>GeneralInstructionToRoadUsersTypeEnumExtendedUrban</name>
+      <definition>Urban extensions for general instructions to road users.</definition>
+      <id>EAID_69EF2321_886E_41c8_87C4_90907FEDE0ED</id>
+      <isGenerated>true</isGenerated>
+      <package xsi:type="D2Namespace">
+        <name>UrbanExtensions</name>
+        <ID>EAPK_C0F61B42_B9B1_4795_90CD_E748A4EA7B84</ID>
+        <generate>false</generate>
+        <definition>Urban extensions</definition>
+        <NamespaceName>UrbanExtensions</NamespaceName>
+        <prefix>ubx</prefix>
+        <version>02-00-00</version>
+      </package>
+      <NamespaceName>UrbanExtensions</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>cyclistsMustDismount</name>
+          <definition>Cyclists are obliged to dismount (e.g. because of a narrow, difficult or dangerous road situation).</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_5C50E79F_3B67_4998_A862_C07F704DFC20</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>pedestriansMustUseOtherSide</name>
+          <definition>Pedestrians are obliged to use the footpath on the other side of the road, for example because of roadworks or a dangerous road situation.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_9558DE3C_A694_4c42_B30D_236189F6200D</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_190234CA_6BF4_4c6f_BF65_AB4550B5A884</SuperD2Enum>
+      <superD2EnumObject>
+        <name>GeneralInstructionToRoadUsersTypeEnum</name>
+        <definition>General instructions that may be issued to road users (specifically drivers and sometimes passengers) by an operator or operational system in support of network management activities or emergency situations.</definition>
+        <id>EAID_190234CA_6BF4_4c6f_BF65_AB4550B5A884</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_9E2307F1_3590_4d2f_9EAA_0904DFD104E6</ID>
+          <generate>false</generate>
+          <definition>A collection of enumerations that are used only in the Situation package of the DATEX II model.</definition>
+          <NamespaceName>Situation</NamespaceName>
+        </package>
+        <NamespaceName>Situation</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>allowEmergencyVehiclesToPass</name>
+            <definition>Allow emergency vehicles to pass.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_391352E3_D35E_4c93_8152_DE8DC04B6F66</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>approachWithCare</name>
+            <definition>Approach with care.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_219E0163_7CF4_4919_8E17_1480AB84A92C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>avoidTheArea</name>
+            <definition>Drivers are to avoid the area.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_848B571B_C2E4_4e0b_BDFB_49436D10CABF</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>closeAllWindowsTurnOffHeaterAndVents</name>
+            <definition>Close all windows and turn off heater and vents.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_BBE8F204_AEC4_4bd6_B755_3DA675809007</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>crossJunctionWithCare</name>
+            <definition>Cross junction with care.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_24F72B26_E490_494b_9EED_9D4A595B5BB3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>doNotAllowUnnecessaryGaps</name>
+            <definition>Do not allow unnecessary gaps.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_C84144A7_7139_4a32_ADE9_A097D0703CFB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>doNotLeaveYourVehicle</name>
+            <definition>Do not leave your vehicle.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_A007402B_24EC_44c6_9BD0_23B34ED8D758</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>doNotThrowOutAnyBurningObjects</name>
+            <definition>Do not throw out any burning objects.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_85C595BE_BA0F_4206_9BE2_E02C28E220DC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>doNotUseNavigationSystems</name>
+            <definition>Do not use navigation systems to determine routing.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_EAE56419_D72A_4261_851E_B0F73EE58850</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>driveCarefully</name>
+            <definition>Drive carefully.</definition>
+            <order>9</order>
+            <generate>true</generate>
+            <ID>EAID_B9BF80D3_A20F_4cc2_A4D5_CAC76924AB15</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>driveWithExtremeCaution</name>
+            <definition>Drive with extreme caution.</definition>
+            <order>10</order>
+            <generate>true</generate>
+            <ID>EAID_60BAA6C6_CEA0_4ba9_BD0C_46C5D827A0CD</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>flashYourLights</name>
+            <definition>Flash your lights to warn oncoming traffic of hazard ahead.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_7073CF68_5FA2_434f_BD2D_09A61C2B7362</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>followTheVehicleInFrontSmoothly</name>
+            <definition>Follow the vehicle in front, smoothly.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_DFD310D6_CDFE_4d11_885F_E26C96FE438E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>increaseNormalFollowingDistance</name>
+            <definition>Increase normal following distance.</definition>
+            <order>13</order>
+            <generate>true</generate>
+            <ID>EAID_B25633AC_E4C6_431d_8655_E42D08532CA8</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>inEmergencyWaitForPatrolService</name>
+            <definition>In emergency, wait for patrol service (either road operator or police patrol service).</definition>
+            <order>14</order>
+            <generate>true</generate>
+            <ID>EAID_FC728A45_63A1_4799_8B28_5B38792F5752</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>keepYourDistance</name>
+            <definition>Keep your distance.</definition>
+            <order>15</order>
+            <generate>true</generate>
+            <ID>EAID_25EA29CE_D367_474a_B0F6_27470FEB15C7</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>leaveYourVehicleProceedToNextSafePlace</name>
+            <definition>Leave your vehicle and proceed to next safe place.</definition>
+            <order>16</order>
+            <generate>true</generate>
+            <ID>EAID_58EDB76E_1CFB_431b_B5D9_45D852E572B9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>noNakedFlames</name>
+            <definition>No naked flames.</definition>
+            <order>17</order>
+            <generate>true</generate>
+            <ID>EAID_D5741A73_07E0_49ee_BEB5_A790D75AF693</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>noOvertaking</name>
+            <definition>No overtaking on the specified section of road.</definition>
+            <order>18</order>
+            <generate>true</generate>
+            <ID>EAID_C6C03C9D_FA89_4e07_B7B0_0843709DC4F3</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>noSmoking</name>
+            <definition>No smoking.</definition>
+            <order>19</order>
+            <generate>true</generate>
+            <ID>EAID_868A1F1C_E8A7_4855_8B1E_2363D114D34C</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>noStopping</name>
+            <definition>No stopping.</definition>
+            <order>20</order>
+            <generate>true</generate>
+            <ID>EAID_C63F5B41_4CB2_4d81_8B26_1894B21DF8E5</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>noUturns</name>
+            <definition>No U-turns.</definition>
+            <order>21</order>
+            <generate>true</generate>
+            <ID>EAID_DA333769_4FED_462b_B424_DAB22EC464B4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>observeAmberAlert</name>
+            <definition>Observe current amber alert (an emergency alert issued for a missing or abducted child).</definition>
+            <order>22</order>
+            <generate>true</generate>
+            <ID>EAID_2F22BF6B_9F89_4ac1_9FF9_34D565FE4CB0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>observeSignals</name>
+            <definition>Observe signals.</definition>
+            <order>23</order>
+            <generate>true</generate>
+            <ID>EAID_2DC2C382_767E_4c6d_BB9D_B88CD7C6C3AE</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>observeSigns</name>
+            <definition>Observe signs.</definition>
+            <order>24</order>
+            <generate>true</generate>
+            <ID>EAID_AD533792_1960_47a4_8F18_A432CA79304F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>onlyTravelIfAbsolutelyNecessary</name>
+            <definition>Only travel if absolutely necessary.</definition>
+            <order>25</order>
+            <generate>true</generate>
+            <ID>EAID_C9B07AF0_70D1_46de_9D1C_AE63F4BBC1B4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>overtakeWithCare</name>
+            <definition>Overtake with care.</definition>
+            <order>26</order>
+            <generate>true</generate>
+            <ID>EAID_E643EF36_2FA1_4339_B048_094F56C9F1D1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>pullOverToTheEdgeOfTheRoadway</name>
+            <definition>Pull over to the edge of the roadway.</definition>
+            <order>27</order>
+            <generate>true</generate>
+            <ID>EAID_BC5F11E4_FD20_478d_BEBB_5600DDF90537</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>stopAtNextSafePlace</name>
+            <definition>Stop at next safe place.</definition>
+            <order>28</order>
+            <generate>true</generate>
+            <ID>EAID_94A2E556_8E48_4c5c_A45D_BEA1DA8A7D5B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>stopAtNextServiceArea</name>
+            <definition>Stop at next rest service area or car park.</definition>
+            <order>29</order>
+            <generate>true</generate>
+            <ID>EAID_EF113EEB_ED99_4ec0_B785_54FDBCD81EF0</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>switchOffEngine</name>
+            <definition>Switch off engine.</definition>
+            <order>30</order>
+            <generate>true</generate>
+            <ID>EAID_6D08E533_A638_4a82_B762_7752DDA1C643</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>switchOffMobilePhonesAndTwoWayRadios</name>
+            <definition>Switch off mobile phones and two-way radios.</definition>
+            <order>31</order>
+            <generate>true</generate>
+            <ID>EAID_1A16D8C6_6E2F_4dfc_9951_D253484288BF</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>testYourBrakes</name>
+            <definition>Test your brakes.</definition>
+            <order>32</order>
+            <generate>true</generate>
+            <ID>EAID_5B95773C_A577_43bc_8205_E4392F157CFB</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>useBusService</name>
+            <definition>Use bus service.</definition>
+            <order>33</order>
+            <generate>true</generate>
+            <ID>EAID_9E2393BA_9235_435a_9F11_D8075D55F79E</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>useFogLights</name>
+            <definition>Use fog lights.</definition>
+            <order>34</order>
+            <generate>true</generate>
+            <ID>EAID_6E5ED7C1_D72B_404d_944B_D7611E95E300</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>useHazardWarningLights</name>
+            <definition>Use hazard warning lights.</definition>
+            <order>35</order>
+            <generate>true</generate>
+            <ID>EAID_CBA15AA5_5D80_49f5_974A_BBF02FCEB098</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>useHeadlights</name>
+            <definition>Use headlights.</definition>
+            <order>36</order>
+            <generate>true</generate>
+            <ID>EAID_10B4D027_2245_4a2a_ADCD_9C92866CC9FC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>useRailService</name>
+            <definition>Use rail service.</definition>
+            <order>37</order>
+            <generate>true</generate>
+            <ID>EAID_9F3CECB4_5DC3_4ddd_9414_3D5B46E0F602</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>useTramService</name>
+            <definition>Use tram service.</definition>
+            <order>38</order>
+            <generate>true</generate>
+            <ID>EAID_843608CC_958B_464f_B71D_C82D480320EA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>useUndergroundService</name>
+            <definition>Use underground service.</definition>
+            <order>39</order>
+            <generate>true</generate>
+            <ID>EAID_AAD2D864_7550_4e3f_A5E1_0FF9C27620A1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>waitForEscortVehicle</name>
+            <definition>Wait for escort vehicle.</definition>
+            <order>40</order>
+            <generate>true</generate>
+            <ID>EAID_FEE7AA63_754F_42a1_9CCF_C96694848E3D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Other than as defined in this enumeration.</definition>
+            <order>41</order>
+            <generate>true</generate>
+            <ID>EAID_AC8C7694_5F38_4e16_84BC_997E2DE59042</ID>
           </D2Litteral>
         </d2Litteral>
         <isExtension>false</isExtension>
@@ -7117,6 +8724,234 @@
             <order>12</order>
             <generate>true</generate>
             <ID>EAID_4A0F8032_DDDD_4b82_852A_EEA108072250</ID>
+          </D2Litteral>
+        </d2Litteral>
+        <isExtension>false</isExtension>
+        <isExtended>true</isExtended>
+      </superD2EnumObject>
+    </D2Enumeration>
+    <D2Enumeration>
+      <name>ObstructionTypeEnumExtendedUrban</name>
+      <definition>Urban extensions for obstructions.</definition>
+      <id>EAID_77A5CEA6_2563_407a_B43E_797B31074813</id>
+      <isGenerated>true</isGenerated>
+      <package xsi:type="D2Namespace">
+        <name>UrbanExtensions</name>
+        <ID>EAPK_C0F61B42_B9B1_4795_90CD_E748A4EA7B84</ID>
+        <generate>false</generate>
+        <definition>Urban extensions</definition>
+        <NamespaceName>UrbanExtensions</NamespaceName>
+        <prefix>ubx</prefix>
+        <version>02-00-00</version>
+      </package>
+      <NamespaceName>UrbanExtensions</NamespaceName>
+      <d2Litteral>
+        <D2Litteral>
+          <name>buildingWork</name>
+          <definition>Work at a building that affects road users. Could include obstructions including scaffolding or skips.</definition>
+          <order>0</order>
+          <generate>false</generate>
+          <ID>EAID_F14F9C86_5EAB_4ce7_8AB0_F1CCBE51500B</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>firefightersInOperation</name>
+          <definition>Firefighters are in operation that cause obstruction to road users.</definition>
+          <order>1</order>
+          <generate>false</generate>
+          <ID>EAID_F0F3CF7A_F922_423d_A8EF_0E2160964084</ID>
+        </D2Litteral>
+        <D2Litteral>
+          <name>policeInOperation</name>
+          <definition>Police operation underway, which causes obstruction to road users.</definition>
+          <order>3</order>
+          <generate>false</generate>
+          <ID>EAID_B91EA552_FDE1_402b_A6EF_4805A2DE5107</ID>
+        </D2Litteral>
+      </d2Litteral>
+      <isExtension>true</isExtension>
+      <isExtended>false</isExtended>
+      <SuperD2Enum>EAID_C2919DE7_121B_4857_B5C0_1707823BB4C7</SuperD2Enum>
+      <superD2EnumObject>
+        <name>ObstructionTypeEnum</name>
+        <definition>Types of obstructions on the roadway.</definition>
+        <id>EAID_C2919DE7_121B_4857_B5C0_1707823BB4C7</id>
+        <isGenerated>true</isGenerated>
+        <package>
+          <name>Enumerations</name>
+          <ID>EAPK_9E2307F1_3590_4d2f_9EAA_0904DFD104E6</ID>
+          <generate>false</generate>
+          <definition>A collection of enumerations that are used only in the Situation package of the DATEX II model.</definition>
+          <NamespaceName>Situation</NamespaceName>
+        </package>
+        <NamespaceName>Situation</NamespaceName>
+        <d2Litteral>
+          <D2Litteral>
+            <name>airCrash</name>
+            <definition>An air crash adjacent to the roadway which may cause traffic disruption.</definition>
+            <order>0</order>
+            <generate>true</generate>
+            <ID>EAID_1A97715B_219F_4551_9547_EAEB2907DCBA</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>childrenOnRoadway</name>
+            <definition>Children on the roadway which may cause traffic disruption.</definition>
+            <order>1</order>
+            <generate>true</generate>
+            <ID>EAID_D350B2A6_DB1A_4150_AD1D_13F4A472800F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>clearanceWork</name>
+            <definition>Clearance work associated with an earlier traffic problem which may cause traffic disruption.</definition>
+            <order>2</order>
+            <generate>true</generate>
+            <ID>EAID_2551C464_B144_4b18_A6F4_9E33A8D00C4F</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>craneOperating</name>
+            <definition>A crane is operating either on or adjacent to the road which may cause an obstruction to traffic.</definition>
+            <order>3</order>
+            <generate>true</generate>
+            <ID>EAID_1D838ECC_2BAC_4f74_8B5C_F73008A8F297</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>cyclistsOnRoadway</name>
+            <definition>Cyclists on the roadway which may cause traffic disruption.</definition>
+            <order>4</order>
+            <generate>true</generate>
+            <ID>EAID_066BB6F2_48CE_4d6a_AE2F_8B5945693171</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>debris</name>
+            <definition>Scattered fragments of wreckage or other material on the road.</definition>
+            <order>5</order>
+            <generate>true</generate>
+            <ID>EAID_412A8778_51EC_482e_BFB0_FD1830E278EC</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>explosion</name>
+            <definition>A situation where an explosive or incendiary device has gone off.</definition>
+            <order>6</order>
+            <generate>true</generate>
+            <ID>EAID_80F119F0_6FEA_42d0_9BE5_455106CFF4DF</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>explosionHazard</name>
+            <definition>A situation where there is danger of an explosion which may cause disruption to traffic.</definition>
+            <order>7</order>
+            <generate>true</generate>
+            <ID>EAID_537BD66C_0169_4381_9F7A_385BF50CAFA8</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>hazardsOnTheRoad</name>
+            <definition>Unspecified hazard(s) on the road which may cause traffic disruption.</definition>
+            <order>8</order>
+            <generate>true</generate>
+            <ID>EAID_937C7A46_1193_4f46_88AF_5A6BA1FCBEE4</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>incident</name>
+            <definition>Incidents are chance occurrences involving vehicles from the traffic stream, which could present potential hazards to road users.  This item excludes accidents.</definition>
+            <order>11</order>
+            <generate>true</generate>
+            <ID>EAID_C89B96C3_37DC_4c4e_818B_09C3DBE5527D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>industrialAccident</name>
+            <definition>Industrial accident near the roadway which may cause traffic disruption.</definition>
+            <order>12</order>
+            <generate>true</generate>
+            <ID>EAID_1E880709_8384_4dd7_A6A1_309A0E930F63</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>objectOnTheRoad</name>
+            <definition>The road may be obstructed or traffic hindered due to objects laying on the roadway.</definition>
+            <order>13</order>
+            <generate>true</generate>
+            <ID>EAID_A2F7C39D_C5B5_468f_A2D9_93B85F48750A</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>objectsFallingFromMovingVehicle</name>
+            <definition>Objects falling from moving vehicles which are presenting a hazard to other vehicles.</definition>
+            <order>14</order>
+            <generate>true</generate>
+            <ID>EAID_F69FFEA3_EC3A_4794_8036_D7191EF8B48D</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>obstructionOnTheRoad</name>
+            <definition>Unspecified obstruction on the roadway which may cause traffic disruption.</definition>
+            <order>15</order>
+            <generate>true</generate>
+            <ID>EAID_BE16E010_6E6A_469b_80AC_71DFEB28430B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>peopleOnRoadway</name>
+            <definition>People on the roadway which may cause traffic disruption.</definition>
+            <order>16</order>
+            <generate>true</generate>
+            <ID>EAID_617D425D_216E_4c66_BDDB_560BBE1D4B53</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>railCrash</name>
+            <definition>A rail crash adjacent to the roadway which may cause traffic disruption.</definition>
+            <order>17</order>
+            <generate>true</generate>
+            <ID>EAID_A4C838BE_F5B0_4fe7_9604_4261509542F2</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>rescueAndRecoveryWork</name>
+            <definition>Work is being undertaken by emergency services which may present a hazard to road users.</definition>
+            <order>19</order>
+            <generate>true</generate>
+            <ID>EAID_03660FA9_722C_4a17_9342_0CCAC3030406</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>severeFrostDamagedRoadway</name>
+            <definition>Severe frost damage to the roadway causing an obstruction to traffic.</definition>
+            <order>20</order>
+            <generate>true</generate>
+            <ID>EAID_4FC2B878_36D5_433f_9FA4_1C8D937A308B</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>shedLoad</name>
+            <definition>Spillage of transported goods on the roadway which may cause traffic disruption.</definition>
+            <order>21</order>
+            <generate>true</generate>
+            <ID>EAID_D373A00E_24F0_4b9b_9A81_EDDC282B9CF7</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>snowAndIceDebris</name>
+            <definition>Snow and ice debris on the roadway which may present a hazard to road users.</definition>
+            <order>22</order>
+            <generate>true</generate>
+            <ID>EAID_8D77A50B_0F4E_4aaa_97CC_389037FF0D31</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>spillageOccurringFromMovingVehicle</name>
+            <definition>Substances are spilling out from a moving vehicle which is presenting a hazard to other road users.</definition>
+            <order>23</order>
+            <generate>true</generate>
+            <ID>EAID_C452CD2F_795A_4d05_85AC_25E975C48DB1</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>spillageOnTheRoad</name>
+            <definition>Includes all situations where a spillage has occurred on the roadway due to an earlier incident.</definition>
+            <order>24</order>
+            <generate>true</generate>
+            <ID>EAID_CEBAA2FE_ED64_4a40_8A27_808E249B5A74</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>unprotectedAccidentArea</name>
+            <definition>An accident area which has not been protected and may present a hazard to road users.</definition>
+            <order>25</order>
+            <generate>true</generate>
+            <ID>EAID_0808BDE8_6AD4_4cd9_BBA9_E9F37C2BAFC9</ID>
+          </D2Litteral>
+          <D2Litteral>
+            <name>other</name>
+            <definition>Other than as defined in this enumeration.</definition>
+            <order>26</order>
+            <generate>true</generate>
+            <ID>EAID_785AD667_7978_438f_A5A0_AC9FE3EBFC43</ID>
           </D2Litteral>
         </d2Litteral>
         <isExtension>false</isExtension>

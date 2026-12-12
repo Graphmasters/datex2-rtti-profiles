@@ -135,6 +135,13 @@
   <xs:simpleType name="_VehicleUsageEnumExtensionType">
     <xs:restriction base="xs:string" />
   </xs:simpleType>
+  <xs:complexType name="_WeatherRelatedRoadConditionTypeEnum">
+    <xs:simpleContent>
+      <xs:extension base="com:WeatherRelatedRoadConditionTypeEnum">
+        <xs:attribute name="_extendedValue" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
   <xs:complexType name="_WeightTypeEnum">
     <xs:simpleContent>
       <xs:extension base="com:WeightTypeEnum">
@@ -1398,6 +1405,15 @@
       <xs:enumeration value="_extended" />
     </xs:restriction>
   </xs:simpleType>
+  <xs:complexType name="Vehicle">
+    <xs:annotation>
+      <xs:documentation>Details of an individual vehicle.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="vehicleCharacteristics" type="com:VehicleCharacteristics" minOccurs="0" />
+      <xs:element name="_vehicleExtension" type="com:_ExtensionType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
   <xs:complexType name="VehicleCharacteristics">
     <xs:annotation>
       <xs:documentation>The characteristics of a vehicle, e.g. lorry of gross weight greater than 30 tonnes.</xs:documentation>
@@ -1829,6 +1845,174 @@
     <xs:attribute name="id" type="xs:string" use="required" />
     <xs:attribute name="version" type="xs:string" use="optional" />
   </xs:complexType>
+  <xs:simpleType name="WeatherRelatedRoadConditionTypeEnum">
+    <xs:annotation>
+      <xs:documentation>Types of road surface conditions which are related to the weather.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="blackIce">
+        <xs:annotation>
+          <xs:documentation>Severe skid risk due to black ice (i.e. clear ice, which is impossible or very difficult to see).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="deepSnow">
+        <xs:annotation>
+          <xs:documentation>Deep snow on the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="dry">
+        <xs:annotation>
+          <xs:documentation>There is no humidity over the sensor.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="freezingOfWetRoads">
+        <xs:annotation>
+          <xs:documentation>The wet road surface is subject to freezing.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="freezingPavements">
+        <xs:annotation>
+          <xs:documentation>The pavements for pedestrians are subject to freezing.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="freezingRain">
+        <xs:annotation>
+          <xs:documentation>Severe skid risk due to rain falling on sub-zero temperature road surface and freezing.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="freshSnow">
+        <xs:annotation>
+          <xs:documentation>Fresh snow (with little or no traffic yet) on the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="glaze">
+        <xs:annotation>
+          <xs:documentation>Glaze of the road surface.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ice">
+        <xs:annotation>
+          <xs:documentation>Increased skid risk due to ice (of any kind).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="iceBuildUp">
+        <xs:annotation>
+          <xs:documentation>Ice is building up on the roadway causing a serious skid hazard.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="iceWithWheelBarTracks">
+        <xs:annotation>
+          <xs:documentation>Ice on the road frozen in the form of wheel tracks.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="icyPatches">
+        <xs:annotation>
+          <xs:documentation>Severe skid risk due to icy patches (i.e. intermittent ice on roadway).</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="looseSnow">
+        <xs:annotation>
+          <xs:documentation>Powdery snow on the road which is subject to being blown by the wind.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="moist">
+        <xs:annotation>
+          <xs:documentation>From (0,01 mm) water film thickness over the sensor</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="normalWinterConditionsForPedestrians">
+        <xs:annotation>
+          <xs:documentation>Conditions for pedestrians are consistent with those normally expected in winter.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="notDry">
+        <xs:annotation>
+          <xs:documentation>The road surface is not dry.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="packedSnow">
+        <xs:annotation>
+          <xs:documentation>Packed snow (heavily trafficked) on the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="rime">
+        <xs:annotation>
+          <xs:documentation>Fresh snow (with little or no traffic yet) on the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="roadSurfaceMelting">
+        <xs:annotation>
+          <xs:documentation>The road surface is melting, or has melted due to abnormally high temperatures.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="slippery">
+        <xs:annotation>
+          <xs:documentation>Detection at least of the presence of partly or wholly solidified aqueous solution over the sensor.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="slushOnRoad">
+        <xs:annotation>
+          <xs:documentation>Increased skid risk due to melting snow (slush) on road.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="slushStrings">
+        <xs:annotation>
+          <xs:documentation>Melting snow (slush) on the roadway is formed into wheel tracks.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="snow">
+        <xs:annotation>
+          <xs:documentation>Fresh snow (with little or no traffic yet) on the roadway.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="snowDrifts">
+        <xs:annotation>
+          <xs:documentation>Snow drifting is in progress or patches of deep snow are present due to earlier drifting.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="snowOnPavement">
+        <xs:annotation>
+          <xs:documentation>Snow is on the pedestrian pavement.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="wetAndIcyRoad">
+        <xs:annotation>
+          <xs:documentation>Increased skid risk due to partly thawed, wet road with packed snow and ice, or rain falling on packed snow and ice.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="snowOnTheRoad">
+        <xs:annotation>
+          <xs:documentation>Snow is lying on the road surface.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="wetIcyPavement">
+        <xs:annotation>
+          <xs:documentation>Partly thawed, wet pedestrian pavement with packed snow and ice, or rain falling on packed snow and ice.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="streamingWater">
+        <xs:annotation>
+          <xs:documentation>From (2 mm) water film thickness over the sensor.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="surfaceWater">
+        <xs:annotation>
+          <xs:documentation>Water is resting on the roadway which provides an increased hazard to vehicles.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="wet">
+        <xs:annotation>
+          <xs:documentation>From (0,2 mm) water film thickness over the sensor</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="other">
+        <xs:annotation>
+          <xs:documentation>Other than as defined in this enumeration.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="_extended" />
+    </xs:restriction>
+  </xs:simpleType>
   <xs:simpleType name="WeightTypeEnum">
     <xs:annotation>
       <xs:documentation>Type of weight - describing the meaning of a vehicle weight value</xs:documentation>

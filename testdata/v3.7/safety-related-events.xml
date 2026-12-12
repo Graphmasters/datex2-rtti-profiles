@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic example: traffic and safety-related events of the RTTI and SRTI reference profiles. -->
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:com="http://datex2.eu/schema/3/common" xmlns:sit="http://datex2.eu/schema/3/situation" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="sit:SituationPublication" lang="en" modelBaseVersion="3">
+  <com:publicationTime>2026-12-01T08:00:00Z</com:publicationTime>
+  <com:publicationCreator>
+    <com:country>DE</com:country>
+    <com:nationalIdentifier>EXAMPLE-ROAD-AUTHORITY</com:nationalIdentifier>
+  </com:publicationCreator>
+  <sit:situation id="example-4">
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:Accident" id="example-4-accident" version="1">
+      <sit:situationRecordCreationTime>2026-12-01T07:40:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T07:40:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:severity>high</sit:severity>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-01T07:35:00Z</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:impact>
+        <sit:numberOfLanesRestricted>1</sit:numberOfLanesRestricted>
+        <sit:numberOfOperationalLanes>1</sit:numberOfOperationalLanes>
+      </sit:impact>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:roadInformation>
+            <loc:roadNumber>A99</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.4101 9.8102 52.4123 9.8160</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:trafficConstrictionType>lanesBlocked</sit:trafficConstrictionType>
+      <sit:accidentType>collision</sit:accidentType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:GeneralObstruction" id="example-4-unprotected" version="1">
+      <sit:situationRecordCreationTime>2026-12-01T07:40:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T07:40:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:severity>highest</sit:severity>
+      <sit:safetyRelatedMessage>true</sit:safetyRelatedMessage>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-01T07:35:00Z</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.4101 9.8102 52.4123 9.8160</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:obstructionType>unprotectedAccidentArea</sit:obstructionType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:AbnormalTraffic" id="example-4-queue" version="2">
+      <sit:situationRecordCreationTime>2026-12-01T07:45:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T07:58:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-01T07:45:00Z</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:cause>
+        <sit:managedCause>
+          <sit:objectReference targetClass="sit:SituationRecord" id="example-4-accident" version="1" />
+        </sit:managedCause>
+      </sit:cause>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3902 9.7551 52.4005 9.7840 52.4101 9.8102</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:abnormalTrafficType>queuingTraffic</sit:abnormalTrafficType>
+      <sit:queueLength>3000</sit:queueLength>
+    </sit:situationRecord>
+  </sit:situation>
+  <sit:situation id="example-5">
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:VehicleObstruction" id="example-5-wrong-way" version="1">
+      <sit:situationRecordCreationTime>2026-12-01T07:52:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T07:52:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>certain</sit:probabilityOfOccurrence>
+      <sit:severity>highest</sit:severity>
+      <sit:safetyRelatedMessage>true</sit:safetyRelatedMessage>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-01T07:50:00Z</com:overallStartTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:supplementaryPositionalDescription>
+          <loc:roadInformation>
+            <loc:roadNumber>A98</loc:roadNumber>
+          </loc:roadInformation>
+        </loc:supplementaryPositionalDescription>
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.3302 9.6101 52.3398 9.6305 52.3471 9.6512</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:vehicleObstructionType>vehicleOnWrongCarriageway</sit:vehicleObstructionType>
+    </sit:situationRecord>
+  </sit:situation>
+  <sit:situation id="example-6">
+    <sit:headerInformation>
+      <com:informationStatus>real</com:informationStatus>
+    </sit:headerInformation>
+    <sit:situationRecord xsi:type="sit:WeatherRelatedRoadConditions" id="example-6-black-ice" version="1">
+      <sit:situationRecordCreationTime>2026-12-01T05:10:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T05:10:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>probable</sit:probabilityOfOccurrence>
+      <sit:severity>high</sit:severity>
+      <sit:safetyRelatedMessage>true</sit:safetyRelatedMessage>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-01T05:00:00Z</com:overallStartTime>
+          <com:overallEndTime>2026-12-01T10:00:00Z</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:LinearLocation">
+        <loc:gmlLineString srsName="EPSG:4326">
+          <loc:posList>52.2601 10.5201 52.2611 10.5243 52.2640 10.5312</loc:posList>
+        </loc:gmlLineString>
+      </sit:locationReference>
+      <sit:weatherRelatedRoadConditionType>blackIce</sit:weatherRelatedRoadConditionType>
+    </sit:situationRecord>
+    <sit:situationRecord xsi:type="sit:PoorEnvironmentConditions" id="example-6-fog" version="1">
+      <sit:situationRecordCreationTime>2026-12-01T05:10:00Z</sit:situationRecordCreationTime>
+      <sit:situationRecordVersionTime>2026-12-01T05:10:00Z</sit:situationRecordVersionTime>
+      <sit:probabilityOfOccurrence>probable</sit:probabilityOfOccurrence>
+      <sit:severity>medium</sit:severity>
+      <sit:safetyRelatedMessage>true</sit:safetyRelatedMessage>
+      <sit:validity>
+        <com:validityStatus>active</com:validityStatus>
+        <com:validityTimeSpecification>
+          <com:overallStartTime>2026-12-01T05:00:00Z</com:overallStartTime>
+          <com:overallEndTime>2026-12-01T10:00:00Z</com:overallEndTime>
+        </com:validityTimeSpecification>
+      </sit:validity>
+      <sit:locationReference xsi:type="loc:PointLocation">
+        <loc:pointByCoordinates>
+          <loc:pointCoordinates>
+            <loc:latitude>52.262</loc:latitude>
+            <loc:longitude>10.527</loc:longitude>
+          </loc:pointCoordinates>
+        </loc:pointByCoordinates>
+      </sit:locationReference>
+      <sit:poorEnvironmentType>denseFog</sit:poorEnvironmentType>
+    </sit:situationRecord>
+  </sit:situation>
+</d2:payload>

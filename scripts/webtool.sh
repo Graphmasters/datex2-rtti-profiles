@@ -2,15 +2,20 @@
 # Builds the profile with the REST API of the DATEX II webtool (https://webtool.datex2.eu),
 # the same API its wizard uses. Needs curl, unzip and python3.
 #
-#   scripts/webtool.sh rrp <outdir>                    RTTI RRP + location profiles -> <outdir>/selection-rrp.sel
+#   scripts/webtool.sh rrp <outdir>                    RTTI and SRTI RRPs + location profiles -> <outdir>/selection-rrp.sel
 #   scripts/webtool.sh generate <selection.sel> <outdir>  upload a selection -> <outdir>/{xsd,json}, <outdir>/selection.sel
 #   scripts/webtool.sh whole-model <outdir>            the whole v3.7 model -> <outdir>/{xsd,json}
 set -euo pipefail
 api="https://webtool.datex2.eu/api/v1/workspaces"
 model_v37=1409 # "V3.7 DATEX II" in wizard step 1
 # Wizard step 3, RRP "B: RTTI: Delegated Regulation (EU) 962/2015" / Situation:
-# Roadworks, Lane closures, Road closures, Bridge closures, Temporary traffic management measures.
-rrp="[1235,1232,1230,1240,1231]"
+# Roadworks, Lane closures, Road closures, Bridge closures, Temporary traffic management measures,
+# Accidents and incidents, Traffic queues, Poor road conditions, Weather conditions affecting road
+# surface and visibility;
+# RRP "C: SRTI: Delegated Regulation (EU) 886/2013" / Situation: Temporary slippery road; Animal,
+# people, obstacles, debris on the road; Unprotected accident area; Short-term road works; Reduced
+# visibility; Wrong-way driver; Unmanaged blockage of a road; Exceptional weather conditions.
+rrp="[1235,1232,1230,1240,1231,1241,1234,1236,1233,1227,1228,1229,1242,1243,1244,1245,1246]"
 # Wizard step 4: GML LineString, OpenLR Linear, Point by coordinates, OpenLR Point (GeoCoordinate,
 # PoiWithAccessPoint, PointAlongLine), GML multipolygon.
 locations="[1317,1324,1313,1338,1339,1340,1341,1330]"

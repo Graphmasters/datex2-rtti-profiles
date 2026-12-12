@@ -46,18 +46,19 @@ The TMC event of a situation has no counterpart in v3.7 (see [TMC event](#tmc-ev
 ## Message types
 
 The profile knows six message types and "other" (Sonstiges), each with exactly one type value. All
-of them convert into the full v3.7 model. The RTTI profile keeps closures and roadworks; the
-restriction removes the other types and reports them (`profile.dropped-record`).
+of them convert into the full v3.7 model. The RTTI profile keeps all types but events and the
+"other" message that is not about traffic; the restriction removes those two and reports them
+(`profile.dropped-record`).
 
 | Message type (profile) | v2.3 record and type value | v3.7 record | RTTI profile |
 |---|---|---|---|
-| Stau (queue) | `AbnormalTraffic`, `abnormalTrafficType` (for example `stationaryTraffic`) | `AbnormalTraffic` | removed |
-| Unfall (accident) | `Accident`, `accidentType` `accident` | `Accident` | removed |
-| Schlechte Fahrbedingungen (poor driving conditions) | `Conditions`, `drivingConditionType` `hazardous` | `Conditions` | removed |
+| Stau (queue) | `AbnormalTraffic`, `abnormalTrafficType` (for example `stationaryTraffic`) | `AbnormalTraffic` | kept |
+| Unfall (accident) | `Accident`, `accidentType` `accident` | `Accident` | kept |
+| Schlechte Fahrbedingungen (poor driving conditions) | `Conditions`, `drivingConditionType` `hazardous` | `Conditions` | kept |
 | Veranstaltung (event) | `PublicEvent`, `publicEventType` `majorEvent` | `PublicEvent` | removed |
 | Sperrung (closure) | `RoadOrCarriagewayOrLaneManagement`, `roadClosed`, `complianceOption` `mandatory` | `RoadOrCarriagewayOrLaneManagement` | kept |
 | Baustelle (roadworks) | `ConstructionWorks`, `constructionWorkType` `constructionWork` | `ConstructionWorks` | kept |
-| Sonstiges (other), about traffic | `AbnormalTraffic`, `abnormalTrafficType` `other` | `AbnormalTraffic` | removed |
+| Sonstiges (other), about traffic | `AbnormalTraffic`, `abnormalTrafficType` `other` | `AbnormalTraffic` | kept |
 | Sonstiges (other), anything else | an empty plain `OperatorAction` | `GenericSituationRecord`, `genericSituationRecordName` `other` | removed |
 
 A plain `OperatorAction` is abstract in v3.7. Under the MDM roadworks profile its action plan code

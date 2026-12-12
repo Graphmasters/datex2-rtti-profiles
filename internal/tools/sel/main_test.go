@@ -92,6 +92,31 @@ func TestNarrowRejectsUnknownKeepEntries(t *testing.T) {
 	}
 }
 
+func TestNarrowRejectsBaseElementsMissingFromBroad(t *testing.T) {
+	dir := t.TempDir()
+	base := doc(
+		comp("R", "Record", "Situation", true, "", "a:id:1:true", "a:note:0:true"),
+		comp("N", "New", "Situation", true, ""),
+		comp("O", "Off", "Situation", false, ""),
+	)
+	broad := doc(comp("R", "Record", "Situation", true, "", "a:id:1:true"))
+	err := run(write(t, dir, "base.sel", base), write(t, dir, "broad.sel", broad), write(t, dir, "keep.txt", ""), filepath.Join(dir, "o.sel"), false, &bytes.Buffer{})
+	if err == nil {
+		t.Fatal("want an error")
+	}
+	for _, want := range []string{
+		"base class Situation:New is missing from the broad selection",
+		"base member Situation:Record.note is missing from the broad selection",
+	} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("error lacks %q:\n%v", want, err)
+		}
+	}
+	if strings.Contains(err.Error(), "Off") {
+		t.Errorf("a class the base does not select is reported:\n%v", err)
+	}
+}
+
 func TestCheckFindsInconsistencies(t *testing.T) {
 	dir := t.TempDir()
 	base := doc(comp("R", "Record", "Situation", true, "", "a:id:1:false", "r:target:T:0:true"),

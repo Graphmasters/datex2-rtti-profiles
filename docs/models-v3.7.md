@@ -25,9 +25,12 @@ In Go, each class is a struct of the same name. A class with subclasses also has
 ## Situation records
 
 A `SituationPublication` holds situations; each situation holds one or more situation records.
-The profile allows six record types: roadworks (`MaintenanceWorks`, `ConstructionWorks`) and four
-kinds of network management (closures and lane restrictions, speed limits, general measures such
-as temporary traffic lights, alternative routes).
+The profile allows roadworks (`MaintenanceWorks`, `ConstructionWorks`), network management
+(closures and lane restrictions, speed limits, general measures such as temporary traffic lights,
+alternative routes, instructions to road users) and the records of traffic and safety-related
+events (accidents, queues, obstructions, poor road and weather conditions). The diagram shows the
+records of roadworks and the main kinds of network management; [The profile](profile.md#content)
+lists all records.
 
 <!-- BEGIN GENERATED view situation-records -->
 ```mermaid
@@ -49,6 +52,7 @@ classDiagram
     +situationRecordVersionTime : DateTime [1]
     +probabilityOfOccurrence : ProbabilityOfOccurrenceEnum [1]
     +severity : SeverityEnum [0..1]
+    +safetyRelatedMessage : Boolean [0..1]
     +source : Source [0..1]
     +validity : Validity [1]
     +impact : Impact [0..1]
@@ -71,6 +75,7 @@ classDiagram
     +urgentRoadworks : Boolean [0..1]
     +mobility : Mobility [0..1]
     +subjects : Subjects [0..1]
+    +maintenanceVehicles : MaintenanceVehicles [0..1]
   }
   class MaintenanceWorks {
     +roadMaintenanceType : RoadMaintenanceTypeEnum [1..*]
@@ -138,6 +143,7 @@ classDiagram
     +situationRecordVersionTime : DateTime [1]
     +probabilityOfOccurrence : ProbabilityOfOccurrenceEnum [1]
     +severity : SeverityEnum [0..1]
+    +safetyRelatedMessage : Boolean [0..1]
     +urlLink : UrlLink [0..*]
     +locationReference : LocationReference [1]
   }
@@ -272,6 +278,7 @@ classDiagram
     +gmlPolygon : GmlPolygon [1..*]
   }
   class SupplementaryPositionalDescription {
+    +infrastructureDescriptor : InfrastructureDescriptorEnum [0..1]
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
     +sequentialRampNumber : NonNegativeInteger [0..1]
@@ -305,6 +312,7 @@ hard shoulder. The RTTI reference profile counts driving lanes without the hard 
 classDiagram
   direction TB
   class SupplementaryPositionalDescription {
+    +infrastructureDescriptor : InfrastructureDescriptorEnum [0..1]
     +lengthAffected : MetresAsFloat [0..1]
     +locationDescription : MultilingualString [0..1]
     +sequentialRampNumber : NonNegativeInteger [0..1]

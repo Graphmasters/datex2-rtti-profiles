@@ -69,7 +69,7 @@ classDiagram
 | `ManagedCause`, `NonManagedCause` | `Cause` | One v3.7 class. A managed cause keeps its reference to the record. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Moved to the main carriageway of each road location. |
 | `Impact/trafficConstrictionType` | `trafficConstrictionType` of the record | v3.7 has it only on traffic element records (`TrafficElement`, for example `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); the importer copies it there. On other records it is dropped (warning). |
-| record types outside the RTTI profile (for example `Accident`) | the same | Converted into the full model; the profile restriction removes them. |
+| record types outside the RTTI profile (for example `PublicEvent`) | the same | Converted into the full model; the profile restriction removes them. |
 
 ## Locations
 

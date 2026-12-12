@@ -3,58 +3,68 @@
 German: [README_de.md](README_de.md)
 
 A DATEX II v3.7 SituationPublication profile for **roadworks (including lane closures), road
-closures and recommended alternative routes**, generated with the
+closures, recommended alternative routes, and traffic and safety-related events** (accidents,
+queues, wrong-way drivers, obstructions, poor road and weather conditions), generated with the
 [DATEX II webtool](https://webtool.datex2.eu/wizard). It is free of licence restrictions.
 
 ## How it was made
 
-1. **RRP selection** (`selection-rrp.sel`): wizard step 1 "V3.7 DATEX II", step 3 the RTTI
-   Recommended Reference Profiles (Delegated Regulation (EU) 2015/962, Situation) *Roadworks*,
-   *Lane closures*, *Road closures*, *Bridge closures* and *Temporary traffic management measures*,
-   step 4 the location profiles *GML LineString*, *OpenLR Linear*, *Point by coordinates*,
-   *OpenLR Point* and *GML multipolygon*.
+1. **RRP selection** (`selection-rrp.sel`, made by `scripts/webtool.sh rrp`): wizard step 1
+   "V3.7 DATEX II", step 3 the RTTI Recommended Reference Profiles (Delegated Regulation (EU)
+   2015/962, Situation) *Roadworks*, *Lane closures*, *Road closures*, *Bridge closures*,
+   *Temporary traffic management measures*, *Accidents and incidents*, *Traffic queues*, *Poor road
+   conditions* and *Weather conditions affecting road surface and visibility*, and all eight SRTI
+   Recommended Reference Profiles (Delegated Regulation (EU) 886/2013, Situation), step 4 the
+   location profiles *GML LineString*, *OpenLR Linear*, *Point by coordinates*, *OpenLR Point* and
+   *GML multipolygon*.
 2. **Broad selection** (`selection-broad.sel`): the RRP selection plus the classes and members
    listed in [`keep.txt`](keep.txt), ticked in wizard step 5. Ticking a relation pulls in all
    subclasses of its target with all their members, so this selection is far too large
    (310 classes).
 3. **Narrowing** (`selection.sel`): [`internal/tools/sel`](../../internal/tools/sel) keeps every
    element of the RRP selection, adds only what `keep.txt` names and switches everything else off.
-   It also checks that mandatory members, relation targets and supertypes stay selected.
+   It also checks that mandatory members, relation targets and supertypes stay selected, and
+   fails if the broad selection lacks an element of the RRP selection.
 4. **Schemas**: `selection.sel` uploaded to the webtool, XML Schema and JSON Schema generated with
    definitions (`xsd/`, `json/`). `elements.txt` lists the selected classes and members.
-5. **Checks**: [`checklist.txt`](checklist.txt) names what the importer writes and what the TISA
-   RTTI criteria ask for, the allowed namespaces and the excluded classes (ALERT-C, TPEG, linear
-   referencing, record types outside roadworks and network management). `go test ./...` checks
-   `selection.sel` against it and keeps `elements.txt` current.
+5. **Checks**: [`checklist.txt`](checklist.txt) names what the importer writes, what the TISA
+   RTTI criteria ask for and the classes of the traffic and safety-related events, the allowed
+   namespaces and the excluded classes (ALERT-C, TPEG, linear referencing, public events, records
+   of no particular type, variable message signs, winter driving management). `go test ./...`
+   checks `selection.sel` against it and keeps `elements.txt` current.
 
 Rebuild:
 
 ```bash
+scripts/webtool.sh rrp profile/rtti-situation-v3.7   # only when the list of RRPs changes
 go run ./internal/tools/sel -base profile/rtti-situation-v3.7/selection-rrp.sel \
   -in profile/rtti-situation-v3.7/selection-broad.sel -keep profile/rtti-situation-v3.7/keep.txt \
   -out profile/rtti-situation-v3.7/selection.sel
 scripts/webtool.sh generate profile/rtti-situation-v3.7/selection.sel profile/rtti-situation-v3.7
 ```
 
-The second command reproduces the committed schemas byte for byte (checked on 2026-12-09).
+`scripts/webtool.sh generate` reproduces the committed schemas byte for byte (checked on
+2026-12-12). Each `scripts/webtool.sh` command works in a temporary webtool workspace and deletes
+it at the end.
 
 ## Content
 
-87 classes in the namespaces `com`, `loc`, `sit` and `rer`:
+106 classes in the namespaces `com`, `loc`, `sit` and `rer`:
 
 | Area | Classes and members |
 |---|---|
-| Records | `ConstructionWorks`, `MaintenanceWorks`, `RoadOrCarriagewayOrLaneManagement`, `SpeedManagement`, `ReroutingManagement`, `GeneralNetworkManagement` |
-| Header and record details | `HeaderInformation`: `confidentiality`, `informationStatus`; `Situation`: `overallSeverity`; `SituationRecord`: `severity`, `urlLink` (`urlLinkAddress`, `urlLinkDescription`, `urlLinkType`) |
-| Roadworks details | `actionPlanIdentifier`, `operatorActionStatus`, `urgentRoadworks`, `roadworksDurationClassification`, `roadworksScale`, `underTraffic`, `subjects`, `mobility` (`mobilityType`) |
+| Records | `ConstructionWorks`, `MaintenanceWorks`, `RoadOrCarriagewayOrLaneManagement`, `SpeedManagement`, `ReroutingManagement`, `GeneralNetworkManagement`, `GeneralInstructionOrMessageToRoadUsers`; `Accident`, `AbnormalTraffic`, `VehicleObstruction`, `AnimalPresenceObstruction`, `GeneralObstruction`, `EnvironmentalObstruction`, `InfrastructureDamageObstruction`, `DisturbanceActivity`, `Conditions`, `PoorEnvironmentConditions`, `WeatherRelatedRoadConditions`, `NonWeatherRelatedRoadConditions` |
+| Header and record details | `HeaderInformation`: `confidentiality`, `informationStatus`; `Situation`: `overallSeverity`; `SituationRecord`: `severity`, `safetyRelatedMessage`, `urlLink` (`urlLinkAddress`, `urlLinkDescription`, `urlLinkType`) |
+| Roadworks details | `actionPlanIdentifier`, `operatorActionStatus`, `urgentRoadworks`, `roadworksDurationClassification`, `roadworksScale`, `underTraffic`, `subjects`, `mobility` (`mobilityType`), `maintenanceVehicles` (`maintenanceVehicleActions`) |
+| Event details | `trafficConstrictionType`; `accidentType`, `collisionType`, `vehicleInvolved`; `abnormalTrafficType`, `queueLength`; the type of each obstruction, activity and condition, such as `vehicleObstructionType` (`vehicleOnWrongCarriageway` for a wrong-way driver) with `involvedVehicleType`, `obstructionType` (`unprotectedAccidentArea`), `animalPresenceType`, `drivingConditionType`, `poorEnvironmentType`, `weatherRelatedRoadConditionType`, `nonWeatherRelatedRoadConditionType` |
 | Lane-level impact | `Impact`: `numberOfLanesRestricted`, `numberOfOperationalLanes`, `residualLaneWidth`, `residualRoadWidth`, `capacityRemaining`; `Carriageway`: `originalNumberOfLanes`, `lane` (`laneNumber`, `laneUsage`) |
 | Vehicle restrictions | `forVehiclesWithCharacteristicsOf`: `vehicleType`, `loadType`, gross weight, height, width, length, heaviest axle weight, number of axles |
 | Alternative routes | `ReroutingManagement` (`alternativeRoute` itineraries, `destination`, signed rerouting) and the Part 8 extension `ReroutingManagementEnhanced` (original and alternative routes, route allocation per vehicle condition, routing origin, through and destination, `preventiveMeasure`) |
 | Links between records | `cause.managedCause` (a derived record points to the record that causes it), `situationSummary`, `relatedSituation` (a situation points to a related situation) |
-| Locations | `LinearLocation` with `gmlLineString` or `openlrLinear`; `PointLocation` with `pointByCoordinates` or OpenLR point; `AreaLocation` with `gmlMultiPolygon` (for routing areas); `ItineraryByIndexedLocations`, `LocationGroupByList`, `SupplementaryPositionalDescription` (`lengthAffected`, `carriageway`, `roadInformation`, `sequentialRampNumber`); `coordinatesForDisplay` |
+| Locations | `LinearLocation` with `gmlLineString` or `openlrLinear`; `PointLocation` with `pointByCoordinates` or OpenLR point; `AreaLocation` with `gmlMultiPolygon` (for routing areas); `ItineraryByIndexedLocations`, `LocationGroupByList`, `SupplementaryPositionalDescription` (`lengthAffected`, `carriageway`, `roadInformation`, `sequentialRampNumber`, `infrastructureDescriptor`); `coordinatesForDisplay` |
 | Time | `Validity` with `overrunning`, overall period, valid and exception periods with `periodName`, recurring times of day, days of the week and the n-th instance of a weekday in a month (`InstanceOfDayWithinMonth`) |
 
-Some RRP elements that roadworks data rarely needs (for example `Fault`, `Emissions`) stay in the
+Some RRP elements that feeds rarely need (for example `Fault`, `Emissions`) stay in the
 profile because the narrowing never removes RRP content.
 
 ## JSON shape

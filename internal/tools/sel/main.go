@@ -12,6 +12,9 @@
 //   - of the rest, only the classes and members on the keep-list stay;
 //   - everything else gets <generate>false</generate>.
 //
+// A class or member that the base selects but the broad selection lacks is an
+// error: the result is made from the broad selection and would lose it.
+//
 // The result is checked: mandatory members of selected classes, targets of
 // selected relations and supertypes of selected classes must be selected too.
 //
@@ -208,8 +211,29 @@ func narrow(broad, base *selection, keep keepList) error {
 			}
 		}
 	}
-	keepComp := map[string]map[string]bool{}
+	// The result is the broad selection with switches changed, so an element that only the base
+	// has would be lost without notice. Such an element has to be ticked in the broad selection.
 	var errs []string
+	for _, c := range base.comps {
+		if !c.on() {
+			continue
+		}
+		bc := broad.byID[c.id]
+		if bc == nil {
+			errs = append(errs, fmt.Sprintf("base class %s is missing from the broad selection", c.qualified()))
+			continue
+		}
+		has := map[string]bool{}
+		for _, m := range bc.members {
+			has[m.id] = true
+		}
+		for _, m := range c.members {
+			if m.on() && !has[m.id] {
+				errs = append(errs, fmt.Sprintf("base member %s.%s is missing from the broad selection", c.qualified(), m.name))
+			}
+		}
+	}
+	keepComp := map[string]map[string]bool{}
 	for ref, members := range keep {
 		cs := broad.byName[ref]
 		if len(cs) != 1 {

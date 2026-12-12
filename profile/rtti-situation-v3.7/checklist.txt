@@ -1,8 +1,9 @@
 # Profile checklist, checked by TestProfileChecklist (internal/tools/sel) against selection.sel.
 #
-# "Namespace:Class member ..." lines: elements the importer writes or the TISA RTTI criteria
-# ask for (DATEX II v3, RRP-based records, polyline and/or OpenLR locations, lane-level impact,
-# vehicle classes, validity times). They must be selected.
+# "Namespace:Class member ..." lines: elements the importer writes, the TISA RTTI criteria ask
+# for (DATEX II v3, RRP-based records, polyline and/or OpenLR locations, lane-level impact,
+# vehicle classes, validity times) or the RTTI and SRTI RRPs of traffic and safety-related
+# events bring. They must be selected.
 # "namespaces ..." line: the only namespaces the profile may use.
 # "- Namespace:Prefix" lines: classes whose name starts with Prefix must not be selected.
 
@@ -42,6 +43,27 @@ Situation:RoadOrCarriagewayOrLaneManagement roadOrCarriagewayOrLaneManagementTyp
 Situation:SpeedManagement            speedManagementType temporarySpeedLimit
 Situation:GeneralNetworkManagement   generalNetworkManagementType
 Situation:ReroutingManagement        reroutingManagementType signedRerouting alternativeRouteIdentifier alternativeRoute destination
+
+# Traffic and safety-related records (RTTI: accidents and incidents, traffic queues, poor road
+# conditions, weather; SRTI: all eight categories)
+Situation:SituationRecord            safetyRelatedMessage
+Situation:TrafficElement             trafficConstrictionType
+Situation:Accident                   accidentType collisionType vehicleInvolved
+Common:Vehicle                       vehicleCharacteristics
+Situation:AbnormalTraffic            abnormalTrafficType queueLength
+Situation:VehicleObstruction         vehicleObstructionType involvedVehicleType
+Situation:AnimalPresenceObstruction  animalPresenceType
+Situation:GeneralObstruction         obstructionType
+Situation:EnvironmentalObstruction   environmentalObstructionType
+Situation:InfrastructureDamageObstruction infrastructureDamageType
+Situation:Conditions                 drivingConditionType
+Situation:PoorEnvironmentConditions  poorEnvironmentType
+Situation:NonWeatherRelatedRoadConditions nonWeatherRelatedRoadConditionType
+Situation:WeatherRelatedRoadConditions weatherRelatedRoadConditionType
+Situation:DisturbanceActivity        disturbanceActivityType
+Situation:GeneralInstructionOrMessageToRoadUsers generalInstructionToRoadUsersType generalMessageToRoadUsers
+Situation:Roadworks                  maintenanceVehicles
+Situation:MaintenanceVehicles        maintenanceVehicleActions
 
 # Lane-level impact
 Situation:Impact                     numberOfLanesRestricted numberOfOperationalLanes residualLaneWidth residualRoadWidth
@@ -91,9 +113,7 @@ ReroutingManagementEnhanced:VehicleCondition negate vehicleCharacteristics
 - LocationReferencing:Referent
 - LocationReferencing:DistanceAlong
 - LocationReferencing:NamedArea
-- Situation:Accident
-- Situation:AbnormalTraffic
-- Situation:Obstruction
-- Situation:PoorEnvironmentConditions
+- Situation:PublicEvent
+- Situation:GenericSituationRecord
 - Situation:Vms
 - Situation:WinterDrivingManagement
