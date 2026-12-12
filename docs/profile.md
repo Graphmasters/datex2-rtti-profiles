@@ -26,9 +26,13 @@ profile combines what roadworks feeds carry into one SituationPublication:
   covers `ReroutingManagement` with alternative routes; "Traffic circulation plans" is not worked
   out. The profile therefore starts from the RRPs Roadworks, Lane closures, Road closures, Bridge
   closures and Temporary traffic management measures, and adds the Part 8 extension.
-- **Location methods for service providers only.** Locations are coordinates, GML linestrings,
-  OpenLR, and GML multipolygons for routing areas. ALERT-C, TPEG and linear referencing are left
-  out: service providers cannot use them without the publisher's location tables or road network.
+- **Location methods of the TISA rating.** The TISA rating names coordinates, OpenLR and
+  polylines; the profile has them as coordinates, OpenLR and GML linestrings. It adds GML
+  multipolygons for the routing areas of alternative routes; the rating does not cover alternative
+  routes. TPEG-Loc is left out because the rating does not name it. The rating names ALERT-C (TMC)
+  for four stars; it is left out all the same, because service providers cannot use it without the
+  publisher's location tables. Linear referencing is left out because it needs the publisher's road
+  network.
 
 ## How it was made
 

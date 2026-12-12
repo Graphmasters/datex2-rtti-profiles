@@ -28,10 +28,13 @@ SituationPublication zusammen:
   ausgearbeitet. Das Profil geht deshalb von den RRPs Roadworks, Lane closures, Road closures,
   Bridge closures und Temporary traffic management measures aus und ergänzt die Erweiterung aus
   Teil 8.
-- **Nur Ortsangaben, die Diensteanbieter nutzen können.** Ortsangaben sind Koordinaten,
-  GML-Linestrings, OpenLR und GML-Multipolygone für Routing-Gebiete. ALERT-C, TPEG und lineare
-  Referenzierung fehlen: Diensteanbieter können sie ohne die Location-Tabellen oder das
-  Straßennetz des Herausgebers nicht nutzen.
+- **Ortsangaben aus der TISA-Bewertung.** Die TISA-Bewertung nennt Koordinaten, OpenLR und
+  Polylinien; das Profil hat sie als Koordinaten, OpenLR und GML-Linestrings. Dazu kommen
+  GML-Multipolygone für die Routing-Gebiete von Alternativrouten; Alternativrouten deckt die
+  Bewertung nicht ab. TPEG-Loc fehlt, weil die Bewertung es nicht nennt. Die Bewertung nennt
+  ALERT-C (TMC) für vier Sterne; es fehlt trotzdem, weil Diensteanbieter es ohne die
+  Location-Tabellen des Herausgebers nicht nutzen können. Lineare Referenzierung fehlt, weil sie das
+  Straßennetz des Herausgebers braucht.
 
 ## Entstehung
 
