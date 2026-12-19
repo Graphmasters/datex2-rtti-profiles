@@ -41,7 +41,8 @@ English: [CHANGELOG.md](CHANGELOG.md)
   zurücklässt, etwa eine Erweiterung, die nur ein entferntes Attribut enthielt.
 - `datex2v2`: Structs für DATEX II v2, nur zum Dekodieren, für das Grundmodell und die deutschen
   Profile MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00
-  und StrategicRouting 01-00-00; `datex2v2/profile` prüft ein Dokument gegen sein Profil. Die
+  und StrategicRouting 01-00-00; `datex2v2/profile` prüft ein Dokument gegen sein Profil und nennt
+  die DATEX-II-Version, auf der jedes Profil aufbaut (`BaseVersion`). Die
   Decoder beider Pakete lehnen die Zahlen `NaN` und `INF` ab, die `xs:float` erlaubt, die aber kein
   Attribut verwenden kann (`decode.bad-value`).
 - `importer`: ein strenger Importer von v2 nach v3.7 mit einem Profil je Feed und Flags je Feed,

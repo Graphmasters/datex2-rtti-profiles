@@ -5,9 +5,10 @@ package profile
 import "github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
 
 var vanilla = &d2rt.Profile{
-	Name:      "datex2-v2.3",
-	Situation: "d2:Situation",
-	Record:    "d2:SituationRecord",
+	Name:        "datex2-v2.3",
+	BaseVersion: "2.3",
+	Situation:   "d2:Situation",
+	Record:      "d2:SituationRecord",
 	Classes: map[string]*d2rt.ProfileClass{
 		"d2:AbnormalTraffic": {Members: map[string]d2rt.ProfileMember{
 			"@id":                                        {Min: 1, Max: 1},

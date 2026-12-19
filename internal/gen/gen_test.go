@@ -49,6 +49,8 @@ func TestGeneratedFilesAreCurrent(t *testing.T) {
 		{"datex2-v2.3", "DATEXIISchema_2_2_3_with_definitions.xsd", "vanilla", "vanilla_gen.go"},
 		{"mdm-baustellen-04-00-00", "MDM_Datenmodell_Baustellen_04-00-00.xsd", "mdm", "mdm_gen.go"},
 		{"mdm-verkehrsmeldungen-01-00-00", "MDM-Profile_TrafficMessages.xsd", "trafficMessages", "traffic_messages_gen.go"},
+		{"bid-roadworks-04-03-00", "BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd", "bid", "bid_gen.go"},
+		{"strategic-routing-01-00-00", "StrategicRouting.xsd", "strategicRouting", "strategic_routing_gen.go"},
 	} {
 		src, err = testGenV2.profileV2(v2Base, tc.file, profileTable{name: tc.name, pkg: "profile", variable: tc.variable, prefix: v2Prefix})
 		if err != nil {

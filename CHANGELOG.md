@@ -39,7 +39,8 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   as an extension that held only a removed member.
 - `datex2v2`: DATEX II v2 structs, decode only, for the vanilla model and the German profiles MDM
   Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and
-  StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile. The decoders
+  StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile and names
+  the DATEX II version each profile is based on (`BaseVersion`). The decoders
   of both packages reject the numbers `NaN` and `INF`, which `xs:float` allows but no member can use
   (`decode.bad-value`).
 - `importer`: a strict v2 to v3.7 importer with a profile per feed and per-feed flags that third

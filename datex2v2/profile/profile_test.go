@@ -67,3 +67,24 @@ func TestCheckReportsContentOutsideTheProfile(t *testing.T) {
 		t.Errorf("an unknown profile is accepted")
 	}
 }
+
+// The base versions come from the version attribute of each schema; the profiles' documentation
+// confirms them (schemas/v2/README.md).
+func TestBaseVersion(t *testing.T) {
+	want := map[string]string{
+		profile.V23:              "2.3",
+		profile.MDM:              "2.3",
+		profile.TrafficMessages:  "2.1",
+		profile.BID:              "2.3",
+		profile.StrategicRouting: "2.0",
+	}
+	for _, name := range profile.Names() {
+		got, err := profile.BaseVersion(name)
+		if err != nil || got != want[name] {
+			t.Errorf("BaseVersion(%s) = %q, %v; want %q", name, got, err, want[name])
+		}
+	}
+	if _, err := profile.BaseVersion("datex2-v2.2"); err == nil {
+		t.Error("an unknown profile has a base version")
+	}
+}

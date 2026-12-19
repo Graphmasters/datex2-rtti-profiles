@@ -5,9 +5,10 @@ package profile
 import "github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
 
 var mdm = &d2rt.Profile{
-	Name:      "mdm-baustellen-04-00-00",
-	Situation: "d2:Situation",
-	Record:    "d2:SituationRecord",
+	Name:        "mdm-baustellen-04-00-00",
+	BaseVersion: "2.3",
+	Situation:   "d2:Situation",
+	Record:      "d2:SituationRecord",
 	Classes: map[string]*d2rt.ProfileClass{
 		"d2:AffectedCarriagewayAndLanes": {Members: map[string]d2rt.ProfileMember{
 			"d2:carriageway":    {Min: 1, Max: 1, Enum: []string{"connectingCarriageway", "entrySlipRoad", "exitSlipRoad", "mainCarriageway", "oppositeCarriageway", "parallelCarriageway", "slipRoads"}},

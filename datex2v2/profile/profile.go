@@ -43,6 +43,17 @@ var profiles = map[string]*d2rt.Profile{
 // Names returns the names of the profiles.
 func Names() []string { return []string{V23, MDM, TrafficMessages, BID, StrategicRouting} }
 
+// BaseVersion returns the DATEX II version the named profile is based on, as its schema states it:
+// "2.0", "2.1" or "2.3". Documents do not carry it: every v2 version has the same namespace and
+// modelBaseVersion "2".
+func BaseVersion(name string) (string, error) {
+	p, ok := profiles[name]
+	if !ok {
+		return "", fmt.Errorf("profile: unknown profile %q", name)
+	}
+	return p.BaseVersion, nil
+}
+
 // Check reports, as errors, every part of doc that the named profile does not allow.
 func Check(doc *datex2v2.D2LogicalModel, name string) ([]diag.Issue, error) {
 	p, ok := profiles[name]

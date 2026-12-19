@@ -227,7 +227,13 @@ func (g generator) profileV2(base, file string, t profileTable) ([]byte, error) 
 	if err != nil {
 		return nil, err
 	}
-	g.logf("profile %s: %d classes", t.name, len(classes))
+	// The namespace is the same for every v2 version; only the schema's version attribute tells
+	// which one a profile is based on.
+	t.baseVersion = p.files[0].Schema.Version
+	if t.baseVersion == "" {
+		return nil, fmt.Errorf("%s: xs:schema has no version attribute", file)
+	}
+	g.logf("profile %s: %d classes, based on DATEX II %s", t.name, len(classes), t.baseVersion)
 	return emitProfile(t, classes)
 }
 
