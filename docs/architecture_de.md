@@ -13,7 +13,7 @@ flowchart LR
   cli["cmd/datex2convert<br/>Kommandozeilen-Konverter"]
   importer["importer<br/>Konfiguration, Flags, Regeln, Ablauf"]
   v2["datex2v2<br/>v2.3-Vereinigung, nur lesen"]
-  v2profile["datex2v2/profile<br/>v2.3-Profiltabellen, Check"]
+  v2profile["datex2v2/profile<br/>v2-Profiltabellen, Check"]
   v3["datex2v3<br/>v3.7-Modell, XML und JSON"]
   rtti["datex2v3/rtti<br/>RTTI-Profil, Restrict und Check"]
   geo["geo<br/>srsName, UTM nach Breite und Länge"]
@@ -41,7 +41,7 @@ flowchart LR
 | `datex2v3` | Go-Structs für das Situationsmodell von DATEX II v3.7 (Namensräume `com`, `comx`, `sit`, `loc`, `locx`, `rer`), XML-Decoder und -Encoder mit festen Namensraumpräfixen, JSON-Decoder und -Encoder. Erzeugt aus dem vollständigen v3.7-Modell, exportiert aus dem Webtool. |
 | `datex2v3/rtti` | Das Profil `rtti-situation-v3.7` als Tabelle: `Restrict` entfernt, was das Profil nicht erlaubt, `Check` meldet es. |
 | `datex2v2` | Go-Structs für DATEX II v2.3: das Vanilla-Modell plus die typisierten Erweiterungen der deutschen Profile, als eine Vereinigung. Nur ein XML-Decoder. |
-| `datex2v2/profile` | Eine Tabelle je v2.3-Profil (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`): `Check` meldet, was ein Dokument über sein Profil hinaus enthält. |
+| `datex2v2/profile` | Eine Tabelle je v2-Profil (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`): `Check` meldet, was ein Dokument über sein Profil hinaus enthält. |
 | `importer` | Der Import von v2.3 nach v3.7: Konfiguration, Flag-Registry, Umwandlungsregeln, Ablauf. |
 | `diag` | `Issue` (Code, Schwere, Pfad, Situations- und Meldungs-ID, Text), `Report`. |
 | `geo` | Liest GML-`srsName`-Werte und rechnet UTM-Koordinaten (Zonen auf ETRS89 und WGS84) in Breite und Länge um. |
@@ -58,7 +58,7 @@ schlägt fehl, wenn eine eingecheckte Datei abweicht.
 flowchart TD
   subgraph each["für jede Eingabe"]
     decode["v2.3-XML lesen"] --> declared["angegebene Erweiterung mit dem konfigurierten Profil vergleichen"]
-    declared --> conformance["gegen das v2.3-Profil prüfen (input.*)"]
+    declared --> conformance["gegen das v2-Profil prüfen (input.*)"]
     conformance --> decoded["Flags der Stufe Decoded"]
     decoded --> ids["Situations- und Meldungs-IDs eindeutig über alle Eingaben"]
   end

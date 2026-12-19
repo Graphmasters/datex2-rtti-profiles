@@ -4,8 +4,9 @@ Deutsch: [MDM Verkehrsmeldungen 01-00-00 abbilden](mapping-traffic-messages_de.m
 
 Profile `mdm-verkehrsmeldungen-01-00-00` is the German traffic messages profile "MDM Datenmodell
 Verkehrsmeldungen", version 01-00-00, published on the [Mobilithek](https://mobilithek.info). Its
-schema is `MDM-Profile_TrafficMessages.xsd`. Its feeds are DATEX II v2.3 with typed extensions:
-ISO 19148 linear referencing, an older shape of OpenLR and a TMC event. The importer applies the
+schema is `MDM-Profile_TrafficMessages.xsd`, based on DATEX II v2.1. Its feeds are DATEX II v2
+with typed extensions: ISO 19148 linear referencing, an older shape of OpenLR and a TMC event. The
+importer applies the
 [core rules](mapping-v2.3.md) and, on top, the rules on this page. They are behaviour of the
 profile, not flags. The importer never guesses the profile from the content; the feed
 configuration names it.

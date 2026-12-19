@@ -4,8 +4,9 @@ Deutsch: [StrategicRouting 01-00-00 abbilden](mapping-strategic-routing_de.md)
 
 Profile `strategic-routing-01-00-00` is the German profile "StrategicRouting", version 01-00-00,
 with the schema `StrategicRouting.xsd` that a data offer on the
-[Mobilithek](https://mobilithek.info) publishes (see `schemas/v2.3/README.md`). It describes
-strategies of alternative routes: for a closure or an event, the areas where traffic is steered,
+[Mobilithek](https://mobilithek.info) publishes (see `schemas/v2.3/README.md`). The profile is
+based on DATEX II v2.0. It describes strategies of alternative routes: for a closure or an event,
+the areas where traffic is steered,
 the original route and the alternative routes, each with the share of the traffic per set of
 vehicles. The importer applies the [core rules](mapping-v2.3.md), the linear referencing of
 [MDM Verkehrsmeldungen](mapping-traffic-messages.md#locations), and on top the rules on this page.

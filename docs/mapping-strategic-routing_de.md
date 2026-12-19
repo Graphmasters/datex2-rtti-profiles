@@ -4,8 +4,9 @@ English: [Mapping StrategicRouting 01-00-00](mapping-strategic-routing.md)
 
 Das Profil `strategic-routing-01-00-00` ist das deutsche Profil „StrategicRouting“, Version
 01-00-00, mit dem Schema `StrategicRouting.xsd`, das ein Datenangebot der
-[Mobilithek](https://mobilithek.info) veröffentlicht (siehe `schemas/v2.3/README_de.md`). Es
-beschreibt Strategien für Alternativrouten: zu einer Sperrung oder einer Veranstaltung die Gebiete,
+[Mobilithek](https://mobilithek.info) veröffentlicht (siehe `schemas/v2.3/README_de.md`). Das
+Profil baut auf DATEX II v2.0 auf. Es beschreibt Strategien für Alternativrouten: zu einer Sperrung
+oder einer Veranstaltung die Gebiete,
 in denen der Verkehr gelenkt wird, die ursprüngliche Route und die Alternativrouten, jede mit dem
 Anteil des Verkehrs je Fahrzeugmenge. Der Importer wendet die [Kernregeln](mapping-v2.3_de.md) an,
 die lineare Referenzierung von [MDM Verkehrsmeldungen](mapping-traffic-messages_de.md#ortsangaben)

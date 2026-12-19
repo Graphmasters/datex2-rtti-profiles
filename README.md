@@ -18,9 +18,9 @@ JSON that follows this profile.
   multipolygons. It is aimed at the TISA RTTI 5-Star Rating and is free of licence restrictions.
 - **Go module** (`github.com/Graphmasters/datex2-rtti-profiles`):
   - `datex2v3`: DATEX II v3.7 structs with an XML encoder (namespace prefixes) and a JSON encoder;
-  - `datex2v2`: DATEX II v2.3 structs for the vanilla model and the German profiles MDM Baustellen
-    04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and StrategicRouting
-    01-00-00;
+  - `datex2v2`: DATEX II v2.3 structs for the vanilla model and the German DATEX II v2 profiles MDM
+    Baustellen 04-00-00 (based on v2.3), MDM Verkehrsmeldungen 01-00-00 (v2.1), BaustellenInfo
+    digital 04-03-00 (v2.3) and StrategicRouting 01-00-00 (v2.0), all read with the v2.3 model;
   - `importer`: a strict v2.3 → v3.7 importer that rejects non-standard input unless a per-feed flag
     allows it (for example UTM coordinates instead of WGS84);
   - `cmd/datex2convert`: a command-line converter.
@@ -55,7 +55,7 @@ The documentation site, in English and German, explains:
 - the [profile](https://graphmasters.github.io/datex2-rtti-profiles/profile/) and how it meets the
   [TISA RTTI criteria](https://graphmasters.github.io/datex2-rtti-profiles/tisa/);
 - the DATEX II v3.7 and v2.3 models as UML class diagrams;
-- how each v2.3 profile is mapped onto v3.7, rule by rule;
+- how each v2 profile is mapped onto v3.7, rule by rule;
 - the [import flags](https://graphmasters.github.io/datex2-rtti-profiles/import-flags/), one per
   deviation from the standard that a feed may need.
 

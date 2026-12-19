@@ -12,7 +12,7 @@ explains the data models and how each v2.3 model is mapped onto v3.7, with UML c
 |---|---|
 | Profile `rtti-situation-v3.7` | Selection file, XML Schema and JSON Schema, generated with the [DATEX II webtool](https://webtool.datex2.eu/wizard). Free of licence restrictions. |
 | `datex2v3` | Go structs for DATEX II v3.7, XML encoder with namespace prefixes, JSON encoder. |
-| `datex2v2` | Go structs for DATEX II v2.3: the vanilla model and the German profiles MDM Baustellen 04-00-00 (roadworks), MDM Verkehrsmeldungen 01-00-00 (traffic messages), BaustellenInfo digital 04-03-00 (roadworks) and StrategicRouting 01-00-00 (strategies of alternative routes). Decode only. |
+| `datex2v2` | Go structs for DATEX II v2.3: the vanilla model and the German DATEX II v2 profiles MDM Baustellen 04-00-00 (roadworks, based on v2.3), MDM Verkehrsmeldungen 01-00-00 (traffic messages, v2.1), BaustellenInfo digital 04-03-00 (roadworks, v2.3) and StrategicRouting 01-00-00 (strategies of alternative routes, v2.0), all read with the v2.3 model. Decode only. |
 | `importer` | Strict v2.3 → v3.7 importer with per-feed flags. |
 | `datex2convert` | Command-line converter, XML or JSON output. |
 

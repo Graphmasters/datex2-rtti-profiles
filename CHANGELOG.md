@@ -74,10 +74,13 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 ### Documentation
 
 - Documentation site in English and German: the profile, the TISA criteria it addresses, UML class
-  diagrams of both models, the mapping of each v2.3 profile onto v3.7, the import flags, the
+  diagrams of both models, the mapping of each v2 profile onto v3.7, the import flags, the
   command-line converter and the architecture of the module.
 - A comparison of the profile with the German v3 profile "DATEX II Profil Strategien" (DATEX II
   3.4) for route strategies.
+- The German profiles name their DATEX II base version: v2.3 for MDM Baustellen 04-00-00 and
+  BaustellenInfo digital 04-03-00, v2.1 for MDM Verkehrsmeldungen 01-00-00 and v2.0 for
+  StrategicRouting 01-00-00. The module reads all of them with the v2.3 model.
 - The site uses the "readthedocs" theme; code examples are highlighted with a bundled highlight.js.
 - The whole documentation as one PDF per language, printed with Chromium in the docs workflow and
   linked from every page.

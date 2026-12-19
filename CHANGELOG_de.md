@@ -77,10 +77,13 @@ English: [CHANGELOG.md](CHANGELOG.md)
 ### Dokumentation
 
 - Dokumentationsseite auf Englisch und Deutsch: das Profil, die TISA-Kriterien, die es abdeckt,
-  UML-Klassendiagramme beider Modelle, die Abbildung jedes v2.3-Profils auf v3.7, die Import-Flags,
+  UML-Klassendiagramme beider Modelle, die Abbildung jedes v2-Profils auf v3.7, die Import-Flags,
   der Kommandozeilen-Konverter und die Architektur des Moduls.
 - Ein Vergleich des Profils mit dem deutschen v3-Profil „DATEX II Profil Strategien“ (DATEX II
   3.4) für Routenstrategien.
+- Die deutschen Profile nennen ihre DATEX-II-Basisversion: v2.3 für MDM Baustellen 04-00-00 und
+  BaustellenInfo digital 04-03-00, v2.1 für MDM Verkehrsmeldungen 01-00-00 und v2.0 für
+  StrategicRouting 01-00-00. Das Modul liest sie alle mit dem v2.3-Modell.
 - Die Seite nutzt das Theme „readthedocs“; Codebeispiele hebt ein mitgeliefertes highlight.js
   hervor.
 - Die ganze Dokumentation als eine PDF je Sprache, im Docs-Workflow mit Chromium gedruckt und von

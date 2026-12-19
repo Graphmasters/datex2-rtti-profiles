@@ -7,13 +7,21 @@ des DATEX-II-v2.3-Grundmodells und der typisierten Erweiterungen der deutschen P
 Dekodieren. Die Dateien sind unveränderte Kopien der veröffentlichten Schemas, bis auf die
 genannten Ausnahmen.
 
+Die deutschen Profile bauen auf unterschiedlichen Versionen von DATEX II v2 auf, und jedes Schema
+nennt seine Version im Attribut `version` von `xs:schema`. Die Dokumentation der Profile bestätigt
+das für MDM Baustellen (v2.3, Dokumentation vom 2017-05-09, Anhang A), MDM Verkehrsmeldungen (v2.1,
+„Datenmodell für Verkehrsmeldungen“ vom 2012-08-17) und StrategicRouting (v2.0, „Datenmodell für
+strategiekonformes Routen“ vom 2012-05-23). Für BaustellenInfo digital nennt nur das Schema die
+Version. Alle nutzen den Namespace `http://datex2.eu/schema/2/2_0`, und `internal/gen` liest jedes
+Profil gegen das v2.3-Modell; deshalb nennt dieses Repository seine Eingangsseite „v2.3“.
+
 | Datei | Inhalt | Quelle | Heruntergeladen |
 |---|---|---|---|
 | `DATEXIISchema_2_2_3_with_definitions.xsd` | DATEX II v2.3, das Grundmodell, mit den Definitionen als Annotationen | `DATEXIISchema_2_2_3 with definitions.xsd` aus dem Archiv <https://docs.datex2.eu/_static/data/v2.3/DATEXIISchema_2_2_3_0.zip>, verlinkt als „DATEXII XML Schema 2.3“ auf <https://docs.datex2.eu/downloads/modelv23/> | 2026-12-09 |
-| `MDM_Datenmodell_Baustellen_04-00-00.xsd` | Deutsches Baustellenprofil „MDM Datenmodell für Baustellen“, Version 04-00-00 | <https://mobilithek.info/mdp-api/files/aux/schemas/DATEX_2/Profile_Road_Works/MDM_Datenmodell_Baustellen_04-00-00.xsd> | 2026-12-09 |
-| `MDM-Profile_TrafficMessages.xsd` | Deutsches Verkehrsmeldungsprofil „MDM Datenmodell Verkehrsmeldungen“, Version 01-00-00 | aus dem Archiv <https://mobilithek.info/cms/downloads/dataprofile-trafficinfo>, verlinkt als „Datenmodell Verkehrsmeldungen Version 01-00-00 – 08\|2012“ auf <https://mobilithek.info/help/download> | 2026-12-09 |
-| `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | Deutsches Baustellenprofil „BaustellenInfo digital“, Version 04-03-00 | Schemadatei eines Datenangebots der Mobilithek: <https://mobilithek.info/mdp-api/files/aux/110000000002861000/BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd> | 2026-12-09 |
-| `StrategicRouting.xsd` | Deutsches Profil „StrategicRouting“, Version 01-00-00 (Alternativrouten mit Routenanteilen je Fahrzeugklasse) | Schemadatei eines Datenangebots der Mobilithek: <https://mobilithek.info/mdp-api/files/aux/110000000003387000/StrategicRouting.xsd> | 2026-12-09 |
+| `MDM_Datenmodell_Baustellen_04-00-00.xsd` | Deutsches Baustellenprofil „MDM Datenmodell für Baustellen“, Version 04-00-00, auf Basis von DATEX II v2.3 | <https://mobilithek.info/mdp-api/files/aux/schemas/DATEX_2/Profile_Road_Works/MDM_Datenmodell_Baustellen_04-00-00.xsd> | 2026-12-09 |
+| `MDM-Profile_TrafficMessages.xsd` | Deutsches Verkehrsmeldungsprofil „MDM Datenmodell Verkehrsmeldungen“, Version 01-00-00, auf Basis von DATEX II v2.1 | aus dem Archiv <https://mobilithek.info/cms/downloads/dataprofile-trafficinfo>, verlinkt als „Datenmodell Verkehrsmeldungen Version 01-00-00 – 08\|2012“ auf <https://mobilithek.info/help/download> | 2026-12-09 |
+| `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | Deutsches Baustellenprofil „BaustellenInfo digital“, Version 04-03-00, auf Basis von DATEX II v2.3 | Schemadatei eines Datenangebots der Mobilithek: <https://mobilithek.info/mdp-api/files/aux/110000000002861000/BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd> | 2026-12-09 |
+| `StrategicRouting.xsd` | Deutsches Profil „StrategicRouting“, Version 01-00-00 (Alternativrouten mit Routenanteilen je Fahrzeugklasse), auf Basis von DATEX II v2.0 | Schemadatei eines Datenangebots der Mobilithek: <https://mobilithek.info/mdp-api/files/aux/110000000003387000/StrategicRouting.xsd> | 2026-12-09 |
 
 Änderungen: Im Dateinamen des Grundmodells ist das Leerzeichen durch `_` ersetzt. Die
 CRLF-Zeilenenden des Grundmodells, von `MDM-Profile_TrafficMessages.xsd` und von

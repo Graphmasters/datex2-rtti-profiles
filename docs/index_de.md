@@ -13,7 +13,7 @@ mit UML-Klassendiagrammen.
 |---|---|
 | Profil `rtti-situation-v3.7` | Auswahldatei, XML Schema und JSON Schema, erzeugt mit dem [DATEX II Webtool](https://webtool.datex2.eu/wizard). Frei von Lizenzbeschränkungen. |
 | `datex2v3` | Go-Structs für DATEX II v3.7, XML-Encoder mit Namespace-Präfixen, JSON-Encoder. |
-| `datex2v2` | Go-Structs für DATEX II v2.3: das Grundmodell und die deutschen Profile MDM Baustellen 04-00-00 (Baustellen), MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 (Baustellen) und StrategicRouting 01-00-00 (Strategien für Alternativrouten). Nur Dekodieren. |
+| `datex2v2` | Go-Structs für DATEX II v2.3: das Grundmodell und die deutschen DATEX-II-v2-Profile MDM Baustellen 04-00-00 (Baustellen, auf Basis von v2.3), MDM Verkehrsmeldungen 01-00-00 (v2.1), BaustellenInfo digital 04-03-00 (Baustellen, v2.3) und StrategicRouting 01-00-00 (Strategien für Alternativrouten, v2.0), alle mit dem v2.3-Modell gelesen. Nur Dekodieren. |
 | `importer` | Strenger Importer von v2.3 nach v3.7 mit Flags pro Feed. |
 | `datex2convert` | Kommandozeilen-Konverter, Ausgabe als XML oder JSON. |
 

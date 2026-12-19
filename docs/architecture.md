@@ -13,7 +13,7 @@ flowchart LR
   cli["cmd/datex2convert<br/>command-line converter"]
   importer["importer<br/>configuration, flags, rules, pipeline"]
   v2["datex2v2<br/>v2.3 union, decode only"]
-  v2profile["datex2v2/profile<br/>v2.3 profile tables, Check"]
+  v2profile["datex2v2/profile<br/>v2 profile tables, Check"]
   v3["datex2v3<br/>v3.7 model, XML and JSON"]
   rtti["datex2v3/rtti<br/>RTTI profile, Restrict and Check"]
   geo["geo<br/>srsName, UTM to latitude and longitude"]
@@ -41,7 +41,7 @@ flowchart LR
 | `datex2v3` | Go structs for the DATEX II v3.7 situation model (namespaces `com`, `comx`, `sit`, `loc`, `locx`, `rer`), XML decoder and encoder with fixed namespace prefixes, JSON decoder and encoder. Generated from the full v3.7 model exported from the webtool. |
 | `datex2v3/rtti` | The profile `rtti-situation-v3.7` as a table: `Restrict` removes what the profile does not allow, `Check` reports it. |
 | `datex2v2` | Go structs for DATEX II v2.3: the vanilla model plus the typed extensions of the German profiles, as one union. XML decoder only. |
-| `datex2v2/profile` | One table per v2.3 profile (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`): `Check` reports what a document has beyond its profile. |
+| `datex2v2/profile` | One table per v2 profile (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`): `Check` reports what a document has beyond its profile. |
 | `importer` | The v2.3 to v3.7 import: configuration, flag registry, conversion rules, pipeline. |
 | `diag` | `Issue` (code, severity, path, situation and record id, message), `Report`. |
 | `geo` | Parses GML `srsName` values and transforms UTM coordinates (ETRS89 and WGS84 zones) into latitude and longitude. |
@@ -58,7 +58,7 @@ fails when a committed file differs.
 flowchart TD
   subgraph each["for each input"]
     decode["decode v2.3 XML"] --> declared["compare the declared extension with the configured profile"]
-    declared --> conformance["check against the v2.3 profile (input.*)"]
+    declared --> conformance["check against the v2 profile (input.*)"]
     conformance --> decoded["flags of stage Decoded"]
     decoded --> ids["situation and record ids unique across inputs"]
   end

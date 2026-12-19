@@ -1,9 +1,9 @@
-// Package profile checks decoded DATEX II v2.3 documents against the profile their publisher
+// Package profile checks decoded DATEX II v2 documents against the profile their publisher
 // follows: the vanilla v2.3 model or one of the German profiles: "MDM Datenmodell für Baustellen"
-// 04-00-00, "MDM Datenmodell Verkehrsmeldungen" 01-00-00, "BaustellenInfo digital" 04-03-00 and
-// "StrategicRouting" 01-00-00. The datex2v2 decoder accepts the union of all of them; Check reports
-// what a document uses outside its profile: classes, members, cardinalities and enumeration
-// literals.
+// 04-00-00 (based on v2.3), "MDM Datenmodell Verkehrsmeldungen" 01-00-00 (v2.1), "BaustellenInfo
+// digital" 04-03-00 (v2.3) and "StrategicRouting" 01-00-00 (v2.0). The datex2v2 decoder, generated
+// from the v2.3 model, accepts the union of all of them; Check reports what a document uses outside
+// its profile: classes, members, cardinalities and enumeration literals.
 package profile
 
 import (

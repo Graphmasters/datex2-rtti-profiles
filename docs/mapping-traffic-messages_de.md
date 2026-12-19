@@ -4,9 +4,10 @@ English: [Mapping MDM Verkehrsmeldungen 01-00-00](mapping-traffic-messages.md)
 
 Das Profil `mdm-verkehrsmeldungen-01-00-00` ist das deutsche Verkehrsmeldungsprofil „MDM
 Datenmodell Verkehrsmeldungen“, Version 01-00-00, veröffentlicht in der
-[Mobilithek](https://mobilithek.info). Sein Schema ist `MDM-Profile_TrafficMessages.xsd`. Seine
-Feeds sind DATEX II v2.3 mit typisierten Erweiterungen: lineare Referenzierung nach ISO 19148, eine
-ältere Form von OpenLR und ein TMC-Ereignis. Der Importer wendet die
+[Mobilithek](https://mobilithek.info). Sein Schema ist `MDM-Profile_TrafficMessages.xsd` und baut
+auf DATEX II v2.1 auf. Seine Feeds sind DATEX II v2 mit typisierten Erweiterungen: lineare
+Referenzierung nach ISO 19148, eine ältere Form von OpenLR und ein TMC-Ereignis. Der Importer
+wendet die
 [Kernregeln](mapping-v2.3_de.md) an und zusätzlich die Regeln dieser Seite. Sie sind Verhalten des
 Profils, keine Flags. Der Importer errät das Profil nie aus dem Inhalt; die Feed-Konfiguration
 nennt es.

@@ -6,13 +6,21 @@ German: [README_de.md](README_de.md)
 the vanilla DATEX II v2.3 model and the typed extensions of the German profiles. The files are
 unchanged copies of the published schemas, except where noted.
 
+The German profiles build on different DATEX II v2 versions, and each schema names its version in
+the `version` attribute of `xs:schema`. The profiles' documentation confirms it for MDM Baustellen
+(v2.3, documentation of 2017-05-09, annex A), MDM Verkehrsmeldungen (v2.1, "Datenmodell für
+Verkehrsmeldungen" of 2012-08-17) and StrategicRouting (v2.0, "Datenmodell für strategiekonformes
+Routen" of 2012-05-23). For BaustellenInfo digital only the schema states it. All of them use the
+namespace `http://datex2.eu/schema/2/2_0`, and `internal/gen` reads every profile against the v2.3
+model, so this repository calls its input side "v2.3".
+
 | File | Content | Source | Downloaded |
 |---|---|---|---|
 | `DATEXIISchema_2_2_3_with_definitions.xsd` | DATEX II v2.3, the vanilla model, with the definitions as annotations | `DATEXIISchema_2_2_3 with definitions.xsd` from the archive <https://docs.datex2.eu/_static/data/v2.3/DATEXIISchema_2_2_3_0.zip>, linked as "DATEXII XML Schema 2.3" on <https://docs.datex2.eu/downloads/modelv23/> | 2026-12-09 |
-| `MDM_Datenmodell_Baustellen_04-00-00.xsd` | German roadworks profile "MDM Datenmodell für Baustellen", version 04-00-00 | <https://mobilithek.info/mdp-api/files/aux/schemas/DATEX_2/Profile_Road_Works/MDM_Datenmodell_Baustellen_04-00-00.xsd> | 2026-12-09 |
-| `MDM-Profile_TrafficMessages.xsd` | German traffic messages profile "MDM Datenmodell Verkehrsmeldungen", version 01-00-00 | from the archive <https://mobilithek.info/cms/downloads/dataprofile-trafficinfo>, linked as "Datenmodell Verkehrsmeldungen Version 01-00-00 – 08\|2012" on <https://mobilithek.info/help/download> | 2026-12-09 |
-| `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | German roadworks profile "BaustellenInfo digital", version 04-03-00 | schema file of a Mobilithek data offer: <https://mobilithek.info/mdp-api/files/aux/110000000002861000/BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd> | 2026-12-09 |
-| `StrategicRouting.xsd` | German profile "StrategicRouting", version 01-00-00 (alternative routes with route shares per vehicle class) | schema file of a Mobilithek data offer: <https://mobilithek.info/mdp-api/files/aux/110000000003387000/StrategicRouting.xsd> | 2026-12-09 |
+| `MDM_Datenmodell_Baustellen_04-00-00.xsd` | German roadworks profile "MDM Datenmodell für Baustellen", version 04-00-00, based on DATEX II v2.3 | <https://mobilithek.info/mdp-api/files/aux/schemas/DATEX_2/Profile_Road_Works/MDM_Datenmodell_Baustellen_04-00-00.xsd> | 2026-12-09 |
+| `MDM-Profile_TrafficMessages.xsd` | German traffic messages profile "MDM Datenmodell Verkehrsmeldungen", version 01-00-00, based on DATEX II v2.1 | from the archive <https://mobilithek.info/cms/downloads/dataprofile-trafficinfo>, linked as "Datenmodell Verkehrsmeldungen Version 01-00-00 – 08\|2012" on <https://mobilithek.info/help/download> | 2026-12-09 |
+| `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | German roadworks profile "BaustellenInfo digital", version 04-03-00, based on DATEX II v2.3 | schema file of a Mobilithek data offer: <https://mobilithek.info/mdp-api/files/aux/110000000002861000/BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd> | 2026-12-09 |
+| `StrategicRouting.xsd` | German profile "StrategicRouting", version 01-00-00 (alternative routes with route shares per vehicle class), based on DATEX II v2.0 | schema file of a Mobilithek data offer: <https://mobilithek.info/mdp-api/files/aux/110000000003387000/StrategicRouting.xsd> | 2026-12-09 |
 
 Changes: the space in the vanilla schema's file name is replaced by `_`. The CRLF line endings of
 the vanilla schema, of `MDM-Profile_TrafficMessages.xsd` and of
