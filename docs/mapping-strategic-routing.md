@@ -4,10 +4,11 @@ Deutsch: [StrategicRouting 01-00-00 abbilden](mapping-strategic-routing_de.md)
 
 Profile `strategic-routing-01-00-00` is the German profile "StrategicRouting", version 01-00-00,
 with the schema `StrategicRouting.xsd` that a data offer on the
-[Mobilithek](https://mobilithek.info) publishes (see `schemas/v2.3/README.md`). It describes
-strategies of alternative routes: for a closure or an event, the areas where traffic is steered,
+[Mobilithek](https://mobilithek.info) publishes (see `schemas/v2/README.md`). The profile is
+based on DATEX II v2.0. It describes strategies of alternative routes: for a closure or an event,
+the areas where traffic is steered,
 the original route and the alternative routes, each with the share of the traffic per set of
-vehicles. The importer applies the [core rules](mapping-v2.3.md), the linear referencing of
+vehicles. The importer applies the [core rules](mapping-v2.md), the linear referencing of
 [MDM Verkehrsmeldungen](mapping-traffic-messages.md#locations), and on top the rules on this page.
 They are behaviour of the profile, not flags. The importer never guesses the profile from the
 content; the feed configuration names it.
@@ -17,12 +18,17 @@ profile does not allow, and values outside its enumerations, are warnings (`inpu
 of this profile may declare it on its root element with `extensionName="StrategicRouting"` and
 `extensionVersion="01-00-00"`; a different declaration is a warning (`import.config`).
 
+The schema is based on DATEX II v2.0, whose schema tool could not leave out literals or narrow
+cardinalities. It therefore restricts neither: the check reports classes and members outside the
+profile, but every literal and cardinality of the v2.3 model passes it (see
+[DATEX II v2.0, v2.1 and v2.3](mapping-v2.md#datex-ii-v20-v21-and-v23)).
+
 ## Overview
 
 ```mermaid
 classDiagram
   direction LR
-  namespace StrategicRouting_v2_3 {
+  namespace StrategicRouting_v2_0 {
     class sGeneral["GeneralNetworkManagement"]
     class sStrategy["StrategicRouteManagement"]
     class sTrigger["Trigger"]
@@ -63,13 +69,13 @@ alternative routes that `ReroutingManagement/alternativeRoute` describes.
 |---|---|---|
 | `generalNetworkManagementExtended` (`StrategicRouteManagement`) | `_networkManagementExtension/reroutingManagementEnhanced` | |
 | `nameOfRouteManagement` | `name` | |
-| `triggerOrigin/location` | `routingOrigin` | An area with polygons becomes an `AreaLocation` with a GML multipolygon (see [Polygons](mapping-v2.3.md#polygons)). |
+| `triggerOrigin/location` | `routingOrigin` | An area with polygons becomes an `AreaLocation` with a GML multipolygon (see [Polygons](mapping-v2.md#polygons)). |
 | `triggerDestination/location` | `routingDestination` | As above. |
 | `triggerDescription` | — | Dropped (info): a v3.7 routing origin or destination has no description. |
 | `route` with `originalRoute` `true` | `originalRoute` | A second original route is an error (`routes.allocation`). |
 | any other `route` | `alternativeRoute` | In the order of the document. |
 | `route/nameOfRoute` | `nameOfRoute` | |
-| `route/itinerary` | `itinerary` | Its locations convert by the core rules; a line is drawn through the points of the linear elements (see [Line through the points](mapping-v2.3.md#line-through-the-points)). |
+| `route/itinerary` | `itinerary` | Its locations convert by the core rules; a line is drawn through the points of the linear elements (see [Line through the points](mapping-v2.md#line-through-the-points)). |
 | `route/additionalManagement` `capacitiesAvailable` | `capacityAvailable` `true` | |
 | `route/additionalManagement` `extendedGreenPeriod` | `capacityManagementMeasure`: `measure` `signalMeasures`, `action` `modifiedGreenPeriod` | One measure per entry. |
 | `route/additionalManagement` `synchronisedTrafficSignals` | `capacityManagementMeasure`: `measure` `signalMeasures`, `action` `synchronizedTrafficSignals` | As above. |
@@ -148,11 +154,11 @@ The profile locates by the linear referencing of the traffic messages profile an
 polygons:
 
 - linear elements given by points with coordinates draw the GML line of the location (see
-  [Line through the points](mapping-v2.3.md#line-through-the-points)). Feeds that write every
+  [Line through the points](mapping-v2.md#line-through-the-points)). Feeds that write every
   section from 0 m to 0 m need flag
   [`zero-section-whole-element`](import-flags.md#zero-section-whole-element);
 - an `Area` with `polygonArea` becomes an `AreaLocation` with a GML multipolygon (see
-  [Polygons](mapping-v2.3.md#polygons)).
+  [Polygons](mapping-v2.md#polygons)).
 
 A feed that writes route weights as fractions and every section from 0 m to 0 m converts with:
 
@@ -166,5 +172,5 @@ A feed that writes route weights as fractions and every section from 0 m to 0 m 
 }
 ```
 
-The synthetic example `testdata/v2.3/strategic-routing.xml` converts with this configuration
-(`testdata/v2.3/strategic-routing.config.json`); `testdata/v2.3/golden` holds the result.
+The synthetic example `testdata/v2/strategic-routing.xml` converts with this configuration
+(`testdata/v2/strategic-routing.config.json`); `testdata/v2/golden` holds the result.

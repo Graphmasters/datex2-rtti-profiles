@@ -12,10 +12,10 @@ import (
 	"testing"
 )
 
-var update = flag.Bool("update", false, "rewrite the golden files in testdata/v2.3/golden")
+var update = flag.Bool("update", false, "rewrite the golden files in testdata/v2/golden")
 
 // testdata is where the tests run, so that the report names inputs by their file names.
-const testdata = "../../testdata/v2.3"
+const testdata = "../../testdata/v2"
 
 type golden struct {
 	name string   // golden file base name

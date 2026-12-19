@@ -160,20 +160,28 @@ func (g generator) docs(profileDir, viewsPath string, pages map[string][]byte) (
 	if err != nil {
 		return nil, err
 	}
-	return docsOf(p, viewsPath, pages)
+	return docsOf(p, viewsPath, pages, nil)
 }
 
-// docsV2 returns the pages with their diagram blocks of the DATEX II v2 union updated.
+// docsV2 returns the pages with their diagram blocks of the DATEX II v2 union and their table of
+// the profiles updated. A page whose name ends in _de.md gets the table in German.
 func (g generator) docsV2(base, viewsPath string, pages map[string][]byte) (map[string][]byte, error) {
 	m, _, err := loadModelV2(g.modelDir, base)
 	if err != nil {
 		return nil, err
 	}
-	return docsOf(m, viewsPath, pages)
+	sums, err := summarizeV2(g.modelDir, base)
+	if err != nil {
+		return nil, err
+	}
+	return docsOf(m, viewsPath, pages, func(page string) map[string]string {
+		return map[string]string{"profiles": profileOverview(sums, strings.HasSuffix(page, "_de.md"))}
+	})
 }
 
-// docsOf returns the pages with the diagrams of the views of a model.
-func docsOf(p *model, viewsPath string, pages map[string][]byte) (map[string][]byte, error) {
+// docsOf returns the pages with the diagrams of the views of a model and the blocks that tables
+// returns for each page (tables may be nil).
+func docsOf(p *model, viewsPath string, pages map[string][]byte, tables func(page string) map[string]string) (map[string][]byte, error) {
 	views, err := readViews(viewsPath)
 	if err != nil {
 		return nil, err
@@ -188,7 +196,20 @@ func docsOf(p *model, viewsPath string, pages map[string][]byte) (map[string][]b
 	}
 	out := map[string][]byte{}
 	for name, page := range pages {
-		b, err := updateDocs(page, diagrams)
+		blocks := diagrams
+		if tables != nil {
+			blocks = map[string]string{}
+			for k, v := range diagrams {
+				blocks[k] = v
+			}
+			for k, v := range tables(name) {
+				if blocks[k] != "" {
+					return nil, fmt.Errorf("%s: table %s has the name of a view", name, k)
+				}
+				blocks[k] = v
+			}
+		}
+		b, err := updateDocs(page, blocks)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}
@@ -227,7 +248,13 @@ func (g generator) profileV2(base, file string, t profileTable) ([]byte, error) 
 	if err != nil {
 		return nil, err
 	}
-	g.logf("profile %s: %d classes", t.name, len(classes))
+	// The namespace is the same for every v2 version; only the schema's version attribute tells
+	// which one a profile is based on.
+	t.baseVersion = p.files[0].Schema.Version
+	if t.baseVersion == "" {
+		return nil, fmt.Errorf("%s: xs:schema has no version attribute", file)
+	}
+	g.logf("profile %s: %d classes, based on DATEX II %s", t.name, len(classes), t.baseVersion)
 	return emitProfile(t, classes)
 }
 

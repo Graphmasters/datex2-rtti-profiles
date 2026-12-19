@@ -14,12 +14,12 @@ English: [CHANGELOG.md](CHANGELOG.md)
   auf das TISA RTTI 5-Star Rating; frei von Lizenzbeschränkungen.
 - Das Profil hat die optionalen Attribute `Situation/relatedSituation` (ein Verweis auf eine
   verwandte Situation) und `ReroutingManagementEnhanced/preventiveMeasure`, die auch das deutsche
-  Profil „DATEX II Profil Strategien“ nutzt. Der Importer übernimmt ein `relatedSituation` aus v2.3.
+  Profil „DATEX II Profil Strategien“ nutzt. Der Importer übernimmt ein `relatedSituation` aus v2.
 - Das Profil hat außerdem die optionalen Attribute `HeaderInformation/confidentiality`,
   `Situation/overallSeverity`, `SituationRecord/urlLink`, `Roadworks/mobility`,
   `Validity/overrunning`, `Period/periodName`, `Location/coordinatesForDisplay` und
   `SupplementaryPositionalDescription/sequentialRampNumber`, damit die Beschränkung auf das Profil
-  diese Inhalte von v2.3-Feeds behält.
+  diese Inhalte von v2-Feeds behält.
 - Das Profil enthält die RTTI-RRPs Accidents and incidents, Traffic queues, Poor road conditions
   und Weather conditions affecting road surface and visibility sowie alle acht SRTI-RRPs
   (Delegierte Verordnung (EU) 886/2013). Die Beschränkung behält daher Unfälle, Staus, Hindernisse,
@@ -39,12 +39,13 @@ English: [CHANGELOG.md](CHANGELOG.md)
   JSON-Decoder und -Encoder; `datex2v3/rtti` schränkt eine Payload auf das Profil ein und prüft sie.
   Die Einschränkung entfernt auch optionale Elemente und Listeneinträge, die sie ohne Inhalt
   zurücklässt, etwa eine Erweiterung, die nur ein entferntes Attribut enthielt.
-- `datex2v2`: Structs für DATEX II v2.3, nur zum Dekodieren, für das Grundmodell und die deutschen
+- `datex2v2`: Structs für DATEX II v2, nur zum Dekodieren, für das Grundmodell und die deutschen
   Profile MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00
-  und StrategicRouting 01-00-00; `datex2v2/profile` prüft ein Dokument gegen sein Profil. Die
+  und StrategicRouting 01-00-00; `datex2v2/profile` prüft ein Dokument gegen sein Profil und nennt
+  die DATEX-II-Version, auf der jedes Profil aufbaut (`BaseVersion`). Die
   Decoder beider Pakete lehnen die Zahlen `NaN` und `INF` ab, die `xs:float` erlaubt, die aber kein
   Attribut verwenden kann (`decode.bad-value`).
-- `importer`: ein strenger Importer von v2.3 nach v3.7 mit einem Profil je Feed und Flags je Feed,
+- `importer`: ein strenger Importer von v2 nach v3.7 mit einem Profil je Feed und Flags je Feed,
   die Dritte erweitern können. Flags: `source-crs`, `point-coordinates-crs`, `srs-name-aliases`,
   `operator-action-fallback`, `validity-status`, `roadworks-duration`,
   `linear-extension-pos-list`, `zero-section-whole-element`, `keep-rerouting-location`,
@@ -54,7 +55,7 @@ English: [CHANGELOG.md](CHANGELOG.md)
   Gegenfahrbahn. Ein Stützpunkt einer Linie, der dem Stützpunkt davor gleicht, entfällt, auch wenn
   erst das Runden auf 7 Nachkommastellen zwei Stützpunkte, die weniger als etwa 1 cm
   auseinanderliegen, gleich macht (`coords.repeated-vertex`).
-- Der Importer macht aus einer Woche des Monats in v2.3 das n-te Vorkommen eines Wochentags
+- Der Importer macht aus einer Woche des Monats in v2 das n-te Vorkommen eines Wochentags
   (`InstanceOfDayWithinMonth`) und behält `trafficConstrictionType` bei Verkehrselement-Meldungen.
   Aus dem MDM-Attribut `minLaneWidth` macht er `residualLaneWidth`. Ohne lesbaren
   MDM-Fahrstreifencode wird ein gesperrter Standstreifen zu einer `lane` mit `laneUsage`
@@ -65,22 +66,29 @@ English: [CHANGELOG.md](CHANGELOG.md)
   linearen Referenzierung schreibt der Importer auch in die Straßeninformation des Orts, damit die
   auf das Profil beschränkte Ausgabe sie behält, zum Beispiel bei MDM Verkehrsmeldungen. Die
   Vertraulichkeitswerte `restrictedToAuthoritiesTrafficOperatorsAndPublishers` und
-  `restrictedToAuthoritiesTrafficOperatorsAndVms` aus v2.3, die v3.7 nicht hat, werden zu
-  `_extended` mit dem Wert aus v2.3. Ein `TrafficSignalManagement` aus StrategicRouting wird ein
+  `restrictedToAuthoritiesTrafficOperatorsAndVms` aus v2, die v3.7 nicht hat, werden zu
+  `_extended` mit dem Wert aus v2. Ein `TrafficSignalManagement` aus StrategicRouting wird ein
   `CapacityManagement` von v3.7 mit einer Signalmaßnahme, und das `additionalManagement` einer Route
   wird zu Kapazitätsmaßnahmen der Route. Das RTTI-Profil lässt beides weg.
 - `geo`: Lesen von `srsName` und Umrechnung von UTM-Koordinaten in Breite und Länge.
 - `diag`: der Importbericht.
-- `cmd/datex2convert`: Kommandozeilen-Konverter von v2.3-XML nach v3.7-XML oder -JSON. Eingaben
+- `cmd/datex2convert`: Kommandozeilen-Konverter von v2-XML nach v3.7-XML oder -JSON. Eingaben
   dürfen gzip-komprimiert sein, erkannt an ihren ersten Bytes; `-gzip` komprimiert die Ausgabe.
 
 ### Dokumentation
 
 - Dokumentationsseite auf Englisch und Deutsch: das Profil, die TISA-Kriterien, die es abdeckt,
-  UML-Klassendiagramme beider Modelle, die Abbildung jedes v2.3-Profils auf v3.7, die Import-Flags,
+  UML-Klassendiagramme beider Modelle, die Abbildung jedes v2-Profils auf v3.7, die Import-Flags,
   der Kommandozeilen-Konverter und die Architektur des Moduls.
 - Ein Vergleich des Profils mit dem deutschen v3-Profil „DATEX II Profil Strategien“ (DATEX II
   3.4) für Routenstrategien.
+- Die deutschen Profile nennen ihre DATEX-II-Basisversion: v2.3 für MDM Baustellen 04-00-00 und
+  BaustellenInfo digital 04-03-00, v2.1 für MDM Verkehrsmeldungen 01-00-00 und v2.0 für
+  StrategicRouting 01-00-00. Das Modul liest sie alle mit dem v2.3-Modell. Eine erzeugte Tabelle
+  auf der Seite zum DATEX-II-v2-Modell vergleicht jedes Profil mit dem Schema von v2.3, und ein Test
+  prüft, dass sie nur in ihren Erweiterungen davon abweichen.
+- Die Kernregeln beschreiben, was sich zwischen DATEX II v2.0, v2.1 und v2.3 unterscheidet (OpenLR,
+  Erweiterungsplätze, Einschränkungen, Richtungswinkel) und wie der Importer damit umgeht.
 - Die Seite nutzt das Theme „readthedocs“; Codebeispiele hebt ein mitgeliefertes highlight.js
   hervor.
 - Die ganze Dokumentation als eine PDF je Sprache, im Docs-Workflow mit Chromium gedruckt und von

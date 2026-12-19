@@ -4,9 +4,9 @@ Deutsch: [BaustellenInfo digital 04-03-00 abbilden](mapping-bid_de.md)
 
 Profile `bid-roadworks-04-03-00` is the German roadworks profile "BaustellenInfo digital", version
 04-03-00, with the schema `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` that a data offer on
-the [Mobilithek](https://mobilithek.info) publishes (see `schemas/v2.3/README.md`). It is a narrower
+the [Mobilithek](https://mobilithek.info) publishes (see `schemas/v2/README.md`). It is a narrower
 relative of [MDM Baustellen 04-00-00](mapping-mdm.md): the same typed extensions, with fewer members
-and values. The importer applies the [core rules](mapping-v2.3.md), all rules of MDM Baustellen, and
+and values. The importer applies the [core rules](mapping-v2.md), all rules of MDM Baustellen, and
 on top the rules on this page. They are behaviour of the profile, not flags. The importer never
 guesses the profile from the content; the feed configuration names it.
 
@@ -112,5 +112,5 @@ flag `source-crs` confirms the projected system:
 }
 ```
 
-The synthetic example `testdata/v2.3/bid-roadworks.xml` converts with this configuration
-(`testdata/v2.3/bid-roadworks.config.json`); `testdata/v2.3/golden` holds the result.
+The synthetic example `testdata/v2/bid-roadworks.xml` converts with this configuration
+(`testdata/v2/bid-roadworks.config.json`); `testdata/v2/golden` holds the result.

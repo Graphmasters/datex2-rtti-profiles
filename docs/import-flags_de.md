@@ -135,7 +135,7 @@ lineares Element, das durch Punkte mit Koordinaten gegeben ist (`LinearElementBy
 Linie durch diese Punkte, und ein Abschnitt reicht von einem Abstand vom Anfang seines Elements bis
 zu einem anderen (`DistanceFromLinearElementStart`). Der Importer zeichnet die GML-Linie des Orts
 durch die Punkte und schneidet sie auf die Abschnitte zu (siehe
-[Linie durch die Punkte](mapping-v2.3_de.md#linie-durch-die-punkte)).
+[Linie durch die Punkte](mapping-v2_de.md#linie-durch-die-punkte)).
 
 Manche Feeds schreiben jeden Abschnitt von 0 m bis 0 m und meinen das ganze lineare Element.
 Wörtlich gelesen hat ein solcher Abschnitt keine Länge: Ohne dieses Flag zeichnet der Importer keine
@@ -144,14 +144,14 @@ lineare Element. `false` wirkt wie ein nicht gesetztes Flag.
 
 ## operator-action-fallback
 
-In v2.3 kann eine Meldung eine einfache `OperatorAction` sein; in v3.7 ist diese Klasse abstrakt.
+In v2 kann eine Meldung eine einfache `OperatorAction` sein; in v3.7 ist diese Klasse abstrakt.
 Im MDM-Profil gibt der Maßnahmencode den Meldungstyp vor (siehe
 [MDM-Abbildung](mapping-mdm_de.md#einfache-operatoraction-abbildung-20)); im
 Verkehrsmeldungsprofil ist eine leere eine Meldung „Sonstiges“ (siehe
 [MDM Verkehrsmeldungen](mapping-traffic-messages_de.md#meldungstypen)), und das Flag gilt nicht.
 Dieses Flag entscheidet, was mit einer einfachen Betreibermaßnahme ohne bekannten Code im
 MDM-Profil geschieht, und mit jeder einfachen Betreibermaßnahme in den anderen Profilen (Vanilla
-v2.3, BaustellenInfo digital und StrategicRouting), die keine Tabelle der Maßnahmencodes haben:
+v2, BaustellenInfo digital und StrategicRouting), die keine Tabelle der Maßnahmencodes haben:
 
 - `"fail"` (Standard): Die Meldung ist ein Fehler (`mdm.action-plan`);
 - `"maintenance-works"`: Sie wird `MaintenanceWorks` mit `roadMaintenanceType` `roadworks`

@@ -130,9 +130,10 @@ func diagram(p *model, v view) (string, error) {
 	return b.String(), nil
 }
 
-var generatedBlock = regexp.MustCompile(`(?s)(<!-- BEGIN GENERATED view ([a-z0-9-]+) -->\n).*?(<!-- END GENERATED view ([a-z0-9-]+) -->)`)
+var generatedBlock = regexp.MustCompile(`(?s)(<!-- BEGIN GENERATED (?:view|table) ([a-z0-9-]+) -->\n).*?(<!-- END GENERATED (?:view|table) ([a-z0-9-]+) -->)`)
 
-// updateDocs replaces the generated blocks of a Markdown page. Every view must appear once.
+// updateDocs replaces the generated blocks of a Markdown page, diagrams ("view") and tables
+// ("table"), which share one set of names. Every block must appear once.
 func updateDocs(page []byte, diagrams map[string]string) ([]byte, error) {
 	seen := map[string]bool{}
 	var err error

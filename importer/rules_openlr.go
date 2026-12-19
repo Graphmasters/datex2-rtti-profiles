@@ -10,13 +10,13 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
 )
 
-// openlrRules converts the OpenLR extension of DATEX II v2.3 into the OpenLR location references
+// openlrRules converts the OpenLR extension of DATEX II v2 into the OpenLR location references
 // of v3.7: linearExtension/openlrExtendedLinear becomes LinearLocation/openlrLinear, and
 // pointExtension/openlrExtendedPoint becomes PointLocation/openlrPointLocationReference.
 //
-// v2.3 has two shapes of the linear extension: firstDirection and oppositeDirection, as in v3.7,
-// and the older openlrLineLocationReference, which the traffic messages profile uses. The latter
-// is the first direction.
+// v2 has two shapes of the linear extension: firstDirection and oppositeDirection, as in v3.7
+// and in the v2.3 schema, and the older openlrLineLocationReference of the profiles based on v2.0
+// and v2.1 (traffic messages, StrategicRouting). The latter is the first direction.
 func openlrRules(m *d2rt.Mapper) {
 	m.Rule(datex2v2.LinearExtension{}, d2rt.MapRule{Members: map[string]string{"openlrExtendedLinear": ""}})
 	m.Rule(datex2v2.PointExtension{}, d2rt.MapRule{Members: map[string]string{"openlrExtendedPoint": ""}})
@@ -32,7 +32,7 @@ func openlrRules(m *d2rt.Mapper) {
 	for _, v := range []any{datex2v2.OpenlrBaseLocationReferencePoint{}, datex2v2.OpenlrGeoCoordinate{}, datex2v2.OpenlrPoiWithAccessPoint{}} {
 		m.Rule(v, d2rt.MapRule{Members: map[string]string{"openlrCoordinate": "openlrCoordinates"}})
 	}
-	// v2.3 has a positive offset on a point along a line; v3.7 holds it in OpenlrOffsets.
+	// v2 has a positive offset on a point along a line; v3.7 holds it in OpenlrOffsets.
 	m.Rule(datex2v2.OpenlrBasePointLocation{}, d2rt.MapRule{
 		Members: map[string]string{"openlrPositiveOffset": ""},
 		After: func(_ *d2rt.MapCtx, src, dst reflect.Value) {
@@ -42,7 +42,7 @@ func openlrRules(m *d2rt.Mapper) {
 		},
 	})
 	m.Rule(datex2v2.OpenlrLineAttributes{}, d2rt.MapRule{After: bearing})
-	// The functional road classes are upper case in v2.3 and lower case in v3.7.
+	// The functional road classes are upper case in v2 and lower case in v3.7.
 	frc := map[string]string{}
 	for i := 0; i <= 7; i++ {
 		frc[fmt.Sprintf("FRC%d", i)] = fmt.Sprintf("frc%d", i)
@@ -53,8 +53,8 @@ func openlrRules(m *d2rt.Mapper) {
 	}})
 }
 
-// bearing checks the range of an OpenLR bearing. v2.3 bounds it below only; v3.7 and the traffic
-// messages profile allow 0 to 359 degrees. 360 is the direction of 0 and becomes 0.
+// bearing checks the range of an OpenLR bearing. The v2.3 schema bounds it below only; v3.7 and the
+// profiles based on v2.0 and v2.1 allow 0 to 359 degrees. 360 is the direction of 0 and becomes 0.
 func bearing(c *d2rt.MapCtx, src, dst reflect.Value) {
 	b := as[*datex2v2.OpenlrLineAttributes](src).OpenlrBearing
 	switch {
@@ -113,7 +113,7 @@ func openlrLinear(c *d2rt.MapCtx, src, dst reflect.Value) {
 	}
 }
 
-// pointOpenLR converts the OpenLR reference of a point location. v2.3 holds it in a container
+// pointOpenLR converts the OpenLR reference of a point location. v2 holds it in a container
 // with one of three classes; v3.7 holds the class itself.
 func pointOpenLR(c *d2rt.MapCtx, src, dst reflect.Value) {
 	p := as[*datex2v2.Point](src)

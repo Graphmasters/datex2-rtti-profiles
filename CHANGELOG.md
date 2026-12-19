@@ -13,12 +13,12 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   areas, GML multipolygons. Aimed at the TISA RTTI 5-Star Rating; free of licence restrictions.
 - The profile has the optional members `Situation/relatedSituation` (a link to a related situation)
   and `ReroutingManagementEnhanced/preventiveMeasure`, which the German profile "DATEX II Profil
-  Strategien" also uses. The importer converts a v2.3 `relatedSituation`.
+  Strategien" also uses. The importer converts a v2 `relatedSituation`.
 - The profile also has the optional members `HeaderInformation/confidentiality`,
   `Situation/overallSeverity`, `SituationRecord/urlLink`, `Roadworks/mobility`,
   `Validity/overrunning`, `Period/periodName`, `Location/coordinatesForDisplay` and
   `SupplementaryPositionalDescription/sequentialRampNumber`, so that the restriction to the profile
-  keeps this content of v2.3 feeds.
+  keeps this content of v2 feeds.
 - The profile includes the RTTI RRPs Accidents and incidents, Traffic queues, Poor road conditions
   and Weather conditions affecting road surface and visibility, and all eight SRTI RRPs (Delegated
   Regulation (EU) 886/2013). The restriction therefore keeps accidents, queues, obstructions,
@@ -37,12 +37,13 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   decoder and encoder; `datex2v3/rtti` restricts a payload to the profile and checks it. The
   restriction also removes optional elements and list entries that it leaves without content, such
   as an extension that held only a removed member.
-- `datex2v2`: DATEX II v2.3 structs, decode only, for the vanilla model and the German profiles MDM
+- `datex2v2`: DATEX II v2 structs, decode only, for the vanilla model and the German profiles MDM
   Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and
-  StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile. The decoders
+  StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile and names
+  the DATEX II version each profile is based on (`BaseVersion`). The decoders
   of both packages reject the numbers `NaN` and `INF`, which `xs:float` allows but no member can use
   (`decode.bad-value`).
-- `importer`: a strict v2.3 to v3.7 importer with a profile per feed and per-feed flags that third
+- `importer`: a strict v2 to v3.7 importer with a profile per feed and per-feed flags that third
   parties can extend. Flags: `source-crs`, `point-coordinates-crs`, `srs-name-aliases`,
   `operator-action-fallback`, `validity-status`, `roadworks-duration`,
   `linear-extension-pos-list`, `zero-section-whole-element`, `keep-rerouting-location`,
@@ -51,7 +52,7 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   one-lane traffic and contraflow. A line vertex equal to the vertex before it is dropped, also
   when rounding to 7 decimals makes two vertices less than about 1 cm apart equal
   (`coords.repeated-vertex`).
-- The importer turns a v2.3 week of the month into the n-th instance of a weekday
+- The importer turns a v2 week of the month into the n-th instance of a weekday
   (`InstanceOfDayWithinMonth`) and keeps `trafficConstrictionType` on traffic element records. It
   turns the MDM `minLaneWidth` into `residualLaneWidth`. Without a readable MDM lane code, a closed
   hard shoulder becomes a `lane` with `laneUsage` `hardShoulder`, and `lanesRestricted` `false`
@@ -60,24 +61,31 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   the error for a plain `OperatorAction` says that the profile has no action plan codes. The road
   names and numbers of linear referencing are also written into the road information of the
   location, so that the output restricted to the profile keeps them, for example for MDM
-  Verkehrsmeldungen. The v2.3 confidentiality values
+  Verkehrsmeldungen. The v2 confidentiality values
   `restrictedToAuthoritiesTrafficOperatorsAndPublishers` and
   `restrictedToAuthoritiesTrafficOperatorsAndVms`, which v3.7 does not have, become `_extended` with
-  the v2.3 value. A StrategicRouting `TrafficSignalManagement` becomes a v3.7 `CapacityManagement`
+  the v2 value. A StrategicRouting `TrafficSignalManagement` becomes a v3.7 `CapacityManagement`
   with a signal measure, and the `additionalManagement` of a route becomes capacity measures of the
   route. The RTTI profile leaves both out.
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
-- `cmd/datex2convert`: command-line converter from v2.3 XML to v3.7 XML or JSON. Inputs may be
+- `cmd/datex2convert`: command-line converter from v2 XML to v3.7 XML or JSON. Inputs may be
   gzip-compressed, recognised by their first bytes; `-gzip` compresses the output.
 
 ### Documentation
 
 - Documentation site in English and German: the profile, the TISA criteria it addresses, UML class
-  diagrams of both models, the mapping of each v2.3 profile onto v3.7, the import flags, the
+  diagrams of both models, the mapping of each v2 profile onto v3.7, the import flags, the
   command-line converter and the architecture of the module.
 - A comparison of the profile with the German v3 profile "DATEX II Profil Strategien" (DATEX II
   3.4) for route strategies.
+- The German profiles name their DATEX II base version: v2.3 for MDM Baustellen 04-00-00 and
+  BaustellenInfo digital 04-03-00, v2.1 for MDM Verkehrsmeldungen 01-00-00 and v2.0 for
+  StrategicRouting 01-00-00. The module reads all of them with the v2.3 model. A generated table on
+  the DATEX II v2 model page compares each profile with the v2.3 schema, and a test checks that
+  they differ from it only in their extensions.
+- The core rules describe what differs between DATEX II v2.0, v2.1 and v2.3 (OpenLR, extension
+  slots, restrictions, bearings) and how the importer handles it.
 - The site uses the "readthedocs" theme; code examples are highlighted with a bundled highlight.js.
 - The whole documentation as one PDF per language, printed with Chromium in the docs workflow and
   linked from every page.

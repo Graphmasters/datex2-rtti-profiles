@@ -10,7 +10,7 @@ import (
 
 var testGen = generator{modelDir: "../../schemas/v3.7-model", core: strings.Split("com,comx,sit,loc,locx,rer", ","), log: io.Discard}
 
-var testGenV2 = generator{modelDir: "../../schemas/v2.3", log: io.Discard}
+var testGenV2 = generator{modelDir: "../../schemas/v2", log: io.Discard}
 
 const profileDir = "../../profile/rtti-situation-v3.7"
 
@@ -45,23 +45,19 @@ func TestGeneratedFilesAreCurrent(t *testing.T) {
 	}
 	checkCurrent(t, "../../datex2v3/rtti/profile_gen.go", src)
 
-	for _, tc := range []struct{ name, file, variable, out string }{
-		{"datex2-v2.3", "DATEXIISchema_2_2_3_with_definitions.xsd", "vanilla", "vanilla_gen.go"},
-		{"mdm-baustellen-04-00-00", "MDM_Datenmodell_Baustellen_04-00-00.xsd", "mdm", "mdm_gen.go"},
-		{"mdm-verkehrsmeldungen-01-00-00", "MDM-Profile_TrafficMessages.xsd", "trafficMessages", "traffic_messages_gen.go"},
-	} {
-		src, err = testGenV2.profileV2(v2Base, tc.file, profileTable{name: tc.name, pkg: "profile", variable: tc.variable, prefix: v2Prefix})
+	for _, d := range v2Profiles {
+		src, err = testGenV2.profileV2(v2Base, d.File, profileTable{name: d.Name, pkg: "profile", variable: d.Var, prefix: v2Prefix})
 		if err != nil {
 			t.Fatal(err)
 		}
-		checkCurrent(t, "../../datex2v2/profile/"+tc.out, src)
+		checkCurrent(t, "../../datex2v2/profile/"+d.Out, src)
 	}
 
 	checkDocs(t, []string{"../../docs/models-v3.7.md", "../../docs/models-v3.7_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
 		return testGen.docs(profileDir, "views-v3.7.txt", pages)
 	})
-	checkDocs(t, []string{"../../docs/models-v2.3.md", "../../docs/models-v2.3_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
-		return testGenV2.docsV2(v2Base, "views-v2.3.txt", pages)
+	checkDocs(t, []string{"../../docs/models-v2.md", "../../docs/models-v2_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
+		return testGenV2.docsV2(v2Base, "views-v2.txt", pages)
 	})
 }
 
@@ -118,5 +114,66 @@ func TestUpdateDocs(t *testing.T) {
 	}
 	if _, err := updateDocs(page, map[string]string{}); err == nil {
 		t.Error("unknown view not reported")
+	}
+}
+
+// The German profiles are based on DATEX II v2.0, v2.1 and v2.3, and datex2v2 reads them all with
+// the union built on the v2.3 schema. That is sound only if they differ from the v2.3 schema in
+// their extensions alone: every class a document reaches outside the extension slots is in v2.3,
+// and merging a profile into v2.3 changes no such class, except for its extension slots and the
+// attributes on the root that declare the extension.
+func TestV2ProfilesDifferFromV23OnlyInExtensions(t *testing.T) {
+	dir := testGenV2.modelDir
+	vanilla, _, err := loadModelV2(dir, v2Base, v2Base)
+	if err != nil {
+		t.Fatal(err)
+	}
+	core := coreTypes(vanilla)
+	declaration := map[string]bool{"extensionName": true, "extensionVersion": true}
+	for _, d := range v2Profiles[1:] {
+		p, _, err := loadModelV2(dir, d.File, d.File)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for q := range coreTypes(p) {
+			if vanilla.types[q] == nil && vanilla.simples[q] == nil {
+				t.Errorf("%s: %s is reached outside the extension slots but is not in v2.3", d.File, q)
+			}
+		}
+		_, notes, err := loadModelV2(dir, v2Base, v2Base, d.File)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, n := range notes {
+			switch {
+			case !core[n.Type], n.Slot:
+			case n.Type == v2Root && declaration[n.Member]:
+			default:
+				t.Errorf("%s: outside the extensions: %s", d.File, n.Text)
+			}
+		}
+	}
+}
+
+func TestProfileOverview(t *testing.T) {
+	sums, err := summarizeV2(testGenV2.modelDir, v2Base)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, s := range sums {
+		got[s.Def.Name] = s.Version
+		if s.Def.Name == "strategic-routing-01-00-00" && (s.FewerLiterals != 0 || s.Narrower != 0) {
+			t.Errorf("StrategicRouting restricts the model: %+v", s) // the v2.0 schema tool could not
+		}
+	}
+	want := map[string]string{
+		"datex2-v2.3": "2.3", "mdm-baustellen-04-00-00": "2.3", "mdm-verkehrsmeldungen-01-00-00": "2.1",
+		"bid-roadworks-04-03-00": "2.3", "strategic-routing-01-00-00": "2.0",
+	}
+	for name, v := range want {
+		if got[name] != v {
+			t.Errorf("%s: version %q, want %q", name, got[name], v)
+		}
 	}
 }

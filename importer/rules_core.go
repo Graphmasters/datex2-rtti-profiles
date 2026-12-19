@@ -19,7 +19,7 @@ var (
 	warning = func(reason string) d2rt.Drop { return d2rt.Drop{Severity: diag.Warning, Reason: reason} }
 )
 
-// coreRules are the rules every profile shares: the DATEX II v2.3 to v3.7 conversion where the
+// coreRules are the rules every profile shares: the DATEX II v2 to v3.7 conversion where the
 // two models differ in more than names.
 func coreRules(m *d2rt.Mapper, p Profile) {
 	// Publication, situations and records: converted one by one, so that issues name them.
@@ -279,7 +279,7 @@ func recordCore(c *d2rt.MapCtx, src, dst reflect.Value) {
 	if s.Impact != nil && s.Impact.TrafficConstrictionType != nil {
 		v := *s.Impact.TrafficConstrictionType
 		if te, ok := dst.Interface().(datex2v3.TrafficElementG); ok {
-			if v.Valid() { // every v2.3 literal is a v3.7 literal
+			if v.Valid() { // every v2 literal is a v3.7 literal
 				te.TrafficElementBase().TrafficConstrictionType = datex2v3.E(datex2v3.TrafficConstrictionTypeEnum(v))
 			} else {
 				c.Push("impact/trafficConstrictionType")
@@ -494,8 +494,8 @@ func plainOperatorActionAfter(c *d2rt.MapCtx, src, dst reflect.Value) {
 	}
 }
 
-// dayInstances maps the v2.3 weeks of the month to v3.7 instances of a weekday within the month.
-// v2.3 counts the weeks from the first of the month: its first week is days 1 to 7, and its fifth
+// dayInstances maps the v2 weeks of the month to v3.7 instances of a weekday within the month.
+// v2 counts the weeks from the first of the month: its first week is days 1 to 7, and its fifth
 // week has at most three days. The n-th instance of a weekday falls into exactly that week, so the
 // n-th week on given weekdays is the n-th instance of each of them. v3.7 CalendarWeekWithinMonth
 // counts calendar weeks from Monday instead, which do not match.
@@ -513,7 +513,7 @@ var weekdays = []datex2v3.DayEnum{
 	datex2v3.DayFriday, datex2v3.DaySaturday, datex2v3.DaySunday,
 }
 
-// dayWeekMonth turns the weeks of the month of a v2.3 DayWeekMonth into the instances of an
+// dayWeekMonth turns the weeks of the month of a v2 DayWeekMonth into the instances of an
 // InstanceOfDayWithinMonth (see dayInstances). An instance needs a weekday, so a period without
 // days gets all seven: the first instance of every weekday is the first week of the month.
 func dayWeekMonth(c *d2rt.MapCtx, src, dst reflect.Value) {
@@ -607,7 +607,7 @@ func linearRoadNames(c *d2rt.MapCtx, _, dst reflect.Value) {
 
 // headerConfidentiality converts the confidentiality of a header. v3.7 has no literals
 // restrictedToAuthoritiesTrafficOperatorsAndPublishers and
-// restrictedToAuthoritiesTrafficOperatorsAndVms; they become _extended with the v2.3 literal as
+// restrictedToAuthoritiesTrafficOperatorsAndVms; they become _extended with the v2 literal as
 // the extended value, so that the conversion neither widens nor narrows who may use the content.
 func headerConfidentiality(c *d2rt.MapCtx, src, dst reflect.Value) {
 	v := as[*datex2v2.HeaderInformation](src).Confidentiality

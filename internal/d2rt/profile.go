@@ -26,6 +26,9 @@ const (
 // Profile restricts a model to a subset of its classes and members.
 type Profile struct {
 	Name string
+	// BaseVersion is the DATEX II version a v2 profile is based on, as the version attribute of
+	// its schema states it, for example "2.1". It is empty for v3 profiles.
+	BaseVersion string
 	// Classes maps "prefix:Class" of every concrete class and typed extension the profile allows.
 	Classes map[string]*ProfileClass
 	// Situation and Record name the classes ("prefix:Class") whose id identifies issues; values

@@ -1,36 +1,55 @@
-# DATEX-II-v2.3-Modell
+# DATEX II v2 model
 
-English: [DATEX II v2.3 model](models-v2.3.md)
+Deutsch: [DATEX-II-v2-Modell](models-v2_de.md)
 
-Die Diagramme zeigen die Klassen von DATEX II v2.3, die der Importer liest, und die typisierten
-Erweiterungen der deutschen Profile MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00 und
-StrategicRouting 01-00-00. Die typisierten Erweiterungen von BaustellenInfo digital 04-03-00 sind
-eine Teilmenge derer von MDM Baustellen, die MDM-Ansichten zeigen sie also mit. `internal/gen`
-erzeugt sie aus den Schemas in `schemas/v2.3`, derselben Eingabe wie für das Go-Paket `datex2v2`.
-Ein Test schlägt fehl, wenn ein Diagramm veraltet ist.
+These diagrams show the DATEX II v2 classes that the importer reads, and the typed extensions of
+the German profiles MDM Baustellen 04-00-00 (roadworks), MDM Verkehrsmeldungen 01-00-00 (traffic
+messages) and StrategicRouting 01-00-00. The typed extensions of BaustellenInfo digital 04-03-00
+are a subset of those of MDM Baustellen, so the MDM views show them too. `internal/gen` generates
+them from the
+schemas in `schemas/v2`, the same input it uses for the Go package `datex2v2`. A test fails when
+a diagram is out of date.
 
-`datex2v2` ist eine Vereinigung aus dem Vanilla-Modell v2.3 und den typisierten Erweiterungen der
-Profile. Es liest nur: Nichts im Modul schreibt v2.3. Geben Vanilla-Modell und Profil einem
-Attribut verschiedene Kardinalitäten, nimmt die Vereinigung die lockerere. Das Paket
-`datex2v2/profile` prüft ein Dokument dann gegen das Profil, mit dem es konfiguriert ist (siehe
-[Architektur](architecture_de.md)).
+`datex2v2` is a union of the vanilla v2.3 model and the typed extensions of the profiles. It only
+decodes: nothing in the module writes v2. Where the vanilla model and a profile give a member
+different cardinalities, the union takes the looser one. The package `datex2v2/profile` then checks
+a document against the profile it is configured with (see [Architecture](architecture.md)).
 
-Die Schreibweise ist die des [DATEX-II-v3.7-Modells](models-v3.7_de.md). Unterschiede zu v3.7:
+## Profiles and their DATEX II versions
 
-- v2.3 hat einen Namensraum, Klassennamen haben daher kein Präfix.
-- Eine Klasse wird über ein Attribut `<klasse>Extension` vom Typ `_<Klasse>ExtensionType`
-  erweitert. Dort legt das Profil seine typisierte Klasse ab, zum Beispiel
-  `impactExtension/impactExtended`. Die Diagramme zeigen den Typ ohne den führenden Unterstrich,
-  als `ImpactExtensionType`.
-- Erweiterungsplätze erscheinen nur in den Ansichten, in denen ein Profil sie füllt.
+The vanilla model and the German profiles build on different versions of DATEX II v2. The table
+compares each schema with the vanilla v2.3 schema; `internal/gen` generates it from `schemas/v2`.
+"Classes" counts the classes of a schema, "of them not in v2.3" those that the v2.3 schema lacks.
+A test checks that the profiles differ from the v2.3 schema only in their extensions: every class
+and member that a document reaches outside the extension slots is in v2.3, with the same or a
+narrower cardinality and the same or fewer literals. The v2.3 model can therefore read all of them.
+What differs between the versions is described under
+[DATEX II v2.0, v2.1 and v2.3](mapping-v2.md#datex-ii-v20-v21-and-v23).
 
-## Situationsmeldungen
+<!-- BEGIN GENERATED table profiles -->
+| Profile | Schema | DATEX II base | Classes | of them not in v2.3 | Enumerations with fewer literals than v2.3 | Members with a narrower cardinality than v2.3 |
+|---|---|---|---:|---:|---:|---:|
+| DATEX II v2.3 (`datex2-v2.3`) | `DATEXIISchema_2_2_3_with_definitions.xsd` | 2.3 | 379 | 0 | 0 | 0 |
+| MDM Baustellen 04-00-00 (`mdm-baustellen-04-00-00`) | `MDM_Datenmodell_Baustellen_04-00-00.xsd` | 2.3 | 93 | 9 | 15 | 4 |
+| MDM Verkehrsmeldungen 01-00-00 (`mdm-verkehrsmeldungen-01-00-00`) | `MDM-Profile_TrafficMessages.xsd` | 2.1 | 108 | 6 | 12 | 4 |
+| BaustellenInfo digital 04-03-00 (`bid-roadworks-04-03-00`) | `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | 2.3 | 77 | 9 | 16 | 5 |
+| StrategicRouting 01-00-00 (`strategic-routing-01-00-00`) | `StrategicRouting.xsd` | 2.0 | 133 | 15 | 0 | 0 |
+<!-- END GENERATED table profiles -->
 
-Eine `SituationPublication` enthält Situationen, jede mit einer oder mehreren Situationsmeldungen.
-In v2.3 ist `OperatorAction` eine konkrete Klasse: Eine Meldung kann eine einfache
-Betreibermaßnahme ohne genaueren Typ sein. In v3.7 ist die Klasse abstrakt, der Importer muss also
-einen Meldungstyp wählen (siehe
-[MDM-Abbildung](mapping-mdm_de.md#einfache-operatoraction-abbildung-20)).
+The notation is the one of the [DATEX II v3.7 model](models-v3.7.md). Differences from v3.7:
+
+- v2 has one namespace, so class names have no prefix.
+- A class extends the model through a member `<class>Extension` of type `_<Class>ExtensionType`.
+  The profile puts its typed class there, for example `impactExtension/impactExtended`. The
+  diagrams show the slot type without the leading underscore, as `ImpactExtensionType`.
+- Extension slots are drawn only in the views where a profile fills them.
+
+## Situation records
+
+A `SituationPublication` holds situations, each with one or more situation records. In v2
+`OperatorAction` is a concrete class: a record can be a plain operator action without a more
+specific type. In v3.7 it is abstract, so the importer has to choose a record type (see
+[MDM mapping](mapping-mdm.md#plain-operatoraction-abbildung-20)).
 
 <!-- BEGIN GENERATED view situation-records -->
 ```mermaid
@@ -127,11 +146,10 @@ classDiagram
 ```
 <!-- END GENERATED view situation-records -->
 
-## Details einer Meldung
+## Record details
 
-Ursachen, Auswirkungen, Kommentare und der Lebenszyklus einer Meldung. v2.3 hat zwei
-Ursachenklassen, `ManagedCause` (ein Verweis auf eine andere Meldung) und `NonManagedCause`; v3.7
-hat eine Klasse `Cause`.
+Causes, impact, comments and the life cycle of a record. v2 has two cause classes,
+`ManagedCause` (a reference to another record) and `NonManagedCause`; v3.7 has one `Cause`.
 
 <!-- BEGIN GENERATED view record-details -->
 ```mermaid
@@ -202,11 +220,11 @@ classDiagram
 ```
 <!-- END GENERATED view record-details -->
 
-## Ortsreferenzierung
+## Location referencing
 
-Der Ort einer Meldung ist eine `groupOfLocations`. `Linear`, `Point` und `Area` können zugleich
-Koordinaten, ALERT-C, TPEG und lineare Referenzierung tragen. Das Vanilla-Modell hat keinen
-Linienzug; das MDM-Profil ergänzt einen GML-Linienzug in einer Erweiterung (siehe unten).
+A record's location is a `groupOfLocations`. `Linear`, `Point` and `Area` can carry coordinates,
+ALERT-C, TPEG and linear referencing at the same time. The vanilla model has no linestring; the
+MDM profile adds a GML linestring in an extension (see below).
 
 <!-- BEGIN GENERATED view location-referencing -->
 ```mermaid
@@ -275,11 +293,10 @@ classDiagram
 ```
 <!-- END GENERATED view location-referencing -->
 
-## MDM: Auswirkungen, Betreibermaßnahmen, Baustellen, Kommentare
+## MDM: impact, operator actions, roadworks, comments
 
-Das MDM-Profil ergänzt den Fahrstreifencode `laneStatusCoded`, die Restdurchfahrtshöhe,
-Gewichtsbeschränkungen je Fahrstreifen, die Höchstgeschwindigkeit der Baustelle, eine
-Baustellenkennung, den RSA-Regelplan und einen zweiten Kommentartyp.
+The MDM profile adds the lane code `laneStatusCoded`, the residual height, weight limits per lane,
+the speed limit of the works, a roadworks identifier, the RSA plan and a second comment type.
 
 <!-- BEGIN GENERATED view mdm-impact-and-actions -->
 ```mermaid
@@ -354,11 +371,10 @@ classDiagram
 ```
 <!-- END GENERATED view mdm-impact-and-actions -->
 
-## MDM: lineare Orte und Gesamtsituation
+## MDM: linear locations and overall situation
 
-Das MDM-Profil ergänzt `Linear` um einen GML-Linienzug mit Straßeninformation und `Situation` um
-eine Gesamtsituation: eine Meldung, die die ganze Baustelle beschreibt, neben den Meldungen ihrer
-Bauabschnitte.
+The MDM profile adds a GML linestring with road information to `Linear`, and an overall situation
+to `Situation`: one record that describes the whole roadworks, next to the records of its phases.
 
 <!-- BEGIN GENERATED view mdm-locations-and-summary -->
 ```mermaid
@@ -430,11 +446,11 @@ classDiagram
 
 ## OpenLR
 
-v2.3 legt OpenLR in den Erweiterungsplätzen von `Linear` und `Point` ab. Eine Linie gibt es in zwei
-Formen: `firstDirection` und `oppositeDirection` wie in v3.7, oder das ältere
-`openlrLineLocationReference`, das das Verkehrsmeldungsprofil nutzt. Das MDM-Baustellenprofil
-ergänzt `directionRelativeOnLinearSection`. Die Umwandlung beschreibt
-[v2.3 auf v3.7 abbilden](mapping-v2.3_de.md#openlr).
+v2 places OpenLR in the extension slots of `Linear` and `Point`. A line comes in two shapes:
+`firstDirection` and `oppositeDirection`, as in v3.7, or the older `openlrLineLocationReference`,
+which the traffic messages profile uses. The MDM roadworks profile adds
+`directionRelativeOnLinearSection`. See [Mapping v2 to v3.7](mapping-v2.md#openlr) for the
+conversion.
 
 <!-- BEGIN GENERATED view openlr -->
 ```mermaid
@@ -519,12 +535,12 @@ classDiagram
 ```
 <!-- END GENERATED view openlr -->
 
-## MDM Verkehrsmeldungen: Erweiterungen
+## MDM Verkehrsmeldungen: extensions
 
-Das Verkehrsmeldungsprofil ergänzt `Linear` und `Point` um lineare Referenzierung nach ISO 19148,
-neben dem Attribut, das das Vanilla-Modell schon hat, und `Situation` um ein TMC-Ereignis. Das
-Schema schreibt `AdditonalLinearWithinLinearElement` und `AdditonalPointAlongLinearElement` ohne
-das zweite „i“, siehe das [bekannte Problem](mapping-traffic-messages_de.md#bekanntes-problem-schreibweise-im-schema).
+The traffic messages profile adds ISO 19148 linear referencing to `Linear` and `Point`, beside the
+member the vanilla model already has, and a TMC event to `Situation`. The schema spells
+`AdditonalLinearWithinLinearElement` and `AdditonalPointAlongLinearElement` without the second
+"i", see the [known issue](mapping-traffic-messages.md#known-issue-spelling-in-the-schema).
 
 <!-- BEGIN GENERATED view traffic-messages-extensions -->
 ```mermaid
@@ -607,11 +623,11 @@ classDiagram
 ```
 <!-- END GENERATED view traffic-messages-extensions -->
 
-## Gebiete und Polygone
+## Areas and polygons
 
-Schon das Vanilla-Modell beschreibt ein Gebiet durch Polygone in `areaExtension/areaExtended`; das
-Verkehrsmeldungsprofil und StrategicRouting nutzen sie für das Gebiet einer Meldung und für
-Auslösegebiete. Jedes Polygon zählt seine Punkte über einen Index auf.
+The vanilla model already describes an area by polygons in `areaExtension/areaExtended`; the
+traffic messages profile and StrategicRouting use them for the area of a record and for trigger
+areas. Each polygon lists its points by index.
 
 <!-- BEGIN GENERATED view areas-and-polygons -->
 ```mermaid
@@ -645,14 +661,14 @@ classDiagram
 ```
 <!-- END GENERATED view areas-and-polygons -->
 
-## StrategicRouting: Erweiterungen
+## StrategicRouting: extensions
 
-StrategicRouting legt ein `StrategicRouteManagement` in die Erweiterung einer
-`GeneralNetworkManagement`-Meldung: Auslösegebiete, eine ursprüngliche Route und Alternativrouten,
-jede mit Anteilen je Fahrzeugmenge. Die andere Klasse, die es dort erlaubt,
-`TrafficSignalManagement`, wird eine Kapazitätssteuerung von v3.7 (siehe
-[Lichtsignalanlagen](mapping-strategic-routing_de.md#lichtsignalanlagen)). `NonManagedCause` bekommt
-weitere Ursachentypen. Die lineare Referenzierung des Profils ist die des Verkehrsmeldungsprofils.
+StrategicRouting puts a `StrategicRouteManagement` into the extension of a
+`GeneralNetworkManagement` record: trigger areas, an original route and alternative routes, each
+with shares per set of vehicles. The other class it allows there, `TrafficSignalManagement`, becomes
+a v3.7 capacity management (see [Traffic signals](mapping-strategic-routing.md#traffic-signals)).
+`NonManagedCause` gets further cause types. The profile's linear referencing is that of the traffic
+messages profile.
 
 <!-- BEGIN GENERATED view strategic-routing-extensions -->
 ```mermaid

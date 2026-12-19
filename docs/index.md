@@ -3,8 +3,8 @@
 Deutsch: [Überblick](index_de.md)
 
 This site documents a DATEX II v3.7 profile for **roadworks, closures, alternative routes, and
-traffic and safety-related events**, and the Go module that converts DATEX II v2.3 data into it. It
-explains the data models and how each v2.3 model is mapped onto v3.7, with UML class diagrams.
+traffic and safety-related events**, and the Go module that converts DATEX II v2 data into it. It
+explains the data models and how each v2 profile is mapped onto v3.7, with UML class diagrams.
 
 ## What is in the repository
 
@@ -12,8 +12,8 @@ explains the data models and how each v2.3 model is mapped onto v3.7, with UML c
 |---|---|
 | Profile `rtti-situation-v3.7` | Selection file, XML Schema and JSON Schema, generated with the [DATEX II webtool](https://webtool.datex2.eu/wizard). Free of licence restrictions. |
 | `datex2v3` | Go structs for DATEX II v3.7, XML encoder with namespace prefixes, JSON encoder. |
-| `datex2v2` | Go structs for DATEX II v2.3: the vanilla model and the German profiles MDM Baustellen 04-00-00 (roadworks), MDM Verkehrsmeldungen 01-00-00 (traffic messages), BaustellenInfo digital 04-03-00 (roadworks) and StrategicRouting 01-00-00 (strategies of alternative routes). Decode only. |
-| `importer` | Strict v2.3 → v3.7 importer with per-feed flags. |
+| `datex2v2` | Go structs for DATEX II v2: the vanilla model and the German DATEX II v2 profiles MDM Baustellen 04-00-00 (roadworks, based on v2.3), MDM Verkehrsmeldungen 01-00-00 (traffic messages, v2.1), BaustellenInfo digital 04-03-00 (roadworks, v2) and StrategicRouting 01-00-00 (strategies of alternative routes, v2.0), all read with the v2.3 model. Decode only. |
+| `importer` | Strict v2 → v3.7 importer with per-feed flags. |
 | `datex2convert` | Command-line converter, XML or JSON output. |
 
 ## Pages
@@ -26,9 +26,9 @@ explains the data models and how each v2.3 model is mapped onto v3.7, with UML c
   and which stay with the publisher.
 - [DATEX II v3.7 model](models-v3.7.md): the classes and members of the profile as UML class
   diagrams.
-- [DATEX II v2.3 model](models-v2.3.md): the v2.3 classes the importer reads, and the extensions
+- [DATEX II v2 model](models-v2.md): the v2 classes the importer reads, and the extensions
   of the German profiles.
-- [Mapping v2.3 to v3.7](mapping-v2.3.md): the core rules for every v2.3 input.
+- [Mapping v2 to v3.7](mapping-v2.md): the core rules for every v2 input.
 - [Mapping MDM Baustellen 04-00-00](mapping-mdm.md): action plan codes, lane codes, derived
   records, coordinates.
 - [Mapping MDM Verkehrsmeldungen 01-00-00](mapping-traffic-messages.md): message types, linear

@@ -5,7 +5,7 @@
 site_name: DATEX II RTTI Profiles
 site_description: >-
   DATEX II v3.7 profile for roadworks, closures, alternative routes, and traffic and safety-related
-  events, and a Go module that converts DATEX II v2.3 into it. Data models and mappings explained with UML diagrams.
+  events, and a Go module that converts DATEX II v2 into it. Data models and mappings explained with UML diagrams.
 site_url: https://graphmasters.github.io/datex2-rtti-profiles/
 site_author: Graphmasters GmbH
 repo_url: https://github.com/Graphmasters/datex2-rtti-profiles
@@ -28,8 +28,8 @@ nav:
       - Comparison with Strategien: strategien.md
       - TISA RTTI 5-Star Rating: tisa.md
       - DATEX II v3.7 model: models-v3.7.md
-      - DATEX II v2.3 model: models-v2.3.md
-      - Mapping v2.3 to v3.7: mapping-v2.3.md
+      - DATEX II v2 model: models-v2.md
+      - Mapping v2 to v3.7: mapping-v2.md
       - Mapping MDM Baustellen: mapping-mdm.md
       - Mapping MDM Verkehrsmeldungen: mapping-traffic-messages.md
       - Mapping BaustellenInfo digital: mapping-bid.md
@@ -43,8 +43,8 @@ nav:
       - Vergleich mit Strategien: strategien_de.md
       - TISA RTTI 5-Star Rating: tisa_de.md
       - DATEX-II-v3.7-Modell: models-v3.7_de.md
-      - DATEX-II-v2.3-Modell: models-v2.3_de.md
-      - v2.3 auf v3.7 abbilden: mapping-v2.3_de.md
+      - DATEX-II-v2-Modell: models-v2_de.md
+      - v2 auf v3.7 abbilden: mapping-v2_de.md
       - MDM Baustellen abbilden: mapping-mdm_de.md
       - MDM Verkehrsmeldungen abbilden: mapping-traffic-messages_de.md
       - BaustellenInfo digital abbilden: mapping-bid_de.md
@@ -111,7 +111,7 @@ plugins:
                 title: DATEX II RTTI Profiles (Deutsch)
                 subject: >-
                   DATEX-II-v3.7-Profil für Baustellen, Sperrungen, Alternativrouten sowie verkehrs-
-                  und sicherheitsrelevante Ereignisse und ein Go-Modul, das DATEX II v2.3 dorthin
+                  und sicherheitsrelevante Ereignisse und ein Go-Modul, das DATEX II v2 dorthin
                   umwandelt.
               toc:
                 enabled: true

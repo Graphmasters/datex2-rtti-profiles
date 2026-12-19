@@ -4,8 +4,8 @@ English: [Mapping MDM Baustellen 04-00-00](mapping-mdm.md)
 
 Das Profil `mdm-baustellen-04-00-00` ist das deutsche Baustellenprofil „MDM Datenmodell für
 Baustellen“, Version 04-00-00, veröffentlicht in der [Mobilithek](https://mobilithek.info). Seine
-Feeds sind DATEX II v2.3 mit typisierten Erweiterungen. Der Importer wendet die
-[Kernregeln](mapping-v2.3_de.md) an und zusätzlich die Regeln dieser Seite. Diese Regeln sind
+Feeds sind DATEX II v2 mit typisierten Erweiterungen. Der Importer wendet die
+[Kernregeln](mapping-v2_de.md) an und zusätzlich die Regeln dieser Seite. Diese Regeln sind
 Verhalten des Profils, keine Flags: Jeder MDM-Feed bekommt sie. Der Importer errät das Profil nie
 aus dem Inhalt; die Feed-Konfiguration nennt es.
 

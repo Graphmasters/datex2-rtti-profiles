@@ -1,4 +1,4 @@
-// Command datex2convert converts a DATEX II v2.3 XML document into DATEX II v3.7 XML or JSON.
+// Command datex2convert converts a DATEX II v2 XML document into DATEX II v3.7 XML or JSON.
 // Inputs may be gzip-compressed; the converter recognises them by their first bytes.
 //
 //	datex2convert [-config feed.json] [-profile mdm-baustellen-04-00-00] [-flag source-crs=EPSG:25832]...
@@ -103,7 +103,7 @@ func parseArgs(args []string, stderr io.Writer) (options, error) {
 	fs.StringVar(&o.out, "o", "", "output file (default stdout)")
 	fs.Usage = func() {
 		msg := &console{w: stderr}
-		msg.printf("usage: datex2convert [options] [in.xml ... | -]\n\nConverts DATEX II v2.3 XML, plain or gzip-compressed, into DATEX II v3.7. Several inputs become one publication.\n\n")
+		msg.printf("usage: datex2convert [options] [in.xml ... | -]\n\nConverts DATEX II v2 XML, plain or gzip-compressed, into DATEX II v3.7. Several inputs become one publication.\n\n")
 		fs.PrintDefaults()
 		msg.printf("\nimport flags:\n")
 		for _, s := range importer.Builtin().Specs() {

@@ -3,8 +3,8 @@
 English: [Overview](index.md)
 
 Diese Seite dokumentiert ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen, Alternativrouten
-sowie verkehrs- und sicherheitsrelevante Ereignisse** und das Go-Modul, das DATEX-II-v2.3-Daten
-dorthin umwandelt. Sie erklärt die Datenmodelle und wie jedes v2.3-Modell auf v3.7 abgebildet wird,
+sowie verkehrs- und sicherheitsrelevante Ereignisse** und das Go-Modul, das DATEX-II-v2-Daten
+dorthin umwandelt. Sie erklärt die Datenmodelle und wie jedes v2-Profil auf v3.7 abgebildet wird,
 mit UML-Klassendiagrammen.
 
 ## Inhalt des Repositorys
@@ -13,8 +13,8 @@ mit UML-Klassendiagrammen.
 |---|---|
 | Profil `rtti-situation-v3.7` | Auswahldatei, XML Schema und JSON Schema, erzeugt mit dem [DATEX II Webtool](https://webtool.datex2.eu/wizard). Frei von Lizenzbeschränkungen. |
 | `datex2v3` | Go-Structs für DATEX II v3.7, XML-Encoder mit Namespace-Präfixen, JSON-Encoder. |
-| `datex2v2` | Go-Structs für DATEX II v2.3: das Grundmodell und die deutschen Profile MDM Baustellen 04-00-00 (Baustellen), MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 (Baustellen) und StrategicRouting 01-00-00 (Strategien für Alternativrouten). Nur Dekodieren. |
-| `importer` | Strenger Importer von v2.3 nach v3.7 mit Flags pro Feed. |
+| `datex2v2` | Go-Structs für DATEX II v2: das Grundmodell und die deutschen DATEX-II-v2-Profile MDM Baustellen 04-00-00 (Baustellen, auf Basis von v2.3), MDM Verkehrsmeldungen 01-00-00 (v2.1), BaustellenInfo digital 04-03-00 (Baustellen, v2) und StrategicRouting 01-00-00 (Strategien für Alternativrouten, v2.0), alle mit dem v2.3-Modell gelesen. Nur Dekodieren. |
+| `importer` | Strenger Importer von v2 nach v3.7 mit Flags pro Feed. |
 | `datex2convert` | Kommandozeilen-Konverter, Ausgabe als XML oder JSON. |
 
 ## Seiten
@@ -27,9 +27,9 @@ mit UML-Klassendiagrammen.
   welche beim Herausgeber bleiben.
 - [DATEX-II-v3.7-Modell](models-v3.7_de.md): Klassen und Attribute des Profils als
   UML-Klassendiagramme.
-- [DATEX-II-v2.3-Modell](models-v2.3_de.md): die Klassen von v2.3, die der Importer liest, und die
+- [DATEX-II-v2-Modell](models-v2_de.md): die Klassen von v2, die der Importer liest, und die
   Erweiterungen der deutschen Profile.
-- [v2.3 auf v3.7 abbilden](mapping-v2.3_de.md): die Kernregeln für jede v2.3-Eingabe.
+- [v2 auf v3.7 abbilden](mapping-v2_de.md): die Kernregeln für jede v2-Eingabe.
 - [MDM Baustellen 04-00-00 abbilden](mapping-mdm_de.md): Maßnahmencodes, Fahrstreifencodes,
   abgeleitete Meldungen, Koordinaten.
 - [MDM Verkehrsmeldungen 01-00-00 abbilden](mapping-traffic-messages_de.md): Meldungstypen, lineare

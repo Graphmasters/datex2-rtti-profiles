@@ -5,9 +5,9 @@ English: [Mapping BaustellenInfo digital 04-03-00](mapping-bid.md)
 Das Profil `bid-roadworks-04-03-00` ist das deutsche Baustellenprofil „BaustellenInfo digital“,
 Version 04-03-00, mit dem Schema `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd`, das ein
 Datenangebot der [Mobilithek](https://mobilithek.info) veröffentlicht (siehe
-`schemas/v2.3/README_de.md`). Es ist ein engerer Verwandter von
+`schemas/v2/README_de.md`). Es ist ein engerer Verwandter von
 [MDM Baustellen 04-00-00](mapping-mdm_de.md): dieselben typisierten Erweiterungen, mit weniger
-Attributen und Werten. Der Importer wendet die [Kernregeln](mapping-v2.3_de.md) an, alle Regeln von
+Attributen und Werten. Der Importer wendet die [Kernregeln](mapping-v2_de.md) an, alle Regeln von
 MDM Baustellen und darüber die Regeln auf dieser Seite. Sie sind Verhalten des Profils, keine Flags.
 Der Importer rät das Profil nie aus dem Inhalt; die Feed-Konfiguration nennt es.
 
@@ -116,6 +116,6 @@ das er meint; das Flag `source-crs` bestätigt das projizierte System:
 }
 ```
 
-Das synthetische Beispiel `testdata/v2.3/bid-roadworks.xml` wird mit dieser Konfiguration
-umgewandelt (`testdata/v2.3/bid-roadworks.config.json`); `testdata/v2.3/golden` enthält das
+Das synthetische Beispiel `testdata/v2/bid-roadworks.xml` wird mit dieser Konfiguration
+umgewandelt (`testdata/v2/bid-roadworks.config.json`); `testdata/v2/golden` enthält das
 Ergebnis.

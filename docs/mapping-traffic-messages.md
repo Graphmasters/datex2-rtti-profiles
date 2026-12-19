@@ -4,9 +4,10 @@ Deutsch: [MDM Verkehrsmeldungen 01-00-00 abbilden](mapping-traffic-messages_de.m
 
 Profile `mdm-verkehrsmeldungen-01-00-00` is the German traffic messages profile "MDM Datenmodell
 Verkehrsmeldungen", version 01-00-00, published on the [Mobilithek](https://mobilithek.info). Its
-schema is `MDM-Profile_TrafficMessages.xsd`. Its feeds are DATEX II v2.3 with typed extensions:
-ISO 19148 linear referencing, an older shape of OpenLR and a TMC event. The importer applies the
-[core rules](mapping-v2.3.md) and, on top, the rules on this page. They are behaviour of the
+schema is `MDM-Profile_TrafficMessages.xsd`, based on DATEX II v2.1. Its feeds are DATEX II v2
+with typed extensions: ISO 19148 linear referencing, an older shape of OpenLR and a TMC event. The
+importer applies the
+[core rules](mapping-v2.md) and, on top, the rules on this page. They are behaviour of the
 profile, not flags. The importer never guesses the profile from the content; the feed
 configuration names it.
 
@@ -20,7 +21,7 @@ and `extensionVersion="01-00-00"`; a different declaration is a warning (`import
 ```mermaid
 classDiagram
   direction LR
-  namespace Verkehrsmeldungen_v2_3 {
+  namespace Verkehrsmeldungen_v2_1 {
     class tOperatorAction["OperatorAction (empty)"]
     class tExtendedLinear["ExtendedLinear"]
     class tExtendedPoint["ExtendedPoint"]
@@ -50,7 +51,7 @@ of them convert into the full v3.7 model. The RTTI profile keeps all types but p
 (Veranstaltung) and the "other" message that is not about traffic; the restriction removes those
 two and reports them (`profile.dropped-record`).
 
-| Message type (profile) | v2.3 record and type value | v3.7 record | RTTI profile |
+| Message type (profile) | v2 record and type value | v3.7 record | RTTI profile |
 |---|---|---|---|
 | Stau (queue) | `AbnormalTraffic`, `abnormalTrafficType` (for example `stationaryTraffic`) | `AbnormalTraffic` | kept |
 | Unfall (accident) | `Accident`, `accidentType` `accident` | `Accident` | kept |
@@ -71,7 +72,7 @@ empty plain `OperatorAction` as an "other" message, so it becomes a `GenericSitu
 ```mermaid
 classDiagram
   direction LR
-  namespace Verkehrsmeldungen_v2_3 {
+  namespace Verkehrsmeldungen_v2_1 {
     class tLinear["Linear"]
     class tAddLinear["AdditonalLinearWithinLinearElement"]
     class tPoint["Point"]
@@ -92,27 +93,27 @@ classDiagram
   tLineRef ..> vFirst
 ```
 
-| v2.3 (profile) | v3.7 | Rule |
+| v2 (profile) | v3.7 | Rule |
 |---|---|---|
 | `Linear/linearExtension/extendedLinear/additonalLinearWithinLinearElement` | `SingleRoadLinearLocation/linearWithinLinearElement` | One v3.7 `linearWithinLinearElement` for each, after the one of `Linear/linearWithinLinearElement` if there is one. A `Linear` with such linear referencing becomes a `SingleRoadLinearLocation`. |
 | `Point/pointExtension/extendedPoint/additonalPointAlongLinearElement` | `PointLocation/pointAlongLinearElement` | One v3.7 `pointAlongLinearElement` for each, after the one of `Point/pointAlongLinearElement` if there is one. |
 | `methodName` | — | Dropped (info): v3.7 names no method; the class of the linear element (for example `LinearElementByPoints`) says how it is given. |
 | `methodReference` | — | Dropped (warning): v3.7 has no member for it. |
-| `linearExtension/openlrExtendedLinear/openlrLineLocationReference` | `LinearLocation/openlrLinear/firstDirection` | The older OpenLR shape; see [OpenLR](mapping-v2.3.md#openlr). |
-| `pointExtension/openlrExtendedPoint` | `PointLocation/openlrPointLocationReference` | See [OpenLR](mapping-v2.3.md#openlr). |
+| `linearExtension/openlrExtendedLinear/openlrLineLocationReference` | `LinearLocation/openlrLinear/firstDirection` | The older OpenLR shape; see [OpenLR](mapping-v2.md#openlr). |
+| `pointExtension/openlrExtendedPoint` | `PointLocation/openlrPointLocationReference` | See [OpenLR](mapping-v2.md#openlr). |
 
 When the linear elements are given by points with coordinates, the importer draws the GML line of
-the location through them (see [Line through the points](mapping-v2.3.md#line-through-the-points)).
+the location through them (see [Line through the points](mapping-v2.md#line-through-the-points)).
 The RTTI profile does not include linear referencing. It keeps a `SingleRoadLinearLocation` with
 OpenLR or a GML line as a `LinearLocation` with the same line (`profile.class-demoted`) and removes
 the `pointAlongLinearElement` of a point. A record located only by linear referencing without
 coordinates has no location method of the profile; the restriction removes it. For a record that
 keeps a location of the profile, the road names and numbers of the linear elements stay: the
 importer also writes them into the road information of the location
-(`supplementaryPositionalDescription/roadInformation`, see [Locations](mapping-v2.3.md#locations)).
+(`supplementaryPositionalDescription/roadInformation`, see [Locations](mapping-v2.md#locations)).
 
 An `Area` may be described by polygons (`areaExtension/areaExtended/polygonArea`); they become a
-GML multipolygon (see [Polygons](mapping-v2.3.md#polygons)).
+GML multipolygon (see [Polygons](mapping-v2.md#polygons)).
 
 ## TMC event
 

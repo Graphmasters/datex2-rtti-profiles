@@ -13,9 +13,9 @@ const v2Prefix = "d2"
 // loadModelV2 reads a DATEX II v2 schema and profile schemas of the same namespace and merges
 // them into one model: the union of their types, members and literals. The file named base is
 // read first; the others are merged into it. If only names files, the other files of the
-// directory are ignored. It returns the model and a description of every place where a profile
-// differs from the base other than by leaving things out.
-func loadModelV2(dir, base string, only ...string) (*model, []string, error) {
+// directory are ignored. It returns the model and a note on every place where a profile differs
+// from the base other than by leaving things out.
+func loadModelV2(dir, base string, only ...string) (*model, []mergeNote, error) {
 	files, err := readXSDs(dir)
 	if err != nil {
 		return nil, nil, err
@@ -40,7 +40,7 @@ func loadModelV2(dir, base string, only ...string) (*model, []string, error) {
 	m.byNS[ns] = v2Prefix
 	m.nsURI[v2Prefix] = ns
 	m.nsFile[v2Prefix] = ""
-	var notes []string
+	var notes []mergeNote
 	for i, f := range files {
 		if f.Namespace != ns {
 			return nil, nil, fmt.Errorf("%s: namespace %s, want %s", f.Path, f.Namespace, ns)
@@ -71,28 +71,40 @@ func loadModelV2(dir, base string, only ...string) (*model, []string, error) {
 	return m, notes, nil
 }
 
+// mergeNote is a place where a profile schema differs from the model it is merged into other than
+// by leaving things out.
+type mergeNote struct {
+	Source string // file name of the profile schema
+	Type   qname  // the simple or complex type the note is about
+	Member string // the member of Type, or "" for the type itself
+	Slot   bool   // the member is an extension slot in the model or in the profile
+	Text   string
+}
+
+func (n mergeNote) String() string { return n.Source + ": " + n.Text }
+
 // merge adds the types of a profile model p to m.
-func (m *model) merge(p *model, source string) []string {
-	var notes []string
-	note := func(format string, args ...any) {
-		notes = append(notes, source+": "+fmt.Sprintf(format, args...))
+func (m *model) merge(p *model, source string) []mergeNote {
+	var notes []mergeNote
+	note := func(t qname, member string, slot bool, format string, args ...any) {
+		notes = append(notes, mergeNote{Source: source, Type: t, Member: member, Slot: slot, Text: fmt.Sprintf(format, args...)})
 	}
 	for _, n := range sortedKeys(qnameKeys(p.simples)) {
 		ps := p.simples[qnameOf(n)]
 		ms := m.simples[ps.Name]
 		if ms == nil {
 			m.simples[ps.Name] = ps
-			note("adds simple type %s", ps.Name.Local)
+			note(ps.Name, "", false, "adds simple type %s", ps.Name.Local)
 			continue
 		}
 		for _, l := range ps.Enum {
 			if !hasLiteral(ms.Enum, l.Value) {
 				ms.Enum = append(ms.Enum, l)
-				note("adds literal %s.%s", ps.Name.Local, l.Value)
+				note(ps.Name, "", false, "adds literal %s.%s", ps.Name.Local, l.Value)
 			}
 		}
 		if ps.Base != ms.Base {
-			note("simple type %s: base %s, kept %s", ps.Name.Local, ps.Base.Local, ms.Base.Local)
+			note(ps.Name, "", false, "simple type %s: base %s, kept %s", ps.Name.Local, ps.Base.Local, ms.Base.Local)
 		}
 	}
 	for _, n := range p.order {
@@ -102,17 +114,17 @@ func (m *model) merge(p *model, source string) []string {
 			pt.Fields = append([]*field(nil), pt.Fields...)
 			m.types[n] = pt
 			m.order = append(m.order, n)
-			note("adds type %s", n.Local)
+			note(n, "", false, "adds type %s", n.Local)
 			continue
 		}
 		if (pt.BaseName == nil) != (mt.BaseName == nil) || (pt.BaseName != nil && *pt.BaseName != *mt.BaseName) {
-			note("type %s: different base class, kept the base schema's", n.Local)
+			note(n, "", false, "type %s: different base class, kept the base schema's", n.Local)
 		}
 		mt.HasAny = mt.HasAny || pt.HasAny
 		for _, mf := range mt.Fields {
 			if mf.Min > 0 && !hasField(pt, mf) {
 				mf.Min = 0 // the profile's class has no such member, so the union cannot require it
-				note("makes %s.%s optional: the profile's %s has no such member", n.Local, mf.XMLName, n.Local)
+				note(n, mf.XMLName, isExtensionSlot(mf), "makes %s.%s optional: the profile's %s has no such member", n.Local, mf.XMLName, n.Local)
 			}
 		}
 		for k, pf := range pt.Fields {
@@ -127,26 +139,28 @@ func (m *model) merge(p *model, source string) []string {
 				c.Owner = mt
 				if c.Min > 0 {
 					c.Min = 0 // the class as known so far has no such member
-					note("adds %s.%s, optional: the class as known so far has no such member", n.Local, pf.XMLName)
+					note(n, pf.XMLName, isExtensionSlot(pf), "adds %s.%s, optional: the class as known so far has no such member", n.Local, pf.XMLName)
 				} else {
-					note("adds %s.%s", n.Local, pf.XMLName)
+					note(n, pf.XMLName, isExtensionSlot(pf), "adds %s.%s", n.Local, pf.XMLName)
 				}
 				mt.Fields = insertField(mt.Fields, &c, pt.Fields[k+1:])
 				continue
 			}
+			slot := isExtensionSlot(pf) || isExtensionSlot(mf)
 			if pf.Min < mf.Min {
 				mf.Min = pf.Min
+				note(n, pf.XMLName, slot, "lowers %s.%s to at least %d", n.Local, pf.XMLName, pf.Min)
 			}
 			if mf.Max != -1 && (pf.Max == -1 || pf.Max > mf.Max) {
 				mf.Max = pf.Max
-				note("widens %s.%s to at most %d", n.Local, pf.XMLName, pf.Max)
+				note(n, pf.XMLName, slot, "widens %s.%s to at most %d", n.Local, pf.XMLName, pf.Max)
 			}
 			if pf.Type != mf.Type {
 				if mf.Type.Local == "_ExtensionType" {
-					note("types the extension slot %s.%s as %s", n.Local, pf.XMLName, pf.Type.Local)
+					note(n, pf.XMLName, true, "types the extension slot %s.%s as %s", n.Local, pf.XMLName, pf.Type.Local)
 					mf.Type = pf.Type
 				} else {
-					note("%s.%s: type %s, kept %s", n.Local, pf.XMLName, pf.Type.Local, mf.Type.Local)
+					note(n, pf.XMLName, slot, "%s.%s: type %s, kept %s", n.Local, pf.XMLName, pf.Type.Local, mf.Type.Local)
 				}
 			}
 		}

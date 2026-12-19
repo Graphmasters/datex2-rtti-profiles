@@ -1,14 +1,14 @@
-# Mapping DATEX II v2.3 to v3.7
+# Mapping DATEX II v2 to v3.7
 
-Deutsch: [DATEX II v2.3 auf v3.7 abbilden](mapping-v2.3_de.md)
+Deutsch: [DATEX II v2 auf v3.7 abbilden](mapping-v2_de.md)
 
-This page describes the core rules: they apply to every v2.3 input, whatever its profile. Profile
+This page describes the core rules: they apply to every v2 input, whatever its profile. Profile
 `datex2-v2.3` (the vanilla model) runs only these rules. The rules of the MDM roadworks profile
 come on top and are described in [Mapping MDM Baustellen 04-00-00](mapping-mdm.md).
 
 ## How the conversion works
 
-Most v2.3 classes and members have a v3.7 counterpart of the same name. The importer copies these
+Most v2 classes and members have a v3.7 counterpart of the same name. The importer copies these
 by name, through a generic mapper. Rules handle everything else: a class that becomes another
 class, a member that is renamed, moved, derived or dropped. The importer never drops content
 silently:
@@ -21,15 +21,36 @@ The importer converts into the full v3.7 model first. The profile restriction th
 RTTI profile does not allow, and reports it (`profile.*`). The command-line option `-full` and the
 Go option `importer.WithFullModel` skip the restriction.
 
-In the diagrams, the classes on the left are v2.3 and those on the right v3.7. A dashed arrow is a
+In the diagrams, the classes on the left are v2 and those on the right v3.7. A dashed arrow is a
 rule, labelled with what it does.
+
+## DATEX II v2.0, v2.1 and v2.3
+
+The German profiles are based on different versions of DATEX II v2: MDM Baustellen and
+BaustellenInfo digital on v2.3, MDM Verkehrsmeldungen on v2.1 and StrategicRouting on v2.0 (see
+the [table of the profiles](models-v2.md#profiles-and-their-datex-ii-versions)). A document does not
+show which version it follows: every v2 version has the namespace `http://datex2.eu/schema/2/2_0`,
+and the root element carries only `modelBaseVersion="2"`. The configured profile therefore decides
+how the importer reads a feed.
+
+The importer reads every v2 input with the rules of this page. Between v2.0 and v2.3, the classes
+outside the extensions changed only in their definitions, and a test checks that no profile uses a
+class or member outside its extensions that v2.3 lacks. What differs lies in the extensions and in
+how far a profile can restrict the model:
+
+| Topic | v2.0 and v2.1 | v2.3 | Importer |
+|---|---|---|---|
+| OpenLR | Each profile brings its own extension: a line in the older shape `openlrExtendedLinear/openlrLineLocationReference`, bearings 0 to 359 degrees (MDM Verkehrsmeldungen, StrategicRouting). | OpenLR is an approved extension: a line has `firstDirection` and `oppositeDirection`, a bearing any value from 0. | Reads both shapes (see [OpenLR](#openlr)). |
+| Extension slots | A profile defines and types the slots it fills; the others are generic (`_ExtensionType`). | The slots of the extensions approved with v2.3 are typed: OpenLR, parking and the safety-related messages (SRTI, `situationRecordExtension/situationRecordExtendedApproved`). | Reads both. None of the profiles uses SRTI, and the importer has no rules for it: SRTI content is an error (`convert.unmapped-member`). |
+| Restrictions | The schema tool of v2.0 could not leave out literals or narrow cardinalities; the one of v2.1 can. | As in v2.1. | The profile check (`input.*`) reports classes and members outside the profile for every profile, literals and cardinalities only where the schema restricts them. The StrategicRouting schema (v2.0) restricts neither. |
+| Bearings | The definitions do not say which direction 0 degrees is. | The definitions of `bearing` and `directionBearing` say that 0 degrees is north (release notes of v2.3, bugfix 155). | Copies the values unchanged, with 0 degrees as north. |
 
 ## Publication, situations and records
 
 ```mermaid
 classDiagram
   direction LR
-  namespace DATEX_II_v2_3 {
+  namespace DATEX_II_v2 {
     class v2Publication["SituationPublication"]
     class v2Situation["Situation"]
     class v2Record["SituationRecord"]
@@ -52,7 +73,7 @@ classDiagram
   v2NonManagedCause ..> v3Cause : by name
 ```
 
-| v2.3 | v3.7 | Rule |
+| v2 | v3.7 | Rule |
 |---|---|---|
 | `d2LogicalModel/exchange` | — | Not converted: a v3.7 payload has no exchange header. |
 | `SituationPublication` `lang`, `publicationTime`, `publicationCreator` | the same | Copied. |
@@ -60,12 +81,12 @@ classDiagram
 | `Situation/@version` | — | Dropped (info): a v3.7 situation has no version. |
 | `Situation/relatedSituation` | `relatedSituation/objectReference` | v3.7 wraps the reference to the other situation, with its `id` and `version`, in a `SituationReference`. |
 | `headerInformation/urgency`, `areaOfInterest` | — | Dropped (info): v3.7 has neither. |
-| `headerInformation/confidentiality` `restrictedToAuthoritiesTrafficOperatorsAndPublishers`, `restrictedToAuthoritiesTrafficOperatorsAndVms` | `confidentiality` `_extended`, with the v2.3 value as the extended value | v3.7 has neither value. `_extended` keeps the v2.3 value, so the conversion neither widens nor narrows who may use the content (info `convert.enum-value`). |
+| `headerInformation/confidentiality` `restrictedToAuthoritiesTrafficOperatorsAndPublishers`, `restrictedToAuthoritiesTrafficOperatorsAndVms` | `confidentiality` `_extended`, with the v2 value as the extended value | v3.7 has neither value. `_extended` keeps the v2 value, so the conversion neither widens nor narrows who may use the content (info `convert.enum-value`). |
 | `SituationRecord/groupOfLocations` | `locationReference` | Renamed; the location classes are mapped below. |
 | `SituationRecord/management/lifeCycleManagement` | — | A record with `end` or `cancel` set to true is left out (`record.ended`). |
 | plain `OperatorAction` | a record type | v3.7 has no plain operator action. MDM Baustellen types it by its action plan code, MDM Verkehrsmeldungen as an "other" message ([GenericSituationRecord](mapping-traffic-messages.md#message-types)). Otherwise flag `operator-action-fallback` decides; without it the record fails (`mdm.action-plan`). |
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Renamed. |
-| `DayWeekMonth` with `applicableWeek` | `InstanceOfDayWithinMonth` with `applicableInstanceOfDayWithinMonth` | v2.3 counts the weeks of a month from its first day: week 1 is days 1 to 7, week 5 has at most three days. Week n therefore holds the n-th instance of each weekday, so `firstWeekOfMonth` becomes `firstInstance`, and so on. Without `applicableDay` all seven days are written (info `validity.period`), because an instance names a weekday. `CalendarWeekWithinMonth` of v3.7 counts calendar weeks from Monday and does not match. |
+| `DayWeekMonth` with `applicableWeek` | `InstanceOfDayWithinMonth` with `applicableInstanceOfDayWithinMonth` | v2 counts the weeks of a month from its first day: week 1 is days 1 to 7, week 5 has at most three days. Week n therefore holds the n-th instance of each weekday, so `firstWeekOfMonth` becomes `firstInstance`, and so on. Without `applicableDay` all seven days are written (info `validity.period`), because an instance names a weekday. `CalendarWeekWithinMonth` of v3.7 counts calendar weeks from Monday and does not match. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | One v3.7 class. A managed cause keeps its reference to the record. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Moved to the main carriageway of each road location. |
 | `Impact/trafficConstrictionType` | `trafficConstrictionType` of the record | v3.7 has it only on traffic element records (`TrafficElement`, for example `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); the importer copies it there. On other records it is dropped (warning). |
@@ -76,7 +97,7 @@ classDiagram
 ```mermaid
 classDiagram
   direction LR
-  namespace DATEX_II_v2_3 {
+  namespace DATEX_II_v2 {
     class v2Linear["Linear"]
     class v2Point["Point"]
     class v2Area["Area"]
@@ -99,7 +120,7 @@ classDiagram
   v2Spd ..> v3Spd : carriageways and lanes
 ```
 
-| v2.3 | v3.7 | Rule |
+| v2 | v3.7 | Rule |
 |---|---|---|
 | `Linear` | `LinearLocation` | With `linearWithinLinearElement` it becomes `SingleRoadLinearLocation`; the RTTI profile keeps it as `LinearLocation` without the linear referencing. |
 | `linearElement/roadName`, `roadNumber` | `supplementaryPositionalDescription/roadInformation` | Copied in addition to the linear referencing, one `roadInformation` per distinct road, unless the location has road information already. A name or a number alone is left out when another linear element gives it together with a number or a name. The RTTI profile removes the linear referencing but keeps the road information, so the road names and numbers stay. |
@@ -173,7 +194,7 @@ profile and StrategicRouting use it. Each polygon becomes a `gmlPolygon` of the 
 ```mermaid
 classDiagram
   direction LR
-  namespace DATEX_II_v2_3 {
+  namespace DATEX_II_v2 {
     class v2Ext["OpenlrExtendedLinear"]
     class v2Ref["OpenlrLineLocationReference"]
     class v2Point["OpenlrPointLocationReference"]
@@ -192,20 +213,20 @@ classDiagram
   v2Along ..> v3Along : offset into openlrOffsets
 ```
 
-v2.3 holds OpenLR in the extension slots `linearExtension/openlrExtendedLinear` and
+v2 holds OpenLR in the extension slots `linearExtension/openlrExtendedLinear` and
 `pointExtension/openlrExtendedPoint`; v3.7 has it in the location itself.
 
-| v2.3 | v3.7 | Rule |
+| v2 | v3.7 | Rule |
 |---|---|---|
 | `openlrExtendedLinear` | `LinearLocation/openlrLinear` | |
 | `firstDirection`, `oppositeDirection` | `firstDirection`, `oppositeDirection` | |
-| `openlrLineLocationReference` | `firstDirection` | The older shape, used by [MDM Verkehrsmeldungen](mapping-traffic-messages.md). If the extension has a `firstDirection` too, it is dropped (warning). |
+| `openlrLineLocationReference` | `firstDirection` | The shape from before v2.3, used by [MDM Verkehrsmeldungen](mapping-traffic-messages.md) and [StrategicRouting](mapping-strategic-routing.md). If the extension has a `firstDirection` too, it is dropped (warning). |
 | `directionRelativeOnLinearSection` (MDM Baustellen) | — | `aligned` is dropped silently; any other value is dropped with a warning: an OpenLR reference in v3.7 has no direction relative to the event. |
 | `openlrCoordinate` | `openlrCoordinates` | Renamed, in every class that has it. |
 | `openlrLowestFRCToNextLRPoint` | `openlrLowestFrcToNextLRPoint` | Renamed. |
 | `FRC0` … `FRC7` | `frc0` … `frc7` | Functional road classes are lower case in v3.7. |
-| `openlrBearing` | `openlrBearing` | v3.7 allows 0 to 359 degrees, v2.3 any value from 0. 360 is the direction of 0 and becomes 0 (warning `location.openlr`); a larger value is an error. |
-| `openlrPointLocationReference` | `PointLocation/openlrPointLocationReference` | v2.3 holds a container with one of `openlrPointAlongLine`, `openlrGeoCoordinate` and `openlrPoiWithAccessPoint`; v3.7 holds that class itself. If the container holds more than one, the first is kept (warning). |
+| `openlrBearing` | `openlrBearing` | v3.7 and the profiles based on v2.0 and v2.1 allow 0 to 359 degrees, the v2.3 schema any value from 0. 360 is the direction of 0 and becomes 0 (warning `location.openlr`); a larger value is an error. |
+| `openlrPointLocationReference` | `PointLocation/openlrPointLocationReference` | v2 holds a container with one of `openlrPointAlongLine`, `openlrGeoCoordinate` and `openlrPoiWithAccessPoint`; v3.7 holds that class itself. If the container holds more than one, the first is kept (warning). |
 | `OpenlrBasePointLocation/openlrPositiveOffset` | `openlrOffsets/openlrPositiveOffset` | Moved. |
 
 The RTTI profile allows OpenLR lines and all three OpenLR point classes.

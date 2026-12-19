@@ -144,7 +144,7 @@ Das Strategien-Dokument legt Regeln fest, die seine Schemas nicht ausdrücken k�
 
 ## Folgen
 
-- **Umwandeln.** `datex2convert` liest nur DATEX II v2.3, nicht Strategien. Eine Umwandlung von 3.4
+- **Umwandeln.** `datex2convert` liest nur DATEX II v2, nicht Strategien. Eine Umwandlung von 3.4
   nach v3.7 würde vor allem Attribute umbenennen und aus den Erweiterungsklassen herausholen
   (Tabelle oben). Nach `rtti-situation-v3.7` gingen dabei verloren: Kapazitätsmaßnahmen,
   ÖPNV-Fahrpläne, besondere Ziele und Parken, die Bedingungen für Nutzergruppen, Verkehrsarten und

@@ -2,7 +2,7 @@
 
 Deutsch: [Kommandozeilen-Konverter](cli_de.md)
 
-`datex2convert` converts DATEX II v2.3 XML into DATEX II v3.7, as XML or JSON. It is a thin
+`datex2convert` converts DATEX II v2 XML into DATEX II v3.7, as XML or JSON. It is a thin
 wrapper around the Go package `importer` and behaves exactly like it.
 
 ## Install

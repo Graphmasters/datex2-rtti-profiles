@@ -5,7 +5,7 @@ German: [README_de.md](README_de.md) · Documentation: <https://graphmasters.git
 [German](https://graphmasters.github.io/datex2-rtti-profiles/pdf/datex2-rtti-profiles-de.pdf)
 
 A DATEX II v3.7 profile for **roadworks, closures, alternative routes, and traffic and
-safety-related events**, and a Go module that reads DATEX II v2.3 data and writes it as v3.7 XML or
+safety-related events**, and a Go module that reads DATEX II v2 data and writes it as v3.7 XML or
 JSON that follows this profile.
 
 - **Profile** (`profile/rtti-situation-v3.7/`): built with the [DATEX II webtool](https://webtool.datex2.eu/wizard)
@@ -18,10 +18,10 @@ JSON that follows this profile.
   multipolygons. It is aimed at the TISA RTTI 5-Star Rating and is free of licence restrictions.
 - **Go module** (`github.com/Graphmasters/datex2-rtti-profiles`):
   - `datex2v3`: DATEX II v3.7 structs with an XML encoder (namespace prefixes) and a JSON encoder;
-  - `datex2v2`: DATEX II v2.3 structs for the vanilla model and the German profiles MDM Baustellen
-    04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and StrategicRouting
-    01-00-00;
-  - `importer`: a strict v2.3 → v3.7 importer that rejects non-standard input unless a per-feed flag
+  - `datex2v2`: DATEX II v2 structs for the vanilla model and the German DATEX II v2 profiles MDM
+    Baustellen 04-00-00 (based on v2.3), MDM Verkehrsmeldungen 01-00-00 (v2.1), BaustellenInfo
+    digital 04-03-00 (v2.3) and StrategicRouting 01-00-00 (v2.0), all read with the v2.3 model;
+  - `importer`: a strict v2 → v3.7 importer that rejects non-standard input unless a per-feed flag
     allows it (for example UTM coordinates instead of WGS84);
   - `cmd/datex2convert`: a command-line converter.
 
@@ -38,7 +38,7 @@ go install github.com/Graphmasters/datex2-rtti-profiles/cmd/datex2convert@latest
 Convert the synthetic MDM Baustellen example of this repository into v3.7 JSON:
 
 ```bash
-datex2convert -config testdata/v2.3/mdm-roadworks.config.json -output json testdata/v2.3/mdm-roadworks.xml
+datex2convert -config testdata/v2/mdm-roadworks.config.json -output json testdata/v2/mdm-roadworks.xml
 ```
 
 The configuration names the input profile and the flags the feed needs, here the UTM coordinates
@@ -54,8 +54,8 @@ The documentation site, in English and German, explains:
 
 - the [profile](https://graphmasters.github.io/datex2-rtti-profiles/profile/) and how it meets the
   [TISA RTTI criteria](https://graphmasters.github.io/datex2-rtti-profiles/tisa/);
-- the DATEX II v3.7 and v2.3 models as UML class diagrams;
-- how each v2.3 profile is mapped onto v3.7, rule by rule;
+- the DATEX II v3.7 and v2 models as UML class diagrams;
+- how each v2 profile is mapped onto v3.7, rule by rule;
 - the [import flags](https://graphmasters.github.io/datex2-rtti-profiles/import-flags/), one per
   deviation from the standard that a feed may need.
 

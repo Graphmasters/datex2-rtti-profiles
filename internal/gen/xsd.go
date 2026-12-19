@@ -17,6 +17,7 @@ import (
 
 type xsdSchema struct {
 	TargetNamespace string           `xml:"targetNamespace,attr"`
+	Version         string           `xml:"version,attr"` // the DATEX II version, e.g. 2.3
 	Attrs           []xml.Attr       `xml:",any,attr"`
 	ComplexTypes    []xsdComplexType `xml:"complexType"`
 	SimpleTypes     []xsdSimpleType  `xml:"simpleType"`

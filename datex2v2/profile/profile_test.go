@@ -14,7 +14,7 @@ import (
 
 func decode(t *testing.T, name string) *datex2v2.D2LogicalModel {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("../../testdata/v2.3", name)) // #nosec G304 -- test data
+	b, err := os.ReadFile(filepath.Join("../../testdata/v2", name)) // #nosec G304 -- test data
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -65,5 +65,26 @@ func TestCheckReportsContentOutsideTheProfile(t *testing.T) {
 	}
 	if _, err := profile.Check(decode(t, "mdm-roadworks.xml"), "nope"); err == nil {
 		t.Errorf("an unknown profile is accepted")
+	}
+}
+
+// The base versions come from the version attribute of each schema; the profiles' documentation
+// confirms them (schemas/v2/README.md).
+func TestBaseVersion(t *testing.T) {
+	want := map[string]string{
+		profile.V23:              "2.3",
+		profile.MDM:              "2.3",
+		profile.TrafficMessages:  "2.1",
+		profile.BID:              "2.3",
+		profile.StrategicRouting: "2.0",
+	}
+	for _, name := range profile.Names() {
+		got, err := profile.BaseVersion(name)
+		if err != nil || got != want[name] {
+			t.Errorf("BaseVersion(%s) = %q, %v; want %q", name, got, err, want[name])
+		}
+	}
+	if _, err := profile.BaseVersion("datex2-v2.2"); err == nil {
+		t.Error("an unknown profile has a base version")
 	}
 }
