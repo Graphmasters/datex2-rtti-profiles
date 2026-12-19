@@ -23,6 +23,8 @@ compares each schema with the vanilla v2.3 schema; `internal/gen` generates it f
 A test checks that the profiles differ from the v2.3 schema only in their extensions: every class
 and member that a document reaches outside the extension slots is in v2.3, with the same or a
 narrower cardinality and the same or fewer literals. The v2.3 model can therefore read all of them.
+What differs between the versions is described under
+[DATEX II v2.0, v2.1 and v2.3](mapping-v2.md#datex-ii-v20-v21-and-v23).
 
 <!-- BEGIN GENERATED table profiles -->
 | Profile | Schema | DATEX II base | Classes | of them not in v2.3 | Enumerations with fewer literals than v2.3 | Members with a narrower cardinality than v2.3 |

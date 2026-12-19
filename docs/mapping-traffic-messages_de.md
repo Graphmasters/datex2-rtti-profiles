@@ -22,7 +22,7 @@ Dokument dieses Profils kann es am Wurzelelement mit `extensionName="MDM_Verkehr
 ```mermaid
 classDiagram
   direction LR
-  namespace Verkehrsmeldungen_v2_3 {
+  namespace Verkehrsmeldungen_v2_1 {
     class tOperatorAction["OperatorAction (leer)"]
     class tExtendedLinear["ExtendedLinear"]
     class tExtendedPoint["ExtendedPoint"]
@@ -74,7 +74,7 @@ nicht.
 ```mermaid
 classDiagram
   direction LR
-  namespace Verkehrsmeldungen_v2_3 {
+  namespace Verkehrsmeldungen_v2_1 {
     class tLinear["Linear"]
     class tAddLinear["AdditonalLinearWithinLinearElement"]
     class tPoint["Point"]

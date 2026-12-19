@@ -87,6 +87,8 @@ English: [CHANGELOG.md](CHANGELOG.md)
   StrategicRouting 01-00-00. Das Modul liest sie alle mit dem v2.3-Modell. Eine erzeugte Tabelle
   auf der Seite zum DATEX-II-v2-Modell vergleicht jedes Profil mit dem Schema von v2.3, und ein Test
   prüft, dass sie nur in ihren Erweiterungen davon abweichen.
+- Die Kernregeln beschreiben, was sich zwischen DATEX II v2.0, v2.1 und v2.3 unterscheidet (OpenLR,
+  Erweiterungsplätze, Einschränkungen, Richtungswinkel) und wie der Importer damit umgeht.
 - Die Seite nutzt das Theme „readthedocs“; Codebeispiele hebt ein mitgeliefertes highlight.js
   hervor.
 - Die ganze Dokumentation als eine PDF je Sprache, im Docs-Workflow mit Chromium gedruckt und von

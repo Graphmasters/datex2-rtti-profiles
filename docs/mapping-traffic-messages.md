@@ -21,7 +21,7 @@ and `extensionVersion="01-00-00"`; a different declaration is a warning (`import
 ```mermaid
 classDiagram
   direction LR
-  namespace Verkehrsmeldungen_v2_3 {
+  namespace Verkehrsmeldungen_v2_1 {
     class tOperatorAction["OperatorAction (empty)"]
     class tExtendedLinear["ExtendedLinear"]
     class tExtendedPoint["ExtendedPoint"]
@@ -72,7 +72,7 @@ empty plain `OperatorAction` as an "other" message, so it becomes a `GenericSitu
 ```mermaid
 classDiagram
   direction LR
-  namespace Verkehrsmeldungen_v2_3 {
+  namespace Verkehrsmeldungen_v2_1 {
     class tLinear["Linear"]
     class tAddLinear["AdditonalLinearWithinLinearElement"]
     class tPoint["Point"]

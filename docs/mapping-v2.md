@@ -24,12 +24,33 @@ Go option `importer.WithFullModel` skip the restriction.
 In the diagrams, the classes on the left are v2 and those on the right v3.7. A dashed arrow is a
 rule, labelled with what it does.
 
+## DATEX II v2.0, v2.1 and v2.3
+
+The German profiles are based on different versions of DATEX II v2: MDM Baustellen and
+BaustellenInfo digital on v2.3, MDM Verkehrsmeldungen on v2.1 and StrategicRouting on v2.0 (see
+the [table of the profiles](models-v2.md#profiles-and-their-datex-ii-versions)). A document does not
+show which version it follows: every v2 version has the namespace `http://datex2.eu/schema/2/2_0`,
+and the root element carries only `modelBaseVersion="2"`. The configured profile therefore decides
+how the importer reads a feed.
+
+The importer reads every v2 input with the rules of this page. Between v2.0 and v2.3, the classes
+outside the extensions changed only in their definitions, and a test checks that no profile uses a
+class or member outside its extensions that v2.3 lacks. What differs lies in the extensions and in
+how far a profile can restrict the model:
+
+| Topic | v2.0 and v2.1 | v2.3 | Importer |
+|---|---|---|---|
+| OpenLR | Each profile brings its own extension: a line in the older shape `openlrExtendedLinear/openlrLineLocationReference`, bearings 0 to 359 degrees (MDM Verkehrsmeldungen, StrategicRouting). | OpenLR is an approved extension: a line has `firstDirection` and `oppositeDirection`, a bearing any value from 0. | Reads both shapes (see [OpenLR](#openlr)). |
+| Extension slots | A profile defines and types the slots it fills; the others are generic (`_ExtensionType`). | The slots of the extensions approved with v2.3 are typed: OpenLR, parking and the safety-related messages (SRTI, `situationRecordExtension/situationRecordExtendedApproved`). | Reads both. None of the profiles uses SRTI, and the importer has no rules for it: SRTI content is an error (`convert.unmapped-member`). |
+| Restrictions | The schema tool of v2.0 could not leave out literals or narrow cardinalities; the one of v2.1 can. | As in v2.1. | The profile check (`input.*`) reports classes and members outside the profile for every profile, literals and cardinalities only where the schema restricts them. The StrategicRouting schema (v2.0) restricts neither. |
+| Bearings | The definitions do not say which direction 0 degrees is. | The definitions of `bearing` and `directionBearing` say that 0 degrees is north (release notes of v2.3, bugfix 155). | Copies the values unchanged, with 0 degrees as north. |
+
 ## Publication, situations and records
 
 ```mermaid
 classDiagram
   direction LR
-  namespace DATEX_II_v2_3 {
+  namespace DATEX_II_v2 {
     class v2Publication["SituationPublication"]
     class v2Situation["Situation"]
     class v2Record["SituationRecord"]
@@ -76,7 +97,7 @@ classDiagram
 ```mermaid
 classDiagram
   direction LR
-  namespace DATEX_II_v2_3 {
+  namespace DATEX_II_v2 {
     class v2Linear["Linear"]
     class v2Point["Point"]
     class v2Area["Area"]
@@ -173,7 +194,7 @@ profile and StrategicRouting use it. Each polygon becomes a `gmlPolygon` of the 
 ```mermaid
 classDiagram
   direction LR
-  namespace DATEX_II_v2_3 {
+  namespace DATEX_II_v2 {
     class v2Ext["OpenlrExtendedLinear"]
     class v2Ref["OpenlrLineLocationReference"]
     class v2Point["OpenlrPointLocationReference"]
@@ -199,7 +220,7 @@ v2 holds OpenLR in the extension slots `linearExtension/openlrExtendedLinear` an
 |---|---|---|
 | `openlrExtendedLinear` | `LinearLocation/openlrLinear` | |
 | `firstDirection`, `oppositeDirection` | `firstDirection`, `oppositeDirection` | |
-| `openlrLineLocationReference` | `firstDirection` | The older shape, used by [MDM Verkehrsmeldungen](mapping-traffic-messages.md). If the extension has a `firstDirection` too, it is dropped (warning). |
+| `openlrLineLocationReference` | `firstDirection` | The shape from before v2.3, used by [MDM Verkehrsmeldungen](mapping-traffic-messages.md) and [StrategicRouting](mapping-strategic-routing.md). If the extension has a `firstDirection` too, it is dropped (warning). |
 | `directionRelativeOnLinearSection` (MDM Baustellen) | — | `aligned` is dropped silently; any other value is dropped with a warning: an OpenLR reference in v3.7 has no direction relative to the event. |
 | `openlrCoordinate` | `openlrCoordinates` | Renamed, in every class that has it. |
 | `openlrLowestFRCToNextLRPoint` | `openlrLowestFrcToNextLRPoint` | Renamed. |

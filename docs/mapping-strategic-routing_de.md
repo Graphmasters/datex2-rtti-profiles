@@ -18,12 +18,17 @@ Profil nicht erlaubt, und Werte außerhalb seiner Aufzählungen sind Warnungen (
 Dokument dieses Profils darf es an seinem Wurzelelement mit `extensionName="StrategicRouting"` und
 `extensionVersion="01-00-00"` erklären; eine andere Erklärung ist eine Warnung (`import.config`).
 
+Das Schema baut auf DATEX II v2.0 auf, dessen Schemawerkzeug keine Werte weglassen und keine
+Kardinalitäten verengen konnte. Es schränkt deshalb beides nicht ein: Die Prüfung meldet Klassen
+und Attribute außerhalb des Profils, aber jeder Wert und jede Kardinalität des v2.3-Modells
+besteht sie (siehe [DATEX II v2.0, v2.1 und v2.3](mapping-v2_de.md#datex-ii-v20-v21-und-v23)).
+
 ## Überblick
 
 ```mermaid
 classDiagram
   direction LR
-  namespace StrategicRouting_v2_3 {
+  namespace StrategicRouting_v2_0 {
     class sGeneral["GeneralNetworkManagement"]
     class sStrategy["StrategicRouteManagement"]
     class sTrigger["Trigger"]

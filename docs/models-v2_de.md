@@ -23,7 +23,9 @@ erzeugt sie aus `schemas/v2`. „Klassen“ zählt die Klassen eines Schemas, �
 die, die das Schema von v2.3 nicht hat. Ein Test prüft, dass die Profile nur in ihren Erweiterungen
 vom Schema von v2.3 abweichen: Jede Klasse und jedes Attribut, das ein Dokument außerhalb der
 Erweiterungsplätze erreicht, gibt es in v2.3, mit derselben oder einer engeren Kardinalität und
-denselben oder weniger Werten. Das v2.3-Modell kann sie deshalb alle lesen.
+denselben oder weniger Werten. Das v2.3-Modell kann sie deshalb alle lesen. Was sich zwischen den
+Versionen unterscheidet, steht unter
+[DATEX II v2.0, v2.1 und v2.3](mapping-v2_de.md#datex-ii-v20-v21-und-v23).
 
 <!-- BEGIN GENERATED table profiles -->
 | Profil | Schema | DATEX-II-Basis | Klassen | davon nicht in v2.3 | Aufzählungen mit weniger Werten als v2.3 | Attribute mit engerer Kardinalität als v2.3 |

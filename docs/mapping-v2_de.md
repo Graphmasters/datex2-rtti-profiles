@@ -27,12 +27,34 @@ danach, was das RTTI-Profil nicht erlaubt, und meldet es (`profile.*`). Die Komm
 In den Diagrammen stehen links die Klassen von v2, rechts die von v3.7. Ein gestrichelter Pfeil
 ist eine Regel, beschriftet mit dem, was sie tut.
 
+## DATEX II v2.0, v2.1 und v2.3
+
+Die deutschen Profile bauen auf unterschiedlichen Versionen von DATEX II v2 auf: MDM Baustellen und
+BaustellenInfo digital auf v2.3, MDM Verkehrsmeldungen auf v2.1 und StrategicRouting auf v2.0
+(siehe die [Tabelle der Profile](models-v2_de.md#profile-und-ihre-datex-ii-versionen)). Ein Dokument
+zeigt nicht, welcher Version es folgt: Jede Version von v2 hat den Namespace
+`http://datex2.eu/schema/2/2_0`, und das Wurzelelement trägt nur `modelBaseVersion="2"`. Wie der
+Importer einen Feed liest, entscheidet deshalb das konfigurierte Profil.
+
+Der Importer liest jede v2-Eingabe mit den Regeln dieser Seite. Zwischen v2.0 und v2.3 haben sich
+die Klassen außerhalb der Erweiterungen nur in ihren Definitionen geändert, und ein Test prüft,
+dass kein Profil außerhalb seiner Erweiterungen eine Klasse oder ein Attribut nutzt, das v2.3
+nicht hat. Was sich unterscheidet, liegt in den Erweiterungen und darin, wie weit ein Profil das
+Modell einschränken kann:
+
+| Thema | v2.0 und v2.1 | v2.3 | Importer |
+|---|---|---|---|
+| OpenLR | Jedes Profil bringt eine eigene Erweiterung mit: eine Linie in der älteren Form `openlrExtendedLinear/openlrLineLocationReference`, Richtungswinkel von 0 bis 359 Grad (MDM Verkehrsmeldungen, StrategicRouting). | OpenLR ist eine anerkannte Erweiterung: Eine Linie hat `firstDirection` und `oppositeDirection`, ein Richtungswinkel jeden Wert ab 0. | Liest beide Formen (siehe [OpenLR](#openlr)). |
+| Erweiterungsplätze | Ein Profil legt die Plätze, die es füllt, selbst an und typisiert sie; die anderen sind allgemein (`_ExtensionType`). | Die Plätze der mit v2.3 anerkannten Erweiterungen sind typisiert: OpenLR, Parken und die sicherheitsrelevanten Meldungen (SRTI, `situationRecordExtension/situationRecordExtendedApproved`). | Liest beides. Keines der Profile nutzt SRTI, und der Importer hat dafür keine Regeln: Inhalte aus SRTI sind ein Fehler (`convert.unmapped-member`). |
+| Einschränkungen | Das Schemawerkzeug von v2.0 konnte keine Werte weglassen und keine Kardinalitäten verengen; das von v2.1 kann es. | Wie in v2.1. | Die Profilprüfung (`input.*`) meldet für jedes Profil Klassen und Attribute außerhalb des Profils, Werte und Kardinalitäten nur, wo das Schema sie einschränkt. Das Schema von StrategicRouting (v2.0) schränkt beides nicht ein. |
+| Richtungswinkel | Die Definitionen sagen nicht, welche Richtung 0 Grad ist. | Die Definitionen von `bearing` und `directionBearing` sagen, dass 0 Grad Norden ist (Release Notes von v2.3, Bugfix 155). | Übernimmt die Werte unverändert, mit 0 Grad als Norden. |
+
 ## Publikation, Situationen und Meldungen
 
 ```mermaid
 classDiagram
   direction LR
-  namespace DATEX_II_v2_3 {
+  namespace DATEX_II_v2 {
     class v2Publication["SituationPublication"]
     class v2Situation["Situation"]
     class v2Record["SituationRecord"]
@@ -79,7 +101,7 @@ classDiagram
 ```mermaid
 classDiagram
   direction LR
-  namespace DATEX_II_v2_3 {
+  namespace DATEX_II_v2 {
     class v2Linear["Linear"]
     class v2Point["Point"]
     class v2Area["Area"]
@@ -179,7 +201,7 @@ Verkehrsmeldungsprofil und StrategicRouting nutzen es. Jedes Polygon wird ein `g
 ```mermaid
 classDiagram
   direction LR
-  namespace DATEX_II_v2_3 {
+  namespace DATEX_II_v2 {
     class v2Ext["OpenlrExtendedLinear"]
     class v2Ref["OpenlrLineLocationReference"]
     class v2Point["OpenlrPointLocationReference"]
@@ -205,7 +227,7 @@ v2 legt OpenLR in den Erweiterungsplätzen `linearExtension/openlrExtendedLinear
 |---|---|---|
 | `openlrExtendedLinear` | `LinearLocation/openlrLinear` | |
 | `firstDirection`, `oppositeDirection` | `firstDirection`, `oppositeDirection` | |
-| `openlrLineLocationReference` | `firstDirection` | Die ältere Form, die [MDM Verkehrsmeldungen](mapping-traffic-messages_de.md) nutzt. Hat die Erweiterung auch eine `firstDirection`, wird sie verworfen (Warnung). |
+| `openlrLineLocationReference` | `firstDirection` | Die Form aus der Zeit vor v2.3, die [MDM Verkehrsmeldungen](mapping-traffic-messages_de.md) und [StrategicRouting](mapping-strategic-routing_de.md) nutzen. Hat die Erweiterung auch eine `firstDirection`, wird sie verworfen (Warnung). |
 | `directionRelativeOnLinearSection` (MDM Baustellen) | — | `aligned` wird still verworfen, jeder andere Wert mit Warnung: Eine OpenLR-Referenz hat in v3.7 keine Richtung relativ zum Ereignis. |
 | `openlrCoordinate` | `openlrCoordinates` | Umbenannt, in jeder Klasse, die es hat. |
 | `openlrLowestFRCToNextLRPoint` | `openlrLowestFrcToNextLRPoint` | Umbenannt. |

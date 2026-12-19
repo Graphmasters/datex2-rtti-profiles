@@ -84,6 +84,8 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   StrategicRouting 01-00-00. The module reads all of them with the v2.3 model. A generated table on
   the DATEX II v2 model page compares each profile with the v2.3 schema, and a test checks that
   they differ from it only in their extensions.
+- The core rules describe what differs between DATEX II v2.0, v2.1 and v2.3 (OpenLR, extension
+  slots, restrictions, bearings) and how the importer handles it.
 - The site uses the "readthedocs" theme; code examples are highlighted with a bundled highlight.js.
 - The whole documentation as one PDF per language, printed with Chromium in the docs workflow and
   linked from every page.

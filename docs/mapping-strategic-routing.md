@@ -18,12 +18,17 @@ profile does not allow, and values outside its enumerations, are warnings (`inpu
 of this profile may declare it on its root element with `extensionName="StrategicRouting"` and
 `extensionVersion="01-00-00"`; a different declaration is a warning (`import.config`).
 
+The schema is based on DATEX II v2.0, whose schema tool could not leave out literals or narrow
+cardinalities. It therefore restricts neither: the check reports classes and members outside the
+profile, but every literal and cardinality of the v2.3 model passes it (see
+[DATEX II v2.0, v2.1 and v2.3](mapping-v2.md#datex-ii-v20-v21-and-v23)).
+
 ## Overview
 
 ```mermaid
 classDiagram
   direction LR
-  namespace StrategicRouting_v2_3 {
+  namespace StrategicRouting_v2_0 {
     class sGeneral["GeneralNetworkManagement"]
     class sStrategy["StrategicRouteManagement"]
     class sTrigger["Trigger"]
