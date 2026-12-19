@@ -15,6 +15,26 @@ Attribut verschiedene Kardinalitäten, nimmt die Vereinigung die lockerere. Das 
 `datex2v2/profile` prüft ein Dokument dann gegen das Profil, mit dem es konfiguriert ist (siehe
 [Architektur](architecture_de.md)).
 
+## Profile und ihre DATEX-II-Versionen
+
+Das Grundmodell und die deutschen Profile bauen auf unterschiedlichen Versionen von DATEX II v2
+auf. Die Tabelle vergleicht jedes Schema mit dem Schema des Grundmodells v2.3; `internal/gen`
+erzeugt sie aus `schemas/v2`. „Klassen“ zählt die Klassen eines Schemas, „davon nicht in v2.3“
+die, die das Schema von v2.3 nicht hat. Ein Test prüft, dass die Profile nur in ihren Erweiterungen
+vom Schema von v2.3 abweichen: Jede Klasse und jedes Attribut, das ein Dokument außerhalb der
+Erweiterungsplätze erreicht, gibt es in v2.3, mit derselben oder einer engeren Kardinalität und
+denselben oder weniger Werten. Das v2.3-Modell kann sie deshalb alle lesen.
+
+<!-- BEGIN GENERATED table profiles -->
+| Profil | Schema | DATEX-II-Basis | Klassen | davon nicht in v2.3 | Aufzählungen mit weniger Werten als v2.3 | Attribute mit engerer Kardinalität als v2.3 |
+|---|---|---|---:|---:|---:|---:|
+| DATEX II v2.3 (`datex2-v2.3`) | `DATEXIISchema_2_2_3_with_definitions.xsd` | 2.3 | 379 | 0 | 0 | 0 |
+| MDM Baustellen 04-00-00 (`mdm-baustellen-04-00-00`) | `MDM_Datenmodell_Baustellen_04-00-00.xsd` | 2.3 | 93 | 9 | 15 | 4 |
+| MDM Verkehrsmeldungen 01-00-00 (`mdm-verkehrsmeldungen-01-00-00`) | `MDM-Profile_TrafficMessages.xsd` | 2.1 | 108 | 6 | 12 | 4 |
+| BaustellenInfo digital 04-03-00 (`bid-roadworks-04-03-00`) | `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | 2.3 | 77 | 9 | 16 | 5 |
+| StrategicRouting 01-00-00 (`strategic-routing-01-00-00`) | `StrategicRouting.xsd` | 2.0 | 133 | 15 | 0 | 0 |
+<!-- END GENERATED table profiles -->
+
 Die Schreibweise ist die des [DATEX-II-v3.7-Modells](models-v3.7_de.md). Unterschiede zu v3.7:
 
 - v2 hat einen Namensraum, Klassennamen haben daher kein Präfix.

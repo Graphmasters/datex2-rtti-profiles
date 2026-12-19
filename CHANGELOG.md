@@ -81,7 +81,9 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   3.4) for route strategies.
 - The German profiles name their DATEX II base version: v2.3 for MDM Baustellen 04-00-00 and
   BaustellenInfo digital 04-03-00, v2.1 for MDM Verkehrsmeldungen 01-00-00 and v2.0 for
-  StrategicRouting 01-00-00. The module reads all of them with the v2.3 model.
+  StrategicRouting 01-00-00. The module reads all of them with the v2.3 model. A generated table on
+  the DATEX II v2 model page compares each profile with the v2.3 schema, and a test checks that
+  they differ from it only in their extensions.
 - The site uses the "readthedocs" theme; code examples are highlighted with a bundled highlight.js.
 - The whole documentation as one PDF per language, printed with Chromium in the docs workflow and
   linked from every page.

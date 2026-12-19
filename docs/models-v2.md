@@ -15,6 +15,25 @@ decodes: nothing in the module writes v2. Where the vanilla model and a profile 
 different cardinalities, the union takes the looser one. The package `datex2v2/profile` then checks
 a document against the profile it is configured with (see [Architecture](architecture.md)).
 
+## Profiles and their DATEX II versions
+
+The vanilla model and the German profiles build on different versions of DATEX II v2. The table
+compares each schema with the vanilla v2.3 schema; `internal/gen` generates it from `schemas/v2`.
+"Classes" counts the classes of a schema, "of them not in v2.3" those that the v2.3 schema lacks.
+A test checks that the profiles differ from the v2.3 schema only in their extensions: every class
+and member that a document reaches outside the extension slots is in v2.3, with the same or a
+narrower cardinality and the same or fewer literals. The v2.3 model can therefore read all of them.
+
+<!-- BEGIN GENERATED table profiles -->
+| Profile | Schema | DATEX II base | Classes | of them not in v2.3 | Enumerations with fewer literals than v2.3 | Members with a narrower cardinality than v2.3 |
+|---|---|---|---:|---:|---:|---:|
+| DATEX II v2.3 (`datex2-v2.3`) | `DATEXIISchema_2_2_3_with_definitions.xsd` | 2.3 | 379 | 0 | 0 | 0 |
+| MDM Baustellen 04-00-00 (`mdm-baustellen-04-00-00`) | `MDM_Datenmodell_Baustellen_04-00-00.xsd` | 2.3 | 93 | 9 | 15 | 4 |
+| MDM Verkehrsmeldungen 01-00-00 (`mdm-verkehrsmeldungen-01-00-00`) | `MDM-Profile_TrafficMessages.xsd` | 2.1 | 108 | 6 | 12 | 4 |
+| BaustellenInfo digital 04-03-00 (`bid-roadworks-04-03-00`) | `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` | 2.3 | 77 | 9 | 16 | 5 |
+| StrategicRouting 01-00-00 (`strategic-routing-01-00-00`) | `StrategicRouting.xsd` | 2.0 | 133 | 15 | 0 | 0 |
+<!-- END GENERATED table profiles -->
+
 The notation is the one of the [DATEX II v3.7 model](models-v3.7.md). Differences from v3.7:
 
 - v2 has one namespace, so class names have no prefix.
