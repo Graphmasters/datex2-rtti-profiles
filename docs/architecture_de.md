@@ -2,7 +2,7 @@
 
 English: [Architecture](architecture.md)
 
-Das Go-Modul `github.com/Graphmasters/datex2-rtti-profiles` liest DATEX II v2.3, wandelt es in
+Das Go-Modul `github.com/Graphmasters/datex2-rtti-profiles` liest DATEX II v2, wandelt es in
 DATEX II v3.7 um und schreibt v3.7 als XML oder JSON. Diese Seite zeigt seine Pakete und die
 Schritte eines Imports.
 
@@ -12,7 +12,7 @@ Schritte eines Imports.
 flowchart LR
   cli["cmd/datex2convert<br/>Kommandozeilen-Konverter"]
   importer["importer<br/>Konfiguration, Flags, Regeln, Ablauf"]
-  v2["datex2v2<br/>v2.3-Vereinigung, nur lesen"]
+  v2["datex2v2<br/>v2-Vereinigung, nur lesen"]
   v2profile["datex2v2/profile<br/>v2-Profiltabellen, Check"]
   v3["datex2v3<br/>v3.7-Modell, XML und JSON"]
   rtti["datex2v3/rtti<br/>RTTI-Profil, Restrict und Check"]
@@ -40,13 +40,13 @@ flowchart LR
 |---|---|
 | `datex2v3` | Go-Structs für das Situationsmodell von DATEX II v3.7 (Namensräume `com`, `comx`, `sit`, `loc`, `locx`, `rer`), XML-Decoder und -Encoder mit festen Namensraumpräfixen, JSON-Decoder und -Encoder. Erzeugt aus dem vollständigen v3.7-Modell, exportiert aus dem Webtool. |
 | `datex2v3/rtti` | Das Profil `rtti-situation-v3.7` als Tabelle: `Restrict` entfernt, was das Profil nicht erlaubt, `Check` meldet es. |
-| `datex2v2` | Go-Structs für DATEX II v2.3: das Vanilla-Modell plus die typisierten Erweiterungen der deutschen Profile, als eine Vereinigung. Nur ein XML-Decoder. |
+| `datex2v2` | Go-Structs für DATEX II v2: das Vanilla-Modell plus die typisierten Erweiterungen der deutschen Profile, als eine Vereinigung. Nur ein XML-Decoder. |
 | `datex2v2/profile` | Eine Tabelle je v2-Profil (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`): `Check` meldet, was ein Dokument über sein Profil hinaus enthält. |
-| `importer` | Der Import von v2.3 nach v3.7: Konfiguration, Flag-Registry, Umwandlungsregeln, Ablauf. |
+| `importer` | Der Import von v2 nach v3.7: Konfiguration, Flag-Registry, Umwandlungsregeln, Ablauf. |
 | `diag` | `Issue` (Code, Schwere, Pfad, Situations- und Meldungs-ID, Text), `Report`. |
 | `geo` | Liest GML-`srsName`-Werte und rechnet UTM-Koordinaten (Zonen auf ETRS89 und WGS84) in Breite und Länge um. |
 | `cmd/datex2convert` | Der [Kommandozeilen-Konverter](cli_de.md). |
-| `internal/d2rt` | Die Laufzeit, die die erzeugten Pakete teilen: XML- und JSON-Codecs, gesteuert über Struct-Tags, der Mapper, der v2.3 über die Namen nach v3.7 kopiert, und die Prüfung, die ein Dokument gegen eine Profiltabelle prüft oder auf sie beschränkt. |
+| `internal/d2rt` | Die Laufzeit, die die erzeugten Pakete teilen: XML- und JSON-Codecs, gesteuert über Struct-Tags, der Mapper, der v2 über die Namen nach v3.7 kopiert, und die Prüfung, die ein Dokument gegen eine Profiltabelle prüft oder auf sie beschränkt. |
 | `internal/gen` | Der Code-Generator: liest XML Schema und JSON Schema, schreibt die Modellpakete, die Profiltabellen und die Diagramme der Modellseiten. |
 
 Die Modellpakete sind erzeugt und passen deshalb immer zu den Schemas. Ein Test erzeugt sie neu und
@@ -57,7 +57,7 @@ schlägt fehl, wenn eine eingecheckte Datei abweicht.
 ```mermaid
 flowchart TD
   subgraph each["für jede Eingabe"]
-    decode["v2.3-XML lesen"] --> declared["angegebene Erweiterung mit dem konfigurierten Profil vergleichen"]
+    decode["v2-XML lesen"] --> declared["angegebene Erweiterung mit dem konfigurierten Profil vergleichen"]
     declared --> conformance["gegen das v2-Profil prüfen (input.*)"]
     conformance --> decoded["Flags der Stufe Decoded"]
     decoded --> ids["Situations- und Meldungs-IDs eindeutig über alle Eingaben"]
@@ -91,7 +91,7 @@ seine eigene Feed-Konfiguration ein:
 
 ```json
 {
-  "format": "datex2-v2.3-xml",
+  "format": "datex2-v2-xml",
   "profile": "mdm-baustellen-04-00-00",
   "flags": {"source-crs": "EPSG:25832", "point-coordinates-crs": "EPSG:25832"},
   "on-error": "fail"
@@ -100,7 +100,7 @@ seine eigene Feed-Konfiguration ein:
 
 | Feld | Werte |
 |---|---|
-| `format` | `datex2-v2.3-xml` (Standard) |
+| `format` | `datex2-v2-xml` (Standard) |
 | `profile` | `datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00` |
 | `flags` | Flag-Name auf JSON-Wert; ein String-Flag darf als einfacher String angegeben werden |
 | `on-error` | `fail` (Standard) oder `drop-situation` |
@@ -155,7 +155,7 @@ im, err := importer.New(cfg, importer.WithRegistry(reg))
 
 Ein Flag-Wert implementiert `importer.Flag` und, je nachdem, was er tut, eines oder mehrere von:
 
-- `DecodedHook`: ändert das gelesene v2.3-Dokument vor der Umwandlung;
+- `DecodedHook`: ändert das gelesene v2-Dokument vor der Umwandlung;
 - `ConvertedHook`: ändert die vollständige v3.7-Payload vor der Profilbeschränkung;
 - `Waiver`: nimmt Fehler aus, zum Beispiel einen bekannten Fehler eines Feeds. Ein ausgenommener
   Fehler lässt den Import nicht mehr fehlschlagen; er bleibt mit dem Namen des Flags im Bericht

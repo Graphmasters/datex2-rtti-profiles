@@ -17,7 +17,7 @@ type Stage int
 
 // Stages, in run order.
 const (
-	// StageDecoded runs DecodedHook on the decoded v2.3 document, before the conversion.
+	// StageDecoded runs DecodedHook on the decoded v2 document, before the conversion.
 	StageDecoded Stage = iota + 1
 	// StageConverted runs ConvertedHook on the full v3.7 payload, before the profile restriction.
 	StageConverted
@@ -37,7 +37,7 @@ type FlagSpec struct {
 // Flag is a parsed flag value. A flag may implement DecodedHook, ConvertedHook and Waiver.
 type Flag interface{ FlagName() string }
 
-// DecodedHook changes the decoded v2.3 document.
+// DecodedHook changes the decoded v2 document.
 type DecodedHook interface {
 	Decoded(r *Run, doc *datex2v2.D2LogicalModel)
 }

@@ -4,7 +4,7 @@ Deutsch: [MDM Baustellen 04-00-00 abbilden](mapping-mdm_de.md)
 
 Profile `mdm-baustellen-04-00-00` is the German roadworks profile "MDM Datenmodell für Baustellen",
 version 04-00-00, published on the [Mobilithek](https://mobilithek.info). Its feeds are DATEX II
-v2.3 with typed extensions. The importer applies the [core rules](mapping-v2.3.md) and, on top, the
+v2 with typed extensions. The importer applies the [core rules](mapping-v2.md) and, on top, the
 rules on this page. These rules are behaviour of the profile, not flags: every MDM feed gets them.
 The importer never guesses the profile from the content; the feed configuration names it.
 

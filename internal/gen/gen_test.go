@@ -10,7 +10,7 @@ import (
 
 var testGen = generator{modelDir: "../../schemas/v3.7-model", core: strings.Split("com,comx,sit,loc,locx,rer", ","), log: io.Discard}
 
-var testGenV2 = generator{modelDir: "../../schemas/v2.3", log: io.Discard}
+var testGenV2 = generator{modelDir: "../../schemas/v2", log: io.Discard}
 
 const profileDir = "../../profile/rtti-situation-v3.7"
 
@@ -60,8 +60,8 @@ func TestGeneratedFilesAreCurrent(t *testing.T) {
 	checkDocs(t, []string{"../../docs/models-v3.7.md", "../../docs/models-v3.7_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
 		return testGen.docs(profileDir, "views-v3.7.txt", pages)
 	})
-	checkDocs(t, []string{"../../docs/models-v2.3.md", "../../docs/models-v2.3_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
-		return testGenV2.docsV2(v2Base, "views-v2.3.txt", pages)
+	checkDocs(t, []string{"../../docs/models-v2.md", "../../docs/models-v2_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
+		return testGenV2.docsV2(v2Base, "views-v2.txt", pages)
 	})
 }
 

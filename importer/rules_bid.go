@@ -91,7 +91,7 @@ func locationOf(locs []datex2v3.LocationG) datex2v3.LocationReferenceG {
 	return &datex2v3.LocationGroupByList{LocationContainedInGroup: locs}
 }
 
-// sourceIndex returns the 1-based position of a record in a v2.3 situation, for issue paths.
+// sourceIndex returns the 1-based position of a record in a v2 situation, for issue paths.
 func sourceIndex(s *datex2v2.Situation, id string) int {
 	for i, r := range s.SituationRecord {
 		if r.SituationRecordBase().ID == id {

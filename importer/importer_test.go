@@ -13,7 +13,7 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
 )
 
-// Builders for small synthetic v2.3 documents.
+// Builders for small synthetic v2 documents.
 
 type pub struct {
 	time, lang, creator string
@@ -644,7 +644,7 @@ func TestCustomFlag(t *testing.T) {
 	}
 }
 
-// A v2.3 relatedSituation becomes a v3.7 SituationReference, which the RTTI profile keeps.
+// A v2 relatedSituation becomes a v3.7 SituationReference, which the RTTI profile keeps.
 func TestRelatedSituation(t *testing.T) {
 	s := strings.Replace(situation("s1", works("r1")), "<headerInformation>",
 		`<relatedSituation targetClass="Situation" id="s0" version="4"/><headerInformation>`, 1)

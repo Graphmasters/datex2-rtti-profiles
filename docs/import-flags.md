@@ -129,7 +129,7 @@ element given by points with coordinates (`LinearElementByPoints`) is a line thr
 and a section runs from one distance from the start of its element to another
 (`DistanceFromLinearElementStart`). The importer draws the GML line of the location through the
 points and cuts it to the sections (see
-[Line through the points](mapping-v2.3.md#line-through-the-points)).
+[Line through the points](mapping-v2.md#line-through-the-points)).
 
 Some feeds write every section from 0 m to 0 m and mean the whole linear element. Read as written,
 such a section has no length: without this flag the importer draws no line and warns
@@ -138,7 +138,7 @@ is the same as not setting the flag.
 
 ## operator-action-fallback
 
-In v2.3 a record can be a plain `OperatorAction`; in v3.7 that class is abstract. Under the MDM
+In v2 a record can be a plain `OperatorAction`; in v3.7 that class is abstract. Under the MDM
 profile, the action plan code gives the record type (see
 [MDM mapping](mapping-mdm.md#plain-operatoraction-abbildung-20)); under the traffic messages
 profile, an empty one is an "other" message (see

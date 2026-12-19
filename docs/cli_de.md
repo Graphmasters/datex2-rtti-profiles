@@ -2,7 +2,7 @@
 
 English: [Command-line converter](cli.md)
 
-`datex2convert` wandelt DATEX II v2.3 als XML in DATEX II v3.7 um, als XML oder JSON. Er ist eine
+`datex2convert` wandelt DATEX II v2 als XML in DATEX II v3.7 um, als XML oder JSON. Er ist eine
 dünne Hülle um das Go-Paket `importer` und verhält sich genau wie dieses.
 
 ## Installieren

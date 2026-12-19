@@ -14,11 +14,11 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
 )
 
-//go:generate go run ../../internal/gen -model ../../schemas/v2.3 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile DATEXIISchema_2_2_3_with_definitions.xsd -name datex2-v2.3 -var vanilla -pkg profile -out vanilla_gen.go
-//go:generate go run ../../internal/gen -model ../../schemas/v2.3 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile MDM_Datenmodell_Baustellen_04-00-00.xsd -name mdm-baustellen-04-00-00 -var mdm -pkg profile -out mdm_gen.go
-//go:generate go run ../../internal/gen -model ../../schemas/v2.3 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile MDM-Profile_TrafficMessages.xsd -name mdm-verkehrsmeldungen-01-00-00 -var trafficMessages -pkg profile -out traffic_messages_gen.go
-//go:generate go run ../../internal/gen -model ../../schemas/v2.3 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd -name bid-roadworks-04-03-00 -var bid -pkg profile -out bid_gen.go
-//go:generate go run ../../internal/gen -model ../../schemas/v2.3 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile StrategicRouting.xsd -name strategic-routing-01-00-00 -var strategicRouting -pkg profile -out strategic_routing_gen.go
+//go:generate go run ../../internal/gen -model ../../schemas/v2 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile DATEXIISchema_2_2_3_with_definitions.xsd -name datex2-v2.3 -var vanilla -pkg profile -out vanilla_gen.go
+//go:generate go run ../../internal/gen -model ../../schemas/v2 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile MDM_Datenmodell_Baustellen_04-00-00.xsd -name mdm-baustellen-04-00-00 -var mdm -pkg profile -out mdm_gen.go
+//go:generate go run ../../internal/gen -model ../../schemas/v2 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile MDM-Profile_TrafficMessages.xsd -name mdm-verkehrsmeldungen-01-00-00 -var trafficMessages -pkg profile -out traffic_messages_gen.go
+//go:generate go run ../../internal/gen -model ../../schemas/v2 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd -name bid-roadworks-04-03-00 -var bid -pkg profile -out bid_gen.go
+//go:generate go run ../../internal/gen -model ../../schemas/v2 -v2 DATEXIISchema_2_2_3_with_definitions.xsd -v2profile StrategicRouting.xsd -name strategic-routing-01-00-00 -var strategicRouting -pkg profile -out strategic_routing_gen.go
 
 // Names of the profiles.
 const (

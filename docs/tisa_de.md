@@ -18,7 +18,7 @@ Kriterien braucht:
 - das Profil `rtti-situation-v3.7` (DATEX II v3.7, erstellt aus den Recommended Reference Profiles
   von RTTI und von sicherheitsrelevanten Verkehrsinformationen (SRTI), siehe
   [Das Profil](profile_de.md));
-- den Importer, der DATEX-II-v2.3-Feeds in dieses Profil umwandelt und die Details behält, nach
+- den Importer, der DATEX-II-v2-Feeds in dieses Profil umwandelt und die Details behält, nach
   denen die Kriterien fragen, etwa Fahrstreifen, Fahrzeugbeschränkungen und Polylinien.
 
 ## Kriterien, die Profil und Importer abdecken
@@ -26,10 +26,10 @@ Kriterien braucht:
 | Kriterium | Worauf die Bewertung achtet | In diesem Repository |
 |---|---|---|
 | Datenformat | DATEX II; für die höchste Stufe v3 nach dem Referenzprofil der Datenkategorie | Das Profil ist DATEX II v3.7 und behält jedes Element der RTTI- und SRTI-Referenzprofile, von denen es ausgeht, und die Pflichtattribute der RTTI-Referenzprofile für Baustellen und Sperrungen. Die Ausgabe des Konverters ist gültig gegen das XML Schema und das JSON Schema des Profils. |
-| Nutzung der Spezifikation | Die Referenzprofile durchgängig angewendet, nicht nur als grobe Richtschnur | Der Importer wandelt nach den Regeln des offiziellen Leitfadens für die Umstellung von v2 auf v3 und der nationalen Profile um und meldet jede Abweichung (siehe [v2.3 auf v3.7 abbilden](mapping-v2.3_de.md)). Eingaben, die sich nach dem Standard nicht sicher lesen lassen, etwa projizierte Koordinaten ohne bestätigtes System, scheitern, außer ein [Flag](import-flags_de.md) benennt die Abweichung. |
-| Ortsreferenzierung | Koordinaten auf den unteren Stufen, OpenLR auf der höchsten | Punkte über Koordinaten, OpenLR-Linien und -Punkte. OpenLR aus v2.3 wird umgewandelt, mit einer Prüfung der Richtungswinkel (siehe [OpenLR](mapping-v2.3_de.md#openlr)). |
-| Lineare Referenzierung | Polylinien | GML-Linestrings in WGS84. UTM-Koordinaten werden umgerechnet, und durch die Punkte linearer Elemente wird eine Linie gezeichnet (siehe [Linie durch die Punkte](mapping-v2.3_de.md#linie-durch-die-punkte)). Die Einschränkung auf das Profil entfernt eine Meldung ohne Ortsangabe des Profils und meldet sie. |
-| Richtung | Die betroffene Fahrtrichtung, ab drei Sternen | Eine Linie verläuft in Richtung des Ereignisses; eine Linie gegen sie wird umgedreht. „Beide Richtungen“ aus v2.3 wird gemeldet, da eine Linie in v3.7 eine Richtung hat. |
+| Nutzung der Spezifikation | Die Referenzprofile durchgängig angewendet, nicht nur als grobe Richtschnur | Der Importer wandelt nach den Regeln des offiziellen Leitfadens für die Umstellung von v2 auf v3 und der nationalen Profile um und meldet jede Abweichung (siehe [v2 auf v3.7 abbilden](mapping-v2_de.md)). Eingaben, die sich nach dem Standard nicht sicher lesen lassen, etwa projizierte Koordinaten ohne bestätigtes System, scheitern, außer ein [Flag](import-flags_de.md) benennt die Abweichung. |
+| Ortsreferenzierung | Koordinaten auf den unteren Stufen, OpenLR auf der höchsten | Punkte über Koordinaten, OpenLR-Linien und -Punkte. OpenLR aus v2 wird umgewandelt, mit einer Prüfung der Richtungswinkel (siehe [OpenLR](mapping-v2_de.md#openlr)). |
+| Lineare Referenzierung | Polylinien | GML-Linestrings in WGS84. UTM-Koordinaten werden umgerechnet, und durch die Punkte linearer Elemente wird eine Linie gezeichnet (siehe [Linie durch die Punkte](mapping-v2_de.md#linie-durch-die-punkte)). Die Einschränkung auf das Profil entfernt eine Meldung ohne Ortsangabe des Profils und meldet sie. |
+| Richtung | Die betroffene Fahrtrichtung, ab drei Sternen | Eine Linie verläuft in Richtung des Ereignisses; eine Linie gegen sie wird umgedreht. „Beide Richtungen“ aus v2 wird gemeldet, da eine Linie in v3.7 eine Richtung hat. |
 | Meldungs-ID | Dieselbe Kennung für dasselbe Ereignis über alle Aktualisierungen | Kennungen von Situationen und Meldungen und die Versionen der Meldungen werden übernommen. Meldungen, die der Importer ableitet, bekommen stabile Kennungen der Form `<Quell-ID>_<Typ>`. |
 | Gültigkeit | Anfangs- und Endzeiten; ab drei Sternen Zeitpläne wie nächtliche Arbeiten | `Validity` mit Gesamtzeitraum, Gültigkeits- und Ausnahmezeiträumen, wiederkehrenden Tageszeiten und Wochentagen. |
 | Straßentyp (Baustellen) | Von allgemeinen Baustellen bis zu gesperrtem Fahrstreifen, verengten Fahrstreifen und Geschwindigkeitsbeschränkungen je Fahrstreifen | MDM-Fahrstreifencodes werden die Zahl der eingeschränkten und befahrbaren Fahrstreifen, die gesperrten Fahrstreifen nach Nummer und ein gesperrter Standstreifen (siehe [Fahrstreifencode](mapping-mdm_de.md#fahrstreifencode-lanestatuscoded)). Gesperrte Fahrstreifen werden eine `laneClosures`-Meldung (`roadClosed`, wenn kein Fahrstreifen frei bleibt), sofern der Feed keine hat; Wechselverkehr auf einem Fahrstreifen und Gegenverkehr auf der Gegenfahrbahn werden eigene Meldungen, eine vorübergehende Geschwindigkeitsbeschränkung eine `SpeedManagement`-Meldung (siehe [Abgeleitete Meldungen](mapping-mdm_de.md#abgeleitete-meldungen)). |
@@ -41,7 +41,7 @@ Spezifikation in einem Anhang aufzählt: OpenLR oder Polylinien, Anfangs- und En
 Auswirkung, die betroffenen Fahrstreifen, eine verringerte Breite (`residualLaneWidth`,
 `residualRoadWidth`), Gegenverkehr auf der Gegenfahrbahn, Wechselverkehr mit Baustellenampel
 (`singleAlternateLineTraffic`), Geschwindigkeitsbeschränkungen und die Richtung. Der Importer füllt
-sie, soweit die Quelle sie hat; v2.3 kennt die verbleibende Breite der Straße, nicht die eines
+sie, soweit die Quelle sie hat; v2 kennt die verbleibende Breite der Straße, nicht die eines
 einzelnen Fahrstreifens.
 
 ## Kriterien, die beim Herausgeber bleiben

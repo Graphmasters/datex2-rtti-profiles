@@ -1,4 +1,4 @@
-# Views of the generated UML class diagrams in docs/models-v2.3(_de).md: the classes of the
+# Views of the generated UML class diagrams in docs/models-v2(_de).md: the classes of the
 # DATEX II v2.3 model that the importer converts, and the typed extensions of the German profiles
 # MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00 and StrategicRouting 01-00-00 (the
 # extensions of BaustellenInfo digital 04-03-00 are a subset of those of MDM Baustellen). [name direction] starts a view; the

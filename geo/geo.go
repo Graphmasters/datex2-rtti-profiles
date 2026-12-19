@@ -1,4 +1,4 @@
-// Package geo reads the coordinate reference systems of DATEX II v2.3 feeds and transforms
+// Package geo reads the coordinate reference systems of DATEX II v2 feeds and transforms
 // coordinates into ETRS89 latitude and longitude, which DATEX II v3.7 uses.
 //
 // Supported are geographic coordinates (EPSG:4258 ETRS89, EPSG:4326 WGS84) and UTM north zones on

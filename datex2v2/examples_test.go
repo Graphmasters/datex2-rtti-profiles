@@ -38,7 +38,7 @@ func TestLocalExamples(t *testing.T) {
 		}
 		rel, _ := filepath.Rel(dir, f) //nolint:errcheck // f is below dir
 		if err != nil {
-			t.Logf("%s: skipped, not a DATEX II v2.3 document: %v", rel, err)
+			t.Logf("%s: skipped, not a DATEX II v2 document: %v", rel, err)
 			continue
 		}
 		counts := map[string]int{}

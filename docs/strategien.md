@@ -140,7 +140,7 @@ The Strategien document sets rules that its schemas cannot express:
 
 ## Consequences
 
-- **Converting.** `datex2convert` reads DATEX II v2.3 only, not Strategien. A conversion from 3.4
+- **Converting.** `datex2convert` reads DATEX II v2 only, not Strategien. A conversion from 3.4
   to v3.7 would mostly rename members and move them out of the extension classes (table above).
   Into `rtti-situation-v3.7` it would lose capacity measures, public transport schedules, specific
   destinations and parking, the user, traffic type and occupancy conditions, travel times, traffic

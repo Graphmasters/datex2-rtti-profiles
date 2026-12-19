@@ -19,7 +19,7 @@ var schemaSets = []string{
 }
 
 // fixtureDirs hold v3.7 documents: hand-written examples and the importer's golden outputs.
-var fixtureDirs = []string{"testdata/v3.7", "testdata/v2.3/golden"}
+var fixtureDirs = []string{"testdata/v3.7", "testdata/v2/golden"}
 
 // fullModelOnly reports whether a fixture holds the full v3.7 model (a golden output of
 // datex2convert -full, named *-full.*), which only the full model's schemas accept.

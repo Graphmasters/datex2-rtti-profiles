@@ -14,7 +14,7 @@ import (
 
 func decode(t *testing.T, name string) *datex2v2.D2LogicalModel {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("../../testdata/v2.3", name)) // #nosec G304 -- test data
+	b, err := os.ReadFile(filepath.Join("../../testdata/v2", name)) // #nosec G304 -- test data
 	if err != nil {
 		t.Fatal(err)
 	}

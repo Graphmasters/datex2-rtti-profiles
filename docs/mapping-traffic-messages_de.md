@@ -8,7 +8,7 @@ Datenmodell Verkehrsmeldungen“, Version 01-00-00, veröffentlicht in der
 auf DATEX II v2.1 auf. Seine Feeds sind DATEX II v2 mit typisierten Erweiterungen: lineare
 Referenzierung nach ISO 19148, eine ältere Form von OpenLR und ein TMC-Ereignis. Der Importer
 wendet die
-[Kernregeln](mapping-v2.3_de.md) an und zusätzlich die Regeln dieser Seite. Sie sind Verhalten des
+[Kernregeln](mapping-v2_de.md) an und zusätzlich die Regeln dieser Seite. Sie sind Verhalten des
 Profils, keine Flags. Der Importer errät das Profil nie aus dem Inhalt; die Feed-Konfiguration
 nennt es.
 
@@ -52,7 +52,7 @@ das vollständige v3.7-Modell umgewandelt. Das RTTI-Profil behält alle Typen au
 und „Sonstiges“ ohne Verkehrsbezug; die Einschränkung entfernt diese beiden und meldet sie
 (`profile.dropped-record`).
 
-| Meldungstyp (Profil) | v2.3-Meldung und Typwert | v3.7-Meldung | RTTI-Profil |
+| Meldungstyp (Profil) | v2-Meldung und Typwert | v3.7-Meldung | RTTI-Profil |
 |---|---|---|---|
 | Stau | `AbnormalTraffic`, `abnormalTrafficType` (zum Beispiel `stationaryTraffic`) | `AbnormalTraffic` | behalten |
 | Unfall | `Accident`, `accidentType` `accident` | `Accident` | behalten |
@@ -95,27 +95,27 @@ classDiagram
   tLineRef ..> vFirst
 ```
 
-| v2.3 (Profil) | v3.7 | Regel |
+| v2 (Profil) | v3.7 | Regel |
 |---|---|---|
 | `Linear/linearExtension/extendedLinear/additonalLinearWithinLinearElement` | `SingleRoadLinearLocation/linearWithinLinearElement` | Je eines ein v3.7-`linearWithinLinearElement`, nach dem aus `Linear/linearWithinLinearElement`, falls es das gibt. Ein `Linear` mit solcher linearer Referenzierung wird eine `SingleRoadLinearLocation`. |
 | `Point/pointExtension/extendedPoint/additonalPointAlongLinearElement` | `PointLocation/pointAlongLinearElement` | Je eines ein v3.7-`pointAlongLinearElement`, nach dem aus `Point/pointAlongLinearElement`, falls es das gibt. |
 | `methodName` | — | Verworfen (Info): v3.7 nennt keine Methode; die Klasse des linearen Elements (zum Beispiel `LinearElementByPoints`) sagt, wie es angegeben ist. |
 | `methodReference` | — | Verworfen (Warnung): v3.7 hat kein Attribut dafür. |
-| `linearExtension/openlrExtendedLinear/openlrLineLocationReference` | `LinearLocation/openlrLinear/firstDirection` | Die ältere OpenLR-Form; siehe [OpenLR](mapping-v2.3_de.md#openlr). |
-| `pointExtension/openlrExtendedPoint` | `PointLocation/openlrPointLocationReference` | Siehe [OpenLR](mapping-v2.3_de.md#openlr). |
+| `linearExtension/openlrExtendedLinear/openlrLineLocationReference` | `LinearLocation/openlrLinear/firstDirection` | Die ältere OpenLR-Form; siehe [OpenLR](mapping-v2_de.md#openlr). |
+| `pointExtension/openlrExtendedPoint` | `PointLocation/openlrPointLocationReference` | Siehe [OpenLR](mapping-v2_de.md#openlr). |
 
 Sind die linearen Elemente durch Punkte mit Koordinaten gegeben, zeichnet der Importer die GML-Linie
-des Orts durch sie (siehe [Linie durch die Punkte](mapping-v2.3_de.md#linie-durch-die-punkte)). Das
+des Orts durch sie (siehe [Linie durch die Punkte](mapping-v2_de.md#linie-durch-die-punkte)). Das
 RTTI-Profil enthält keine lineare Referenzierung. Es behält eine `SingleRoadLinearLocation` mit
 OpenLR oder einer GML-Linie als `LinearLocation` mit derselben Linie (`profile.class-demoted`) und
 entfernt das `pointAlongLinearElement` eines Punktes. Eine Meldung, die nur über lineare
 Referenzierung ohne Koordinaten verortet ist, hat keine Ortsangabe des Profils; die Einschränkung
 entfernt sie. Bei einer Meldung, die eine Ortsangabe des Profils behält, bleiben die Straßennamen
 und -nummern der linearen Elemente: Der Importer schreibt sie auch in die Straßeninformation des
-Orts (`supplementaryPositionalDescription/roadInformation`, siehe [Orte](mapping-v2.3_de.md#orte)).
+Orts (`supplementaryPositionalDescription/roadInformation`, siehe [Orte](mapping-v2_de.md#orte)).
 
 Ein `Area` kann durch Polygone beschrieben sein (`areaExtension/areaExtended/polygonArea`); sie
-werden ein GML-Multipolygon (siehe [Polygone](mapping-v2.3_de.md#polygone)).
+werden ein GML-Multipolygon (siehe [Polygone](mapping-v2_de.md#polygone)).
 
 ## TMC-Ereignis
 

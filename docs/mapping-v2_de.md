@@ -1,15 +1,15 @@
-# DATEX II v2.3 auf v3.7 abbilden
+# DATEX II v2 auf v3.7 abbilden
 
-English: [Mapping DATEX II v2.3 to v3.7](mapping-v2.3.md)
+English: [Mapping DATEX II v2 to v3.7](mapping-v2.md)
 
-Diese Seite beschreibt die Kernregeln: Sie gelten für jede v2.3-Eingabe, gleich welches Profil sie
+Diese Seite beschreibt die Kernregeln: Sie gelten für jede v2-Eingabe, gleich welches Profil sie
 hat. Das Profil `datex2-v2.3` (das Vanilla-Modell) wendet nur diese Regeln an. Die Regeln des
 MDM-Baustellenprofils kommen hinzu und stehen unter
 [MDM Baustellen 04-00-00 abbilden](mapping-mdm_de.md).
 
 ## So funktioniert die Umwandlung
 
-Die meisten Klassen und Attribute von v2.3 haben in v3.7 ein Gegenstück mit demselben Namen. Der
+Die meisten Klassen und Attribute von v2 haben in v3.7 ein Gegenstück mit demselben Namen. Der
 Importer kopiert sie über den Namen, mit einem allgemeinen Mapper. Für alles andere gibt es Regeln:
 eine Klasse, die zu einer anderen wird, ein Attribut, das umbenannt, verschoben, abgeleitet oder
 verworfen wird. Der Importer verwirft nie stillschweigend:
@@ -24,7 +24,7 @@ Der Importer wandelt zuerst in das vollständige v3.7-Modell um. Die Profilbesch
 danach, was das RTTI-Profil nicht erlaubt, und meldet es (`profile.*`). Die Kommandozeilenoption
 `-full` und die Go-Option `importer.WithFullModel` lassen die Beschränkung weg.
 
-In den Diagrammen stehen links die Klassen von v2.3, rechts die von v3.7. Ein gestrichelter Pfeil
+In den Diagrammen stehen links die Klassen von v2, rechts die von v3.7. Ein gestrichelter Pfeil
 ist eine Regel, beschriftet mit dem, was sie tut.
 
 ## Publikation, Situationen und Meldungen
@@ -55,7 +55,7 @@ classDiagram
   v2NonManagedCause ..> v3Cause : über den Namen
 ```
 
-| v2.3 | v3.7 | Regel |
+| v2 | v3.7 | Regel |
 |---|---|---|
 | `d2LogicalModel/exchange` | — | Nicht umgewandelt: Eine v3.7-Payload hat keinen Exchange-Kopf. |
 | `SituationPublication` `lang`, `publicationTime`, `publicationCreator` | dieselben | Kopiert. |
@@ -63,12 +63,12 @@ classDiagram
 | `Situation/@version` | — | Verworfen (Info): Eine Situation in v3.7 hat keine Version. |
 | `Situation/relatedSituation` | `relatedSituation/objectReference` | v3.7 verpackt den Verweis auf die andere Situation mit `id` und `version` in eine `SituationReference`. |
 | `headerInformation/urgency`, `areaOfInterest` | — | Verworfen (Info): v3.7 hat beides nicht. |
-| `headerInformation/confidentiality` `restrictedToAuthoritiesTrafficOperatorsAndPublishers`, `restrictedToAuthoritiesTrafficOperatorsAndVms` | `confidentiality` `_extended`, mit dem Wert aus v2.3 als erweitertem Wert | v3.7 hat beide Werte nicht. `_extended` behält den Wert aus v2.3, sodass die Umwandlung den Kreis derer, die den Inhalt nutzen dürfen, weder erweitert noch verengt (Info `convert.enum-value`). |
+| `headerInformation/confidentiality` `restrictedToAuthoritiesTrafficOperatorsAndPublishers`, `restrictedToAuthoritiesTrafficOperatorsAndVms` | `confidentiality` `_extended`, mit dem Wert aus v2 als erweitertem Wert | v3.7 hat beide Werte nicht. `_extended` behält den Wert aus v2, sodass die Umwandlung den Kreis derer, die den Inhalt nutzen dürfen, weder erweitert noch verengt (Info `convert.enum-value`). |
 | `SituationRecord/groupOfLocations` | `locationReference` | Umbenannt; die Ortsklassen werden unten abgebildet. |
 | `SituationRecord/management/lifeCycleManagement` | — | Eine Meldung mit `end` oder `cancel` gleich true entfällt (`record.ended`). |
 | einfache `OperatorAction` | ein Meldungstyp | v3.7 hat keine einfache Betreibermaßnahme. MDM Baustellen bestimmt den Typ über den Maßnahmencode, MDM Verkehrsmeldungen als Meldung „Sonstiges“ ([GenericSituationRecord](mapping-traffic-messages_de.md#meldungstypen)). Sonst entscheidet das Flag `operator-action-fallback`; ohne es schlägt die Meldung fehl (`mdm.action-plan`). |
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Umbenannt. |
-| `DayWeekMonth` mit `applicableWeek` | `InstanceOfDayWithinMonth` mit `applicableInstanceOfDayWithinMonth` | v2.3 zählt die Wochen eines Monats ab seinem ersten Tag: Woche 1 sind die Tage 1 bis 7, Woche 5 hat höchstens drei Tage. Woche n enthält daher das n-te Vorkommen jedes Wochentags, aus `firstWeekOfMonth` wird also `firstInstance` und so weiter. Ohne `applicableDay` werden alle sieben Tage geschrieben (Info `validity.period`), weil jedes Vorkommen einen Wochentag nennt. `CalendarWeekWithinMonth` aus v3.7 zählt Kalenderwochen ab Montag und passt nicht. |
+| `DayWeekMonth` mit `applicableWeek` | `InstanceOfDayWithinMonth` mit `applicableInstanceOfDayWithinMonth` | v2 zählt die Wochen eines Monats ab seinem ersten Tag: Woche 1 sind die Tage 1 bis 7, Woche 5 hat höchstens drei Tage. Woche n enthält daher das n-te Vorkommen jedes Wochentags, aus `firstWeekOfMonth` wird also `firstInstance` und so weiter. Ohne `applicableDay` werden alle sieben Tage geschrieben (Info `validity.period`), weil jedes Vorkommen einen Wochentag nennt. `CalendarWeekWithinMonth` aus v3.7 zählt Kalenderwochen ab Montag und passt nicht. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | Eine Klasse in v3.7. Eine `ManagedCause` behält ihren Verweis auf die Meldung. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Verschoben auf die Hauptfahrbahn jedes Straßenorts. |
 | `Impact/trafficConstrictionType` | `trafficConstrictionType` der Meldung | v3.7 hat es nur bei Verkehrselement-Meldungen (`TrafficElement`, zum Beispiel `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); der Importer übernimmt es dort. Bei anderen Meldungen wird es verworfen (Warnung). |
@@ -102,7 +102,7 @@ classDiagram
   v2Spd ..> v3Spd : Fahrbahnen und Fahrstreifen
 ```
 
-| v2.3 | v3.7 | Regel |
+| v2 | v3.7 | Regel |
 |---|---|---|
 | `Linear` | `LinearLocation` | Mit `linearWithinLinearElement` wird daraus `SingleRoadLinearLocation`; das RTTI-Profil behält sie als `LinearLocation` ohne die lineare Referenzierung. |
 | `linearElement/roadName`, `roadNumber` | `supplementaryPositionalDescription/roadInformation` | Zusätzlich zur linearen Referenzierung kopiert, für jede Straße nur eine `roadInformation`, außer der Ort hat schon eine Straßeninformation. Ein Name oder eine Nummer allein entfällt, wenn ein anderes lineares Element sie zusammen mit einer Nummer oder einem Namen angibt. Das RTTI-Profil entfernt die lineare Referenzierung, behält aber die Straßeninformation, sodass Straßennamen und -nummern bleiben. |
@@ -198,10 +198,10 @@ classDiagram
   v2Along ..> v3Along : Versatz in openlrOffsets
 ```
 
-v2.3 legt OpenLR in den Erweiterungsplätzen `linearExtension/openlrExtendedLinear` und
+v2 legt OpenLR in den Erweiterungsplätzen `linearExtension/openlrExtendedLinear` und
 `pointExtension/openlrExtendedPoint` ab; in v3.7 steht es im Ort selbst.
 
-| v2.3 | v3.7 | Regel |
+| v2 | v3.7 | Regel |
 |---|---|---|
 | `openlrExtendedLinear` | `LinearLocation/openlrLinear` | |
 | `firstDirection`, `oppositeDirection` | `firstDirection`, `oppositeDirection` | |
@@ -210,8 +210,8 @@ v2.3 legt OpenLR in den Erweiterungsplätzen `linearExtension/openlrExtendedLine
 | `openlrCoordinate` | `openlrCoordinates` | Umbenannt, in jeder Klasse, die es hat. |
 | `openlrLowestFRCToNextLRPoint` | `openlrLowestFrcToNextLRPoint` | Umbenannt. |
 | `FRC0` … `FRC7` | `frc0` … `frc7` | Straßenklassen sind in v3.7 kleingeschrieben. |
-| `openlrBearing` | `openlrBearing` | v3.7 erlaubt 0 bis 359 Grad, v2.3 jeden Wert ab 0. 360 ist die Richtung von 0 und wird 0 (Warnung `location.openlr`); ein größerer Wert ist ein Fehler. |
-| `openlrPointLocationReference` | `PointLocation/openlrPointLocationReference` | v2.3 hat einen Behälter mit einer von `openlrPointAlongLine`, `openlrGeoCoordinate` und `openlrPoiWithAccessPoint`; v3.7 hat die Klasse selbst. Enthält der Behälter mehr als eine, bleibt die erste (Warnung). |
+| `openlrBearing` | `openlrBearing` | v3.7 und die Profile auf Basis von v2.0 und v2.1 erlauben 0 bis 359 Grad, das Schema von v2.3 jeden Wert ab 0. 360 ist die Richtung von 0 und wird 0 (Warnung `location.openlr`); ein größerer Wert ist ein Fehler. |
+| `openlrPointLocationReference` | `PointLocation/openlrPointLocationReference` | v2 hat einen Behälter mit einer von `openlrPointAlongLine`, `openlrGeoCoordinate` und `openlrPoiWithAccessPoint`; v3.7 hat die Klasse selbst. Enthält der Behälter mehr als eine, bleibt die erste (Warnung). |
 | `OpenlrBasePointLocation/openlrPositiveOffset` | `openlrOffsets/openlrPositiveOffset` | Verschoben. |
 
 Das RTTI-Profil erlaubt OpenLR-Linien und alle drei OpenLR-Punktklassen.

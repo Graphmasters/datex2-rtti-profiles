@@ -1,4 +1,4 @@
-# DATEX-II-v2.3-Schemas (Eingabe des Codegenerators)
+# DATEX-II-v2-Schemas (Eingabe des Codegenerators)
 
 English: [README.md](README.md)
 
@@ -12,8 +12,10 @@ nennt seine Version im Attribut `version` von `xs:schema`. Die Dokumentation der
 das für MDM Baustellen (v2.3, Dokumentation vom 2017-05-09, Anhang A), MDM Verkehrsmeldungen (v2.1,
 „Datenmodell für Verkehrsmeldungen“ vom 2012-08-17) und StrategicRouting (v2.0, „Datenmodell für
 strategiekonformes Routen“ vom 2012-05-23). Für BaustellenInfo digital nennt nur das Schema die
-Version. Alle nutzen den Namespace `http://datex2.eu/schema/2/2_0`, und `internal/gen` liest jedes
-Profil gegen das v2.3-Modell; deshalb nennt dieses Repository seine Eingangsseite „v2.3“.
+Version. Alle nutzen den Namespace `http://datex2.eu/schema/2/2_0`, ein Dokument zeigt also nicht,
+welcher Version es folgt. `internal/gen` liest jedes Profil gegen das Schema von v2.3, das sie alle
+abdeckt. Dieses Repository nennt seine Eingangsseite deshalb „v2“ und nur das Grundmodell von v2.3
+„v2.3“ (Profil `datex2-v2.3`).
 
 | Datei | Inhalt | Quelle | Heruntergeladen |
 |---|---|---|---|
@@ -57,4 +59,4 @@ Die Quellenvermerke sind die, um die die Datenangebote bitten.
 | `BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd` (eingecheckt, LF) | `867b9e880fe670a5b99c1f36f9d080350820b3709cb66630ee37189beef0c958` |
 | `StrategicRouting.xsd` (wie heruntergeladen und eingecheckt) | `4c8fc5423e4ca7f7aff550be0453e0f0b4f4ddbbeb676761dc9dda24d68a56a5` |
 
-Prüfen mit `shasum -a 256 schemas/v2.3/*.xsd`.
+Prüfen mit `shasum -a 256 schemas/v2/*.xsd`.

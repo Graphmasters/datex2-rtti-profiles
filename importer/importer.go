@@ -20,7 +20,7 @@ import (
 // error policy is "fail".
 var ErrFailed = errors.New("importer: the input has errors")
 
-// LocationResolver turns v2.3 locations that carry no coordinates (reference markers, location
+// LocationResolver turns v2 locations that carry no coordinates (reference markers, location
 // tables) into v3.7 locations. The importer calls it for records whose converted location has no
 // coordinates. A nil result keeps the converted location.
 type LocationResolver interface {
@@ -46,7 +46,7 @@ func WithFullModel() Option { return func(o *options) { o.full = true } }
 // WithLocationResolver sets a resolver for locations without coordinates.
 func WithLocationResolver(lr LocationResolver) Option { return func(o *options) { o.resolver = lr } }
 
-// Importer converts DATEX II v2.3 documents of one feed into DATEX II v3.7. It is built once per
+// Importer converts DATEX II v2 documents of one feed into DATEX II v3.7. It is built once per
 // configuration and is safe for concurrent use.
 type Importer struct {
 	cfg      Config
@@ -124,15 +124,15 @@ type Source struct {
 	Reader io.Reader
 }
 
-// Import reads one v2.3 document and returns the v3.7 payload and the report. The error is set
-// when the input is not a readable v2.3 document, and (wrapping ErrFailed) when it has unwaived
+// Import reads one v2 document and returns the v3.7 payload and the report. The error is set
+// when the input is not a readable v2 document, and (wrapping ErrFailed) when it has unwaived
 // errors under the "fail" policy; the payload and the report are returned in that case too.
 // Under "drop-situation", situations with errors are left out and listed in the report.
 func (im *Importer) Import(ctx context.Context, in io.Reader) (*datex2v3.Payload, *diag.Report, error) {
 	return im.ImportAll(ctx, Source{Reader: in})
 }
 
-// ImportAll reads several v2.3 documents of the same profile and returns one v3.7 payload with
+// ImportAll reads several v2 documents of the same profile and returns one v3.7 payload with
 // the situations of all of them, in input order. The payload keeps the header of the first
 // document and the latest publication time.
 //

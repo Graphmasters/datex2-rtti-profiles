@@ -11,8 +11,8 @@ type Format string
 
 // Formats.
 const (
-	// FormatV23XML is a DATEX II v2.3 XML document (root element d2LogicalModel).
-	FormatV23XML Format = "datex2-v2.3-xml"
+	// FormatV2XML is a DATEX II v2 XML document (root element d2LogicalModel), of any profile.
+	FormatV2XML Format = "datex2-v2-xml"
 )
 
 // Profile is the profile the input follows. The importer applies the rules of the configured
@@ -86,10 +86,10 @@ const (
 // Config configures an import, typically one per feed. It is meant to be embedded as JSON in a
 // feed configuration:
 //
-//	{"format": "datex2-v2.3-xml", "profile": "mdm-baustellen-04-00-00",
+//	{"format": "datex2-v2-xml", "profile": "mdm-baustellen-04-00-00",
 //	 "flags": {"source-crs": "EPSG:25832"}, "on-error": "fail"}
 type Config struct {
-	Format  Format                     `json:"format,omitempty"` // default datex2-v2.3-xml
+	Format  Format                     `json:"format,omitempty"` // default datex2-v2-xml
 	Profile Profile                    `json:"profile"`
 	Flags   map[string]json.RawMessage `json:"flags,omitempty"`
 	OnError ErrorPolicy                `json:"on-error,omitempty"` // default fail
@@ -109,9 +109,9 @@ func ParseConfig(data []byte) (Config, error) {
 // normalize fills defaults and checks the fixed fields.
 func (c Config) normalize() (Config, error) {
 	if c.Format == "" {
-		c.Format = FormatV23XML
+		c.Format = FormatV2XML
 	}
-	if c.Format != FormatV23XML {
+	if c.Format != FormatV2XML {
 		return c, fmt.Errorf("importer: unsupported format %q", c.Format)
 	}
 	known := false

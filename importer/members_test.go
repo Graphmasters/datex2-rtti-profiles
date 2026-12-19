@@ -225,7 +225,7 @@ func TestLinearRoadNames(t *testing.T) {
 	}
 }
 
-// v3.7 has no literals for two v2.3 confidentiality values; they become _extended with the v2.3
+// v3.7 has no literals for two v2 confidentiality values; they become _extended with the v2
 // literal, so that the conversion neither widens nor narrows who may use the content.
 func TestConfidentiality(t *testing.T) {
 	works := rec{typ: "MaintenanceWorks", id: "r1", tail: `<operatorActionStatus>approved</operatorActionStatus><roadMaintenanceType>roadworks</roadMaintenanceType>`}.String()
