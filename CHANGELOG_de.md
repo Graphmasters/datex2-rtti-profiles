@@ -93,3 +93,15 @@ English: [CHANGELOG.md](CHANGELOG.md)
   hervor.
 - Die ganze Dokumentation als eine PDF je Sprache, im Docs-Workflow mit Chromium gedruckt und von
   jeder Seite verlinkt.
+
+### Abhängigkeiten
+
+- `golang.org/x/text` v0.14.0 → v0.41.0 (GO-2026-5970 / CVE-2026-56852, GO-2026-6629 /
+  CVE-2026-56851) und `golang.org/x/mod` → v0.40.0 (GO-2026-6179 / CVE-2026-56865, GO-2026-6180 /
+  CVE-2026-56864). Die Schematests wurden in ein eigenes Go-Modul verschoben,
+  `internal/schemacheck`. Das Modul selbst benötigt `santhosh-tekuri/jsonschema/v6`,
+  `golang.org/x/text` und `golang.org/x/mod` nicht mehr. Das Schema-Modul hält `x/mod` über
+  `tools.go` auf der korrigierten Version.
+- Das Modul verlangt Go 1.26.12 oder neuer. Diese Version behebt die Lücken der Standardbibliothek,
+  die govulncheck für Go 1.25.13 meldete, darunter GO-2026-6088 (CVE-2026-56859) in `encoding/xml`,
+  das der Code des Moduls nutzt.

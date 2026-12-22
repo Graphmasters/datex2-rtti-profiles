@@ -12,6 +12,9 @@ Führe im Wurzelverzeichnis dieselben Prüfungen aus wie die CI:
 test -z "$(gofmt -l .)" && go test --race ./... && golangci-lint run
 ```
 
+- Die Schematests in `internal/schemacheck` sind ein eigenes Go-Modul, die Befehle oben lassen sie
+  also aus. Führe `go test --race ./...` und `golangci-lint run` auch in diesem Verzeichnis aus, mit
+  gesetztem `DATEX2_REQUIRE_XMLLINT=1` für die Tests.
 - Erzeugter Code (`datex2v3/`, `datex2v2/`, die Konformitätstabellen und die erzeugten UML-Blöcke in
   `docs/`) wird nie von Hand bearbeitet. Ändere den Generator in `internal/gen/` oder seine Eingaben
   und führe `go generate ./...` aus. Ein Test schlägt fehl, wenn erzeugte Dateien veraltet sind.
