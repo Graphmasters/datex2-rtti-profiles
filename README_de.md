@@ -31,7 +31,7 @@ Stand: in Entwicklung. Die API kann sich bis v1 ändern.
 
 ## Schnellstart
 
-Den Konverter installieren (Go 1.25.13 oder neuer):
+Den Konverter installieren (Go 1.26.12 oder neuer):
 
 ```bash
 go install github.com/Graphmasters/datex2-rtti-profiles/cmd/datex2convert@latest
