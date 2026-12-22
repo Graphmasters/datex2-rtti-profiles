@@ -102,3 +102,5 @@ English: [CHANGELOG.md](CHANGELOG.md)
   `internal/schemacheck`. Das Modul selbst benötigt `santhosh-tekuri/jsonschema/v6`,
   `golang.org/x/text` und `golang.org/x/mod` nicht mehr. Das Schema-Modul hält `x/mod` über
   `tools.go` auf der korrigierten Version.
+- Das Modul verlangt Go 1.25.13 oder neuer. Diese Version behebt GO-2026-6088 (CVE-2026-56859) in
+  `encoding/xml`, das der Code des Moduls nutzt.

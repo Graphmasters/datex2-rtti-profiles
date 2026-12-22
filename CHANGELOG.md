@@ -97,3 +97,5 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   CVE-2026-56864). The schema tests moved into their own Go module, `internal/schemacheck`, so the
   module itself no longer requires `santhosh-tekuri/jsonschema/v6`, `golang.org/x/text` or
   `golang.org/x/mod`. That module keeps `x/mod` at the fixed version through `tools.go`.
+- The module requires Go 1.25.13 or newer. That release fixes GO-2026-6088 (CVE-2026-56859) in
+  `encoding/xml`, which the module's code reaches.

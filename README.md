@@ -29,7 +29,7 @@ Status: in development. The API may change until v1.
 
 ## Quick start
 
-Install the converter (Go 1.25 or later):
+Install the converter (Go 1.25.13 or later):
 
 ```bash
 go install github.com/Graphmasters/datex2-rtti-profiles/cmd/datex2convert@latest
