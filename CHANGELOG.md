@@ -89,3 +89,11 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 - The site uses the "readthedocs" theme; code examples are highlighted with a bundled highlight.js.
 - The whole documentation as one PDF per language, printed with Chromium in the docs workflow and
   linked from every page.
+
+### Dependencies
+
+- `golang.org/x/text` v0.14.0 → v0.41.0 (GO-2026-5970 / CVE-2026-56852, GO-2026-6629 /
+  CVE-2026-56851) and `golang.org/x/mod` → v0.40.0 (GO-2026-6179 / CVE-2026-56865, GO-2026-6180 /
+  CVE-2026-56864). The module's packages import neither; they reach the build through
+  `santhosh-tekuri/jsonschema/v6`, which only the schema tests use. `tools.go` keeps `x/mod` at the
+  fixed version.

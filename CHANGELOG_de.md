@@ -93,3 +93,11 @@ English: [CHANGELOG.md](CHANGELOG.md)
   hervor.
 - Die ganze Dokumentation als eine PDF je Sprache, im Docs-Workflow mit Chromium gedruckt und von
   jeder Seite verlinkt.
+
+### Abhängigkeiten
+
+- `golang.org/x/text` v0.14.0 → v0.41.0 (GO-2026-5970 / CVE-2026-56852, GO-2026-6629 /
+  CVE-2026-56851) und `golang.org/x/mod` → v0.40.0 (GO-2026-6179 / CVE-2026-56865, GO-2026-6180 /
+  CVE-2026-56864). Die Pakete des Moduls importieren keines der beiden; sie gelangen über
+  `santhosh-tekuri/jsonschema/v6` in den Build, den nur die Schema-Tests nutzen. `tools.go` hält
+  `x/mod` auf der korrigierten Version.
