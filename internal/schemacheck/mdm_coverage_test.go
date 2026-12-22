@@ -1,4 +1,4 @@
-package importer
+package schemacheck
 
 import (
 	"context"
@@ -13,6 +13,7 @@ import (
 
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
+	"github.com/Graphmasters/datex2-rtti-profiles/importer"
 )
 
 // TestLocalMDMCoverage converts every *.xml below $DATEX2_MDM_EXAMPLES (real MDM feeds, not part
@@ -23,7 +24,7 @@ func TestLocalMDMCoverage(t *testing.T) {
 	if dir == "" {
 		t.Skip("DATEX2_MDM_EXAMPLES is not set")
 	}
-	flags := map[string]json.RawMessage{FlagSourceCRS: json.RawMessage(`"EPSG:25832"`), FlagPointCoordinatesCRS: json.RawMessage(`"EPSG:25832"`)}
+	flags := map[string]json.RawMessage{importer.FlagSourceCRS: json.RawMessage(`"EPSG:25832"`), importer.FlagPointCoordinatesCRS: json.RawMessage(`"EPSG:25832"`)}
 	if s := os.Getenv("DATEX2_MDM_FLAGS"); s != "" {
 		flags = nil
 		if err := json.Unmarshal([]byte(s), &flags); err != nil {
@@ -35,11 +36,11 @@ func TestLocalMDMCoverage(t *testing.T) {
 		t.Fatalf("no examples in %s: %v", dir, err)
 	}
 	for _, full := range []bool{true, false} {
-		var opts []Option
+		var opts []importer.Option
 		if full {
-			opts = append(opts, WithFullModel())
+			opts = append(opts, importer.WithFullModel())
 		}
-		im, err := New(Config{Profile: ProfileMDM, Flags: flags}, opts...)
+		im, err := importer.New(importer.Config{Profile: importer.ProfileMDM, Flags: flags}, opts...)
 		if err != nil {
 			t.Fatal(err)
 		}

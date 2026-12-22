@@ -1,4 +1,4 @@
-package datex2v2
+package schemacheck
 
 import (
 	"os"
@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Graphmasters/datex2-rtti-profiles/datex2v2"
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
 )
 
@@ -32,7 +33,7 @@ func TestLocalExamples(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		_, issues, err := DecodeXML(in)
+		_, issues, err := datex2v2.DecodeXML(in)
 		if cerr := in.Close(); cerr != nil {
 			t.Fatal(cerr)
 		}

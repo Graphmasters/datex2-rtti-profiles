@@ -23,9 +23,6 @@ jobs:
       - name: Generated files are up to date
         run: go generate ./... && git diff --exit-code
       - name: Tests
-        env:
-          # Makes the XSD validation tests fail instead of skipping when xmllint is missing.
-          DATEX2_REQUIRE_XMLLINT: "1"
         run: go test --race ./...
       - name: Schema tests (own module)
         # internal/schemacheck is a separate Go module, so ./... above does not run it.
