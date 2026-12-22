@@ -98,6 +98,7 @@ English: [CHANGELOG.md](CHANGELOG.md)
 
 - `golang.org/x/text` v0.14.0 → v0.41.0 (GO-2026-5970 / CVE-2026-56852, GO-2026-6629 /
   CVE-2026-56851) und `golang.org/x/mod` → v0.40.0 (GO-2026-6179 / CVE-2026-56865, GO-2026-6180 /
-  CVE-2026-56864). Die Pakete des Moduls importieren keines der beiden; sie gelangen über
-  `santhosh-tekuri/jsonschema/v6` in den Build, den nur die Schema-Tests nutzen. `tools.go` hält
-  `x/mod` auf der korrigierten Version.
+  CVE-2026-56864). Die Schematests wurden in ein eigenes Go-Modul verschoben,
+  `internal/schemacheck`. Das Modul selbst benötigt `santhosh-tekuri/jsonschema/v6`,
+  `golang.org/x/text` und `golang.org/x/mod` nicht mehr. Das Schema-Modul hält `x/mod` über
+  `tools.go` auf der korrigierten Version.
