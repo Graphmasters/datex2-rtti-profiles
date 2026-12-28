@@ -75,6 +75,10 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 - A gross weight gets the mandatory `typeOfWeight` `actual`; it was written empty before, which made
   the output invalid. Vehicle characteristics of a measure without a vehicle type get `anyVehicle`,
   so that the RTTI profile keeps a limit such as "closed above 7.5 t".
+- A `causeType` that v3.7 does not have, such as `congestion`, becomes `_extended` with the v2 value
+  instead of an error.
+- New `on-error` policy `drop-record`: it leaves out only the records with an error, with the
+  records derived from them. `datex2convert -on-error` sets the policy on the command line.
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
 - `cmd/datex2convert`: command-line converter from v2 XML to v3.7 XML or JSON. Inputs may be

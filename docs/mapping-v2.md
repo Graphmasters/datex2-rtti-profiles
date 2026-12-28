@@ -88,6 +88,7 @@ classDiagram
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Renamed. |
 | `DayWeekMonth` with `applicableWeek` | `InstanceOfDayWithinMonth` with `applicableInstanceOfDayWithinMonth` | v2 counts the weeks of a month from its first day: week 1 is days 1 to 7, week 5 has at most three days. Week n therefore holds the n-th instance of each weekday, so `firstWeekOfMonth` becomes `firstInstance`, and so on. Without `applicableDay` all seven days are written (info `validity.period`), because an instance names a weekday. `CalendarWeekWithinMonth` of v3.7 counts calendar weeks from Monday and does not match. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | One v3.7 class. A managed cause keeps its reference to the record. |
+| `causeType` `congestion`, `earlierAccident`, `equipmentFailure`, `excessiveHeat`, `frost`, `infrastructureFailure`, `largeNumbersOfVisitors`, `pollutionAlert`, `poorWeather`, `radioactiveLeakAlert`, `securityIncident`, `shearWeightOfTraffic`, `terrorism`, `toxicCloudAlert` | `causeType` `_extended`, with the v2 value as the extended value | v3.7 does not have these values (info `convert.enum-value`). |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Moved to the main carriageway of each road location. |
 | `Impact/trafficConstrictionType` | `trafficConstrictionType` of the record | v3.7 has it only on traffic element records (`TrafficElement`, for example `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); the importer copies it there. On other records it is dropped (warning). |
 | `situationRecordExtension/situationRecordExtendedApproved/safetyRelatedMessage` | `SituationRecord/safetyRelatedMessage` | Copied: the SRTI extension of v2.3 is a member in v3.7. |
@@ -130,10 +131,11 @@ these points:
 - ALERT-C is dropped (warning); the guide copies it.
 - The version of a `relatedSituation` is kept, since v3.7 has a place for it; the guide drops it.
 - `applicableWeek` becomes the instance of a weekday; the guide drops it.
-- A `causeType` that v3.7 does not have, for example `congestion` or `poorWeather`, is an error: the
-  guide copies all cause types and names no replacement.
+- A `causeType` that v3.7 does not have, for example `congestion` or `poorWeather`, becomes
+  `_extended` with the v2 value; the guide copies all cause types and names no replacement.
 - The lane `opposingLanes`, which the guide cannot map either, is an error, because leaving it out
-  would change which lanes the record affects.
+  would change which lanes the record affects. With [`on-error`](architecture.md#errors)
+  `drop-record` only this record is left out, not the whole document.
 
 ## Locations
 

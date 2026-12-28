@@ -79,6 +79,10 @@ English: [CHANGELOG.md](CHANGELOG.md)
 - Ein Gesamtgewicht bekommt das Pflichtattribut `typeOfWeight` `actual`; bisher wurde es leer
   geschrieben, und die Ausgabe war ungültig. Fahrzeugmerkmale einer Maßnahme ohne Fahrzeugtyp
   bekommen `anyVehicle`, damit das RTTI-Profil eine Beschränkung wie „gesperrt über 7,5 t“ behält.
+- Ein `causeType`, den v3.7 nicht hat, etwa `congestion`, wird `_extended` mit dem Wert aus v2 statt
+  eines Fehlers.
+- Neue `on-error`-Strategie `drop-record`: Sie lässt nur die Meldungen mit einem Fehler weg, samt den
+  aus ihnen abgeleiteten. `datex2convert -on-error` setzt die Strategie auf der Kommandozeile.
 - `geo`: Lesen von `srsName` und Umrechnung von UTM-Koordinaten in Breite und Länge.
 - `diag`: der Importbericht.
 - `cmd/datex2convert`: Kommandozeilen-Konverter von v2-XML nach v3.7-XML oder -JSON. Eingaben

@@ -66,7 +66,7 @@ flowchart TD
   convert --> merge["zu einer Publikation zusammenführen"]
   merge --> derivedIDs["IDs abgeleiteter Meldungen eindeutig"]
   derivedIDs --> waive1["Ausnahmen (Waiver)"]
-  waive1 --> policy["on-error drop-situation: Situationen mit Fehlern weglassen"]
+  waive1 --> policy["on-error drop-situation oder drop-record: Situationen oder Meldungen mit Fehlern weglassen"]
   policy --> converted["Flags der Stufe Converted"]
   converted --> restrict["auf das RTTI-Profil beschränken (außer vollständiges Modell)"]
   restrict --> waive2["Ausnahmen (Waiver)"]
@@ -76,8 +76,8 @@ flowchart TD
 ```
 
 Jeder Schritt schreibt seine Befunde in einen gemeinsamen Bericht. Ein Befund hat eine Schwere: Ein
-**Fehler** lässt den Import fehlschlagen (oder entfernt mit `on-error` `drop-situation` seine
-Situation), eine **Warnung** kennzeichnet geänderte oder verworfene Inhalte, eine **Info**
+**Fehler** lässt den Import fehlschlagen (oder entfernt mit [`on-error`](#fehler) seine Situation
+oder Meldung), eine **Warnung** kennzeichnet geänderte oder verworfene Inhalte, eine **Info**
 dokumentiert eine Entscheidung. Bei mehreren Eingaben nennt jeder Befund seine Eingabe.
 
 Der Importer ist streng: Was er nicht umwandeln kann, ist ein Fehler und wird nie stillschweigend
@@ -103,10 +103,25 @@ seine eigene Feed-Konfiguration ein:
 | `format` | `datex2-v2-xml` (Standard) |
 | `profile` | `datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00` |
 | `flags` | Flag-Name auf JSON-Wert; ein String-Flag darf als einfacher String angegeben werden |
-| `on-error` | `fail` (Standard) oder `drop-situation` |
+| `on-error` | `fail` (Standard), `drop-situation` oder `drop-record` (siehe [Fehler](#fehler)) |
 
 Der Importer wendet die Regeln des konfigurierten Profils an. Er errät das Profil nie aus dem
 Inhalt; ein abweichender `extensionName` im Dokument ist nur eine Warnung (`import.config`).
+
+### Fehler
+
+`on-error` legt fest, was ein Fehler bewirkt, den kein Flag ausnimmt:
+
+| Wert | Wirkung |
+|---|---|
+| `fail` | Der Import schlägt fehl; der Konverter schreibt keine Ausgabe. |
+| `drop-situation` | Jede Situation mit einem Fehler entfällt. |
+| `drop-record` | Jede Meldung mit einem Fehler entfällt, samt den aus ihr abgeleiteten Meldungen. Die übrigen Meldungen der Situation bleiben. Eine Situation entfällt, wenn der Fehler sie selbst und nicht eine Meldung betrifft oder wenn keine Meldung übrig ist. |
+
+Der Bericht behält die Fehler und nennt unter „dropped“, was entfallen ist. Ein Fehler des
+Decoders, etwa ein Wert, der sich nicht lesen lässt, gehört zu keiner Situation: Er steht im
+Bericht und lässt nichts entfallen. Mit `drop-record` kann eine Meldung, die bleibt, weiterhin eine
+entfallene Meldung als `managedCause` nennen.
 
 ## Das Modul verwenden
 

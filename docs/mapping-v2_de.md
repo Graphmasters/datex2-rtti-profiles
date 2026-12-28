@@ -92,6 +92,7 @@ classDiagram
 | `Roadworks/roadworksDuration` | `roadworksDurationClassification` | Umbenannt. |
 | `DayWeekMonth` mit `applicableWeek` | `InstanceOfDayWithinMonth` mit `applicableInstanceOfDayWithinMonth` | v2 zählt die Wochen eines Monats ab seinem ersten Tag: Woche 1 sind die Tage 1 bis 7, Woche 5 hat höchstens drei Tage. Woche n enthält daher das n-te Vorkommen jedes Wochentags, aus `firstWeekOfMonth` wird also `firstInstance` und so weiter. Ohne `applicableDay` werden alle sieben Tage geschrieben (Info `validity.period`), weil jedes Vorkommen einen Wochentag nennt. `CalendarWeekWithinMonth` aus v3.7 zählt Kalenderwochen ab Montag und passt nicht. |
 | `ManagedCause`, `NonManagedCause` | `Cause` | Eine Klasse in v3.7. Eine `ManagedCause` behält ihren Verweis auf die Meldung. |
+| `causeType` `congestion`, `earlierAccident`, `equipmentFailure`, `excessiveHeat`, `frost`, `infrastructureFailure`, `largeNumbersOfVisitors`, `pollutionAlert`, `poorWeather`, `radioactiveLeakAlert`, `securityIncident`, `shearWeightOfTraffic`, `terrorism`, `toxicCloudAlert` | `causeType` `_extended`, mit dem Wert aus v2 als erweitertem Wert | v3.7 hat diese Werte nicht (Info `convert.enum-value`). |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Verschoben auf die Hauptfahrbahn jedes Straßenorts. |
 | `Impact/trafficConstrictionType` | `trafficConstrictionType` der Meldung | v3.7 hat es nur bei Verkehrselement-Meldungen (`TrafficElement`, zum Beispiel `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); der Importer übernimmt es dort. Bei anderen Meldungen wird es verworfen (Warnung). |
 | `situationRecordExtension/situationRecordExtendedApproved/safetyRelatedMessage` | `SituationRecord/safetyRelatedMessage` | Kopiert: Die SRTI-Erweiterung von v2.3 ist in v3.7 ein Attribut. |
@@ -136,10 +137,13 @@ Importer in diesen Punkten ab:
 - Die Version einer `relatedSituation` bleibt erhalten, da v3.7 einen Platz dafür hat; der
   Leitfaden verwirft sie.
 - `applicableWeek` wird zum Vorkommen eines Wochentags; der Leitfaden verwirft es.
-- Ein `causeType`, den v3.7 nicht hat, zum Beispiel `congestion` oder `poorWeather`, ist ein Fehler:
-  Der Leitfaden übernimmt alle Ursachentypen und nennt keinen Ersatz.
+- Ein `causeType`, den v3.7 nicht hat, zum Beispiel `congestion` oder `poorWeather`, wird
+  `_extended` mit dem Wert aus v2; der Leitfaden übernimmt alle Ursachentypen und nennt keinen
+  Ersatz.
 - Der Fahrstreifen `opposingLanes`, den auch der Leitfaden nicht abbilden kann, ist ein Fehler, weil
-  sein Weglassen ändern würde, welche Fahrstreifen die Meldung betrifft.
+  sein Weglassen ändern würde, welche Fahrstreifen die Meldung betrifft. Mit
+  [`on-error`](architecture_de.md#fehler) `drop-record` entfällt nur diese Meldung, nicht das ganze
+  Dokument.
 
 ## Orte
 

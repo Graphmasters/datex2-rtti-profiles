@@ -66,7 +66,7 @@ flowchart TD
   convert --> merge["merge into one publication"]
   merge --> derivedIDs["ids of derived records unique"]
   derivedIDs --> waive1["waivers"]
-  waive1 --> policy["on-error drop-situation: leave out situations with errors"]
+  waive1 --> policy["on-error drop-situation or drop-record: leave out situations or records with errors"]
   policy --> converted["flags of stage Converted"]
   converted --> restrict["restrict to the RTTI profile (unless full model)"]
   restrict --> waive2["waivers"]
@@ -76,7 +76,7 @@ flowchart TD
 ```
 
 Every step adds issues to one report. An issue has a severity: an **error** makes the import fail
-(or, with `on-error` `drop-situation`, removes its situation), a **warning** marks content that was
+(or, with [`on-error`](#errors), removes its situation or record), a **warning** marks content that was
 changed or dropped, an **info** documents a decision. With several inputs, each issue names its
 input.
 
@@ -102,10 +102,25 @@ feed configuration:
 | `format` | `datex2-v2-xml` (default) |
 | `profile` | `datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00` |
 | `flags` | flag name to JSON value; a string flag may be given as a bare string |
-| `on-error` | `fail` (default) or `drop-situation` |
+| `on-error` | `fail` (default), `drop-situation` or `drop-record` (see [Errors](#errors)) |
 
 The importer applies the rules of the configured profile. It never guesses the profile from the
 content; a declared `extensionName` that disagrees is only a warning (`import.config`).
+
+### Errors
+
+`on-error` says what an error does that no flag waives:
+
+| Value | Effect |
+|---|---|
+| `fail` | The import fails; the converter writes no output. |
+| `drop-situation` | Every situation with an error is left out. |
+| `drop-record` | Every record with an error is left out, with the records derived from it. The other records of the situation stay. A situation is left out when the error is its own, not a record's, or when no record is left. |
+
+The report keeps the errors and lists what was left out under "dropped". An error that the decoder
+reports, such as a value that cannot be read, belongs to no situation: it stays in the report and
+leaves nothing out. With `drop-record`, a record that stays may still name a left-out record as its
+`managedCause`.
 
 ## Using the module
 

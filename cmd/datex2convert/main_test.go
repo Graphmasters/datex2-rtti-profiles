@@ -239,6 +239,8 @@ func TestExitCodes(t *testing.T) {
 		{"same file twice", append(cfg, "mdm-roadworks.xml", "mdm-roadworks.xml"), exitFailed, "already used in mdm-roadworks.xml"},
 		{"deduplicate switched off", append(cfg, "-flag", "deduplicate-ids=false", "mdm-roadworks.xml", "mdm-roadworks-update.xml"), exitFailed, "ids.duplicate"},
 		{"conversion error", []string{"-profile", "datex2-v2.3", "datex2-v2.3-roadworks.xml"}, exitFailed, "mdm.action-plan"},
+		{"records with errors left out", []string{"-profile", "datex2-v2.3", "-on-error", "drop-record", "datex2-v2.3-roadworks.xml"}, exitOK, "dropped record"},
+		{"unknown error policy", []string{"-profile", "datex2-v2.3", "-on-error", "ignore", "datex2-v2.3-roadworks.xml"}, exitUsage, "on-error"},
 		{"bad output", append(cfg, "-output", "yaml", "mdm-roadworks.xml"), exitUsage, "-output"},
 		{"unknown flag", append(cfg, "-flag", "no-such-flag=1", "mdm-roadworks.xml"), exitUsage, "unknown flag"},
 		{"bad flag value", append(cfg, "-flag", "source-crs=EPSG:1", "mdm-roadworks.xml"), exitUsage, "source-crs"},

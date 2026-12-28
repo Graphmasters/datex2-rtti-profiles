@@ -77,7 +77,7 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 				as[*datex2v3.Cause](dst).ManagedCause = managedCause(r.ID, r.Version).ManagedCause
 			}
 		}})
-	m.Rule(datex2v2.NonManagedCause{}, d2rt.MapRule{Target: causeTarget})
+	m.Rule(datex2v2.NonManagedCause{}, d2rt.MapRule{Target: causeTarget, Members: map[string]string{"causeType": ""}, After: causeType})
 	// Links between situations: v3.7 wraps the versioned reference in a SituationReference.
 	m.Rule(datex2v2.SituationVersionedReference{}, d2rt.MapRule{Members: map[string]string{"id": "", "version": ""},
 		After: func(_ *d2rt.MapCtx, src, dst reflect.Value) {
@@ -247,6 +247,12 @@ func records(c *d2rt.MapCtx, src, dst reflect.Value) {
 		if v := c.Convert(reflect.ValueOf(rec), tSituationRecord); v.IsValid() {
 			d.SituationRecord = append(d.SituationRecord, as[datex2v3.SituationRecordG](v))
 			d.SituationRecord = append(d.SituationRecord, run.derived...)
+			for _, r := range run.derived {
+				if run.derivedOf == nil {
+					run.derivedOf = map[datex2v3.SituationRecordG]string{}
+				}
+				run.derivedOf[r] = base.ID
+			}
 		}
 		run.derived = nil
 		c.Pop()
@@ -608,6 +614,28 @@ func linearRoadNames(c *d2rt.MapCtx, _, dst reflect.Value) {
 		nl.SupplementaryPositionalDescription = &datex2v3.SupplementaryPositionalDescription{}
 	}
 	nl.SupplementaryPositionalDescription.RoadInformation = infos
+}
+
+// causeType converts the type of a cause. A v2 type that v3.7 does not have, such as congestion,
+// becomes _extended with the v2 literal as the extended value: the conversion guide copies all
+// types and names no replacement.
+func causeType(c *d2rt.MapCtx, src, dst reflect.Value) {
+	v := as[*datex2v2.NonManagedCause](src).CauseType
+	if v == nil {
+		return
+	}
+	c.Push("causeType")
+	defer c.Pop()
+	d := as[*datex2v3.Cause](dst)
+	switch t := datex2v3.CauseTypeEnum(*v); {
+	case !v.Valid():
+		issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of CauseTypeEnum", string(*v))
+	case t.Valid():
+		d.CauseType = datex2v3.E(t)
+	default:
+		d.CauseType = datex2v3.Ext[datex2v3.CauseTypeEnum]{Value: datex2v3.CauseTypeExtended, Extended: string(*v)}
+		issuef(c, d2rt.CodeConvertEnum, diag.Info, "causeType %s has no v3.7 literal; written as _extended with that value", *v)
+	}
 }
 
 // headerConfidentiality converts the confidentiality of a header. v3.7 has no literals

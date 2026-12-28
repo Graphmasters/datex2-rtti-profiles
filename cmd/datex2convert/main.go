@@ -2,7 +2,7 @@
 // Inputs may be gzip-compressed; the converter recognises them by their first bytes.
 //
 //	datex2convert [-config feed.json] [-profile mdm-baustellen-04-00-00] [-flag source-crs=EPSG:25832]...
-//	              [-output xml|json] [-full] [-gzip] [-report report.json] [-v] [-o out.xml] [in.xml ... | -]
+//	              [-on-error fail|drop-situation|drop-record] [-output xml|json] [-full] [-gzip] [-report report.json] [-v] [-o out.xml] [in.xml ... | -]
 //
 // It is a thin wrapper around the importer package and behaves exactly like it. Several input
 // files are combined into one publication (importer.ImportAll); situation and record ids must be
@@ -69,10 +69,10 @@ func (f flagValues) Set(s string) error {
 }
 
 type options struct {
-	config, profile, output, report, out string
-	full, gzip, verbose                  bool
-	flags                                flagValues
-	inputs                               []string
+	config, profile, onError, output, report, out string
+	full, gzip, verbose                           bool
+	flags                                         flagValues
+	inputs                                        []string
 }
 
 // console writes messages to stderr. It keeps the first write error: there is nowhere left to
@@ -94,6 +94,7 @@ func parseArgs(args []string, stderr io.Writer) (options, error) {
 	fs.SetOutput(stderr)
 	fs.StringVar(&o.config, "config", "", "importer configuration (JSON), the same shape a feed configuration embeds")
 	fs.StringVar(&o.profile, "profile", "", "input profile, overrides the configuration: "+profileList())
+	fs.StringVar(&o.onError, "on-error", "", "what an error does, overrides the configuration: fail (default), drop-situation or drop-record")
 	fs.Var(o.flags, "flag", "import flag name=value, repeatable; a value that is not JSON is a string, a bare name is true")
 	fs.StringVar(&o.output, "output", "xml", "output format: xml or json")
 	fs.BoolVar(&o.full, "full", false, "keep the full DATEX II v3.7 model instead of the RTTI profile")
@@ -153,6 +154,9 @@ func (o options) importerConfig() (importer.Config, error) {
 	}
 	if o.profile != "" {
 		cfg.Profile = importer.Profile(o.profile)
+	}
+	if o.onError != "" {
+		cfg.OnError = importer.ErrorPolicy(o.onError)
 	}
 	if len(o.flags) > 0 && cfg.Flags == nil {
 		cfg.Flags = map[string]json.RawMessage{}
