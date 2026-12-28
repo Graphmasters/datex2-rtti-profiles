@@ -41,7 +41,7 @@ how far a profile can restrict the model:
 | Topic | v2.0 and v2.1 | v2.3 | Importer |
 |---|---|---|---|
 | OpenLR | Each profile brings its own extension: a line in the older shape `openlrExtendedLinear/openlrLineLocationReference`, bearings 0 to 359 degrees (MDM Verkehrsmeldungen, StrategicRouting). | OpenLR is an approved extension: a line has `firstDirection` and `oppositeDirection`, a bearing any value from 0. | Reads both shapes (see [OpenLR](#openlr)). |
-| Extension slots | A profile defines and types the slots it fills; the others are generic (`_ExtensionType`). | The slots of the extensions approved with v2.3 are typed: OpenLR, parking and the safety-related messages (SRTI, `situationRecordExtension/situationRecordExtendedApproved`). | Reads both. None of the profiles uses SRTI, and the importer has no rules for it: SRTI content is an error (`convert.unmapped-member`). |
+| Extension slots | A profile defines and types the slots it fills; the others are generic (`_ExtensionType`). | The slots of the extensions approved with v2.3 are typed: OpenLR, parking and the safety-related messages (SRTI, `situationRecordExtension/situationRecordExtendedApproved`). | Reads both. The importer converts the marker `safetyRelatedMessage`. |
 | Restrictions | The schema tool of v2.0 could not leave out literals or narrow cardinalities; the one of v2.1 can. | As in v2.1. | The profile check (`input.*`) reports classes and members outside the profile for every profile, literals and cardinalities only where the schema restricts them. The StrategicRouting schema (v2.0) restricts neither. |
 | Bearings | The definitions do not say which direction 0 degrees is. | The definitions of `bearing` and `directionBearing` say that 0 degrees is north (release notes of v2.3, bugfix 155). | Copies the values unchanged, with 0 degrees as north. |
 
@@ -90,7 +90,50 @@ classDiagram
 | `ManagedCause`, `NonManagedCause` | `Cause` | One v3.7 class. A managed cause keeps its reference to the record. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Moved to the main carriageway of each road location. |
 | `Impact/trafficConstrictionType` | `trafficConstrictionType` of the record | v3.7 has it only on traffic element records (`TrafficElement`, for example `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); the importer copies it there. On other records it is dropped (warning). |
+| `situationRecordExtension/situationRecordExtendedApproved/safetyRelatedMessage` | `SituationRecord/safetyRelatedMessage` | Copied: the SRTI extension of v2.3 is a member in v3.7. |
+| `grossWeightCharacteristic` | the same, with `typeOfWeight` `actual` | v3.7 requires `typeOfWeight`; the conversion guide gives the value. |
+| `forVehiclesWithCharacteristicsOf` without `vehicleType` | the same, with `vehicleType` `anyVehicle` | The RTTI profile requires a vehicle type (info `vehicles.any-type`). Without it the restriction would remove the characteristics, and a closure for vehicles above a weight would read as a closure for all. The same applies to the vehicles of a StrategicRouting route share. |
+| `Accident`, `VehicleObstruction`, `GeneralObstruction`, `WeatherRelatedRoadConditions` types | the same, some recoded | See [Recoded types](#recoded-types). |
+| `RoadsideServiceDisruption/roadsideServiceDisruptionType` | `ServiceDisruption/serviceDisruptionType` | Renamed. |
+| `CarParks` with `carParkStatus` `carParkClosed`, `allCarParksFull`, `carParkFull` or `noMoreParkingSpacesAvailable` | `ServiceDisruption` `noParkingAvailability` | The other car park members are dropped (warning). A record with another status, or without one, is left out (warning `record.car-parks`): v3.7 has no class for it. |
 | record types outside the RTTI profile (for example `PublicEvent`) | the same | Converted into the full model; the profile restriction removes them. |
+
+### Recoded types
+
+v3.7 dropped or renamed some types. The importer recodes them as the official guide
+[Conversion of DATEX II version 2.3 to DATEX II version 3](https://docs.datex2.eu/user-guide/Conversionv2_v3/)
+does. A value that becomes a more general one is an info (`convert.enum-value`).
+
+| v2 | v3.7 |
+|---|---|
+| `accidentType` `rearCollision`, `sideCollision`, `headOnCollision`, `headOnOrSideCollision`, `multipleVehicleCollision`, `collisionWithAnimal`, `collisionWithPerson` | `accidentType` `collision`, `collisionType` with the same value |
+| `accidentType` `collisionWithObstruction` | `accidentType` `collision`, `collisionType` `collisionWithObstacle` |
+| `accidentType` `multivehicleAccident` | `multipleVehicleAccident` |
+| `accidentType` `accidentInvolvingBicycles`, `accidentInvolvingBuses`, `accidentInvolvingMopeds`, `accidentInvolvingMotorcycles`, `chemicalSpillageAccident`, `earlierAccident`, `fuelSpillageAccident`, `jackknifedArticulatedLorry`, `jackknifedCaravan`, `jackknifedTrailer`, `oilSpillageAccident`, `overturnedHeavyLorry`, `overturnedTrailer`, `overturnedVehicle`, `seriousAccident`, `vehicleOffRoad`, `vehicleSpunAround` | `accident` (info) |
+| `vehicleObstructionType` `brokenDownBus`, `brokenDownHeavyLorry` | `brokenDownVehicle` (info) |
+| `vehicleObstructionType` `prohibitedVehicleOnTheRoadway` | `prohibitedVehicleOnTheRoad` |
+| `vehicleObstructionType` `slowMovingMaintenanceVehicle` | `slowVehicle` (info) |
+| `vehicleObstructionType` `trackLayingVehicle` | `trackedVehicle` |
+| `vehicleObstructionType` `vehicleStuckUnderBridge` | `vehicleStuck` (info) |
+| `vehicleObstructionType` `saltingOrGrittingVehicleInUse`, `snowplough` | `other` (info) |
+| `obstructionType` `highSpeedChase`, `houseFire`, `recklessDriver` | `other` (info) |
+| `weatherRelatedRoadConditionType` `slipperyRoad` | `slippery` |
+
+A type that several values become is written once. v3.7 takes one collision type: of several, the
+first is kept (warning `convert.cardinality`).
+
+### Differences from the conversion guide
+
+The guide converts to v3.6 and covers more publications. For situations the importer differs in
+these points:
+
+- ALERT-C is dropped (warning); the guide copies it.
+- The version of a `relatedSituation` is kept, since v3.7 has a place for it; the guide drops it.
+- `applicableWeek` becomes the instance of a weekday; the guide drops it.
+- A `causeType` that v3.7 does not have, for example `congestion` or `poorWeather`, is an error: the
+  guide copies all cause types and names no replacement.
+- The lane `opposingLanes`, which the guide cannot map either, is an error, because leaving it out
+  would change which lanes the record affects.
 
 ## Locations
 
@@ -136,7 +179,7 @@ classDiagram
 | `areaExtension/areaExtended/polygonArea` | `AreaLocation/gmlMultiPolygon` | See [Polygons](#polygons). |
 | `areaExtension/areaExtended/namedArea` | — | Dropped (warning): named areas are not converted. |
 | linear elements given by points with coordinates | `gmlLineString` | See [Line through the points](#line-through-the-points). |
-| `supplementaryPositionalDescription/locationDescriptor` | `infrastructureDescriptor` or `geographicDescriptor` | The first value that fits each v3.7 member; other values are dropped (warning). |
+| `supplementaryPositionalDescription/locationDescriptor` | `infrastructureDescriptor`, `positionOnCarriageway` or `geographicDescriptor` | `onTheLeft`, `onTheRight` and `inTheCentre` are the position on the carriageway. The first value that fits each v3.7 member; other values are dropped (warning). |
 | `affectedCarriagewayAndLanes` | `carriageway` | One carriageway each. `lane1`…`lane9` become lane numbers, other lane values a lane usage; `allLanesCompleteCarriageway` is the carriageway without lanes. `lengthAffected` moves to the positional description; `footpath` is dropped (info). |
 
 A record whose location has no coordinates (for example only ALERT-C or reference markers) stays in

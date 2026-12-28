@@ -70,6 +70,15 @@ English: [CHANGELOG.md](CHANGELOG.md)
   `_extended` mit dem Wert aus v2. Ein `TrafficSignalManagement` aus StrategicRouting wird ein
   `CapacityManagement` von v3.7 mit einer Signalmaßnahme, und das `additionalManagement` einer Route
   wird zu Kapazitätsmaßnahmen der Route. Das RTTI-Profil lässt beides weg.
+- Der Importer codiert die Typen um, die v3.7 nicht hat, wie der offizielle
+  [Leitfaden zur Konvertierung von v2.3 nach v3](https://docs.datex2.eu/user-guide/Conversionv2_v3/):
+  Unfall- und Kollisionstypen, Fahrzeug- und allgemeine Hindernisse, `slipperyRoad`,
+  `RoadsideServiceDisruption` und `CarParks`. Ein solcher Wert war bisher ein Fehler und verhinderte
+  die Ausgabe des ganzen Dokuments. Er übernimmt außerdem die SRTI-Kennzeichnung
+  `safetyRelatedMessage` und die Lage auf der Fahrbahn.
+- Ein Gesamtgewicht bekommt das Pflichtattribut `typeOfWeight` `actual`; bisher wurde es leer
+  geschrieben, und die Ausgabe war ungültig. Fahrzeugmerkmale einer Maßnahme ohne Fahrzeugtyp
+  bekommen `anyVehicle`, damit das RTTI-Profil eine Beschränkung wie „gesperrt über 7,5 t“ behält.
 - `geo`: Lesen von `srsName` und Umrechnung von UTM-Koordinaten in Breite und Länge.
 - `diag`: der Importbericht.
 - `cmd/datex2convert`: Kommandozeilen-Konverter von v2-XML nach v3.7-XML oder -JSON. Eingaben

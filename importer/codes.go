@@ -29,5 +29,7 @@ const (
 	CodeRerouting     diag.Code = "rerouting.location"       // how the location of a rerouting record and its alternative route were placed
 	CodeRoutes        diag.Code = "routes.allocation"        // route shares that do not add up or cannot be expressed
 	CodeLanguage      diag.Code = "text.language"            // a language code written in lower case
+	CodeVehicleType   diag.Code = "vehicles.any-type"        // vehicle characteristics without a type, given the type anyVehicle
+	CodeCarParks      diag.Code = "record.car-parks"         // a car park record v3.7 cannot express
 	CodePeriod        diag.Code = "validity.period"          // how a recurring period was converted
 )

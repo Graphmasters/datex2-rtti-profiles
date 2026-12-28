@@ -67,6 +67,14 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   the v2 value. A StrategicRouting `TrafficSignalManagement` becomes a v3.7 `CapacityManagement`
   with a signal measure, and the `additionalManagement` of a route becomes capacity measures of the
   route. The RTTI profile leaves both out.
+- The importer recodes the types v3.7 does not have as the official
+  [v2.3 to v3 conversion guide](https://docs.datex2.eu/user-guide/Conversionv2_v3/) does: accident and
+  collision types, vehicle and general obstructions, `slipperyRoad`, `RoadsideServiceDisruption` and
+  `CarParks`. Such a value was an error before and stopped the whole document. It also converts
+  the SRTI marker `safetyRelatedMessage` and the position on the carriageway.
+- A gross weight gets the mandatory `typeOfWeight` `actual`; it was written empty before, which made
+  the output invalid. Vehicle characteristics of a measure without a vehicle type get `anyVehicle`,
+  so that the RTTI profile keeps a limit such as "closed above 7.5 t".
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
 - `cmd/datex2convert`: command-line converter from v2 XML to v3.7 XML or JSON. Inputs may be

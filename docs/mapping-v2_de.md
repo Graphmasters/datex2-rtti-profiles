@@ -45,7 +45,7 @@ Modell einschränken kann:
 | Thema | v2.0 und v2.1 | v2.3 | Importer |
 |---|---|---|---|
 | OpenLR | Jedes Profil bringt eine eigene Erweiterung mit: eine Linie in der älteren Form `openlrExtendedLinear/openlrLineLocationReference`, Richtungswinkel von 0 bis 359 Grad (MDM Verkehrsmeldungen, StrategicRouting). | OpenLR ist eine anerkannte Erweiterung: Eine Linie hat `firstDirection` und `oppositeDirection`, ein Richtungswinkel jeden Wert ab 0. | Liest beide Formen (siehe [OpenLR](#openlr)). |
-| Erweiterungsplätze | Ein Profil legt die Plätze, die es füllt, selbst an und typisiert sie; die anderen sind allgemein (`_ExtensionType`). | Die Plätze der mit v2.3 anerkannten Erweiterungen sind typisiert: OpenLR, Parken und die sicherheitsrelevanten Meldungen (SRTI, `situationRecordExtension/situationRecordExtendedApproved`). | Liest beides. Keines der Profile nutzt SRTI, und der Importer hat dafür keine Regeln: Inhalte aus SRTI sind ein Fehler (`convert.unmapped-member`). |
+| Erweiterungsplätze | Ein Profil legt die Plätze, die es füllt, selbst an und typisiert sie; die anderen sind allgemein (`_ExtensionType`). | Die Plätze der mit v2.3 anerkannten Erweiterungen sind typisiert: OpenLR, Parken und die sicherheitsrelevanten Meldungen (SRTI, `situationRecordExtension/situationRecordExtendedApproved`). | Liest beides. Der Importer übernimmt die Kennzeichnung `safetyRelatedMessage`. |
 | Einschränkungen | Das Schemawerkzeug von v2.0 konnte keine Werte weglassen und keine Kardinalitäten verengen; das von v2.1 kann es. | Wie in v2.1. | Die Profilprüfung (`input.*`) meldet für jedes Profil Klassen und Attribute außerhalb des Profils, Werte und Kardinalitäten nur, wo das Schema sie einschränkt. Das Schema von StrategicRouting (v2.0) schränkt beides nicht ein. |
 | Richtungswinkel | Die Definitionen sagen nicht, welche Richtung 0 Grad ist. | Die Definitionen von `bearing` und `directionBearing` sagen, dass 0 Grad Norden ist (Release Notes von v2.3, Bugfix 155). | Übernimmt die Werte unverändert, mit 0 Grad als Norden. |
 
@@ -94,7 +94,52 @@ classDiagram
 | `ManagedCause`, `NonManagedCause` | `Cause` | Eine Klasse in v3.7. Eine `ManagedCause` behält ihren Verweis auf die Meldung. |
 | `Impact/originalNumberOfLanes` | `carriageway/originalNumberOfLanes` | Verschoben auf die Hauptfahrbahn jedes Straßenorts. |
 | `Impact/trafficConstrictionType` | `trafficConstrictionType` der Meldung | v3.7 hat es nur bei Verkehrselement-Meldungen (`TrafficElement`, zum Beispiel `Accident`, `Obstruction`, `AbnormalTraffic`, `Conditions`); der Importer übernimmt es dort. Bei anderen Meldungen wird es verworfen (Warnung). |
+| `situationRecordExtension/situationRecordExtendedApproved/safetyRelatedMessage` | `SituationRecord/safetyRelatedMessage` | Kopiert: Die SRTI-Erweiterung von v2.3 ist in v3.7 ein Attribut. |
+| `grossWeightCharacteristic` | dasselbe, mit `typeOfWeight` `actual` | v3.7 verlangt `typeOfWeight`; den Wert gibt der Konvertierungsleitfaden vor. |
+| `forVehiclesWithCharacteristicsOf` ohne `vehicleType` | dasselbe, mit `vehicleType` `anyVehicle` | Das RTTI-Profil verlangt einen Fahrzeugtyp (Info `vehicles.any-type`). Ohne ihn würde die Beschränkung die Fahrzeugmerkmale entfernen, und eine Sperrung ab einem Gewicht läse sich als Sperrung für alle. Dasselbe gilt für die Fahrzeuge eines Routenanteils in StrategicRouting. |
+| Typen von `Accident`, `VehicleObstruction`, `GeneralObstruction`, `WeatherRelatedRoadConditions` | dieselben, einige umcodiert | Siehe [Umcodierte Typen](#umcodierte-typen). |
+| `RoadsideServiceDisruption/roadsideServiceDisruptionType` | `ServiceDisruption/serviceDisruptionType` | Umbenannt. |
+| `CarParks` mit `carParkStatus` `carParkClosed`, `allCarParksFull`, `carParkFull` oder `noMoreParkingSpacesAvailable` | `ServiceDisruption` `noParkingAvailability` | Die übrigen Parkplatzattribute werden verworfen (Warnung). Eine Meldung mit einem anderen oder ohne Status entfällt (Warnung `record.car-parks`): v3.7 hat keine Klasse dafür. |
 | Meldungstypen außerhalb des RTTI-Profils (zum Beispiel `PublicEvent`) | dieselben | Ins vollständige Modell umgewandelt; die Profilbeschränkung entfernt sie. |
+
+### Umcodierte Typen
+
+v3.7 hat einige Typen gestrichen oder umbenannt. Der Importer codiert sie um wie der offizielle
+Leitfaden
+[Conversion of DATEX II version 2.3 to DATEX II version 3](https://docs.datex2.eu/user-guide/Conversionv2_v3/).
+Ein Wert, der zu einem allgemeineren wird, ist eine Info (`convert.enum-value`).
+
+| v2 | v3.7 |
+|---|---|
+| `accidentType` `rearCollision`, `sideCollision`, `headOnCollision`, `headOnOrSideCollision`, `multipleVehicleCollision`, `collisionWithAnimal`, `collisionWithPerson` | `accidentType` `collision`, `collisionType` mit demselben Wert |
+| `accidentType` `collisionWithObstruction` | `accidentType` `collision`, `collisionType` `collisionWithObstacle` |
+| `accidentType` `multivehicleAccident` | `multipleVehicleAccident` |
+| `accidentType` `accidentInvolvingBicycles`, `accidentInvolvingBuses`, `accidentInvolvingMopeds`, `accidentInvolvingMotorcycles`, `chemicalSpillageAccident`, `earlierAccident`, `fuelSpillageAccident`, `jackknifedArticulatedLorry`, `jackknifedCaravan`, `jackknifedTrailer`, `oilSpillageAccident`, `overturnedHeavyLorry`, `overturnedTrailer`, `overturnedVehicle`, `seriousAccident`, `vehicleOffRoad`, `vehicleSpunAround` | `accident` (Info) |
+| `vehicleObstructionType` `brokenDownBus`, `brokenDownHeavyLorry` | `brokenDownVehicle` (Info) |
+| `vehicleObstructionType` `prohibitedVehicleOnTheRoadway` | `prohibitedVehicleOnTheRoad` |
+| `vehicleObstructionType` `slowMovingMaintenanceVehicle` | `slowVehicle` (Info) |
+| `vehicleObstructionType` `trackLayingVehicle` | `trackedVehicle` |
+| `vehicleObstructionType` `vehicleStuckUnderBridge` | `vehicleStuck` (Info) |
+| `vehicleObstructionType` `saltingOrGrittingVehicleInUse`, `snowplough` | `other` (Info) |
+| `obstructionType` `highSpeedChase`, `houseFire`, `recklessDriver` | `other` (Info) |
+| `weatherRelatedRoadConditionType` `slipperyRoad` | `slippery` |
+
+Ein Typ, zu dem mehrere Werte werden, wird einmal geschrieben. v3.7 hat nur einen Kollisionstyp:
+Von mehreren bleibt der erste (Warnung `convert.cardinality`).
+
+### Unterschiede zum Konvertierungsleitfaden
+
+Der Leitfaden konvertiert nach v3.6 und behandelt weitere Publikationen. Bei Situationen weicht der
+Importer in diesen Punkten ab:
+
+- ALERT-C wird verworfen (Warnung); der Leitfaden übernimmt es.
+- Die Version einer `relatedSituation` bleibt erhalten, da v3.7 einen Platz dafür hat; der
+  Leitfaden verwirft sie.
+- `applicableWeek` wird zum Vorkommen eines Wochentags; der Leitfaden verwirft es.
+- Ein `causeType`, den v3.7 nicht hat, zum Beispiel `congestion` oder `poorWeather`, ist ein Fehler:
+  Der Leitfaden übernimmt alle Ursachentypen und nennt keinen Ersatz.
+- Der Fahrstreifen `opposingLanes`, den auch der Leitfaden nicht abbilden kann, ist ein Fehler, weil
+  sein Weglassen ändern würde, welche Fahrstreifen die Meldung betrifft.
 
 ## Orte
 
@@ -140,7 +185,7 @@ classDiagram
 | `areaExtension/areaExtended/polygonArea` | `AreaLocation/gmlMultiPolygon` | Siehe [Polygone](#polygone). |
 | `areaExtension/areaExtended/namedArea` | — | Verworfen (Warnung): Benannte Gebiete werden nicht umgewandelt. |
 | lineare Elemente aus Punkten mit Koordinaten | `gmlLineString` | Siehe [Linie durch die Punkte](#linie-durch-die-punkte). |
-| `supplementaryPositionalDescription/locationDescriptor` | `infrastructureDescriptor` oder `geographicDescriptor` | Der erste Wert, der in das jeweilige Attribut passt; andere Werte werden verworfen (Warnung). |
+| `supplementaryPositionalDescription/locationDescriptor` | `infrastructureDescriptor`, `positionOnCarriageway` oder `geographicDescriptor` | `onTheLeft`, `onTheRight` und `inTheCentre` sind die Lage auf der Fahrbahn. Der erste Wert, der in das jeweilige Attribut passt; andere Werte werden verworfen (Warnung). |
 | `affectedCarriagewayAndLanes` | `carriageway` | Je eine Fahrbahn. `lane1`…`lane9` werden Fahrstreifennummern, andere Werte eine Fahrstreifennutzung; `allLanesCompleteCarriageway` ist die Fahrbahn ohne Fahrstreifen. `lengthAffected` wandert in die Lagebeschreibung; `footpath` wird verworfen (Info). |
 
 Eine Meldung, deren Ort keine Koordinaten hat (zum Beispiel nur ALERT-C oder Stationierung),

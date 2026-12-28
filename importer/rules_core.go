@@ -135,6 +135,7 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 	m.Rule(datex2v2.AreaExtension{}, d2rt.MapRule{Members: map[string]string{"areaExtended": ""}})
 	m.Rule(datex2v2.Area{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) { areaExtended(c, p, src, dst) }})
 	openlrRules(m)
+	guideRules(m)
 	extensionRules(m, p)
 }
 
@@ -346,6 +347,10 @@ func positionalDescription(c *d2rt.MapCtx, src, dst reflect.Value) {
 	for _, ld := range s.LocationDescriptor {
 		if v := datex2v3.InfrastructureDescriptorEnum(ld); v.Valid() && d.InfrastructureDescriptor.Value == "" {
 			d.InfrastructureDescriptor = datex2v3.E(v)
+			continue
+		}
+		if v := datex2v3.RelativePositionOnCarriagewayEnum(ld); v.Valid() && d.PositionOnCarriageway.Value == "" {
+			d.PositionOnCarriageway = datex2v3.E(v)
 			continue
 		}
 		if v := datex2v3.GeographicCharacteristicEnum(ld); v.Valid() && d.GeographicDescriptor.Value == "" {
