@@ -12,6 +12,8 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
 	"github.com/Graphmasters/datex2-rtti-profiles/geo"
 	"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/loc"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/mdm"
 )
 
 var (
@@ -282,6 +284,9 @@ func recordCore(c *d2rt.MapCtx, src, dst reflect.Value) {
 	d := as[datex2v3.SituationRecordG](dst).SituationRecordBase()
 	if s.Impact != nil && s.Impact.OriginalNumberOfLanes != nil {
 		setOriginalLanes(c, d, *s.Impact.OriginalNumberOfLanes)
+		if d.Impact != nil && reflect.ValueOf(d.Impact).Elem().IsZero() {
+			d.Impact = nil // the impact held only the number of lanes, which is on the carriageway now
+		}
 	}
 	if s.Impact != nil && s.Impact.TrafficConstrictionType != nil {
 		v := *s.Impact.TrafficConstrictionType
@@ -317,7 +322,7 @@ func recordCore(c *d2rt.MapCtx, src, dst reflect.Value) {
 // setOriginalLanes records the number of lanes without the event on the main carriageway of every
 // network location of a record.
 func setOriginalLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, n int) {
-	locs := networkLocations(d.LocationReference)
+	locs := loc.NetworkLocations(d.LocationReference)
 	if len(locs) == 0 {
 		issuef(c, d2rt.CodeDroppedMember, diag.Info, "originalNumberOfLanes dropped: the record has no road location to carry it")
 		return
@@ -444,10 +449,10 @@ func plainOperatorAction(c *d2rt.MapCtx, src reflect.Value) reflect.Type {
 		return reflect.TypeOf(datex2v3.GenericSituationRecord{})
 	}
 	if plan := actionPlanOf(c, as[*datex2v2.OperatorAction](src)); plan != nil {
-		switch plan.class {
-		case classConstructionWorks:
+		switch plan.Class {
+		case mdm.ClassConstructionWorks:
 			return reflect.TypeOf(datex2v3.ConstructionWorks{})
-		case classLaneManagement:
+		case mdm.ClassLaneManagement:
 			return reflect.TypeOf(datex2v3.RoadOrCarriagewayOrLaneManagement{})
 		default:
 			return reflect.TypeOf(datex2v3.MaintenanceWorks{})
@@ -475,31 +480,31 @@ func plainOperatorActionAfter(c *d2rt.MapCtx, src, dst reflect.Value) {
 	}
 	plan := actionPlanOf(c, as[*datex2v2.OperatorAction](src))
 	if plan == nil {
-		plan = &actionPlan{class: classMaintenanceWorks, value: "roadworks"} // the fallback
+		plan = &mdm.ActionPlan{Class: mdm.ClassMaintenanceWorks, Value: "roadworks"} // the fallback
 	}
 	switch d := dst.Interface().(type) {
 	case *datex2v3.GenericSituationRecord:
 		d.GenericSituationRecordName = "other"
 		return
 	case *datex2v3.ConstructionWorks:
-		d.ConstructionWorkType = datex2v3.E(datex2v3.ConstructionWorkTypeEnum(plan.value))
+		d.ConstructionWorkType = datex2v3.E(datex2v3.ConstructionWorkTypeEnum(plan.Value))
 	case *datex2v3.MaintenanceWorks:
-		d.RoadMaintenanceType = []datex2v3.Ext[datex2v3.RoadMaintenanceTypeEnum]{datex2v3.E(datex2v3.RoadMaintenanceTypeEnum(plan.value))}
+		d.RoadMaintenanceType = []datex2v3.Ext[datex2v3.RoadMaintenanceTypeEnum]{datex2v3.E(datex2v3.RoadMaintenanceTypeEnum(plan.Value))}
 	case *datex2v3.RoadOrCarriagewayOrLaneManagement:
-		d.RoadOrCarriagewayOrLaneManagementType = datex2v3.E(datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum(plan.value))
+		d.RoadOrCarriagewayOrLaneManagementType = datex2v3.E(datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum(plan.Value))
 		if d.ComplianceOption.Value == "" {
 			d.ComplianceOption = datex2v3.E(datex2v3.ComplianceOptionMandatory)
 		}
-		if plan.subject != "" {
-			issuef(c, d2rt.CodeDroppedMember, diag.Info, "subject %s of action plan %s dropped: a RoadOrCarriagewayOrLaneManagement has no subjects", plan.subject, plan.name)
+		if plan.Subject != "" {
+			issuef(c, d2rt.CodeDroppedMember, diag.Info, "subject %s of action plan %s dropped: a RoadOrCarriagewayOrLaneManagement has no subjects", plan.Subject, plan.Name)
 		}
 	}
 	if rw, ok := dst.Interface().(datex2v3.RoadworksG); ok {
 		b := rw.RoadworksBase()
-		if plan.subject != "" && b.Subjects == nil {
-			b.Subjects = &datex2v3.Subjects{SubjectTypeOfWorks: datex2v3.E(datex2v3.SubjectTypeOfWorksEnum(plan.subject))}
+		if plan.Subject != "" && b.Subjects == nil {
+			b.Subjects = &datex2v3.Subjects{SubjectTypeOfWorks: datex2v3.E(datex2v3.SubjectTypeOfWorksEnum(plan.Subject))}
 		}
-		if plan.urgent {
+		if plan.Urgent {
 			b.UrgentRoadworks = datex2v3.Ptr(true)
 		}
 	}

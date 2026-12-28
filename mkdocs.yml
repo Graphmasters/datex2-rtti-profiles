@@ -34,6 +34,7 @@ nav:
       - Mapping MDM Verkehrsmeldungen: mapping-traffic-messages.md
       - Mapping BaustellenInfo digital: mapping-bid.md
       - Mapping StrategicRouting: mapping-strategic-routing.md
+      - Export to MDM Baustellen: export-mdm.md
       - Import flags: import-flags.md
       - Command-line converter: cli.md
       - Architecture: architecture.md
@@ -49,6 +50,7 @@ nav:
       - MDM Verkehrsmeldungen abbilden: mapping-traffic-messages_de.md
       - BaustellenInfo digital abbilden: mapping-bid_de.md
       - StrategicRouting abbilden: mapping-strategic-routing_de.md
+      - Export nach MDM Baustellen: export-mdm_de.md
       - Import-Flags: import-flags_de.md
       - Kommandozeilen-Konverter: cli_de.md
       - Architektur: architecture_de.md

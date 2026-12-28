@@ -3,7 +3,8 @@
 English: [Command-line converter](cli.md)
 
 `datex2convert` wandelt DATEX II v2 als XML in DATEX II v3.7 um, als XML oder JSON. Er ist eine
-dünne Hülle um das Go-Paket `importer` und verhält sich genau wie dieses.
+dünne Hülle um das Go-Paket `importer` und verhält sich genau wie dieses. Mit `-export` wandelt er
+v3.7 zurück in das MDM-Baustellenprofil, mit dem Paket `exporter`.
 
 ## Installieren
 
@@ -29,6 +30,8 @@ datex2convert [Optionen] [ein.xml ... | -]
 | `-o datei` | Ausgabedatei, Standard stdout. |
 | `-report datei` | Den Bericht als JSON in diese Datei schreiben statt als Text nach stderr. |
 | `-v` | Textbericht: auch Infos auflisten. |
+| `-export name` | Stattdessen v3.7 in dieses v2-Profil umwandeln: `mdm-baustellen-04-00-00`. Siehe [Export](#export). |
+| `-confidentiality wert` | Mit `-export`: die Vertraulichkeit von Situationen, die keine haben, zum Beispiel `noRestriction`. |
 
 Die Eingaben sind Dateien; `-` (einmal) liest stdin. Ohne Eingabe liest `datex2convert` stdin. Eine
 Eingabe darf gzip-komprimiert sein, auch auf stdin: `datex2convert` erkennt das an ihren ersten
@@ -74,6 +77,19 @@ führt jede davon als Warnung und unter „dropped“ auf:
 ```bash
 datex2convert -config feed.json -flag deduplicate-ids -o merged.xml today.xml update.xml
 ```
+
+## Export
+
+`-export` liest ein DATEX-II-v3.7-Dokument, XML oder JSON, und schreibt DATEX II v2 als XML im
+MDM-Baustellenprofil. Nur Baustellen und Sperrungen werden umgewandelt; der Bericht führt alles auf, was
+verloren geht (siehe [Export nach MDM Baustellen](export-mdm_de.md)):
+
+```bash
+datex2convert -export mdm-baustellen-04-00-00 -o roadworks-mdm.xml roadworks.json
+```
+
+`-on-error`, `-gzip`, `-o`, `-report` und `-v` wirken wie beim Import; `-config`, `-profile`, `-flag`,
+`-output` und `-full` gehen nicht zusammen mit `-export`.
 
 ## Bericht
 

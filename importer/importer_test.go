@@ -11,6 +11,7 @@ import (
 
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/mdm"
 )
 
 // Builders for small synthetic v2 documents.
@@ -391,21 +392,21 @@ func TestPlainOperatorAction(t *testing.T) {
 
 // Every row of Abbildung 20 must name literals that exist in v3.7.
 func TestActionPlansAreValid(t *testing.T) {
-	for code, p := range actionPlans {
+	for code, p := range mdm.ActionPlans {
 		var ok bool
-		switch p.class {
-		case classConstructionWorks:
-			ok = datex2v3.ConstructionWorkTypeEnum(p.value).Valid()
-		case classMaintenanceWorks:
-			ok = datex2v3.RoadMaintenanceTypeEnum(p.value).Valid()
-		case classLaneManagement:
-			ok = datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum(p.value).Valid()
+		switch p.Class {
+		case mdm.ClassConstructionWorks:
+			ok = datex2v3.ConstructionWorkTypeEnum(p.Value).Valid()
+		case mdm.ClassMaintenanceWorks:
+			ok = datex2v3.RoadMaintenanceTypeEnum(p.Value).Valid()
+		case mdm.ClassLaneManagement:
+			ok = datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum(p.Value).Valid()
 		}
 		if !ok {
-			t.Errorf("%s: %s %q is not a v3.7 literal", code, p.class, p.value)
+			t.Errorf("%s: %s %q is not a v3.7 literal", code, p.Class, p.Value)
 		}
-		if p.subject != "" && !datex2v3.SubjectTypeOfWorksEnum(p.subject).Valid() {
-			t.Errorf("%s: subject %q is not a v3.7 literal", code, p.subject)
+		if p.Subject != "" && !datex2v3.SubjectTypeOfWorksEnum(p.Subject).Valid() {
+			t.Errorf("%s: subject %q is not a v3.7 literal", code, p.Subject)
 		}
 	}
 }

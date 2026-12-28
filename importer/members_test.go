@@ -9,6 +9,7 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
 	"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/loc"
 )
 
 // extendedWorks is an MDM works record with the given children of impactExtended.
@@ -203,7 +204,7 @@ func TestLinearRoadNames(t *testing.T) {
 				t.Fatalf("%v\n%v", err, rep.Issues)
 			}
 			roads := []string{}
-			for _, nl := range networkLocations(firstRecord(t, p).SituationRecordBase().LocationReference) {
+			for _, nl := range loc.NetworkLocations(firstRecord(t, p).SituationRecordBase().LocationReference) {
 				if spd := nl.SupplementaryPositionalDescription; spd != nil {
 					for _, g := range spd.RoadInformation {
 						ri := is[*datex2v3.RoadInformation](t, g)
@@ -321,16 +322,16 @@ func TestLinearRoadNamesMerged(t *testing.T) {
 			`<fromPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>0</distanceAlong></fromPoint><toPoint xsi:type="DistanceFromLinearElementStart"><distanceAlong>100</distanceAlong></toPoint>` +
 			`</linearWithinLinearElement></additonalLinearWithinLinearElement>`
 	}
-	loc := `<groupOfLocations xsi:type="Linear"><linearExtension><extendedLinear>` +
+	location := `<groupOfLocations xsi:type="Linear"><linearExtension><extendedLinear>` +
 		section("Musterweg", "") + section("Musterweg", "K999") + section("", "K999") + section("Beispielstraße", "") +
 		`</extendedLinear></linearExtension></groupOfLocations>`
-	doc := tmDoc(rec{typ: "ConstructionWorks", id: "r1", location: loc, tail: `<constructionWorkType>constructionWork</constructionWorkType>`}.String())
+	doc := tmDoc(rec{typ: "ConstructionWorks", id: "r1", location: location, tail: `<constructionWorkType>constructionWork</constructionWorkType>`}.String())
 	p, rep, err := importAll(t, newImporter(t, ProfileTrafficMessages, nil), doc)
 	if err != nil {
 		t.Fatalf("%v\n%v", err, rep.Issues)
 	}
 	var roads []string
-	for _, nl := range networkLocations(firstRecord(t, p).SituationRecordBase().LocationReference) {
+	for _, nl := range loc.NetworkLocations(firstRecord(t, p).SituationRecordBase().LocationReference) {
 		if spd := nl.SupplementaryPositionalDescription; spd != nil {
 			for _, g := range spd.RoadInformation {
 				ri := is[*datex2v3.RoadInformation](t, g)

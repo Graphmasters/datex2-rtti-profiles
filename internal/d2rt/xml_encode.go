@@ -300,7 +300,8 @@ func (e *xmlEncoder) structure(name string, v reflect.Value, depth int, xsiType 
 				e.write(indent(depth+1) + string(raw.XML) + "\n")
 			}
 		case kAnyJSON:
-			if fv.Len() > 0 {
+			// Content that is there in XML form too is not lost: see Extension in datex2v3.
+			if fv.Len() > 0 && (m.any < 0 || v.FieldByIndex(m.fields[m.any].index).Len() == 0) {
 				e.p.add(CodeDroppedRaw, diag.Warning, 0, "%s: %d JSON properties cannot be written as XML", name, fv.Len())
 			}
 		default:

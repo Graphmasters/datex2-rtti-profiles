@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "code": "export.folded",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[2]",
+      "situationId": "EX-2026-010",
+      "recordId": "2001_contraflow",
+      "message": "RoadOrCarriagewayOrLaneManagement contraflow written into record 2001, its cause"
+    },
+    {
+      "code": "export.folded",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[3]",
+      "situationId": "EX-2026-010",
+      "recordId": "2001_speedRestrictionInOperation",
+      "message": "SpeedManagement written into record 2001, its cause"
+    },
+    {
+      "code": "export.folded",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[6]",
+      "situationId": "EX-2026-010",
+      "recordId": "2003_heightRestrictionInOperation",
+      "message": "RoadOrCarriagewayOrLaneManagement heightRestrictionInOperation written into record 2003, its cause"
+    },
+    {
+      "code": "export.limit",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[1]/impact",
+      "situationId": "EX-2026-010",
+      "recordId": "2001",
+      "message": "residualLaneWidth 3.1 written as the minimum width of all lanes"
+    },
+    {
+      "code": "export.version",
+      "severity": "info",
+      "path": "payload/situation[1]",
+      "situationId": "EX-2026-010",
+      "message": "version 4 given to the situation: the highest version of its records, as a v3.7 situation has none"
+    }
+  ],
+  "dropped": []
+}

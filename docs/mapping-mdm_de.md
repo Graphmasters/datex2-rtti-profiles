@@ -155,7 +155,9 @@ Der Importer schreibt:
   `lane` mit `laneNumber` und eine `lane` mit `laneUsage` `hardShoulder`, wenn der Standstreifen
   gesperrt ist.
 
-Die Zeichenfolge selbst hat kein Attribut in v3.7 und entfällt. Gibt es einen Code, werden
+Für die Zeichenfolge selbst hat v3.7 kein Attribut. Der Importer führt sie in der Erweiterung
+`impact/_impactExtension` mit, damit der [Export](export-mdm_de.md#fahrstreifencode) sie unverändert
+zurückschreiben kann (Info `lanes.decoded`). Gibt es einen Code, werden
 `lanesRestricted`, `closedLanes` und `hardShoulderStatus` verworfen (Info): Der Code beschreibt die
 Fahrstreifen vollständig. Ein leerer Code heißt „keine Angabe“; das MDM-Dokument erlaubt ihn, wenn
 nichts bekannt ist. Ein Symbol, das das MDM-Dokument nicht festlegt, ist ein Fehler

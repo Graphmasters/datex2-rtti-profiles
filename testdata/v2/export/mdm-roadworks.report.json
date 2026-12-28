@@ -1,0 +1,84 @@
+{
+  "issues": [
+    {
+      "code": "export.lanes",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[2]",
+      "situationId": "EX-2026-001",
+      "recordId": "1001_laneClosures",
+      "message": "lane code \"2xoo\" built from the lanes of the record; it does not describe the opposite direction"
+    },
+    {
+      "code": "export.folded",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[2]",
+      "situationId": "EX-2026-001",
+      "recordId": "1001_laneClosures",
+      "message": "RoadOrCarriagewayOrLaneManagement laneClosures written into record 1001, its cause"
+    },
+    {
+      "code": "export.folded",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[3]",
+      "situationId": "EX-2026-001",
+      "recordId": "1001_weightRestrictionInOperation",
+      "message": "RoadOrCarriagewayOrLaneManagement weightRestrictionInOperation written into record 1001, its cause"
+    },
+    {
+      "code": "export.folded",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[4]",
+      "situationId": "EX-2026-001",
+      "recordId": "1001_heightRestrictionInOperation",
+      "message": "RoadOrCarriagewayOrLaneManagement heightRestrictionInOperation written into record 1001, its cause"
+    },
+    {
+      "code": "export.folded",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[5]",
+      "situationId": "EX-2026-001",
+      "recordId": "1001_speedRestrictionInOperation",
+      "message": "SpeedManagement written into record 1001, its cause"
+    },
+    {
+      "code": "export.folded",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[7]",
+      "situationId": "EX-2026-001",
+      "recordId": "1002_singleAlternateLineTraffic",
+      "message": "RoadOrCarriagewayOrLaneManagement singleAlternateLineTraffic written into record 1002, its cause"
+    },
+    {
+      "code": "export.limit",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[1]/impact",
+      "situationId": "EX-2026-001",
+      "recordId": "1001",
+      "message": "residualLaneWidth 2.75 written as the minimum width of all lanes"
+    },
+    {
+      "code": "export.road",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationSummary/locationReference/locationContainedInGroup[2]/supplementaryPositionalDescription/roadInformation",
+      "situationId": "EX-2026-001",
+      "recordId": "1000",
+      "message": "roadName \"Musterautobahn\", roadNumber \"A99\" dropped: the profile has no place for it here"
+    },
+    {
+      "code": "export.lanes",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationSummary/impact",
+      "situationId": "EX-2026-001",
+      "recordId": "1000",
+      "message": "the locations of the record differ in their lanes; v2 has one number of lanes per record, so none is written"
+    },
+    {
+      "code": "export.version",
+      "severity": "info",
+      "path": "payload/situation[1]",
+      "situationId": "EX-2026-001",
+      "message": "version 2 given to the situation: the highest version of its records, as a v3.7 situation has none"
+    }
+  ],
+  "dropped": []
+}

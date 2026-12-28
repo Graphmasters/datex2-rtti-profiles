@@ -37,7 +37,7 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   decoder and encoder; `datex2v3/rtti` restricts a payload to the profile and checks it. The
   restriction also removes optional elements and list entries that it leaves without content, such
   as an extension that held only a removed member.
-- `datex2v2`: DATEX II v2 structs, decode only, for the vanilla model and the German profiles MDM
+- `datex2v2`: DATEX II v2 structs, XML decoder and encoder, for the vanilla model and the German profiles MDM
   Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00 and
   StrategicRouting 01-00-00; `datex2v2/profile` checks a document against its profile and names
   the DATEX II version each profile is based on (`BaseVersion`). The decoders
@@ -79,6 +79,19 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
   instead of an error.
 - New `on-error` policy `drop-record`: it leaves out only the records with an error, with the
   records derived from them. `datex2convert -on-error` sets the policy on the command line.
+- `exporter`: converts v3.7 back into DATEX II v2 of MDM Baustellen 04-00-00, limited to roadworks and
+  closures. It reports every loss, treats a loss that would change the meaning of a record as an error,
+  writes derived records back into their source and only returns documents that conform to the
+  profile. Another version of the profile is one more entry in its table of targets.
+  `datex2convert -export` runs it on the command line.
+- The importer keeps the original MDM lane code in `impact/_impactExtension`, in the full model and in
+  the RTTI profile, for MDM Baustellen and BaustellenInfo digital. The info about the decoded code has
+  the code `lanes.decoded` now instead of `convert.dropped-member`.
+- `datex2v2.EncodeXML` writes v2 documents and `profile.Restrict` cuts them down to a profile.
+- The check of v2 documents against a profile (`input.*`) now also reports enumeration values the
+  profile does not allow. It was documented, but never happened.
+- The importer no longer writes an empty `impact` for a v2 impact that held only
+  `originalNumberOfLanes`.
 - `geo`: `srsName` parsing and the transformation of UTM coordinates into latitude and longitude.
 - `diag`: the import report.
 - `cmd/datex2convert`: command-line converter from v2 XML to v3.7 XML or JSON. Inputs may be

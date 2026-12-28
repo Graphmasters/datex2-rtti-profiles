@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic MDM Baustellen 04-00-00 document with the less common content: recurring periods, OpenLR,
+     contraflow, a closed road, a record without lane information, references between records. -->
+<d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2" extensionName="Baustellen" extensionVersion="04-00-00">
+  <exchange>
+    <supplierIdentification><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></supplierIdentification>
+  </exchange>
+  <payloadPublication xsi:type="SituationPublication" lang="de">
+    <publicationTime>2026-12-01T08:00:00+01:00</publicationTime>
+    <publicationCreator><country>de</country><nationalIdentifier>EXAMPLE</nationalIdentifier></publicationCreator>
+    <situation id="EX-2026-010" version="4">
+      <relatedSituation targetClass="Situation" id="EX-2026-011" version="1"/>
+      <headerInformation><confidentiality>restrictedToAuthorities</confidentiality><informationStatus>test</informationStatus></headerInformation>
+      <!-- Night works with one lane on the opposite carriageway. -->
+      <situationRecord xsi:type="ConstructionWorks" id="2001" version="4">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-30T08:00:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <severity>high</severity>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification>
+            <overallStartTime>2026-12-07T07:00:00+01:00</overallStartTime>
+            <overallEndTime>2027-03-31T17:00:00+02:00</overallEndTime>
+            <validPeriod>
+              <startOfPeriod>2026-12-07T07:00:00+01:00</startOfPeriod>
+              <recurringTimePeriodOfDay xsi:type="TimePeriodByHour"><startTimeOfPeriod>20:00:00</startTimeOfPeriod><endTimeOfPeriod>23:59:00</endTimeOfPeriod></recurringTimePeriodOfDay>
+              <recurringDayWeekMonthPeriod><applicableDay>monday</applicableDay><applicableDay>tuesday</applicableDay></recurringDayWeekMonthPeriod>
+            </validPeriod>
+            <exceptionPeriod>
+              <recurringDayWeekMonthPeriod><applicableDay>monday</applicableDay><applicableWeek>firstWeekOfMonth</applicableWeek><applicableMonth>january</applicableMonth></recurringDayWeekMonthPeriod>
+            </exceptionPeriod>
+          </validityTimeSpecification>
+        </validity>
+        <impact>
+          <impactExtension>
+            <impactExtended>
+              <laneStatusCoded>uluuo1ooxrx</laneStatusCoded>
+              <laneRestriction><lane>allLanesCompleteCarriageway</lane><minLaneWidth>3.1</minLaneWidth></laneRestriction>
+            </impactExtended>
+          </impactExtension>
+        </impact>
+        <groupOfLocations xsi:type="Linear">
+          <supplementaryPositionalDescription>
+            <affectedCarriagewayAndLanes><carriageway>mainCarriageway</carriageway></affectedCarriagewayAndLanes>
+          </supplementaryPositionalDescription>
+          <linearExtension>
+            <openlrExtendedLinear>
+              <firstDirection>
+                <openlrLocationReferencePoint>
+                  <openlrCoordinate><latitude>52.34801</latitude><longitude>9.73404</longitude></openlrCoordinate>
+                  <openlrLineAttributes><openlrFunctionalRoadClass>FRC0</openlrFunctionalRoadClass><openlrFormOfWay>motorway</openlrFormOfWay><openlrBearing>64</openlrBearing></openlrLineAttributes>
+                  <openlrPathAttributes><openlrLowestFRCToNextLRPoint>FRC1</openlrLowestFRCToNextLRPoint><openlrDistanceToNextLRPoint>112</openlrDistanceToNextLRPoint></openlrPathAttributes>
+                </openlrLocationReferencePoint>
+                <openlrLastLocationReferencePoint>
+                  <openlrCoordinate><latitude>52.34845</latitude><longitude>9.73551</longitude></openlrCoordinate>
+                  <openlrLineAttributes><openlrFunctionalRoadClass>FRC1</openlrFunctionalRoadClass><openlrFormOfWay>motorway</openlrFormOfWay><openlrBearing>244</openlrBearing></openlrLineAttributes>
+                </openlrLastLocationReferencePoint>
+                <openlrOffsets><openlrPositiveOffset>12</openlrPositiveOffset></openlrOffsets>
+              </firstDirection>
+            </openlrExtendedLinear>
+            <linearExtended>
+              <gmlLineString>
+                <srsName>EPSG:4326</srsName>
+                <posList>52.3480135 9.7340371 52.3484539 9.7355125</posList>
+                <roadInformation><directionRelativeOnLinearSection>aligned</directionRelativeOnLinearSection><roadNumber>A99</roadNumber></roadInformation>
+              </gmlLineString>
+            </linearExtended>
+          </linearExtension>
+        </groupOfLocations>
+        <actionPlanIdentifier>V2</actionPlanIdentifier>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <operatorActionExtension><operatorActionExtended><mainSpeedLimit>80</mainSpeedLimit></operatorActionExtended></operatorActionExtension>
+        <roadworksDuration>longTerm</roadworksDuration>
+        <constructionWorkType>roadWideningWork</constructionWorkType>
+      </situationRecord>
+      <!-- The slip road is closed because of the works. -->
+      <situationRecord xsi:type="RoadOrCarriagewayOrLaneManagement" id="2002" version="1">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-20T08:00:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>active</validityStatus>
+          <validityTimeSpecification><overallStartTime>2026-12-07T07:00:00+01:00</overallStartTime></validityTimeSpecification>
+        </validity>
+        <impact><impactExtension><impactExtended><laneStatusCoded>2xx</laneStatusCoded></impactExtended></impactExtension></impact>
+        <cause xsi:type="ManagedCause"><managedCause targetClass="SituationRecord" id="2001" version="4"/></cause>
+        <generalPublicComment><comment><values><value lang="de">Umleitung ausgeschildert</value></values></comment></generalPublicComment>
+        <groupOfLocations xsi:type="Point">
+          <alertCPoint xsi:type="AlertCMethod4Point">
+            <alertCLocationCountryCode>D</alertCLocationCountryCode><alertCLocationTableNumber>01</alertCLocationTableNumber><alertCLocationTableVersion>21.0</alertCLocationTableVersion>
+            <alertCDirection><alertCDirectionCoded>positive</alertCDirectionCoded></alertCDirection>
+            <alertCMethod4PrimaryPointLocation><alertCLocation><specificLocation>12345</specificLocation></alertCLocation><offsetDistance><offsetDistance>250</offsetDistance></offsetDistance></alertCMethod4PrimaryPointLocation>
+          </alertCPoint>
+          <pointByCoordinates><pointCoordinates><latitude>52.3497932</latitude><longitude>9.7370029</longitude></pointCoordinates></pointByCoordinates>
+          <pointExtension>
+            <openlrExtendedPoint>
+              <openlrPointLocationReference>
+                <openlrGeoCoordinate><openlrCoordinate><latitude>52.34979</latitude><longitude>9.737</longitude></openlrCoordinate></openlrGeoCoordinate>
+              </openlrPointLocationReference>
+            </openlrExtendedPoint>
+          </pointExtension>
+        </groupOfLocations>
+        <actionPlanIdentifier>AS2</actionPlanIdentifier>
+        <operatorActionStatus>implemented</operatorActionStatus>
+        <complianceOption>mandatory</complianceOption>
+        <roadOrCarriagewayOrLaneManagementType>carriagewayClosures</roadOrCarriagewayOrLaneManagementType>
+      </situationRecord>
+      <!-- No lane information: the code is empty. -->
+      <situationRecord xsi:type="MaintenanceWorks" id="2003" version="2">
+        <situationRecordCreationTime>2026-11-20T08:00:00+01:00</situationRecordCreationTime>
+        <situationRecordVersionTime>2026-11-20T08:00:00+01:00</situationRecordVersionTime>
+        <probabilityOfOccurrence>certain</probabilityOfOccurrence>
+        <validity>
+          <validityStatus>definedByValidityTimeSpec</validityStatus>
+          <validityTimeSpecification><overallStartTime>2026-12-07T07:00:00+01:00</overallStartTime></validityTimeSpecification>
+        </validity>
+        <impact><impactExtension><impactExtended><laneStatusCoded></laneStatusCoded><residualHeight>4.2</residualHeight></impactExtended></impactExtension></impact>
+        <groupOfLocations xsi:type="NonOrderedLocationGroupByList">
+          <locationContainedInGroup xsi:type="Point"><pointByCoordinates><pointCoordinates><latitude>52.35</latitude><longitude>9.74</longitude></pointCoordinates></pointByCoordinates></locationContainedInGroup>
+          <locationContainedInGroup xsi:type="Point"><pointByCoordinates><pointCoordinates><latitude>52.36</latitude><longitude>9.75</longitude></pointCoordinates></pointByCoordinates></locationContainedInGroup>
+        </groupOfLocations>
+        <actionPlanIdentifier>B3</actionPlanIdentifier>
+        <operatorActionStatus>approved</operatorActionStatus>
+        <roadworksDuration>shortTerm</roadworksDuration>
+        <subjects><subjectTypeOfWorks>bridge</subjectTypeOfWorks></subjects>
+        <roadMaintenanceType>repairWork</roadMaintenanceType>
+      </situationRecord>
+    </situation>
+  </payloadPublication>
+</d2LogicalModel>

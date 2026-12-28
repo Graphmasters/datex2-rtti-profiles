@@ -152,8 +152,10 @@ The importer writes:
   `laneNumber` per closed lane, and a `lane` with `laneUsage` `hardShoulder` if the hard shoulder is
   closed.
 
-The raw string has no v3.7 member and is not kept. When a code is given, `lanesRestricted`,
-`closedLanes` and `hardShoulderStatus` are dropped (info): the code describes the lanes completely.
+v3.7 has no member for the raw string. The importer keeps it in the extension
+`impact/_impactExtension`, so that the [export](export-mdm.md#lane-code) can write it back unchanged
+(info `lanes.decoded`). When a code is given, `lanesRestricted`, `closedLanes` and
+`hardShoulderStatus` are dropped (info): the code describes the lanes completely.
 An empty code means "no information"; the MDM document allows it when nothing is known. A symbol the
 MDM document does not define is an error (`lanes.unknown-symbol`), as is a code that cannot be read
 (`lanes.invalid`).

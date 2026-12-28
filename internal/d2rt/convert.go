@@ -514,6 +514,9 @@ func (c *MapCtx) value(df, sf *fieldMeta, sv reflect.Value) (reflect.Value, bool
 		}
 		return p.Elem(), true
 	case kScalar:
+		if tv, ok := c.textOf(sf, sv); ok {
+			return c.Scalar(tv, df.elem)
+		}
 		if sf.kind != kScalar {
 			c.Add(CodeTypeMismatch, diag.Error, "a structure cannot become a value of type %s", df.elem.Name())
 			return reflect.Value{}, false
@@ -540,6 +543,29 @@ func (c *MapCtx) textStruct(t reflect.Type, sv reflect.Value) (reflect.Value, bo
 	out := reflect.New(t).Elem()
 	out.FieldByIndex(tf.index).Set(v)
 	return out, true
+}
+
+// extendedLiteral marks a v3 enumeration value whose real value is in the attribute _extendedValue.
+const extendedLiteral = "_extended"
+
+// textOf returns the text of a struct that holds one, e.g. an extensible enumeration: for an
+// extended value its extended text, as the target has no extension marker.
+func (c *MapCtx) textOf(sf *fieldMeta, sv reflect.Value) (reflect.Value, bool) {
+	if sf.kind != kStruct {
+		return reflect.Value{}, false
+	}
+	m, err := c.M.From.meta(sf.elem)
+	if err != nil || m.text < 0 {
+		return reflect.Value{}, false
+	}
+	sv = reflect.Indirect(sv)
+	v := sv.FieldByIndex(m.fields[m.text].index)
+	if v.Kind() == reflect.String && v.String() == extendedLiteral {
+		if i, ok := m.byAttr["_extendedValue"]; ok {
+			return sv.FieldByIndex(m.fields[i].index), true
+		}
+	}
+	return v, true
 }
 
 type validator interface{ Valid() bool }

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<d2:d2LogicalModel xmlns:d2="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2" extensionName="Baustellen" extensionVersion="04-00-00">
+  <d2:exchange>
+    <d2:supplierIdentification>
+      <d2:country>de</d2:country>
+      <d2:nationalIdentifier>EXAMPLE-ROAD-AUTHORITY</d2:nationalIdentifier>
+    </d2:supplierIdentification>
+  </d2:exchange>
+  <d2:payloadPublication xsi:type="d2:SituationPublication" lang="en">
+    <d2:publicationTime>2026-12-01T08:00:00Z</d2:publicationTime>
+    <d2:publicationCreator>
+      <d2:country>de</d2:country>
+      <d2:nationalIdentifier>EXAMPLE-ROAD-AUTHORITY</d2:nationalIdentifier>
+    </d2:publicationCreator>
+    <d2:situation id="example-2" version="1">
+      <d2:headerInformation>
+        <d2:confidentiality>noRestriction</d2:confidentiality>
+        <d2:informationStatus>real</d2:informationStatus>
+      </d2:headerInformation>
+      <d2:situationRecord xsi:type="d2:ConstructionWorks" id="example-2-works" version="1">
+        <d2:situationRecordCreationTime>2026-11-25T09:00:00Z</d2:situationRecordCreationTime>
+        <d2:situationRecordVersionTime>2026-11-25T09:00:00Z</d2:situationRecordVersionTime>
+        <d2:probabilityOfOccurrence>certain</d2:probabilityOfOccurrence>
+        <d2:severity>high</d2:severity>
+        <d2:validity>
+          <d2:validityStatus>definedByValidityTimeSpec</d2:validityStatus>
+          <d2:validityTimeSpecification>
+            <d2:overallStartTime>2027-03-01T00:00:00+01:00</d2:overallStartTime>
+            <d2:overallEndTime>2027-10-31T23:59:00+01:00</d2:overallEndTime>
+          </d2:validityTimeSpecification>
+        </d2:validity>
+        <d2:groupOfLocations xsi:type="d2:Linear">
+          <d2:linearExtension>
+            <d2:linearExtended>
+              <d2:gmlLineString>
+                <d2:srsName>EPSG:4326</d2:srsName>
+                <d2:posList>52.2601 10.5201 52.2611 10.5243</d2:posList>
+                <d2:roadInformation>
+                  <d2:directionRelativeOnLinearSection>aligned</d2:directionRelativeOnLinearSection>
+                  <d2:roadNumber>B999</d2:roadNumber>
+                </d2:roadInformation>
+              </d2:gmlLineString>
+            </d2:linearExtended>
+          </d2:linearExtension>
+        </d2:groupOfLocations>
+        <d2:actionPlanIdentifier>B1</d2:actionPlanIdentifier>
+        <d2:roadworksDuration>longTerm</d2:roadworksDuration>
+        <d2:subjects>
+          <d2:subjectTypeOfWorks>bridge</d2:subjectTypeOfWorks>
+        </d2:subjects>
+        <d2:constructionWorkType>constructionWork</d2:constructionWorkType>
+      </d2:situationRecord>
+      <d2:situationRecord xsi:type="d2:RoadOrCarriagewayOrLaneManagement" id="example-2-works_roadClosed" version="1">
+        <d2:situationRecordCreationTime>2026-11-25T09:00:00Z</d2:situationRecordCreationTime>
+        <d2:situationRecordVersionTime>2026-11-25T09:00:00Z</d2:situationRecordVersionTime>
+        <d2:probabilityOfOccurrence>certain</d2:probabilityOfOccurrence>
+        <d2:validity>
+          <d2:validityStatus>definedByValidityTimeSpec</d2:validityStatus>
+          <d2:validityTimeSpecification>
+            <d2:overallStartTime>2027-03-01T00:00:00+01:00</d2:overallStartTime>
+            <d2:overallEndTime>2027-10-31T23:59:00+01:00</d2:overallEndTime>
+          </d2:validityTimeSpecification>
+        </d2:validity>
+        <d2:cause xsi:type="d2:ManagedCause">
+          <d2:managedCause id="example-2-works" version="1" targetClass="SituationRecord" />
+        </d2:cause>
+        <d2:groupOfLocations xsi:type="d2:Linear">
+          <d2:linearExtension>
+            <d2:linearExtended>
+              <d2:gmlLineString>
+                <d2:srsName>EPSG:4326</d2:srsName>
+                <d2:posList>52.2601 10.5201 52.2611 10.5243</d2:posList>
+              </d2:gmlLineString>
+            </d2:linearExtended>
+          </d2:linearExtension>
+        </d2:groupOfLocations>
+        <d2:actionPlanIdentifier>SP1</d2:actionPlanIdentifier>
+        <d2:complianceOption>mandatory</d2:complianceOption>
+        <d2:roadOrCarriagewayOrLaneManagementType>roadClosed</d2:roadOrCarriagewayOrLaneManagementType>
+      </d2:situationRecord>
+    </d2:situation>
+  </d2:payloadPublication>
+</d2:d2LogicalModel>

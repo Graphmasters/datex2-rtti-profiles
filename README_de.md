@@ -25,7 +25,9 @@ v3.7-XML oder -JSON nach diesem Profil schreibt.
     v2.3-Modell gelesen;
   - `importer`: ein strenger Importer von v2 nach v3.7, der nicht standardkonforme Eingaben
     ablehnt, solange kein Flag pro Feed sie erlaubt (zum Beispiel UTM- statt WGS84-Koordinaten);
-  - `cmd/datex2convert`: ein Kommandozeilen-Konverter.
+  - `exporter`: der Rückweg für Baustellen und Sperrungen, v3.7 → MDM Baustellen 04-00-00; er meldet
+    jeden Verlust und prüft die Ausgabe gegen das Profil;
+  - `cmd/datex2convert`: ein Kommandozeilen-Konverter für beide Richtungen.
 
 Stand: in Entwicklung. Die API kann sich bis v1 ändern.
 

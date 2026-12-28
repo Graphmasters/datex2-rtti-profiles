@@ -14,6 +14,7 @@ const (
 	CodeVertexRepeat  diag.Code = "coords.repeated-vertex"   // line vertices equal to the vertex before them, dropped
 	CodeLaneSymbol    diag.Code = "lanes.unknown-symbol"     // a symbol the MDM lane code does not define
 	CodeLanes         diag.Code = "lanes.invalid"            // a lane code that cannot be decoded
+	CodeLaneCode      diag.Code = "lanes.decoded"            // a lane code decoded and kept in an extension
 	CodeActionPlan    diag.Code = "mdm.action-plan"          // a plain OperatorAction without a known action plan code
 	CodeSummary       diag.Code = "mdm.overall-situation"    // how the overall situation became the summary
 	CodeLimit         diag.Code = "mdm.vehicle-limit"        // a vehicle limit that yields no derived record

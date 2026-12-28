@@ -367,7 +367,8 @@ func (e *jsonEncoder) object(v reflect.Value) error {
 		}
 	}
 	if m.any >= 0 {
-		if n := v.FieldByIndex(m.fields[m.any].index).Len(); n > 0 {
+		if n := v.FieldByIndex(m.fields[m.any].index).Len(); n > 0 && (m.anyJS < 0 || v.FieldByIndex(m.fields[m.anyJS].index).Len() == 0) {
+			// Content that is there in JSON form too is not lost.
 			e.p.add(CodeDroppedRaw, diag.Warning, 0, "%s: %d XML elements cannot be written as JSON", v.Type().Name(), n)
 		}
 	}

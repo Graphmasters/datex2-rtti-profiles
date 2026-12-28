@@ -3,7 +3,8 @@
 Deutsch: [Architektur](architecture_de.md)
 
 The Go module `github.com/Graphmasters/datex2-rtti-profiles` reads DATEX II v2, converts it into
-DATEX II v3.7 and writes v3.7 as XML or JSON. This page shows its packages and the steps of an
+DATEX II v3.7 and writes v3.7 as XML or JSON. For roadworks and closures it also has the way back
+([Export to MDM Baustellen](export-mdm.md)). This page shows its packages and the steps of an
 import.
 
 ## Packages
@@ -12,8 +13,9 @@ import.
 flowchart LR
   cli["cmd/datex2convert<br/>command-line converter"]
   importer["importer<br/>configuration, flags, rules, pipeline"]
-  v2["datex2v2<br/>v2 union, decode only"]
-  v2profile["datex2v2/profile<br/>v2 profile tables, Check"]
+  exporter["exporter<br/>v3.7 to MDM Baustellen: rules, losses"]
+  v2["datex2v2<br/>v2 union, XML"]
+  v2profile["datex2v2/profile<br/>v2 profile tables, Check and Restrict"]
   v3["datex2v3<br/>v3.7 model, XML and JSON"]
   rtti["datex2v3/rtti<br/>RTTI profile, Restrict and Check"]
   geo["geo<br/>srsName, UTM to latitude and longitude"]
@@ -21,6 +23,12 @@ flowchart LR
   rt["internal/d2rt<br/>codecs, mapper, profile walker"]
   cli --> importer
   cli --> v3
+  cli --> exporter
+  exporter --> v2
+  exporter --> v2profile
+  exporter --> v3
+  exporter --> geo
+  exporter --> rt
   importer --> v2
   importer --> v2profile
   importer --> v3
@@ -40,13 +48,15 @@ flowchart LR
 |---|---|
 | `datex2v3` | Go structs for the DATEX II v3.7 situation model (namespaces `com`, `comx`, `sit`, `loc`, `locx`, `rer`), XML decoder and encoder with fixed namespace prefixes, JSON decoder and encoder. Generated from the full v3.7 model exported from the webtool. |
 | `datex2v3/rtti` | The profile `rtti-situation-v3.7` as a table: `Restrict` removes what the profile does not allow, `Check` reports it. |
-| `datex2v2` | Go structs for DATEX II v2: the vanilla model plus the typed extensions of the German profiles, as one union. XML decoder only. |
-| `datex2v2/profile` | One table per v2 profile (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`), each with the DATEX II version its schema names: `Check` reports what a document has beyond its profile, `BaseVersion` names the version. |
+| `datex2v2` | Go structs for DATEX II v2: the vanilla model plus the typed extensions of the German profiles, as one union. XML decoder and encoder. |
+| `datex2v2/profile` | One table per v2 profile (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`), each with the DATEX II version its schema names: `Check` reports what a document has beyond its profile, `Restrict` removes it, `BaseVersion` names the version. |
 | `importer` | The v2 to v3.7 import: configuration, flag registry, conversion rules, pipeline. |
+| `exporter` | The v3.7 to v2 export for roadworks and closures ([Export to MDM Baustellen](export-mdm.md)). |
 | `diag` | `Issue` (code, severity, path, situation and record id, message), `Report`. |
 | `geo` | Parses GML `srsName` values and transforms UTM coordinates (ETRS89 and WGS84 zones) into latitude and longitude. |
 | `cmd/datex2convert` | The [command-line converter](cli.md). |
 | `internal/d2rt` | The runtime the generated packages share: XML and JSON codecs driven by struct tags, the mapper that copies v2 into v3.7 by name, and the walker that checks or restricts a document against a profile table. |
+| `internal/mdm` | What importer and exporter share about MDM Baustellen: the action plan codes, the lane code and the extension that carries it. `internal/loc` has the shared helpers for v3.7 locations. |
 | `internal/gen` | The code generator: reads XML Schema and JSON Schema, writes the model packages, the profile tables and the diagrams of the model pages. |
 
 The model packages are generated, so they always match the schemas. A test regenerates them and

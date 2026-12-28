@@ -1,0 +1,767 @@
+{
+  "payload": {
+    "modelBaseVersionG": "3",
+    "sitSituationPublication": {
+      "lang": "de",
+      "publicationTime": "2026-12-01T08:00:00+01:00",
+      "publicationCreator": {
+        "country": "de",
+        "nationalIdentifier": "EXAMPLE"
+      },
+      "situation": [
+        {
+          "idG": "EX-2026-010",
+          "headerInformation": {
+            "confidentiality": {
+              "value": "restrictedToAuthorities"
+            },
+            "informationStatus": {
+              "value": "test"
+            }
+          },
+          "situationRecord": [
+            {
+              "sitConstructionWorks": {
+                "idG": "2001",
+                "versionG": "4",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "severity": {
+                  "value": "high"
+                },
+                "actionPlanIdentifier": "V2",
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "roadworksDurationClassification": {
+                  "value": "longTerm"
+                },
+                "constructionWorkType": {
+                  "value": "roadWideningWork"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00",
+                    "overallEndTime": "2027-03-31T17:00:00+02:00",
+                    "validPeriod": [
+                      {
+                        "startOfPeriod": "2026-12-07T07:00:00+01:00",
+                        "recurringTimePeriodOfDay": [
+                          {
+                            "startTimeOfPeriod": "20:00:00",
+                            "endTimeOfPeriod": "23:59:00"
+                          }
+                        ],
+                        "recurringDayWeekMonthPeriod": [
+                          {
+                            "comDayWeekMonth": {
+                              "applicableDay": [
+                                {
+                                  "value": "monday"
+                                },
+                                {
+                                  "value": "tuesday"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "exceptionPeriod": [
+                      {
+                        "recurringDayWeekMonthPeriod": [
+                          {
+                            "comInstanceOfDayWithinMonth": {
+                              "applicableDay": [
+                                {
+                                  "value": "monday"
+                                }
+                              ],
+                              "applicableMonth": [
+                                {
+                                  "value": "january"
+                                }
+                              ],
+                              "applicableInstanceOfDayWithinMonth": [
+                                {
+                                  "value": "firstInstance"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "impact": {
+                  "numberOfLanesRestricted": 1,
+                  "numberOfOperationalLanes": 3,
+                  "residualLaneWidth": 3.1,
+                  "sitImpactExtensionG": {
+                    "mdmLaneStatusCoded": "uluuo1ooxrx"
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 3,
+                          "lane": [
+                            {
+                              "laneNumber": 1
+                            },
+                            {
+                              "laneUsage": {
+                                "value": "hardShoulder"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "openlrLinear": {
+                      "firstDirection": {
+                        "openlrLocationReferencePoint": [
+                          {
+                            "openlrCoordinates": {
+                              "latitude": 52.34801,
+                              "longitude": 9.73404
+                            },
+                            "openlrLineAttributes": {
+                              "openlrFunctionalRoadClass": {
+                                "value": "frc0"
+                              },
+                              "openlrFormOfWay": {
+                                "value": "motorway"
+                              },
+                              "openlrBearing": 64
+                            },
+                            "openlrPathAttributes": {
+                              "openlrLowestFrcToNextLRPoint": {
+                                "value": "frc1"
+                              },
+                              "openlrDistanceToNextLRPoint": 112
+                            }
+                          }
+                        ],
+                        "openlrLastLocationReferencePoint": {
+                          "openlrCoordinates": {
+                            "latitude": 52.34845,
+                            "longitude": 9.73551
+                          },
+                          "openlrLineAttributes": {
+                            "openlrFunctionalRoadClass": {
+                              "value": "frc1"
+                            },
+                            "openlrFormOfWay": {
+                              "value": "motorway"
+                            },
+                            "openlrBearing": 244
+                          }
+                        },
+                        "openlrOffsets": {
+                          "openlrPositiveOffset": 12
+                        }
+                      }
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3480135 9.7340371 52.3484539 9.7355125"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "2001_contraflow",
+                "versionG": "4",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "contraflow"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00",
+                    "overallEndTime": "2027-03-31T17:00:00+02:00",
+                    "validPeriod": [
+                      {
+                        "startOfPeriod": "2026-12-07T07:00:00+01:00",
+                        "recurringTimePeriodOfDay": [
+                          {
+                            "startTimeOfPeriod": "20:00:00",
+                            "endTimeOfPeriod": "23:59:00"
+                          }
+                        ],
+                        "recurringDayWeekMonthPeriod": [
+                          {
+                            "comDayWeekMonth": {
+                              "applicableDay": [
+                                {
+                                  "value": "monday"
+                                },
+                                {
+                                  "value": "tuesday"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "exceptionPeriod": [
+                      {
+                        "recurringDayWeekMonthPeriod": [
+                          {
+                            "comInstanceOfDayWithinMonth": {
+                              "applicableDay": [
+                                {
+                                  "value": "monday"
+                                }
+                              ],
+                              "applicableMonth": [
+                                {
+                                  "value": "january"
+                                }
+                              ],
+                              "applicableInstanceOfDayWithinMonth": [
+                                {
+                                  "value": "firstInstance"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "2001",
+                      "versionG": "4"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 3
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "openlrLinear": {
+                      "firstDirection": {
+                        "openlrLocationReferencePoint": [
+                          {
+                            "openlrCoordinates": {
+                              "latitude": 52.34801,
+                              "longitude": 9.73404
+                            },
+                            "openlrLineAttributes": {
+                              "openlrFunctionalRoadClass": {
+                                "value": "frc0"
+                              },
+                              "openlrFormOfWay": {
+                                "value": "motorway"
+                              },
+                              "openlrBearing": 64
+                            },
+                            "openlrPathAttributes": {
+                              "openlrLowestFrcToNextLRPoint": {
+                                "value": "frc1"
+                              },
+                              "openlrDistanceToNextLRPoint": 112
+                            }
+                          }
+                        ],
+                        "openlrLastLocationReferencePoint": {
+                          "openlrCoordinates": {
+                            "latitude": 52.34845,
+                            "longitude": 9.73551
+                          },
+                          "openlrLineAttributes": {
+                            "openlrFunctionalRoadClass": {
+                              "value": "frc1"
+                            },
+                            "openlrFormOfWay": {
+                              "value": "motorway"
+                            },
+                            "openlrBearing": 244
+                          }
+                        },
+                        "openlrOffsets": {
+                          "openlrPositiveOffset": 12
+                        }
+                      }
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3480135 9.7340371 52.3484539 9.7355125"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitSpeedManagement": {
+                "idG": "2001_speedRestrictionInOperation",
+                "versionG": "4",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-30T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "speedManagementType": {
+                  "value": "speedRestrictionInOperation"
+                },
+                "temporarySpeedLimit": 80,
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00",
+                    "overallEndTime": "2027-03-31T17:00:00+02:00",
+                    "validPeriod": [
+                      {
+                        "startOfPeriod": "2026-12-07T07:00:00+01:00",
+                        "recurringTimePeriodOfDay": [
+                          {
+                            "startTimeOfPeriod": "20:00:00",
+                            "endTimeOfPeriod": "23:59:00"
+                          }
+                        ],
+                        "recurringDayWeekMonthPeriod": [
+                          {
+                            "comDayWeekMonth": {
+                              "applicableDay": [
+                                {
+                                  "value": "monday"
+                                },
+                                {
+                                  "value": "tuesday"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "exceptionPeriod": [
+                      {
+                        "recurringDayWeekMonthPeriod": [
+                          {
+                            "comInstanceOfDayWithinMonth": {
+                              "applicableDay": [
+                                {
+                                  "value": "monday"
+                                }
+                              ],
+                              "applicableMonth": [
+                                {
+                                  "value": "january"
+                                }
+                              ],
+                              "applicableInstanceOfDayWithinMonth": [
+                                {
+                                  "value": "firstInstance"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "2001",
+                      "versionG": "4"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLinearLocation": {
+                    "supplementaryPositionalDescription": {
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 3
+                        }
+                      ],
+                      "roadInformation": [
+                        {
+                          "locRoadInformation": {
+                            "roadNumber": "A99"
+                          }
+                        }
+                      ]
+                    },
+                    "openlrLinear": {
+                      "firstDirection": {
+                        "openlrLocationReferencePoint": [
+                          {
+                            "openlrCoordinates": {
+                              "latitude": 52.34801,
+                              "longitude": 9.73404
+                            },
+                            "openlrLineAttributes": {
+                              "openlrFunctionalRoadClass": {
+                                "value": "frc0"
+                              },
+                              "openlrFormOfWay": {
+                                "value": "motorway"
+                              },
+                              "openlrBearing": 64
+                            },
+                            "openlrPathAttributes": {
+                              "openlrLowestFrcToNextLRPoint": {
+                                "value": "frc1"
+                              },
+                              "openlrDistanceToNextLRPoint": 112
+                            }
+                          }
+                        ],
+                        "openlrLastLocationReferencePoint": {
+                          "openlrCoordinates": {
+                            "latitude": 52.34845,
+                            "longitude": 9.73551
+                          },
+                          "openlrLineAttributes": {
+                            "openlrFunctionalRoadClass": {
+                              "value": "frc1"
+                            },
+                            "openlrFormOfWay": {
+                              "value": "motorway"
+                            },
+                            "openlrBearing": 244
+                          }
+                        },
+                        "openlrOffsets": {
+                          "openlrPositiveOffset": 12
+                        }
+                      }
+                    },
+                    "gmlLineString": {
+                      "locGmlLineString": {
+                        "srsName": "EPSG:4326",
+                        "posList": "52.3480135 9.7340371 52.3484539 9.7355125"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "2002",
+                "versionG": "1",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-20T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "actionPlanIdentifier": "AS2",
+                "operatorActionStatus": {
+                  "value": "implemented"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "carriagewayClosures"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "active"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00"
+                  }
+                },
+                "impact": {
+                  "numberOfLanesRestricted": 2,
+                  "numberOfOperationalLanes": 0,
+                  "sitImpactExtensionG": {
+                    "mdmLaneStatusCoded": "2xx"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "2001",
+                      "versionG": "4"
+                    }
+                  }
+                },
+                "generalPublicComment": [
+                  {
+                    "comment": {
+                      "values": [
+                        {
+                          "value": "Umleitung ausgeschildert",
+                          "lang": "de"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "locationReference": {
+                  "locPointLocation": {
+                    "supplementaryPositionalDescription": {
+                      "carriageway": [
+                        {
+                          "carriageway": {
+                            "value": "mainCarriageway"
+                          },
+                          "originalNumberOfLanes": 2,
+                          "lane": [
+                            {
+                              "laneNumber": 1
+                            },
+                            {
+                              "laneNumber": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "pointByCoordinates": {
+                      "pointCoordinates": {
+                        "latitude": 52.3497932,
+                        "longitude": 9.7370029
+                      }
+                    },
+                    "openlrPointLocationReference": {
+                      "locOpenlrGeoCoordinate": {
+                        "openlrCoordinates": {
+                          "latitude": 52.34979,
+                          "longitude": 9.737
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "sitMaintenanceWorks": {
+                "idG": "2003",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-20T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "actionPlanIdentifier": "B3",
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "roadworksDurationClassification": {
+                  "value": "shortTerm"
+                },
+                "roadMaintenanceType": [
+                  {
+                    "value": "repairWork"
+                  }
+                ],
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00"
+                  }
+                },
+                "impact": {},
+                "locationReference": {
+                  "locLocationGroupByList": {
+                    "locationContainedInGroup": [
+                      {
+                        "locPointLocation": {
+                          "pointByCoordinates": {
+                            "pointCoordinates": {
+                              "latitude": 52.35,
+                              "longitude": 9.74
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "locPointLocation": {
+                          "pointByCoordinates": {
+                            "pointCoordinates": {
+                              "latitude": 52.36,
+                              "longitude": 9.75
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "subjects": {
+                  "subjectTypeOfWorks": {
+                    "value": "bridge"
+                  }
+                }
+              }
+            },
+            {
+              "sitRoadOrCarriagewayOrLaneManagement": {
+                "idG": "2003_heightRestrictionInOperation",
+                "versionG": "2",
+                "situationRecordCreationTime": "2026-11-20T08:00:00+01:00",
+                "situationRecordVersionTime": "2026-11-20T08:00:00+01:00",
+                "probabilityOfOccurrence": {
+                  "value": "certain"
+                },
+                "operatorActionStatus": {
+                  "value": "approved"
+                },
+                "complianceOption": {
+                  "value": "mandatory"
+                },
+                "roadOrCarriagewayOrLaneManagementType": {
+                  "value": "heightRestrictionInOperation"
+                },
+                "validity": {
+                  "validityStatus": {
+                    "value": "definedByValidityTimeSpec"
+                  },
+                  "validityTimeSpecification": {
+                    "overallStartTime": "2026-12-07T07:00:00+01:00"
+                  }
+                },
+                "cause": {
+                  "managedCause": {
+                    "objectReference": {
+                      "targetClass": "SituationRecord",
+                      "idG": "2003",
+                      "versionG": "2"
+                    }
+                  }
+                },
+                "locationReference": {
+                  "locLocationGroupByList": {
+                    "locationContainedInGroup": [
+                      {
+                        "locPointLocation": {
+                          "pointByCoordinates": {
+                            "pointCoordinates": {
+                              "latitude": 52.35,
+                              "longitude": 9.74
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "locPointLocation": {
+                          "pointByCoordinates": {
+                            "pointCoordinates": {
+                              "latitude": 52.36,
+                              "longitude": 9.75
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "forVehiclesWithCharacteristicsOf": [
+                  {
+                    "vehicleType": [
+                      {
+                        "value": "anyVehicle"
+                      }
+                    ],
+                    "heightCharacteristic": [
+                      {
+                        "comparisonOperator": {
+                          "value": "greaterThan"
+                        },
+                        "vehicleHeight": 4.2
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "relatedSituation": [
+            {
+              "objectReference": {
+                "targetClass": "Situation",
+                "idG": "EX-2026-011",
+                "versionG": "1"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

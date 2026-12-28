@@ -106,7 +106,9 @@ func (m *MultilingualString) Text(lang string) string {
 	return m.Values[0].Value
 }
 
-// Extension is an extension slot without typed content.
+// Extension is an extension slot without typed content. The decoders fill the form they read. When
+// both forms are set, they hold the same content: each encoder writes its own form, and neither
+// reports the other as dropped.
 type Extension struct {
 	// Any holds the XML extension elements.
 	Any []RawElement `d2:",any"`

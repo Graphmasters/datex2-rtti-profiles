@@ -152,25 +152,6 @@ func writePosList(line [][2]float64) string {
 // text returns a multilingual text in the publication language, or its first text.
 func (r *Run) text(m *datex2v2.MultilingualString) string { return m.Text(r.lang) }
 
-// networkLocations returns the network locations (points and lines) of a location reference,
-// those inside a location group included.
-func networkLocations(l any) []*datex2v3.NetworkLocation {
-	switch v := l.(type) {
-	case nil:
-		return nil
-	case datex2v3.NetworkLocationG:
-		return []*datex2v3.NetworkLocation{v.NetworkLocationBase()}
-	case *datex2v3.LocationGroupByList:
-		var out []*datex2v3.NetworkLocation
-		for _, x := range v.LocationContainedInGroup {
-			out = append(out, networkLocations(x)...)
-		}
-		return out
-	default:
-		return nil
-	}
-}
-
 // hasGeometry reports whether a location carries coordinates.
 func hasGeometry(l any) bool {
 	switch v := l.(type) {

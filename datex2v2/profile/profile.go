@@ -62,3 +62,16 @@ func Check(doc *datex2v2.D2LogicalModel, name string) ([]diag.Issue, error) {
 	}
 	return d2rt.RegistryOf(doc).CheckProfile(doc, p), nil
 }
+
+// Restrict changes doc in place so that it conforms to the named profile and returns what it
+// removed, as warnings: classes, members and values outside the profile, and then every element
+// that lacks content the profile requires, up to the record or situation around it
+// (profile.dropped-record, profile.dropped-situation). If the document itself cannot be made to
+// conform, an error is among the issues.
+func Restrict(doc *datex2v2.D2LogicalModel, name string) ([]diag.Issue, error) {
+	p, ok := profiles[name]
+	if !ok {
+		return nil, fmt.Errorf("profile: unknown profile %q", name)
+	}
+	return d2rt.RegistryOf(doc).RestrictProfile(doc, p), nil
+}
