@@ -2,7 +2,7 @@
 
 English: [README.md](README.md)
 
-`internal/gen` liest diese Schemas und erzeugt daraus das Go-Paket `datex2v2`: eine Vereinigung
+`schemas/internal/gen` liest diese Schemas und erzeugt daraus das Go-Paket `datex2v2`: eine Vereinigung
 des DATEX-II-v2.3-Grundmodells und der typisierten Erweiterungen der deutschen Profile, nur zum
 Dekodieren. Die Dateien sind unveränderte Kopien der veröffentlichten Schemas, bis auf die
 genannten Ausnahmen.
@@ -13,7 +13,7 @@ das für MDM Baustellen (v2.3, Dokumentation vom 2017-05-09, Anhang A), MDM Verk
 „Datenmodell für Verkehrsmeldungen“ vom 2012-08-17) und StrategicRouting (v2.0, „Datenmodell für
 strategiekonformes Routen“ vom 2012-05-23). Für BaustellenInfo digital nennt nur das Schema die
 Version. Alle nutzen den Namespace `http://datex2.eu/schema/2/2_0`, ein Dokument zeigt also nicht,
-welcher Version es folgt. `internal/gen` liest jedes Profil gegen das Schema von v2.3, das sie alle
+welcher Version es folgt. `schemas/internal/gen` liest jedes Profil gegen das Schema von v2.3, das sie alle
 abdeckt. Dieses Repository nennt seine Eingangsseite deshalb „v2“ und nur das Grundmodell von v2.3
 „v2.3“ (Profil `datex2-v2.3`).
 

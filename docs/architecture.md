@@ -57,7 +57,7 @@ flowchart LR
 | `cmd/datex2convert` | The [command-line converter](cli.md). |
 | `internal/d2rt` | The runtime the generated packages share: XML and JSON codecs driven by struct tags, the mapper that copies v2 into v3.7 by name, and the walker that checks or restricts a document against a profile table. |
 | `internal/mdm` | What importer and exporter share about MDM Baustellen: the action plan codes, the lane code and the extension that carries it. `internal/loc` has the shared helpers for v3.7 locations. |
-| `internal/gen` | The code generator: reads XML Schema and JSON Schema, writes the model packages, the profile tables and the diagrams of the model pages. |
+| `schemas/internal/gen` | The code generator, in the separate module `schemas`, so that the published module has neither it nor the schemas: reads XML Schema and JSON Schema, writes the model packages, the profile tables and the diagrams of the model pages. |
 
 The model packages are generated, so they always match the schemas. A test regenerates them and
 fails when a committed file differs.

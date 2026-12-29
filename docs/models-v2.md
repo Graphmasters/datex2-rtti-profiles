@@ -5,7 +5,7 @@ Deutsch: [DATEX-II-v2-Modell](models-v2_de.md)
 These diagrams show the DATEX II v2 classes that the importer reads, and the typed extensions of
 the German profiles MDM Baustellen 04-00-00 (roadworks), MDM Verkehrsmeldungen 01-00-00 (traffic
 messages) and StrategicRouting 01-00-00. The typed extensions of BaustellenInfo digital 04-03-00
-are a subset of those of MDM Baustellen, so the MDM views show them too. `internal/gen` generates
+are a subset of those of MDM Baustellen, so the MDM views show them too. `schemas/internal/gen` generates
 them from the
 schemas in `schemas/v2`, the same input it uses for the Go package `datex2v2`. A test fails when
 a diagram is out of date.
@@ -18,7 +18,7 @@ a document against the profile it is configured with (see [Architecture](archite
 ## Profiles and their DATEX II versions
 
 The vanilla model and the German profiles build on different versions of DATEX II v2. The table
-compares each schema with the vanilla v2.3 schema; `internal/gen` generates it from `schemas/v2`.
+compares each schema with the vanilla v2.3 schema; `schemas/internal/gen` generates it from `schemas/v2`.
 "Classes" counts the classes of a schema, "of them not in v2.3" those that the v2.3 schema lacks.
 A test checks that the profiles differ from the v2.3 schema only in their extensions: every class
 and member that a document reaches outside the extension slots is in v2.3, with the same or a

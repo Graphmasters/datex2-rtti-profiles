@@ -12,12 +12,12 @@ Run the same checks as the CI from the repository root:
 test -z "$(gofmt -l .)" && go test --race ./... && golangci-lint run
 ```
 
-- The schema tests in `internal/schemacheck` are a separate Go module, so the commands above skip
-  them. Run `go test --race ./...` and `golangci-lint run` in that directory too, with
-  `DATEX2_REQUIRE_XMLLINT=1` set for the tests.
+- `schemas/` is a separate Go module with the DATEX II schemas, the code generator and the schema tests,
+  so the commands above skip it. Run `go test --race ./...` and `golangci-lint run` in that directory
+  too, with `DATEX2_REQUIRE_XMLLINT=1` set for the tests.
 - Generated code (`datex2v3/`, `datex2v2/`, the conformance tables and the generated UML blocks in
-  `docs/`) is never edited by hand. Change the generator in `internal/gen/` or its inputs and run
-  `go generate ./...`. A test fails when generated files are out of date.
+  `docs/`) is never edited by hand. Change the generator in `schemas/internal/gen/` or its inputs
+  and run `go generate ./...` in `schemas/`. A test there fails when generated files are out of date.
 - New or changed behaviour ships with unit tests.
 - Test inputs are hand-written. Do not add DATEX II data from a publisher.
 - Every Markdown file has a German twin with the suffix `_de` (`README.md` and `README_de.md`). A

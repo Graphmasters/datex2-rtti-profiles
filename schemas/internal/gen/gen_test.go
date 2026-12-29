@@ -8,11 +8,11 @@ import (
 	"testing"
 )
 
-var testGen = generator{modelDir: "../../schemas/v3.7-model", core: strings.Split("com,comx,sit,loc,locx,rer", ","), log: io.Discard}
+var testGen = generator{modelDir: "../../v3.7-model", core: strings.Split("com,comx,sit,loc,locx,rer", ","), log: io.Discard}
 
-var testGenV2 = generator{modelDir: "../../schemas/v2", log: io.Discard}
+var testGenV2 = generator{modelDir: "../../v2", log: io.Discard}
 
-const profileDir = "../../profile/rtti-situation-v3.7"
+const profileDir = "../../../profile/rtti-situation-v3.7"
 
 func checkCurrent(t *testing.T, path string, got []byte) {
 	t.Helper()
@@ -31,32 +31,32 @@ func TestGeneratedFilesAreCurrent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkCurrent(t, "../../datex2v3/model_gen.go", src)
+	checkCurrent(t, "../../../datex2v3/model_gen.go", src)
 
 	src, err = testGenV2.modelV2(v2Base, "datex2v2")
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkCurrent(t, "../../datex2v2/model_gen.go", src)
+	checkCurrent(t, "../../../datex2v2/model_gen.go", src)
 
 	src, err = testGen.profile(profileDir, "rtti")
 	if err != nil {
 		t.Fatal(err)
 	}
-	checkCurrent(t, "../../datex2v3/rtti/profile_gen.go", src)
+	checkCurrent(t, "../../../datex2v3/rtti/profile_gen.go", src)
 
 	for _, d := range v2Profiles {
 		src, err = testGenV2.profileV2(v2Base, d.File, profileTable{name: d.Name, pkg: "profile", variable: d.Var, prefix: v2Prefix})
 		if err != nil {
 			t.Fatal(err)
 		}
-		checkCurrent(t, "../../datex2v2/profile/"+d.Out, src)
+		checkCurrent(t, "../../../datex2v2/profile/"+d.Out, src)
 	}
 
-	checkDocs(t, []string{"../../docs/models-v3.7.md", "../../docs/models-v3.7_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
+	checkDocs(t, []string{"../../../docs/models-v3.7.md", "../../../docs/models-v3.7_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
 		return testGen.docs(profileDir, "views-v3.7.txt", pages)
 	})
-	checkDocs(t, []string{"../../docs/models-v2.md", "../../docs/models-v2_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
+	checkDocs(t, []string{"../../../docs/models-v2.md", "../../../docs/models-v2_de.md"}, func(pages map[string][]byte) (map[string][]byte, error) {
 		return testGenV2.docsV2(v2Base, "views-v2.txt", pages)
 	})
 }

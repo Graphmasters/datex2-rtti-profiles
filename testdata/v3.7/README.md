@@ -12,7 +12,7 @@ made up; no publisher's data is included.
 | `openlr-situation-summary` | Roadworks located by OpenLR and a GML linestring, temporary traffic lights at a point (coordinates and OpenLR), and a `situationSummary` that groups both locations |
 | `safety-related-events` | Traffic and safety-related events: a collision (`Accident`) with blocked lanes, its unprotected accident area (`GeneralObstruction`) and the queue behind it (`AbnormalTraffic` with `queueLength`, linked by `cause.managedCause`); a wrong-way driver (`VehicleObstruction` `vehicleOnWrongCarriageway`); black ice (`WeatherRelatedRoadConditions`) and dense fog at a point (`PoorEnvironmentConditions`); the safety-related records carry `safetyRelatedMessage`; GML linestrings and coordinates |
 
-Each example exists as XML and JSON with the same content. `internal/schemacheck` validates them
+Each example exists as XML and JSON with the same content. `schemas/internal/schemacheck` validates them
 against the profile and the whole-model schemas; CI also runs the
 [datex2-xml2json](https://github.com/datex2-tools/datex2-xml2json) validator on the JSON files
 (`scripts/validate-json-xml2json.sh testdata/v3.7`).

@@ -22,7 +22,5 @@
 // JSON encoding (wrapper objects for polymorphic properties, "value" objects for enumerations).
 package datex2v3
 
-//go:generate go run ../internal/gen -model ../schemas/v3.7-model -out model_gen.go
-
 // SchemaVersion is the DATEX II schema version of this package.
 const SchemaVersion = "3.7"

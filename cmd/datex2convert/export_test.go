@@ -10,7 +10,7 @@ import (
 )
 
 // The export goldens are in a directory of their own: testdata/v2/golden holds v3.7 documents, which
-// internal/schemacheck validates as such.
+// schemas/internal/schemacheck validates as such.
 var exportGoldens = []struct {
 	name string
 	args []string

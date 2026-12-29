@@ -7,8 +7,8 @@
 *.out
 .DS_Store
 
-# Binary of "go build ./internal/gen" run from the repository root.
-/gen
+# Binary of "go build ./internal/gen" run in schemas/.
+/schemas/gen
 
 # Scripts of the documentation site: npm packages and the bundle Vite writes.
 node_modules/
