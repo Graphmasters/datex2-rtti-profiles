@@ -2,7 +2,7 @@
 
 German: [README_de.md](README_de.md)
 
-`internal/gen` reads these schemas to generate the Go package `datex2v2`, a decode-only union of
+`schemas/internal/gen` reads these schemas to generate the Go package `datex2v2`, a decode-only union of
 the vanilla DATEX II v2.3 model and the typed extensions of the German profiles. The files are
 unchanged copies of the published schemas, except where noted.
 
@@ -12,7 +12,7 @@ the `version` attribute of `xs:schema`. The profiles' documentation confirms it 
 Verkehrsmeldungen" of 2012-08-17) and StrategicRouting (v2.0, "Datenmodell für strategiekonformes
 Routen" of 2012-05-23). For BaustellenInfo digital only the schema states it. All of them use the
 namespace `http://datex2.eu/schema/2/2_0`, so a document does not show which of them it follows.
-`internal/gen` reads every profile against the v2.3 schema, which covers them all. This repository
+`schemas/internal/gen` reads every profile against the v2.3 schema, which covers them all. This repository
 therefore calls its input side "v2", and "v2.3" only the vanilla v2.3 model (profile
 `datex2-v2.3`).
 

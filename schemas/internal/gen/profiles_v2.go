@@ -15,7 +15,7 @@ type v2ProfileDef struct {
 }
 
 // v2Profiles are the profiles of datex2v2/profile, the vanilla model first. The go:generate lines
-// in datex2v2/profile/profile.go generate their tables; TestGeneratedFilesAreCurrent checks each
+// in generate.go generate their tables; TestGeneratedFilesAreCurrent checks each
 // one against this list.
 var v2Profiles = []v2ProfileDef{
 	{"datex2-v2.3", "DATEX II v2.3", "DATEXIISchema_2_2_3_with_definitions.xsd", "vanilla", "vanilla_gen.go"},

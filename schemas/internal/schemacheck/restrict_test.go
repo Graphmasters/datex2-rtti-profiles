@@ -41,7 +41,7 @@ func codes(issues []diag.Issue) []string {
 // record, a record located only by a location method outside the profile, and a member outside the profile.
 func nonConforming(t *testing.T) *datex2v3.Payload {
 	t.Helper()
-	p := decode(t, "../../testdata/v3.7/road-closure-alternative-route.xml")
+	p := decode(t, "../../../testdata/v3.7/road-closure-alternative-route.xml")
 	pub, ok := p.Publication.(*datex2v3.SituationPublication)
 	if !ok {
 		t.Fatalf("publication is %T", p.Publication)
@@ -111,7 +111,7 @@ func TestRestrict(t *testing.T) {
 		t.Fatal(err)
 	}
 	var orig bytes.Buffer
-	if _, err := datex2v3.EncodeXML(&orig, decode(t, "../../testdata/v3.7/road-closure-alternative-route.xml")); err != nil {
+	if _, err := datex2v3.EncodeXML(&orig, decode(t, "../../../testdata/v3.7/road-closure-alternative-route.xml")); err != nil {
 		t.Fatal(err)
 	}
 	if out.String() != orig.String() {
@@ -123,7 +123,7 @@ func TestRestrict(t *testing.T) {
 // An element of a list that restricting leaves without content is removed too: a vehicle that holds
 // only its status, which the profile leaves out, is not written as an empty vehicleInvolved.
 func TestRestrictRemovesEmptiedListElement(t *testing.T) {
-	p := decode(t, "../../testdata/v3.7/safety-related-events.xml")
+	p := decode(t, "../../../testdata/v3.7/safety-related-events.xml")
 	pub, ok := p.Publication.(*datex2v3.SituationPublication)
 	if !ok {
 		t.Fatalf("publication is %T", p.Publication)
@@ -160,7 +160,7 @@ func TestRestrictRemovesEmptiedListElement(t *testing.T) {
 // An optional element that restricting leaves without content is removed: an extension that holds
 // only a capacity management, which the profile leaves out, is not written as an empty element.
 func TestRestrictRemovesEmptiedElement(t *testing.T) {
-	p := decode(t, "../../testdata/v3.7/road-closure-alternative-route.xml")
+	p := decode(t, "../../../testdata/v3.7/road-closure-alternative-route.xml")
 	pub, ok := p.Publication.(*datex2v3.SituationPublication)
 	if !ok {
 		t.Fatalf("publication is %T", p.Publication)
@@ -199,7 +199,7 @@ func TestRestrictRemovesEmptiedElement(t *testing.T) {
 // Coordinates of 0 are content: restricting keeps a point at latitude 0 and longitude 0, although
 // its coordinates are zero values.
 func TestRestrictKeepsZeroCoordinates(t *testing.T) {
-	b, err := os.ReadFile("../../testdata/v3.7/road-closure-alternative-route.xml")
+	b, err := os.ReadFile("../../../testdata/v3.7/road-closure-alternative-route.xml")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -240,7 +240,7 @@ func validateXML(t *testing.T, doc []byte) {
 	if err := os.WriteFile(f, doc, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.Command(xmllint, "--noout", "--schema", "../../profile/rtti-situation-v3.7/xsd/DATEXII_3_D2Payload.xsd", f) // #nosec G204 -- fixed arguments
+	cmd := exec.Command(xmllint, "--noout", "--schema", "../../../profile/rtti-situation-v3.7/xsd/DATEXII_3_D2Payload.xsd", f) // #nosec G204 -- fixed arguments
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Errorf("xmllint: %v\n%s", err, out)
 	}

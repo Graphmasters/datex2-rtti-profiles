@@ -16,7 +16,5 @@
 // _GroupOfParkingSpaces) is named <Class>Indexed.
 package datex2v2
 
-//go:generate go run ../internal/gen -v2 DATEXIISchema_2_2_3_with_definitions.xsd -model ../schemas/v2 -out model_gen.go -pkg datex2v2
-
 // SchemaVersion is the DATEX II schema version of this package.
 const SchemaVersion = "2.3"

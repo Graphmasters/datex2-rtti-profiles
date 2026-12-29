@@ -7,6 +7,8 @@ English: [CHANGELOG.md](CHANGELOG.md)
 - Das veröffentlichte Go-Modul enthält Mermaid und highlight.js nicht mehr, die ein Drittel seiner Größe
   ausmachten. Vite bündelt sie aus npm, wenn die Dokumentationsseite gebaut wird (`docs/web`), und eine
   Seite lädt nur die Teile, die sie braucht. Der Go-Code ist unverändert.
+- Die DATEX-II-Schemas, der Codegenerator und die Schematests sind ein eigenes Go-Modul, `schemas`, und
+  nicht mehr Teil des veröffentlichten Moduls. `go generate ./...` wird in `schemas/` ausgeführt.
 
 ## v0.1.0 (Vorabversion)
 

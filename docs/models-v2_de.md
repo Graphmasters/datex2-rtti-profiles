@@ -5,7 +5,7 @@ English: [DATEX II v2 model](models-v2.md)
 Die Diagramme zeigen die Klassen von DATEX II v2, die der Importer liest, und die typisierten
 Erweiterungen der deutschen Profile MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00 und
 StrategicRouting 01-00-00. Die typisierten Erweiterungen von BaustellenInfo digital 04-03-00 sind
-eine Teilmenge derer von MDM Baustellen, die MDM-Ansichten zeigen sie also mit. `internal/gen`
+eine Teilmenge derer von MDM Baustellen, die MDM-Ansichten zeigen sie also mit. `schemas/internal/gen`
 erzeugt sie aus den Schemas in `schemas/v2`, derselben Eingabe wie für das Go-Paket `datex2v2`.
 Ein Test schlägt fehl, wenn ein Diagramm veraltet ist.
 
@@ -18,7 +18,7 @@ Attribut verschiedene Kardinalitäten, nimmt die Vereinigung die lockerere. Das 
 ## Profile und ihre DATEX-II-Versionen
 
 Das Grundmodell und die deutschen Profile bauen auf unterschiedlichen Versionen von DATEX II v2
-auf. Die Tabelle vergleicht jedes Schema mit dem Schema des Grundmodells v2.3; `internal/gen`
+auf. Die Tabelle vergleicht jedes Schema mit dem Schema des Grundmodells v2.3; `schemas/internal/gen`
 erzeugt sie aus `schemas/v2`. „Klassen“ zählt die Klassen eines Schemas, „davon nicht in v2.3“
 die, die das Schema von v2.3 nicht hat. Ein Test prüft, dass die Profile nur in ihren Erweiterungen
 vom Schema von v2.3 abweichen: Jede Klasse und jedes Attribut, das ein Dokument außerhalb der

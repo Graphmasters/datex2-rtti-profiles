@@ -3,7 +3,7 @@
 Deutsch: [DATEX-II-v3.7-Modell des Profils](models-v3.7_de.md)
 
 These diagrams show the classes of the profile `rtti-situation-v3.7` and the members the profile
-allows. They are generated from the profile's XML Schema by `internal/gen`, so they always match
+allows. They are generated from the profile's XML Schema by `schemas/internal/gen`, so they always match
 the Go types in `datex2v3` and the profile table in `datex2v3/rtti`. A test fails when a diagram
 is out of date.
 

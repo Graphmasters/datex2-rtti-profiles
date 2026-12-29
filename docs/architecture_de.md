@@ -57,7 +57,7 @@ flowchart LR
 | `cmd/datex2convert` | Der [Kommandozeilen-Konverter](cli_de.md). |
 | `internal/d2rt` | Die Laufzeit, die die erzeugten Pakete teilen: XML- und JSON-Codecs, gesteuert über Struct-Tags, der Mapper, der v2 über die Namen nach v3.7 kopiert, und die Prüfung, die ein Dokument gegen eine Profiltabelle prüft oder auf sie beschränkt. |
 | `internal/mdm` | Was Importer und Exporter zu MDM Baustellen teilen: die Maßnahmencodes, der Fahrstreifencode und die Erweiterung, die ihn mitführt. `internal/loc` enthält die gemeinsamen Hilfen für Orte in v3.7. |
-| `internal/gen` | Der Code-Generator: liest XML Schema und JSON Schema, schreibt die Modellpakete, die Profiltabellen und die Diagramme der Modellseiten. |
+| `schemas/internal/gen` | Der Code-Generator, im eigenen Modul `schemas`, damit das veröffentlichte Modul weder ihn noch die Schemas enthält: liest XML Schema und JSON Schema, schreibt die Modellpakete, die Profiltabellen und die Diagramme der Modellseiten. |
 
 Die Modellpakete sind erzeugt und passen deshalb immer zu den Schemas. Ein Test erzeugt sie neu und
 schlägt fehl, wenn eine eingecheckte Datei abweicht.

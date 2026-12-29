@@ -18,8 +18,6 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
 )
 
-//go:generate go run ../../internal/gen -model ../../schemas/v3.7-model -profile ../../profile/rtti-situation-v3.7 -out profile_gen.go -pkg rtti
-
 // ProfileName is the name of the profile.
 const ProfileName = "rtti-situation-v3.7"
 

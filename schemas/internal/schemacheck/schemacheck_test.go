@@ -11,7 +11,7 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
-const root = "../.."
+const root = "../../.."
 
 var schemaSets = []string{
 	"profile/rtti-situation-v3.7",

@@ -12,12 +12,12 @@ Führe im Wurzelverzeichnis dieselben Prüfungen aus wie die CI:
 test -z "$(gofmt -l .)" && go test --race ./... && golangci-lint run
 ```
 
-- Die Schematests in `internal/schemacheck` sind ein eigenes Go-Modul, die Befehle oben lassen sie
-  also aus. Führe `go test --race ./...` und `golangci-lint run` auch in diesem Verzeichnis aus, mit
+- `schemas/` ist ein eigenes Go-Modul mit den DATEX-II-Schemas, dem Codegenerator und den Schematests,
+  die Befehle oben lassen es also aus. Führe `go test --race ./...` und `golangci-lint run` auch in diesem Verzeichnis aus, mit
   gesetztem `DATEX2_REQUIRE_XMLLINT=1` für die Tests.
 - Erzeugter Code (`datex2v3/`, `datex2v2/`, die Konformitätstabellen und die erzeugten UML-Blöcke in
-  `docs/`) wird nie von Hand bearbeitet. Ändere den Generator in `internal/gen/` oder seine Eingaben
-  und führe `go generate ./...` aus. Ein Test schlägt fehl, wenn erzeugte Dateien veraltet sind.
+  `docs/`) wird nie von Hand bearbeitet. Ändere den Generator in `schemas/internal/gen/` oder seine
+  Eingaben und führe `go generate ./...` in `schemas/` aus. Ein Test dort schlägt fehl, wenn erzeugte Dateien veraltet sind.
 - Neues oder geändertes Verhalten kommt mit Unit-Tests.
 - Testeingaben sind von Hand geschrieben. Füge keine DATEX-II-Daten von Herausgebern hinzu.
 - Jede Markdown-Datei hat einen deutschen Zwilling mit der Endung `_de` (`README.md` und
