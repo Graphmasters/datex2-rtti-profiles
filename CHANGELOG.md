@@ -2,7 +2,10 @@
 
 German: [CHANGELOG_de.md](CHANGELOG_de.md)
 
-## Unreleased
+## v0.1.0 (pre-release)
+
+First tagged version. The Go module is in development: later versions may introduce breaking changes to
+the API until v1.
 
 ### Profile
 

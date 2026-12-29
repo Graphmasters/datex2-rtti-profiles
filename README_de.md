@@ -29,7 +29,9 @@ v3.7-XML oder -JSON nach diesem Profil schreibt.
     jeden Verlust und prüft die Ausgabe gegen das Profil;
   - `cmd/datex2convert`: ein Kommandozeilen-Konverter für beide Richtungen.
 
-Stand: in Entwicklung. Die API kann sich bis v1 ändern.
+**Stand: in Entwicklung.** Das Go-Modul ist eine Vorabversion (v0.x): Neue Commits und Versionen können
+bis v1 inkompatible Änderungen an der API enthalten. Eine feste Version verwenden und vor einem Update das
+[Änderungsprotokoll](CHANGELOG_de.md) lesen.
 
 ## Schnellstart
 

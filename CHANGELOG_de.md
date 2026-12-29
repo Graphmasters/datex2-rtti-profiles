@@ -2,7 +2,10 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
-## Unveröffentlicht
+## v0.1.0 (Vorabversion)
+
+Erste Version mit Tag. Das Go-Modul ist in Entwicklung: Spätere Versionen können bis v1 inkompatible
+Änderungen an der API enthalten.
 
 ### Profil
 

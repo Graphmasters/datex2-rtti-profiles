@@ -27,7 +27,9 @@ JSON that follows this profile.
     every loss and checks the output against the profile;
   - `cmd/datex2convert`: a command-line converter for both directions.
 
-Status: in development. The API may change until v1.
+**Status: in development.** The Go module is a pre-release (v0.x): new commits and versions may introduce
+breaking changes to the API until v1. Pin a version, and read the [changelog](CHANGELOG.md) before you
+update.
 
 ## Quick start
 
