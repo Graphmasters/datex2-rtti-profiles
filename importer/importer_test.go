@@ -551,7 +551,7 @@ func TestErrorPolicyDropSituation(t *testing.T) {
 
 func TestEndedRecordsAreLeftOut(t *testing.T) {
 	ended := rec{typ: "MaintenanceWorks", id: "r2", location: point + `<management><lifeCycleManagement><cancel>true</cancel></lifeCycleManagement></management>`,
-		tail: `<operatorActionStatus>terminated</operatorActionStatus><roadMaintenanceType>roadworks</roadMaintenanceType>`}.String()
+		tail: `<operatorActionStatus>beingTerminated</operatorActionStatus><roadMaintenanceType>roadworks</roadMaintenanceType>`}.String()
 	p, rep, err := importAll(t, newImporter(t, ProfileV23, nil), pub{situations: []string{situation("s1", works("r1"), ended)}}.String())
 	if err != nil {
 		t.Fatalf("%v\n%v", err, rep.Issues)

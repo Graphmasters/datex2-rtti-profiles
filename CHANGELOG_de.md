@@ -4,6 +4,9 @@ English: [CHANGELOG.md](CHANGELOG.md)
 
 ## Unveröffentlicht
 
+- `datex2convert -check` prüft Dokumente in DATEX II v2 und v3.7 gegen ein Profil, ohne sie umzuwandeln.
+- Die Profilprüfungen (`profile.Check`, `rtti.Check`, `input.*`) melden jetzt auch einen Wert, der gar kein
+  Wert der Aufzählung ist, wenn das Profil die Aufzählung nicht einschränkt. `Restrict` entfernt ihn.
 - Das veröffentlichte Go-Modul enthält Mermaid und highlight.js nicht mehr, die ein Drittel seiner Größe
   ausmachten. Vite bündelt sie aus npm, wenn die Dokumentationsseite gebaut wird (`docs/web`), und eine
   Seite lädt nur die Teile, die sie braucht. Der Go-Code ist unverändert.

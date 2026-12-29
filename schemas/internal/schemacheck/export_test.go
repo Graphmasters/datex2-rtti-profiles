@@ -12,10 +12,10 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/exporter"
 )
 
-const mdmSchema = root + "/schemas/v2/MDM_Datenmodell_Baustellen_04-00-00.xsd"
+const mdmSchema = "MDM_Datenmodell_Baustellen_04-00-00.xsd"
 
-// validateMDM validates a v2 document against the MDM schema with xmllint, if installed.
-func validateMDM(t *testing.T, file string) {
+// validateV2 validates a document against a schema of schemas/v2 with xmllint, if installed.
+func validateV2(t *testing.T, schema, file string) {
 	t.Helper()
 	xmllint, err := exec.LookPath("xmllint")
 	if err != nil {
@@ -24,7 +24,7 @@ func validateMDM(t *testing.T, file string) {
 		}
 		t.Skip("xmllint not installed")
 	}
-	cmd := exec.Command(xmllint, "--noout", "--schema", mdmSchema, file) // #nosec G204 -- fixed arguments
+	cmd := exec.Command(xmllint, "--noout", "--schema", filepath.Join(root, "schemas/v2", schema), file) // #nosec G204 -- fixed arguments
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Errorf("xmllint: %v\n%s", err, out)
 	}
@@ -65,21 +65,28 @@ func TestExportValidates(t *testing.T) {
 				if err := os.WriteFile(file, out.Bytes(), 0o600); err != nil {
 					t.Fatal(err)
 				}
-				validateMDM(t, file)
+				validateV2(t, mdmSchema, file)
 			})
 		}
 	}
 }
 
-// The MDM inputs of the round trip tests and the export goldens are valid themselves.
-func TestMDMFixturesValidate(t *testing.T) {
-	for _, pattern := range []string{"testdata/v2/mdm-roadworks*.xml", "testdata/v2/export/*.xml"} {
+// The v2 examples and the export goldens are valid themselves.
+func TestV2FixturesValidate(t *testing.T) {
+	for pattern, schema := range map[string]string{
+		"testdata/v2/mdm-roadworks*.xml":        mdmSchema,
+		"testdata/v2/export/*.xml":              mdmSchema,
+		"testdata/v2/datex2-v2.3-roadworks.xml": "DATEXIISchema_2_2_3_with_definitions.xsd",
+		"testdata/v2/mdm-traffic-messages.xml":  "MDM-Profile_TrafficMessages.xsd",
+		"testdata/v2/bid-roadworks.xml":         "BaustellenInfoDigitalRoadworksProfile_04-03-00.xsd",
+		"testdata/v2/strategic-routing.xml":     "StrategicRouting.xsd",
+	} {
 		files, err := filepath.Glob(filepath.Join(root, pattern))
 		if err != nil || len(files) == 0 {
 			t.Fatalf("no files for %s: %v", pattern, err)
 		}
 		for _, f := range files {
-			t.Run(filepath.Base(f), func(t *testing.T) { validateMDM(t, f) })
+			t.Run(filepath.Base(f), func(t *testing.T) { validateV2(t, schema, f) })
 		}
 	}
 }

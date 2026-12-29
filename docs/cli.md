@@ -4,7 +4,8 @@ Deutsch: [Kommandozeilen-Konverter](cli_de.md)
 
 `datex2convert` converts DATEX II v2 XML into DATEX II v3.7, as XML or JSON. It is a thin
 wrapper around the Go package `importer` and behaves exactly like it. With `-export` it converts
-v3.7 back into the MDM roadworks profile, with the package `exporter`.
+v3.7 back into the MDM roadworks profile, with the package `exporter`. With `-check` it checks
+documents against a profile.
 
 ## Install
 
@@ -32,6 +33,7 @@ datex2convert [options] [in.xml ... | -]
 | `-v` | Text report: list info issues too. |
 | `-export name` | Convert v3.7 into this v2 profile instead: `mdm-baustellen-04-00-00`. See [Export](#export). |
 | `-confidentiality value` | With `-export`: the confidentiality of situations that have none, for example `noRestriction`. |
+| `-check name` | Convert nothing, check the inputs against this profile. See [Check](#check). |
 
 The inputs are files; `-` (once) reads stdin. Without an input, `datex2convert` reads stdin. An
 input may be gzip-compressed, also on stdin: `datex2convert` recognises it by its first bytes, not
@@ -91,6 +93,38 @@ datex2convert -export mdm-baustellen-04-00-00 -o roadworks-mdm.xml roadworks.jso
 `-on-error`, `-gzip`, `-o`, `-report` and `-v` work as for the import; `-config`, `-profile`, `-flag`,
 `-output` and `-full` do not go with `-export`.
 
+## Check
+
+`-check` reports what documents have outside a profile, and converts nothing:
+
+```bash
+datex2convert -check mdm-baustellen-04-00-00 roadworks.xml
+datex2convert -check rtti-situation-v3.7 roadworks.json closures.xml
+```
+
+The profile is one of the v2 profiles of `-profile`, for DATEX II v2 XML, or `rtti-situation-v3.7`, for
+DATEX II v3.7 XML or JSON. Each input is checked on its own. After the report, a line per input says whether
+it conforms:
+
+```text
+error profile.enum-value d2LogicalModel/payloadPublication/situation/situationRecord/probabilityOfOccurrence record 1001: value "bogus" is not allowed
+1 errors, 0 warnings, 0 infos
+roadworks.xml does not conform to mdm-baustellen-04-00-00
+```
+
+The check covers classes, elements, attributes, cardinalities, the order of the elements and enumeration
+values. Everything it finds is an error, also what the import only warns about. A missing required element
+can be listed twice, once with its line and once with its record. An input that is not a document of the
+profile's DATEX II version is reported as `check.unreadable`.
+
+**It does not replace a validation against the schema.** Among others, it does not check patterns, lengths, some
+formats such as times of day, unique ids, unknown content in extensions and unknown attributes on
+elements that hold only a value. It does not know rules that only a profile document states either, such as
+[ALERT-C in MDM Baustellen](export-mdm.md#alert-c). For the RTTI profile it is stricter than the schema: a
+location needs a location method of the profile.
+
+Only `-report` and `-v` go with `-check`.
+
 ## Report
 
 The report lists every issue of the conversion: errors, warnings and, with `-v`, infos. Each line
@@ -114,3 +148,5 @@ The report is written even when the conversion fails.
 | 0 | Converted. The output is written. |
 | 1 | The conversion failed: the input has errors that no flag waives, and `on-error` is `fail`. No output is written; the report says why. |
 | 2 | Usage or configuration error: an unknown option, profile or flag, a bad flag value, an input that cannot be read, an output or report that cannot be written. |
+
+With `-check`, 0 means that every input conforms and 1 that one does not.

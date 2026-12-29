@@ -303,3 +303,20 @@ func TestRouteLocationsWithoutMethod(t *testing.T) {
 		t.Errorf("the first alternative route keeps %v, want its one located line", rm.AlternativeRoute[0])
 	}
 }
+
+// A value that is no literal of the model is not in the profile either, in an element that holds an
+// enumeration value with an extension attribute.
+func TestUnknownLiteral(t *testing.T) {
+	const path = "../../testdata/v3.7/roadworks-lane-closure.xml"
+	p := decode(t, path)
+	pub, ok := p.Publication.(*datex2v3.SituationPublication)
+	if !ok {
+		t.Fatalf("%T", p.Publication)
+	}
+	r := pub.Situation[0].SituationRecord[0].SituationRecordBase()
+	r.Validity.ValidityStatus.Value = "bogus"
+	issues := rtti.Check(p)
+	if len(issues) != 1 || issues[0].Code != "profile.enum-value" || issues[0].RecordID != r.ID {
+		t.Errorf("issues %v", issues)
+	}
+}

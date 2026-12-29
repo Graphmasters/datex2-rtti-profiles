@@ -119,6 +119,19 @@ func TestEnumerationValues(t *testing.T) {
 	}
 }
 
+// A value that is no literal at all is reported although the profile does not restrict the enumeration.
+func TestUnknownLiteral(t *testing.T) {
+	doc := decode(t, "mdm-roadworks.xml")
+	pub, ok := doc.PayloadPublication.(*datex2v2.SituationPublication)
+	if !ok {
+		t.Fatalf("%T", doc.PayloadPublication)
+	}
+	pub.Situation[0].SituationRecord[0].SituationRecordBase().Validity.ValidityStatus = "bogus"
+	if issues := check(t, doc, profile.MDM); len(issues) != 1 || issues[0].Code != "profile.enum-value" || issues[0].RecordID != "1001" {
+		t.Errorf("issues %v", issues)
+	}
+}
+
 // Encoding keeps a document as it is.
 func TestEncodeRoundTrip(t *testing.T) {
 	for _, file := range []string{"mdm-roadworks.xml", "mdm-roadworks-details.xml", "bid-roadworks.xml", "datex2-v2.3-roadworks.xml", "strategic-routing.xml", "mdm-traffic-messages.xml"} {

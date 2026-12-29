@@ -105,7 +105,7 @@
           <pointByCoordinates><pointCoordinates><latitude>51.2001</latitude><longitude>10.4502</longitude></pointCoordinates></pointByCoordinates>
         </groupOfLocations>
         <management><lifeCycleManagement><end>true</end></lifeCycleManagement></management>
-        <operatorActionStatus>terminated</operatorActionStatus>
+        <operatorActionStatus>beingTerminated</operatorActionStatus>
         <roadMaintenanceType>roadworks</roadMaintenanceType>
       </situationRecord>
     </situation>
