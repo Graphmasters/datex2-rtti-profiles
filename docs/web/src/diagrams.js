@@ -1,7 +1,6 @@
 // Renders the UML diagrams. pymdownx.superfences turns ```mermaid fences into
 // <pre class="mermaid"><code>…</code></pre>. Mermaid parses the element's HTML, so the <code>
 // wrapper would be a syntax error: the diagram source is moved out of it first.
-mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
 
 // Mermaid scales class diagrams to the column width, which makes wide ones illegible. They are
 // set to their natural size instead; site.css lets them scroll sideways.
@@ -17,20 +16,18 @@ function naturalSize(nodes) {
   });
 }
 
-function renderDiagrams() {
+export async function renderDiagrams() {
   const nodes = document.querySelectorAll("pre.mermaid");
+  if (nodes.length === 0) {
+    return;
+  }
+
+  // Only pages with a diagram load Mermaid.
+  const { default: mermaid } = await import("mermaid");
+  mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
   nodes.forEach((node) => {
     node.textContent = node.textContent;
   });
-  return mermaid.run({ nodes: nodes }).then(() => naturalSize(nodes));
+  await mermaid.run({ nodes });
+  naturalSize(nodes);
 }
-
-// Settles once every diagram is drawn. The PDF build waits for it before it paginates
-// (docs/exporter/pdf.js).
-window.mermaidRendered = new Promise((resolve) => {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => resolve(renderDiagrams()));
-  } else {
-    resolve(renderDiagrams());
-  }
-});

@@ -1,5 +1,7 @@
 # Documentation site and its PDFs (MkDocs, "readthedocs" theme, mkdocs-exporter).
 # python3 -m venv .venv && .venv/bin/pip install -r docs/requirements.txt && .venv/bin/mkdocs serve
+# The scripts of the site are bundled before (Node 22.12 or later):
+# npm ci --ignore-scripts --prefix docs/web && npm run build --prefix docs/web
 # The PDFs are printed by Chromium: .venv/bin/playwright install chromium-headless-shell
 mkdocs==1.6.1
 mkdocs-exporter==7.1.0

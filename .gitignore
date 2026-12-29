@@ -9,3 +9,7 @@
 
 # Binary of "go build ./internal/gen" run from the repository root.
 /gen
+
+# Scripts of the documentation site: npm packages and the bundle Vite writes.
+node_modules/
+/docs/assets/web/
