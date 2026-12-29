@@ -17,10 +17,27 @@ jeden Verlust:
   für Lkw, oder Inhalt, den das Profil verlangt und v3.7 nicht hat.
 - Eine **Info** dokumentiert eine Entscheidung.
 
-Die Ausgabe hält immer die Profiltabelle ein, die aus dem MDM-Schema erzeugt ist: Klassen, Attribute,
+Die Ausgabe hält immer die Profiltabelle ein, die aus dem MDM-Schema erzeugt ist (siehe aber
+[ALERT-C](#alert-c)): Klassen, Attribute,
 Kardinalitäten und Aufzählungswerte. Was ihr widerspricht, wird entfernt und gemeldet (`profile.*`);
 eine Meldung, der ein Pflichtattribut fehlt, ist ein Fehler. Muster und Längen stehen nicht in der
 Tabelle; Tests prüfen die Ausgabe aller Beispiele des Repositorys gegen das Schema selbst.
+
+## ALERT-C
+
+**Der Export eines MDM-Feeds, der über v3.7 gelaufen ist, hat kein ALERT-C und entspricht deshalb nicht
+dem Profildokument 04-00-00**, obwohl er gegen das Schema gültig ist. Der Importer wandelt ALERT-C nicht
+um, es gibt also nichts zurückzuschreiben.
+
+Das Profildokument (Abschnitte 3.1 und 5.6) verlangt ALERT-C für Baustellen und Sperrungen überall, wo es
+Location-Codes (LCL) gibt; nur Baustellen im untergeordneten Netz ohne solche Codes sind befreit. Im
+Schema sind `alertCLinear` und `alertCPoint` optional. Deshalb fällt das Fehlen weder dem Schema noch der
+Profilprüfung auf, und der Bericht sagt nichts dazu.
+
+Diese Lücke ist beabsichtigt, in der Erwartung, dass ALERT-C in künftigen Versionen des Profils optional
+wird. Bis dahin ist mit dem Empfänger zu klären, ob er Orte ohne ALERT-C annimmt: Die Ausgabe enthält
+Koordinaten, GML-Linienzüge und OpenLR, soweit die Eingabe sie hat. Hat eine v3.7-Eingabe aus anderer
+Quelle ALERT-C, schreibt der Exporter es.
 
 ## Rundlauf
 
@@ -84,7 +101,9 @@ IDs und gilt deshalb auch für Meldungen anderer Herausgeber. Sonst bleibt die M
 
 **Fahrzeuge.** MDM kann eine Maßnahme auf Fahrzeuge über einem Gewicht oder einer Höhe begrenzen, aber
 nicht auf eine Fahrzeug- oder Verkehrsart. Eine Sperrung über 7,5 t wird `other` mit
-`maxVehicleWeight`, damit sie nicht als Sperrung für alle gelesen wird. Eine Maßnahme nur für bestimmte
+`maxVehicleWeight`, damit sie nicht als Sperrung für alle gelesen wird. Das Profil sagt nicht, ob ein Gewicht das
+tatsächliche oder das zulässige ist, und der Importer liest es als das tatsächliche. Ein anderer
+`typeOfWeight`, etwa `maximumPermitted`, geht deshalb verloren (Warnung `export.limit`). Eine Maßnahme nur für bestimmte
 Fahrzeuge, etwa Lkw, ist ein Fehler (`export.vehicles`).
 
 **Maßnahmencode.** MDM verlangt `actionPlanIdentifier`. Eine Meldung ohne Code bekommt den Code aus
@@ -116,10 +135,6 @@ Was sich zwischen Versionen unterscheidet, ist ein Eintrag in der Tabelle der Zi
 (`exporter/config.go`): das Profil, gegen das geprüft wird, Name und Version, die das Dokument angibt,
 und die Regeln. Eine neue Version, etwa eine, in der ALERT-C optional ist, braucht ihr Schema in
 `schemas/v2`, ihre Profiltabelle und einen Eintrag.
-
-Der Exporter schreibt ALERT-C, wenn die Eingabe es hat; der Importer wandelt es aber nicht um, sodass ein
-MDM-Feed nach dem Weg über v3.7 keines mehr hat. Das Schema von 04-00-00 akzeptiert das; mit dem
-Empfänger ist zu klären, ob er es auch tut.
 
 ## Das Paket verwenden
 

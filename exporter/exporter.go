@@ -8,6 +8,10 @@
 // profile table that datex2v2/profile generates from the MDM schema: classes, members,
 // cardinalities and enumeration values.
 //
+// The table does not know a rule that only the profile document has: ALERT-C is mandatory wherever
+// location codes exist. The importer does not convert ALERT-C, so an MDM feed that went through v3.7
+// comes back without it and does not conform to the document of 04-00-00.
+//
 // The exporter is the counterpart of package importer. Records the importer derived from MDM content
 // go back into the record they came from, and the lane code comes from the extension in which the
 // importer keeps it.

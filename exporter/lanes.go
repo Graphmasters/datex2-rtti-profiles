@@ -100,11 +100,11 @@ func impact(c *d2rt.MapCtx, src, dst reflect.Value) {
 			issuef(c, CodeLimit, diag.Info, "residualLaneWidth %s written as the minimum width of all lanes", formatNumber(*w))
 		}
 	}
-	weight, height := p.weight, p.height
+	weight, weightType, height := p.weight, p.weightType, p.height
 	if m, ok := p.record.(*datex2v3.RoadOrCarriagewayOrLaneManagement); ok {
 		if lim, readable := limitsOf(m.ForVehiclesWithCharacteristicsOf); readable && lim != (limits{}) {
 			if lim.weight != nil {
-				weight = lim.weight
+				weight, weightType = lim.weight, lim.weightType
 			}
 			if lim.height != nil {
 				height = lim.height
@@ -113,6 +113,9 @@ func impact(c *d2rt.MapCtx, src, dst reflect.Value) {
 	}
 	if weight != nil {
 		all.MaxVehicleWeight = datex2v3.Ptr(*weight)
+		if weightType != datex2v3.WeightTypeActual {
+			issuef(c, CodeLimit, diag.Warning, "typeOfWeight %s of the weight limit %s dropped: the profile does not say which weight maxVehicleWeight means, and the importer reads it as the actual one", weightType, formatNumber(*weight))
+		}
 	}
 	e := &datex2v2.ImpactExtended{LaneStatusCoded: l.code, ResidualHeight: height}
 	if all.MinLaneWidth != nil || all.MaxVehicleWeight != nil {

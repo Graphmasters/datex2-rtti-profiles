@@ -15,10 +15,27 @@ The profile has far less room than v3.7, so the export loses content. The report
   only, or content that the profile requires and v3.7 does not have;
 - an **info** documents a decision.
 
-The output always conforms to the profile table generated from the MDM schema: classes, members,
+The output always conforms to the profile table generated from the MDM schema (but see
+[ALERT-C](#alert-c)): classes, members,
 cardinalities and enumeration values. What does not conform is removed and reported (`profile.*`); a
 record that lacks a required member is an error. The table does not hold patterns and lengths; tests
 validate the output of all examples of the repository against the schema itself.
+
+## ALERT-C
+
+**The export of an MDM feed that went through v3.7 has no ALERT-C and therefore does not conform to the
+profile document of 04-00-00**, although it is valid against the schema. The importer does not convert
+ALERT-C, so there is nothing to write back.
+
+The profile document (sections 3.1 and 5.6) requires ALERT-C for roadworks and closures wherever
+location codes (LCL) exist; only roadworks on the subordinate network without such codes are exempt. The
+schema makes `alertCLinear` and `alertCPoint` optional, so neither the schema nor the profile check
+notices, and the report says nothing about it.
+
+This is a deliberate gap, in the expectation that ALERT-C becomes optional in future versions of the
+profile. Until then, agree with the recipient whether they accept locations without it: the output
+carries coordinates, GML linestrings and OpenLR as far as the payload has them. If a v3.7 payload of
+another source has ALERT-C, the exporter writes it.
 
 ## Round trip
 
@@ -80,7 +97,9 @@ Otherwise the record stays on its own.
 
 **Vehicles.** MDM can limit a measure to vehicles above a weight or a height, but not to a type of
 vehicle or traffic. A closure above 7.5 t becomes `other` with `maxVehicleWeight`, so that it does not
-read as closed for all. A measure for some vehicles only, such as lorries, is an error
+read as closed for all. The profile does not say whether a weight is the actual or the permitted one,
+and the importer reads it as the actual one. Another `typeOfWeight`, such as `maximumPermitted`, is
+therefore lost (warning `export.limit`). A measure for some vehicles only, such as lorries, is an error
 (`export.vehicles`).
 
 **Action plan code.** MDM requires `actionPlanIdentifier`. A record without one gets the code of
@@ -111,10 +130,6 @@ A record without any position left is an error (`export.no-position`).
 What differs between versions is one entry in the table of targets (`exporter/config.go`): the profile
 to check against, the name and version the document declares, and the rules. A new version, such as
 one in which ALERT-C is optional, needs its schema in `schemas/v2`, its profile table, and an entry.
-
-The exporter writes ALERT-C if the payload has it, but the importer does not convert it, so an MDM feed
-that went through v3.7 has none. The schema of 04-00-00 accepts that; agree with the recipient
-whether they do too.
 
 ## Using the package
 

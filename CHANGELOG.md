@@ -80,7 +80,9 @@ German: [CHANGELOG_de.md](CHANGELOG_de.md)
 - New `on-error` policy `drop-record`: it leaves out only the records with an error, with the
   records derived from them. `datex2convert -on-error` sets the policy on the command line.
 - `exporter`: converts v3.7 back into DATEX II v2 of MDM Baustellen 04-00-00, limited to roadworks and
-  closures. It reports every loss, treats a loss that would change the meaning of a record as an error,
+  closures. An MDM feed that went through v3.7 comes back without ALERT-C, which the profile document
+  requires but the schema does not; this is expected to become optional in a future version of the
+  profile. The exporter reports what the payload loses, treats a loss that would change the meaning of a record as an error,
   writes derived records back into their source and only returns documents that conform to the
   profile. Another version of the profile is one more entry in its table of targets.
   `datex2convert -export` runs it on the command line.

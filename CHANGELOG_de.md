@@ -84,7 +84,9 @@ English: [CHANGELOG.md](CHANGELOG.md)
 - Neue `on-error`-Strategie `drop-record`: Sie lässt nur die Meldungen mit einem Fehler weg, samt den
   aus ihnen abgeleiteten. `datex2convert -on-error` setzt die Strategie auf der Kommandozeile.
 - `exporter`: wandelt v3.7 zurück in DATEX II v2 von MDM Baustellen 04-00-00, begrenzt auf Baustellen und
-  Sperrungen. Er meldet jeden Verlust, behandelt einen Verlust, der die Aussage einer Meldung ändern
+  Sperrungen. Ein MDM-Feed, der über v3.7 gelaufen ist, kommt ohne ALERT-C zurück, das das
+  Profildokument verlangt, das Schema aber nicht; in einer künftigen Version des Profils wird es
+  voraussichtlich optional. Der Exporter meldet, was die Eingabe verliert, behandelt einen Verlust, der die Aussage einer Meldung ändern
   würde, als Fehler, schreibt abgeleitete Meldungen in ihre Quelle zurück und gibt nur Dokumente aus,
   die das Profil einhalten. Eine weitere Version des Profils ist ein weiterer Eintrag in seiner Tabelle
   der Ziele. `datex2convert -export` führt ihn auf der Kommandozeile aus.

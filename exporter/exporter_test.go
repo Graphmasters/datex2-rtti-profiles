@@ -451,3 +451,29 @@ func TestAlertC(t *testing.T) {
 		t.Errorf("%+v; issues %v", p.AlertCPoint, rep.Issues)
 	}
 }
+
+// The profile does not say which weight a limit means: a limit on the permitted weight loses that.
+func TestTypeOfWeight(t *testing.T) {
+	permitted := strings.Replace(heavy, "actual", "maximumPermitted", 1)
+	source := record{class: "MaintenanceWorks", id: "r1", tail: works}
+	for name, tc := range map[string]struct {
+		vehicles, typ, cause string
+		records, warnings    int
+	}{
+		"actual, folded":        {heavy, "weightRestrictionInOperation", "r1", 1, 0},
+		"permitted, folded":     {permitted, "weightRestrictionInOperation", "r1", 1, 1},
+		"actual, on its own":    {heavy, "roadClosed", "elsewhere", 2, 0},
+		"permitted, on its own": {permitted, "roadClosed", "elsewhere", 2, 1},
+	} {
+		t.Run(name, func(t *testing.T) {
+			recs, rep := mustExport(t, payload(t, confidential, source,
+				record{class: "RoadOrCarriagewayOrLaneManagement", id: "r2", head: cause(tc.cause), tail: management(tc.typ, tc.vehicles)}))
+			if len(recs) != tc.records || count(rep, exporter.CodeLimit, diag.Warning) != tc.warnings {
+				t.Fatalf("%d records, issues %v", len(recs), rep.Issues)
+			}
+			if w := extended(t, recs[len(recs)-1]).LaneRestriction; len(w) != 1 || *w[0].MaxVehicleWeight != 7.5 {
+				t.Errorf("restriction %+v", w)
+			}
+		})
+	}
+}

@@ -41,8 +41,9 @@ type recordPlan struct {
 	lanes          lanePlan
 	speed          *float64
 	weight, height *float64
-	absorbed       bool // another record is folded into this one
-	folded         bool // this record is folded into another one
+	weightType     datex2v3.WeightTypeEnum // what weight means
+	absorbed       bool                    // another record is folded into this one
+	folded         bool                    // this record is folded into another one
 }
 
 func operatorAction(r datex2v3.SituationRecordG) *datex2v3.OperatorAction {
@@ -204,7 +205,7 @@ func foldManagement(src, p *recordPlan, m *datex2v3.RoadOrCarriagewayOrLaneManag
 		if lim.weight == nil || lim.height != nil || src.weight != nil {
 			return false
 		}
-		src.weight = lim.weight
+		src.weight, src.weightType = lim.weight, lim.weightType
 		return true
 	case datex2v3.RoadOrCarriagewayOrLaneManagementTypeHeightRestrictionInOperation:
 		if lim.height == nil || lim.weight != nil || src.height != nil {
@@ -236,7 +237,10 @@ func (p *recordPlan) speedRecord() bool {
 	return ok
 }
 
-type limits struct{ weight, height *float64 }
+type limits struct {
+	weight, height *float64
+	weightType     datex2v3.WeightTypeEnum
+}
 
 // limitsOf reads vehicle characteristics that MDM can express: none, any vehicle, or vehicles above a
 // weight or a height. ok is false for everything else.
@@ -255,7 +259,7 @@ func limitsOf(vcs []datex2v3.VehicleCharacteristics) (l limits, ok bool) {
 			if w.ComparisonOperator.Value != datex2v3.ComparisonOperatorGreaterThan || l.weight != nil {
 				return limits{}, false
 			}
-			l.weight = datex2v3.Ptr(w.GrossVehicleWeight)
+			l.weight, l.weightType = datex2v3.Ptr(w.GrossVehicleWeight), w.TypeOfWeight.Value
 		}
 		for _, h := range vc.HeightCharacteristic {
 			if h.ComparisonOperator.Value != datex2v3.ComparisonOperatorGreaterThan || l.height != nil {
