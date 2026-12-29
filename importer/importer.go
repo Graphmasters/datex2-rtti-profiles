@@ -95,6 +95,9 @@ type Run struct {
 	summary bool           // converting an overall situation: no derived records
 	aliased map[string]int // uses of each alias of flag srs-name-aliases
 
+	// derivedOf holds the id of the source record of every derived record.
+	derivedOf map[datex2v3.SituationRecordG]string
+
 	// closureCauses holds the ids of the current situation's records that one of its closure
 	// records names as its cause.
 	closureCauses map[string]bool
@@ -127,7 +130,8 @@ type Source struct {
 // Import reads one v2 document and returns the v3.7 payload and the report. The error is set
 // when the input is not a readable v2 document, and (wrapping ErrFailed) when it has unwaived
 // errors under the "fail" policy; the payload and the report are returned in that case too.
-// Under "drop-situation", situations with errors are left out and listed in the report.
+// Under "drop-situation" and "drop-record", the situations or records with errors are left out and
+// listed in the report.
 func (im *Importer) Import(ctx context.Context, in io.Reader) (*datex2v3.Payload, *diag.Report, error) {
 	return im.ImportAll(ctx, Source{Reader: in})
 }
@@ -199,8 +203,12 @@ func (im *Importer) ImportAll(ctx context.Context, sources ...Source) (*datex2v3
 	}
 	ids.uniqueDerived(run, pub)
 	im.waive(rep)
-	if im.cfg.OnError == OnErrorDropSituation {
+	switch im.cfg.OnError {
+	case OnErrorDropSituation:
 		dropErroneous(payload, rep)
+	case OnErrorDropRecord:
+		dropErroneousRecords(payload, rep, runs)
+	default:
 	}
 	for _, f := range im.flags {
 		if h, ok := f.(ConvertedHook); ok {
@@ -295,6 +303,62 @@ func dropErroneous(p *datex2v3.Payload, rep *diag.Report) {
 	for _, s := range pub.Situation {
 		if reason, drop := bad[s.ID]; drop {
 			rep.Dropped = append(rep.Dropped, diag.Dropped{SituationID: s.ID, Reason: reason})
+			continue
+		}
+		kept = append(kept, s)
+	}
+	pub.Situation = kept
+}
+
+// dropErroneousRecords removes the records with unwaived errors from the payload, with the records
+// derived from them, and the situations left without a record. An error of a situation outside its
+// records removes the situation. Errors outside any situation (from the decoder) stay in the
+// report and drop nothing.
+func dropErroneousRecords(p *datex2v3.Payload, rep *diag.Report, runs []*Run) {
+	type key struct{ situation, record string } // no record: the situation itself
+	bad, touched := map[key]bool{}, map[string]bool{}
+	for _, i := range rep.Issues {
+		k := key{i.SituationID, i.RecordID}
+		if i.Severity != diag.Error || i.WaivedBy != "" || i.SituationID == "" || bad[k] {
+			continue
+		}
+		bad[k], touched[i.SituationID] = true, true
+		rep.Dropped = append(rep.Dropped, diag.Dropped{Source: i.Source, SituationID: i.SituationID, RecordID: i.RecordID, Reason: string(i.Code) + ": " + i.Message})
+	}
+	pub, ok := p.Publication.(*datex2v3.SituationPublication)
+	if !ok || len(bad) == 0 {
+		return
+	}
+	derivedOf := func(r datex2v3.SituationRecordG) string {
+		for _, run := range runs {
+			if id, ok := run.derivedOf[r]; ok {
+				return id
+			}
+		}
+		return ""
+	}
+	kept := pub.Situation[:0]
+	for _, s := range pub.Situation {
+		if bad[key{s.ID, ""}] {
+			continue
+		}
+		s.SituationRecord = slices.DeleteFunc(s.SituationRecord, func(r datex2v3.SituationRecordG) bool {
+			id := r.SituationRecordBase().ID
+			if bad[key{s.ID, id}] {
+				return true
+			}
+			from := derivedOf(r)
+			if from == "" || !bad[key{s.ID, from}] {
+				return false
+			}
+			rep.Dropped = append(rep.Dropped, diag.Dropped{SituationID: s.ID, RecordID: id, Reason: "derived from record " + from + ", which has errors"})
+			return true
+		})
+		if s.SituationSummary != nil && bad[key{s.ID, s.SituationSummary.SituationRecordBase().ID}] {
+			s.SituationSummary = nil
+		}
+		if touched[s.ID] && len(s.SituationRecord) == 0 {
+			rep.Dropped = append(rep.Dropped, diag.Dropped{SituationID: s.ID, Reason: "no record is left without errors"})
 			continue
 		}
 		kept = append(kept, s)

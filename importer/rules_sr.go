@@ -233,6 +233,7 @@ func routeAllocation(c *d2rt.MapCtx, w *datex2v2.WeightingAndVehicleClassificati
 			return nil
 		}
 		cond.VehicleCharacteristics = *as[*datex2v3.VehicleCharacteristics](v)
+		requireVehicleType(c, &cond.VehicleCharacteristics)
 	case len(without) == 1:
 		c.Push("validForVehiclesWithoutCharacteristics")
 		v := c.Convert(reflect.ValueOf(&without[0]), tVehicleChars)
@@ -241,6 +242,7 @@ func routeAllocation(c *d2rt.MapCtx, w *datex2v2.WeightingAndVehicleClassificati
 			return nil
 		}
 		cond.VehicleCharacteristics = *as[*datex2v3.VehicleCharacteristics](v)
+		requireVehicleType(c, &cond.VehicleCharacteristics)
 		cond.Negate = datex2v3.Ptr(true)
 	default:
 		cond.VehicleCharacteristics = datex2v3.VehicleCharacteristics{VehicleType: anyVehicle()}

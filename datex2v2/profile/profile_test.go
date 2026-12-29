@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -38,6 +39,7 @@ func TestExamplesConform(t *testing.T) {
 	for file, p := range map[string]string{
 		"mdm-roadworks.xml":         profile.MDM,
 		"mdm-roadworks-update.xml":  profile.MDM,
+		"mdm-roadworks-details.xml": profile.MDM,
 		"datex2-v2.3-roadworks.xml": profile.V23,
 	} {
 		for _, i := range check(t, decode(t, file), p) {
@@ -86,5 +88,51 @@ func TestBaseVersion(t *testing.T) {
 	}
 	if _, err := profile.BaseVersion("datex2-v2.2"); err == nil {
 		t.Error("an unknown profile has a base version")
+	}
+}
+
+// An enumeration value outside the profile is reported; restricting removes the record, because the
+// profile requires the member.
+func TestEnumerationValues(t *testing.T) {
+	doc := decode(t, "mdm-roadworks.xml")
+	pub, ok := doc.PayloadPublication.(*datex2v2.SituationPublication)
+	if !ok {
+		t.Fatalf("%T", doc.PayloadPublication)
+	}
+	n := len(pub.Situation[0].SituationRecord)
+	pub.Situation[0].SituationRecord[0].SituationRecordBase().ProbabilityOfOccurrence = datex2v2.ProbabilityOfOccurrenceProbable
+	if issues := check(t, doc, profile.MDM); len(issues) != 1 || issues[0].Code != "profile.enum-value" || issues[0].RecordID != "1001" {
+		t.Errorf("issues %v", issues)
+	}
+	issues, err := profile.Restrict(doc, profile.MDM)
+	if err != nil || len(issues) != 2 {
+		t.Errorf("restrict: %v %v", err, issues)
+	}
+	if got := len(pub.Situation[0].SituationRecord); got != n-1 {
+		t.Errorf("%d records left, want %d", got, n-1)
+	}
+	if left := check(t, doc, profile.MDM); len(left) > 0 {
+		t.Errorf("after restricting: %v", left)
+	}
+	if _, err := profile.Restrict(doc, "nope"); err == nil {
+		t.Error("an unknown profile is accepted")
+	}
+}
+
+// Encoding keeps a document as it is.
+func TestEncodeRoundTrip(t *testing.T) {
+	for _, file := range []string{"mdm-roadworks.xml", "mdm-roadworks-details.xml", "bid-roadworks.xml", "datex2-v2.3-roadworks.xml", "strategic-routing.xml", "mdm-traffic-messages.xml"} {
+		doc := decode(t, file)
+		var b bytes.Buffer
+		if issues, err := datex2v2.EncodeXML(&b, doc); err != nil || len(issues) > 0 {
+			t.Fatalf("%s: encode: %v %v", file, err, issues)
+		}
+		again, issues, err := datex2v2.DecodeXML(&b)
+		if err != nil || len(issues) > 0 {
+			t.Fatalf("%s: decode: %v %v", file, err, issues)
+		}
+		if !reflect.DeepEqual(again, doc) {
+			t.Errorf("%s: the document changed", file)
+		}
 	}
 }

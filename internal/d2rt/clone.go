@@ -1,16 +1,16 @@
-package importer
+package d2rt
 
 import "reflect"
 
-// clone returns a deep copy of v: derived records get their own copies of the source record's
-// validity and location, so that later changes to one never touch the other.
-func clone[T any](v T) T {
+// Clone returns a deep copy of v, for example so that a derived record gets its own copy of the source
+// validity and location and later changes to one never touch the other.
+func Clone[T any](v T) T {
 	rv := reflect.ValueOf(&v).Elem()
 	out := reflect.New(rv.Type()).Elem()
 	deepCopy(out, rv)
 	c, ok := out.Interface().(T)
 	if !ok {
-		panic("importer: clone changed the type") // cannot happen: out has the type of v
+		panic("d2rt: clone changed the type") // cannot happen: out has the type of v
 	}
 	return c
 }

@@ -23,9 +23,13 @@ JSON that follows this profile.
     digital 04-03-00 (v2.3) and StrategicRouting 01-00-00 (v2.0), all read with the v2.3 model;
   - `importer`: a strict v2 → v3.7 importer that rejects non-standard input unless a per-feed flag
     allows it (for example UTM coordinates instead of WGS84);
-  - `cmd/datex2convert`: a command-line converter.
+  - `exporter`: the way back for roadworks and closures, v3.7 → MDM Baustellen 04-00-00; it reports
+    every loss and checks the output against the profile;
+  - `cmd/datex2convert`: a command-line converter for both directions.
 
-Status: in development. The API may change until v1.
+**Status: in development.** The Go module is a pre-release (v0.x): new commits and versions may introduce
+breaking changes to the API until v1. Pin a version, and read the [changelog](CHANGELOG.md) before you
+update.
 
 ## Quick start
 

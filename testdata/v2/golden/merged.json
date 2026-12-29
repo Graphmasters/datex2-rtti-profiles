@@ -52,7 +52,10 @@
                   "numberOfLanesRestricted": 1,
                   "numberOfOperationalLanes": 2,
                   "residualLaneWidth": 2.75,
-                  "residualRoadWidth": 6.5
+                  "residualRoadWidth": 6.5,
+                  "sitImpactExtensionG": {
+                    "mdmLaneStatusCoded": "sluuu2xoors"
+                  }
                 },
                 "generalPublicComment": [
                   {
@@ -443,7 +446,10 @@
                 },
                 "impact": {
                   "numberOfLanesRestricted": 0,
-                  "numberOfOperationalLanes": 1
+                  "numberOfOperationalLanes": 1,
+                  "sitImpactExtensionG": {
+                    "mdmLaneStatusCoded": "w2"
+                  }
                 },
                 "locationReference": {
                   "locPointLocation": {
@@ -627,7 +633,10 @@
                 },
                 "impact": {
                   "numberOfLanesRestricted": 2,
-                  "numberOfOperationalLanes": 1
+                  "numberOfOperationalLanes": 1,
+                  "sitImpactExtensionG": {
+                    "mdmLaneStatusCoded": "ou2xx"
+                  }
                 },
                 "locationReference": {
                   "locLinearLocation": {

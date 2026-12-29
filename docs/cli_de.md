@@ -3,7 +3,8 @@
 English: [Command-line converter](cli.md)
 
 `datex2convert` wandelt DATEX II v2 als XML in DATEX II v3.7 um, als XML oder JSON. Er ist eine
-dünne Hülle um das Go-Paket `importer` und verhält sich genau wie dieses.
+dünne Hülle um das Go-Paket `importer` und verhält sich genau wie dieses. Mit `-export` wandelt er
+v3.7 zurück in das MDM-Baustellenprofil, mit dem Paket `exporter`.
 
 ## Installieren
 
@@ -22,12 +23,15 @@ datex2convert [Optionen] [ein.xml ... | -]
 | `-config datei` | Importer-Konfiguration als JSON, dieselbe Form, die eine Feed-Konfiguration einbettet (siehe [Architektur](architecture_de.md#konfiguration)). |
 | `-profile name` | Eingabeprofil, überschreibt die Konfiguration: `datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00` oder `strategic-routing-01-00-00`. |
 | `-flag name=wert` | Import-Flag, überschreibt die Konfiguration; wiederholbar. Ein Wert, der kein gültiges JSON ist, gilt als String; ein Name allein heißt `true`. Siehe [Import-Flags](import-flags_de.md). |
+| `-on-error strategie` | Was ein Fehler bewirkt, überschreibt die Konfiguration: `fail` (Standard), `drop-situation` oder `drop-record` (siehe [Fehler](architecture_de.md#fehler)). |
 | `-output xml\|json` | Ausgabeformat, Standard `xml`. |
 | `-full` | Das vollständige DATEX-II-v3.7-Modell behalten, statt es auf das RTTI-Profil zu beschränken. |
 | `-gzip` | Die Ausgabe mit gzip komprimieren, auf der höchsten Stufe. Der Bericht bleibt unkomprimiert. |
 | `-o datei` | Ausgabedatei, Standard stdout. |
 | `-report datei` | Den Bericht als JSON in diese Datei schreiben statt als Text nach stderr. |
 | `-v` | Textbericht: auch Infos auflisten. |
+| `-export name` | Stattdessen v3.7 in dieses v2-Profil umwandeln: `mdm-baustellen-04-00-00`. Siehe [Export](#export). |
+| `-confidentiality wert` | Mit `-export`: die Vertraulichkeit von Situationen, die keine haben, zum Beispiel `noRestriction`. |
 
 Die Eingaben sind Dateien; `-` (einmal) liest stdin. Ohne Eingabe liest `datex2convert` stdin. Eine
 Eingabe darf gzip-komprimiert sein, auch auf stdin: `datex2convert` erkennt das an ihren ersten
@@ -73,6 +77,19 @@ führt jede davon als Warnung und unter „dropped“ auf:
 ```bash
 datex2convert -config feed.json -flag deduplicate-ids -o merged.xml today.xml update.xml
 ```
+
+## Export
+
+`-export` liest ein DATEX-II-v3.7-Dokument, XML oder JSON, und schreibt DATEX II v2 als XML im
+MDM-Baustellenprofil. Nur Baustellen und Sperrungen werden umgewandelt; der Bericht führt alles auf, was
+verloren geht (siehe [Export nach MDM Baustellen](export-mdm_de.md)):
+
+```bash
+datex2convert -export mdm-baustellen-04-00-00 -o roadworks-mdm.xml roadworks.json
+```
+
+`-on-error`, `-gzip`, `-o`, `-report` und `-v` wirken wie beim Import; `-config`, `-profile`, `-flag`,
+`-output` und `-full` gehen nicht zusammen mit `-export`.
 
 ## Bericht
 

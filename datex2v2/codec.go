@@ -27,3 +27,9 @@ func DecodeXML(r io.Reader) (*D2LogicalModel, []diag.Issue, error) {
 	}
 	return d.Model, issues, nil
 }
+
+// EncodeXML writes doc as a DATEX II v2 XML document. The issues list content that exists only in
+// JSON form and was dropped.
+func EncodeXML(w io.Writer, doc *D2LogicalModel) ([]diag.Issue, error) {
+	return registry.EncodeXML(w, &document{Model: doc})
+}

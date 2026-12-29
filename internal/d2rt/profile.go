@@ -229,6 +229,12 @@ func (w *profileWalker) count(v reflect.Value) int {
 			return 1
 		}
 		return 0
+	case reflect.String:
+		// The empty string is no literal of any enumeration: it is a value that is missing or that
+		// restricting removed.
+		if _, ok := v.Interface().(validator); ok && v.Len() == 0 {
+			return 0
+		}
 	default:
 	}
 	if isScalarKind(v.Kind()) || !empty(v) {
@@ -364,7 +370,7 @@ func (w *profileWalker) value(f *fieldMeta, v reflect.Value, member ProfileMembe
 		}
 		return w.leaf(v, member)
 	case kScalar:
-		if member.Enum != nil && f.enum {
+		if member.Enum != nil { // only enumerations have one
 			return w.enum(fmt.Sprint(v.Interface()), member)
 		}
 	}

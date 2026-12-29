@@ -1,0 +1,67 @@
+{
+  "issues": [
+    {
+      "code": "export.confidentiality",
+      "severity": "info",
+      "path": "payload/situation[1]/headerInformation/confidentiality",
+      "situationId": "example-1",
+      "message": "confidentiality noRestriction written, as configured: the situation has none"
+    },
+    {
+      "code": "export.lanes",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[1]/impact",
+      "situationId": "example-1",
+      "recordId": "example-1-works",
+      "message": "lane code \"2xo\" built from the lanes of the record; it does not describe the opposite direction"
+    },
+    {
+      "code": "export.lanes",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[2]",
+      "situationId": "example-1",
+      "recordId": "example-1-works_laneClosures",
+      "message": "no lane code written: the record does not say which of how many lanes are closed"
+    },
+    {
+      "code": "export.type",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[2]/roadOrCarriagewayOrLaneManagementType",
+      "situationId": "example-1",
+      "recordId": "example-1-works_laneClosures",
+      "message": "laneClosures written as other: the profile does not have the type or cannot limit it to vehicles"
+    },
+    {
+      "code": "export.action-plan",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[2]/actionPlanIdentifier",
+      "situationId": "example-1",
+      "recordId": "example-1-works_laneClosures",
+      "message": "the record has no action plan code; S1 (Sonstiges) written, as no other code fits"
+    },
+    {
+      "code": "export.action-plan",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[3]/actionPlanIdentifier",
+      "situationId": "example-1",
+      "recordId": "example-1-works_speedRestrictionInOperation",
+      "message": "the record has no action plan code; S1 (Sonstiges) written, as no other code fits"
+    },
+    {
+      "code": "export.version",
+      "severity": "info",
+      "path": "payload/situation[1]",
+      "situationId": "example-1",
+      "message": "version 3 given to the situation: the highest version of its records, as a v3.7 situation has none"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payloadPublication/situation/situationRecord/underTraffic",
+      "situationId": "example-1",
+      "recordId": "example-1-works",
+      "message": "d2:underTraffic is not allowed"
+    }
+  ],
+  "dropped": []
+}

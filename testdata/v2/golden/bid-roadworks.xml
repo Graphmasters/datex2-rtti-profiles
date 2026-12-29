@@ -25,6 +25,9 @@
       <sit:impact>
         <sit:numberOfLanesRestricted>1</sit:numberOfLanesRestricted>
         <sit:numberOfOperationalLanes>1</sit:numberOfOperationalLanes>
+        <sit:_impactExtension>
+          <laneStatusCoded xmlns="https://graphmasters.github.io/datex2-rtti-profiles/extension/mdm/1">wx</laneStatusCoded>
+        </sit:_impactExtension>
       </sit:impact>
       <sit:cause>
         <sit:causeDescription>

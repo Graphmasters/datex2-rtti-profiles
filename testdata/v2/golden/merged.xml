@@ -27,6 +27,9 @@
         <sit:numberOfOperationalLanes>2</sit:numberOfOperationalLanes>
         <sit:residualLaneWidth>2.75</sit:residualLaneWidth>
         <sit:residualRoadWidth>6.5</sit:residualRoadWidth>
+        <sit:_impactExtension>
+          <laneStatusCoded xmlns="https://graphmasters.github.io/datex2-rtti-profiles/extension/mdm/1">sluuu2xoors</laneStatusCoded>
+        </sit:_impactExtension>
       </sit:impact>
       <sit:generalPublicComment>
         <sit:comment>
@@ -235,6 +238,9 @@
       <sit:impact>
         <sit:numberOfLanesRestricted>0</sit:numberOfLanesRestricted>
         <sit:numberOfOperationalLanes>1</sit:numberOfOperationalLanes>
+        <sit:_impactExtension>
+          <laneStatusCoded xmlns="https://graphmasters.github.io/datex2-rtti-profiles/extension/mdm/1">w2</laneStatusCoded>
+        </sit:_impactExtension>
       </sit:impact>
       <sit:locationReference xsi:type="loc:PointLocation">
         <loc:pointByCoordinates>
@@ -342,6 +348,9 @@
       <sit:impact>
         <sit:numberOfLanesRestricted>2</sit:numberOfLanesRestricted>
         <sit:numberOfOperationalLanes>1</sit:numberOfOperationalLanes>
+        <sit:_impactExtension>
+          <laneStatusCoded xmlns="https://graphmasters.github.io/datex2-rtti-profiles/extension/mdm/1">ou2xx</laneStatusCoded>
+        </sit:_impactExtension>
       </sit:impact>
       <sit:locationReference xsi:type="loc:LinearLocation">
         <loc:supplementaryPositionalDescription>

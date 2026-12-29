@@ -12,6 +12,8 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
 	"github.com/Graphmasters/datex2-rtti-profiles/geo"
 	"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/loc"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/mdm"
 )
 
 // maxPlausibleWeight is the largest maxVehicleWeight taken as tonnes; larger values are most
@@ -19,11 +21,11 @@ import (
 const maxPlausibleWeight = 100
 
 // actionPlanOf returns the Abbildung 20 row of a record's action plan code under the MDM profile.
-func actionPlanOf(c *d2rt.MapCtx, s *datex2v2.OperatorAction) *actionPlan {
+func actionPlanOf(c *d2rt.MapCtx, s *datex2v2.OperatorAction) *mdm.ActionPlan {
 	if runOf(c).im.cfg.Profile != ProfileMDM || s.ActionPlanIdentifier == nil {
 		return nil
 	}
-	if p, ok := actionPlans[*s.ActionPlanIdentifier]; ok {
+	if p, ok := mdm.ActionPlans[*s.ActionPlanIdentifier]; ok {
 		return &p
 	}
 	return nil
@@ -233,13 +235,14 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 	if s.Impact != nil && s.Impact.ImpactExtension != nil {
 		ie = s.Impact.ImpactExtension.ImpactExtended
 	}
-	var lanes laneInfo
+	var lanes mdm.LaneInfo
 	known := false
 	if ie != nil {
 		c.Push("impact/impactExtension/impactExtended")
 		lanes, known = laneCode(c, ie.LaneStatusCoded)
 		if known {
 			applyLanes(c, d, lanes)
+			d.Impact.ImpactExtension = mdm.LaneCodeExtension(ie.LaneStatusCoded)
 			if ie.LanesRestricted != nil || len(ie.ClosedLanes) > 0 || ie.HardShoulderStatus != nil {
 				issuef(c, d2rt.CodeDroppedMember, diag.Info, "lanesRestricted, closedLanes and hardShoulderStatus dropped: the lane code gives the lanes")
 			}
@@ -252,7 +255,7 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 	if run.summary {
 		return
 	}
-	drivable := !known || lanes.drivable
+	drivable := !known || lanes.Drivable
 	status := datex2v3.Ext[datex2v3.OperatorActionStatusEnum]{}
 	if oa, ok := dst.Interface().(datex2v3.OperatorActionG); ok {
 		status = oa.OperatorActionBase().OperatorActionStatus
@@ -261,7 +264,7 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 	// record is about the closed lanes: then it keeps the lanes with a number.
 	derive := func(suffix string, keepLanes bool) datex2v3.SituationRecord {
 		issuef(c, CodeDerived, diag.Info, "derived record %s_%s", d.ID, suffix)
-		loc := withoutLanes(d.LocationReference)
+		loc := loc.WithoutLanes(d.LocationReference)
 		if keepLanes {
 			loc = numberedLanes(d.LocationReference)
 		}
@@ -269,7 +272,7 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 			ID: d.ID + "_" + suffix, Version: d.Version,
 			SituationRecordCreationTime: d.SituationRecordCreationTime, SituationRecordVersionTime: d.SituationRecordVersionTime,
 			ProbabilityOfOccurrence: d.ProbabilityOfOccurrence,
-			Source:                  clone(d.Source), Validity: clone(d.Validity), LocationReference: loc,
+			Source:                  d2rt.Clone(d.Source), Validity: d2rt.Clone(d.Validity), LocationReference: loc,
 			Cause: managedCause(d.ID, d.Version),
 		}
 	}
@@ -289,17 +292,17 @@ func mdmRecord(c *d2rt.MapCtx, src, dst reflect.Value) {
 	// Closed lanes: the RTTI reference profile publishes them as a record of their own, laneClosures,
 	// or roadClosed when no lane of the travel direction stays open. Publishers often have that
 	// record already, naming this one as its cause; then none is derived.
-	if known && len(lanes.closed) > 0 && !isClosure(dst) && !run.closureCauses[d.ID] {
-		if lanes.operational == 0 {
+	if known && len(lanes.Closed) > 0 && !isClosure(dst) && !run.closureCauses[d.ID] {
+		if lanes.Operational == 0 {
 			laneManagement(datex2v3.RoadOrCarriagewayOrLaneManagementTypeRoadClosed, nil)
 		} else {
 			management(datex2v3.RoadOrCarriagewayOrLaneManagementTypeLaneClosures, nil, true)
 		}
 	}
-	if known && lanes.alternating && !isLaneManagement(dst, datex2v3.RoadOrCarriagewayOrLaneManagementTypeSingleAlternateLineTraffic) {
+	if known && lanes.Alternating && !isLaneManagement(dst, datex2v3.RoadOrCarriagewayOrLaneManagementTypeSingleAlternateLineTraffic) {
 		laneManagement(datex2v3.RoadOrCarriagewayOrLaneManagementTypeSingleAlternateLineTraffic, nil)
 	}
-	if known && lanes.contraflow && !isLaneManagement(dst, datex2v3.RoadOrCarriagewayOrLaneManagementTypeContraflow) {
+	if known && lanes.Contraflow && !isLaneManagement(dst, datex2v3.RoadOrCarriagewayOrLaneManagementTypeContraflow) {
 		laneManagement(datex2v3.RoadOrCarriagewayOrLaneManagementTypeContraflow, nil)
 	}
 	if ie != nil {
@@ -409,34 +412,34 @@ func closureCausesOf(s *datex2v2.Situation) map[string]bool {
 }
 
 // laneCode decodes a lane code and reports why it cannot be.
-func laneCode(c *d2rt.MapCtx, code string) (laneInfo, bool) {
+func laneCode(c *d2rt.MapCtx, code string) (mdm.LaneInfo, bool) {
 	c.Push("laneStatusCoded")
 	defer c.Pop()
-	info, ok, err := decodeLanes(code)
-	var se *laneSymbolError
+	info, ok, err := mdm.DecodeLanes(code)
+	var se *mdm.LaneSymbolError
 	switch {
 	case errors.As(err, &se):
 		issuef(c, CodeLaneSymbol, diag.Error, "%v", err)
 	case err != nil:
 		issuef(c, CodeLanes, diag.Error, "%v", err)
 	case ok:
-		issuef(c, d2rt.CodeDroppedMember, diag.Info, "laneStatusCoded %q decoded into lane counts and lane numbers; the code itself is dropped", code)
+		issuef(c, CodeLaneCode, diag.Info, "laneStatusCoded %q decoded into lane counts and lane numbers; the code itself is kept in the impact extension", code)
 	}
 	return info, ok
 }
 
 // applyLanes writes decoded lanes into the impact and the main carriageway of a record.
-func applyLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l laneInfo) {
+func applyLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l mdm.LaneInfo) {
 	if d.Impact == nil {
 		d.Impact = &datex2v3.Impact{}
 	}
 	if d.Impact.NumberOfLanesRestricted == nil {
-		d.Impact.NumberOfLanesRestricted = datex2v3.Ptr(len(l.closed))
+		d.Impact.NumberOfLanesRestricted = datex2v3.Ptr(len(l.Closed))
 	}
 	if d.Impact.NumberOfOperationalLanes == nil {
-		d.Impact.NumberOfOperationalLanes = datex2v3.Ptr(l.operational)
+		d.Impact.NumberOfOperationalLanes = datex2v3.Ptr(l.Operational)
 	}
-	if l.original == 0 && len(l.closed) == 0 && !l.shoulderClosed {
+	if l.Original == 0 && len(l.Closed) == 0 && !l.ShoulderClosed {
 		return // nothing for the carriageway
 	}
 	markLanes(c, d, l, "lane numbers")
@@ -444,24 +447,24 @@ func applyLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l laneInfo) {
 
 // markLanes writes the original number of lanes and the closed lanes of l on the main carriageway
 // of each road location of a record; what names them in the issue when the record has none.
-func markLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l laneInfo, what string) {
-	locs := networkLocations(d.LocationReference)
+func markLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, l mdm.LaneInfo, what string) {
+	locs := loc.NetworkLocations(d.LocationReference)
 	if len(locs) == 0 {
 		issuef(c, d2rt.CodeDroppedMember, diag.Info, "%s dropped: the record has no road location", what)
 		return
 	}
 	for _, loc := range locs {
 		cw := mainCarriageway(loc)
-		if cw.OriginalNumberOfLanes == nil && l.original > 0 {
-			cw.OriginalNumberOfLanes = datex2v3.Ptr(l.original)
+		if cw.OriginalNumberOfLanes == nil && l.Original > 0 {
+			cw.OriginalNumberOfLanes = datex2v3.Ptr(l.Original)
 		}
 		if len(cw.Lane) > 0 {
 			continue
 		}
-		for _, n := range l.closed {
+		for _, n := range l.Closed {
 			cw.Lane = append(cw.Lane, datex2v3.Lane{LaneNumber: datex2v3.Ptr(n)})
 		}
-		if l.shoulderClosed {
+		if l.ShoulderClosed {
 			cw.Lane = append(cw.Lane, datex2v3.Lane{LaneUsage: datex2v3.E(datex2v3.LaneHardShoulder)})
 		}
 	}
@@ -494,7 +497,7 @@ func lanesWithoutCode(c *d2rt.MapCtx, d *datex2v3.SituationRecord, ie *datex2v2.
 	case len(ie.ClosedLanes) > 0 || restricted:
 		issuef(c, d2rt.CodeDroppedMember, diag.Warning, "hardShoulderStatus closed dropped: other lanes are closed too, and a hard shoulder lane alone would say that only it is closed")
 	default:
-		markLanes(c, d, laneInfo{shoulderClosed: true}, "hard shoulder")
+		markLanes(c, d, mdm.LaneInfo{ShoulderClosed: true}, "hard shoulder")
 	}
 }
 
@@ -552,7 +555,7 @@ func overallSituation(c *d2rt.MapCtx, src, dst reflect.Value) {
 			if _, ok := r.(*datex2v3.ReroutingManagement); ok || derivedFrom(r) != "" {
 				continue // a derived record repeats its source's location; a rerouting record's is the route or the others'
 			}
-			ref := withoutLanes(r.SituationRecordBase().LocationReference)
+			ref := loc.WithoutLanes(r.SituationRecordBase().LocationReference)
 			if l, ok := ref.(datex2v3.LocationG); ok && hasGeometry(l) {
 				records++
 				if first == nil {
@@ -572,7 +575,7 @@ func overallSituation(c *d2rt.MapCtx, src, dst reflect.Value) {
 		if len(locs) > 0 {
 			issuef(c, CodeSummary, diag.Info, "the location of the overall situation is built from the locations of %d records", records)
 			if name, number := roadOf(run, o); name != "" || number != "" {
-				for _, nl := range networkLocations(rb.LocationReference) {
+				for _, nl := range loc.NetworkLocations(rb.LocationReference) {
 					if nl.SupplementaryPositionalDescription == nil {
 						nl.SupplementaryPositionalDescription = &datex2v3.SupplementaryPositionalDescription{}
 					}
@@ -610,16 +613,14 @@ func roadOf(run *Run, r datex2v2.SituationRecordG) (name, number string) {
 	return name, number
 }
 
-// withoutLanes returns a copy of a location without the lanes of its carriageways: a record
-// derived from another one, and the situation summary, apply to the whole carriageway.
 // appendDistinct appends the locations whose place locs does not hold yet: records of one
 // situation often share a location. Two locations are in the same place when they differ at most
 // in their supplementary positional description (carriageway, lanes, road information); the first
 // is kept.
 func appendDistinct(locs []datex2v3.LocationG, add ...datex2v3.LocationG) []datex2v3.LocationG {
 	place := func(l datex2v3.LocationG) datex2v3.LocationG {
-		l = clone(l)
-		for _, nl := range networkLocations(l) {
+		l = d2rt.Clone(l)
+		for _, nl := range loc.NetworkLocations(l) {
 			nl.SupplementaryPositionalDescription = nil
 		}
 		return l
@@ -633,24 +634,12 @@ func appendDistinct(locs []datex2v3.LocationG, add ...datex2v3.LocationG) []date
 	return locs
 }
 
-func withoutLanes(l datex2v3.LocationReferenceG) datex2v3.LocationReferenceG {
-	l = clone(l)
-	for _, nl := range networkLocations(l) {
-		if spd := nl.SupplementaryPositionalDescription; spd != nil {
-			for i := range spd.Carriageway {
-				spd.Carriageway[i].Lane = nil
-			}
-		}
-	}
-	return l
-}
-
 // numberedLanes returns a copy of the location that keeps only the lanes with a lane number. A lane
 // closure names the closed lanes of the travel direction; a closed hard shoulder stays on the
 // source record.
 func numberedLanes(l datex2v3.LocationReferenceG) datex2v3.LocationReferenceG {
-	l = clone(l)
-	for _, nl := range networkLocations(l) {
+	l = d2rt.Clone(l)
+	for _, nl := range loc.NetworkLocations(l) {
 		if spd := nl.SupplementaryPositionalDescription; spd != nil {
 			for i := range spd.Carriageway {
 				spd.Carriageway[i].Lane = slices.DeleteFunc(spd.Carriageway[i].Lane, func(ln datex2v3.Lane) bool { return ln.LaneNumber == nil })

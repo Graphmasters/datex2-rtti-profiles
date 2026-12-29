@@ -2,9 +2,13 @@
 // Inputs may be gzip-compressed; the converter recognises them by their first bytes.
 //
 //	datex2convert [-config feed.json] [-profile mdm-baustellen-04-00-00] [-flag source-crs=EPSG:25832]...
-//	              [-output xml|json] [-full] [-gzip] [-report report.json] [-v] [-o out.xml] [in.xml ... | -]
+//	              [-on-error fail|drop-situation|drop-record] [-output xml|json] [-full] [-gzip] [-report report.json] [-v] [-o out.xml] [in.xml ... | -]
 //
-// It is a thin wrapper around the importer package and behaves exactly like it. Several input
+// With -export it converts the other way, DATEX II v3.7 XML or JSON into a national v2 profile:
+//
+//	datex2convert -export mdm-baustellen-04-00-00 [-confidentiality noRestriction] [-on-error ...] [-gzip] [-report report.json] [-v] [-o out.xml] [in.xml | in.json | -]
+//
+// It is a thin wrapper around the packages importer and exporter and behaves exactly like them. Several input
 // files are combined into one publication (importer.ImportAll); situation and record ids must be
 // unique across them unless flag deduplicate-ids is set, which keeps the first. The output is
 // restricted to the RTTI profile unless -full is given; -gzip compresses it. The report goes to
@@ -30,6 +34,7 @@ import (
 
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
+	"github.com/Graphmasters/datex2-rtti-profiles/exporter"
 	"github.com/Graphmasters/datex2-rtti-profiles/importer"
 )
 
@@ -69,10 +74,11 @@ func (f flagValues) Set(s string) error {
 }
 
 type options struct {
-	config, profile, output, report, out string
-	full, gzip, verbose                  bool
-	flags                                flagValues
-	inputs                               []string
+	config, profile, onError, output, report, out string
+	export, confidentiality                       string
+	full, gzip, verbose                           bool
+	flags                                         flagValues
+	inputs                                        []string
 }
 
 // console writes messages to stderr. It keeps the first write error: there is nowhere left to
@@ -94,16 +100,19 @@ func parseArgs(args []string, stderr io.Writer) (options, error) {
 	fs.SetOutput(stderr)
 	fs.StringVar(&o.config, "config", "", "importer configuration (JSON), the same shape a feed configuration embeds")
 	fs.StringVar(&o.profile, "profile", "", "input profile, overrides the configuration: "+profileList())
+	fs.StringVar(&o.onError, "on-error", "", "what an error does, overrides the configuration: fail (default), drop-situation or drop-record")
 	fs.Var(o.flags, "flag", "import flag name=value, repeatable; a value that is not JSON is a string, a bare name is true")
 	fs.StringVar(&o.output, "output", "xml", "output format: xml or json")
 	fs.BoolVar(&o.full, "full", false, "keep the full DATEX II v3.7 model instead of the RTTI profile")
+	fs.StringVar(&o.export, "export", "", "convert DATEX II v3.7, XML or JSON, into this v2 profile instead: "+exportProfileList())
+	fs.StringVar(&o.confidentiality, "confidentiality", "", "with -export: the confidentiality of situations that have none, for example noRestriction")
 	fs.BoolVar(&o.gzip, "gzip", false, "compress the output with gzip; the report stays uncompressed")
 	fs.StringVar(&o.report, "report", "", "write the report as JSON to this file instead of text to stderr")
 	fs.BoolVar(&o.verbose, "v", false, "text report: list info issues too")
 	fs.StringVar(&o.out, "o", "", "output file (default stdout)")
 	fs.Usage = func() {
 		msg := &console{w: stderr}
-		msg.printf("usage: datex2convert [options] [in.xml ... | -]\n\nConverts DATEX II v2 XML, plain or gzip-compressed, into DATEX II v3.7. Several inputs become one publication.\n\n")
+		msg.printf("usage: datex2convert [options] [in.xml ... | -]\n\nConverts DATEX II v2 XML, plain or gzip-compressed, into DATEX II v3.7. Several inputs become one publication.\nWith -export: converts one DATEX II v3.7 document into DATEX II v2 XML of a national profile.\n\n")
 		fs.PrintDefaults()
 		msg.printf("\nimport flags:\n")
 		for _, s := range importer.Builtin().Specs() {
@@ -129,7 +138,36 @@ func parseArgs(args []string, stderr io.Writer) (options, error) {
 	if o.output != "xml" && o.output != "json" {
 		return o, fmt.Errorf("-output must be xml or json, not %q", o.output)
 	}
-	return o, nil
+	return o, checkExport(fs, o)
+}
+
+// checkExport reports options that do not go together with -export, or not without it.
+func checkExport(fs *flag.FlagSet, o options) error {
+	if o.export == "" {
+		if o.confidentiality != "" {
+			return errors.New("-confidentiality goes with -export")
+		}
+		return nil
+	}
+	var err error
+	fs.Visit(func(f *flag.Flag) {
+		switch f.Name {
+		case "config", "profile", "flag", "output", "full":
+			err = fmt.Errorf("-%s does not go with -export", f.Name)
+		}
+	})
+	if err == nil && len(o.inputs) > 1 {
+		err = errors.New("-export converts one input")
+	}
+	return err
+}
+
+func exportProfileList() string {
+	var s []string
+	for _, p := range exporter.Profiles() {
+		s = append(s, string(p))
+	}
+	return strings.Join(s, ", ")
 }
 
 func profileList() string {
@@ -154,6 +192,9 @@ func (o options) importerConfig() (importer.Config, error) {
 	if o.profile != "" {
 		cfg.Profile = importer.Profile(o.profile)
 	}
+	if o.onError != "" {
+		cfg.OnError = importer.ErrorPolicy(o.onError)
+	}
 	if len(o.flags) > 0 && cfg.Flags == nil {
 		cfg.Flags = map[string]json.RawMessage{}
 	}
@@ -172,6 +213,9 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	if err != nil {
 		msg.printf("datex2convert: %v\n", err)
 		return exitUsage
+	}
+	if o.export != "" {
+		return runExport(o, stdin, stdout, stderr)
 	}
 	cfg, err := o.importerConfig()
 	if err != nil {
@@ -219,23 +263,29 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	}
 
 	payload, rep, importErr := im.ImportAll(ctx, sources...)
-	var out bytes.Buffer
-	var data []byte
-	if importErr == nil {
-		var encIssues []diag.Issue
+	return finish(o, rep, importErr, func(w io.Writer) ([]diag.Issue, error) {
 		if o.output == "json" {
-			encIssues, err = datex2v3.EncodeJSON(&out, payload)
-		} else {
-			encIssues, err = datex2v3.EncodeXML(&out, payload)
+			return datex2v3.EncodeJSON(w, payload)
 		}
-		rep.Add(encIssues...)
+		return datex2v3.EncodeXML(w, payload)
+	}, stdout, stderr)
+}
+
+// finish encodes the result of a conversion that did not fail and writes the report and the output.
+func finish(o options, rep *diag.Report, failure error, encode func(io.Writer) ([]diag.Issue, error), stdout, stderr io.Writer) int {
+	msg := &console{w: stderr}
+	var data []byte
+	if failure == nil {
+		var out bytes.Buffer
+		issues, err := encode(&out)
+		rep.Add(issues...)
 		data = out.Bytes()
 		switch {
 		case err != nil:
-			importErr = fmt.Errorf("encode: %w", err)
+			failure = fmt.Errorf("encode: %w", err)
 		case o.gzip:
 			if data, err = gzipBytes(data); err != nil {
-				importErr = fmt.Errorf("gzip: %w", err)
+				failure = fmt.Errorf("gzip: %w", err)
 			}
 		}
 	}
@@ -243,8 +293,8 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		msg.printf("datex2convert: report: %v\n", err)
 		return exitUsage
 	}
-	if importErr != nil {
-		msg.printf("datex2convert: %v\n", importErr)
+	if failure != nil {
+		msg.printf("datex2convert: %v\n", failure)
 		return exitFailed
 	}
 	if err := writeOutput(o.out, data, stdout); err != nil {

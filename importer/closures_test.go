@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/loc"
 )
 
 // laneWorks is a works record with an MDM lane code.
@@ -35,7 +36,7 @@ func closureRecord(id, typ, cause, code string) string {
 // closureLanes returns the lane numbers of a record's location.
 func closureLanes(r datex2v3.SituationRecordG) []int {
 	var out []int
-	for _, nl := range networkLocations(r.SituationRecordBase().LocationReference) {
+	for _, nl := range loc.NetworkLocations(r.SituationRecordBase().LocationReference) {
 		if spd := nl.SupplementaryPositionalDescription; spd != nil {
 			for _, cw := range spd.Carriageway {
 				for _, l := range cw.Lane {
@@ -52,7 +53,7 @@ func closureLanes(r datex2v3.SituationRecordG) []int {
 // laneUsages counts the lanes of a record's location that have a laneUsage.
 func laneUsages(r datex2v3.SituationRecordG) int {
 	n := 0
-	for _, nl := range networkLocations(r.SituationRecordBase().LocationReference) {
+	for _, nl := range loc.NetworkLocations(r.SituationRecordBase().LocationReference) {
 		if spd := nl.SupplementaryPositionalDescription; spd != nil {
 			for _, cw := range spd.Carriageway {
 				for _, l := range cw.Lane {

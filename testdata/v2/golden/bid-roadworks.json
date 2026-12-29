@@ -53,7 +53,10 @@
                 },
                 "impact": {
                   "numberOfLanesRestricted": 1,
-                  "numberOfOperationalLanes": 1
+                  "numberOfOperationalLanes": 1,
+                  "sitImpactExtensionG": {
+                    "mdmLaneStatusCoded": "wx"
+                  }
                 },
                 "cause": {
                   "causeDescription": {

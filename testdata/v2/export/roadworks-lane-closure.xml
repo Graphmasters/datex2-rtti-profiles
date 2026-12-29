@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<d2:d2LogicalModel xmlns:d2="http://datex2.eu/schema/2/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" modelBaseVersion="2" extensionName="Baustellen" extensionVersion="04-00-00">
+  <d2:exchange>
+    <d2:supplierIdentification>
+      <d2:country>de</d2:country>
+      <d2:nationalIdentifier>EXAMPLE-ROAD-AUTHORITY</d2:nationalIdentifier>
+    </d2:supplierIdentification>
+  </d2:exchange>
+  <d2:payloadPublication xsi:type="d2:SituationPublication" lang="en">
+    <d2:publicationTime>2026-12-01T08:00:00Z</d2:publicationTime>
+    <d2:publicationCreator>
+      <d2:country>de</d2:country>
+      <d2:nationalIdentifier>EXAMPLE-ROAD-AUTHORITY</d2:nationalIdentifier>
+    </d2:publicationCreator>
+    <d2:situation id="example-1" version="3">
+      <d2:situationVersionTime>2026-12-01T07:55:00Z</d2:situationVersionTime>
+      <d2:headerInformation>
+        <d2:confidentiality>noRestriction</d2:confidentiality>
+        <d2:informationStatus>real</d2:informationStatus>
+      </d2:headerInformation>
+      <d2:situationRecord xsi:type="d2:MaintenanceWorks" id="example-1-works" version="3">
+        <d2:situationRecordCreationTime>2026-11-20T10:00:00Z</d2:situationRecordCreationTime>
+        <d2:situationRecordVersionTime>2026-12-01T07:55:00Z</d2:situationRecordVersionTime>
+        <d2:probabilityOfOccurrence>certain</d2:probabilityOfOccurrence>
+        <d2:severity>medium</d2:severity>
+        <d2:validity>
+          <d2:validityStatus>definedByValidityTimeSpec</d2:validityStatus>
+          <d2:validityTimeSpecification>
+            <d2:overallStartTime>2026-12-07T20:00:00+01:00</d2:overallStartTime>
+            <d2:overallEndTime>2026-12-12T05:00:00+01:00</d2:overallEndTime>
+            <d2:validPeriod>
+              <d2:recurringTimePeriodOfDay xsi:type="d2:TimePeriodByHour">
+                <d2:startTimeOfPeriod>20:00:00</d2:startTimeOfPeriod>
+                <d2:endTimeOfPeriod>05:00:00</d2:endTimeOfPeriod>
+              </d2:recurringTimePeriodOfDay>
+              <d2:recurringDayWeekMonthPeriod>
+                <d2:applicableDay>monday</d2:applicableDay>
+                <d2:applicableDay>tuesday</d2:applicableDay>
+                <d2:applicableDay>wednesday</d2:applicableDay>
+                <d2:applicableDay>thursday</d2:applicableDay>
+              </d2:recurringDayWeekMonthPeriod>
+            </d2:validPeriod>
+          </d2:validityTimeSpecification>
+        </d2:validity>
+        <d2:impact>
+          <d2:residualRoadWidth>3.25</d2:residualRoadWidth>
+          <d2:impactExtension>
+            <d2:impactExtended>
+              <d2:laneStatusCoded>2xo</d2:laneStatusCoded>
+            </d2:impactExtended>
+          </d2:impactExtension>
+        </d2:impact>
+        <d2:generalPublicComment>
+          <d2:comment>
+            <d2:values>
+              <d2:value lang="en">Resurfacing between Example North and Example South</d2:value>
+            </d2:values>
+          </d2:comment>
+          <d2:commentExtension>
+            <d2:commentExtended>
+              <d2:commentType2>roadworksName</d2:commentType2>
+            </d2:commentExtended>
+          </d2:commentExtension>
+        </d2:generalPublicComment>
+        <d2:groupOfLocations xsi:type="d2:Linear">
+          <d2:supplementaryPositionalDescription>
+            <d2:affectedCarriagewayAndLanes>
+              <d2:carriageway>mainCarriageway</d2:carriageway>
+              <d2:lengthAffected>2400</d2:lengthAffected>
+            </d2:affectedCarriagewayAndLanes>
+          </d2:supplementaryPositionalDescription>
+          <d2:linearExtension>
+            <d2:linearExtended>
+              <d2:gmlLineString>
+                <d2:srsName>EPSG:4326</d2:srsName>
+                <d2:posList>52.3701 9.7302 52.3815 9.7419 52.3902 9.7551</d2:posList>
+                <d2:roadInformation>
+                  <d2:directionRelativeOnLinearSection>aligned</d2:directionRelativeOnLinearSection>
+                  <d2:roadNumber>A99</d2:roadNumber>
+                </d2:roadInformation>
+              </d2:gmlLineString>
+            </d2:linearExtended>
+          </d2:linearExtension>
+        </d2:groupOfLocations>
+        <d2:actionPlanIdentifier>F2</d2:actionPlanIdentifier>
+        <d2:operatorActionStatus>approved</d2:operatorActionStatus>
+        <d2:roadworksDuration>shortTerm</d2:roadworksDuration>
+        <d2:urgentRoadworks>false</d2:urgentRoadworks>
+        <d2:roadMaintenanceType>resurfacingWork</d2:roadMaintenanceType>
+      </d2:situationRecord>
+      <d2:situationRecord xsi:type="d2:RoadOrCarriagewayOrLaneManagement" id="example-1-works_laneClosures" version="3">
+        <d2:situationRecordCreationTime>2026-11-20T10:00:00Z</d2:situationRecordCreationTime>
+        <d2:situationRecordVersionTime>2026-12-01T07:55:00Z</d2:situationRecordVersionTime>
+        <d2:probabilityOfOccurrence>certain</d2:probabilityOfOccurrence>
+        <d2:validity>
+          <d2:validityStatus>definedByValidityTimeSpec</d2:validityStatus>
+          <d2:validityTimeSpecification>
+            <d2:overallStartTime>2026-12-07T20:00:00+01:00</d2:overallStartTime>
+            <d2:overallEndTime>2026-12-12T05:00:00+01:00</d2:overallEndTime>
+          </d2:validityTimeSpecification>
+        </d2:validity>
+        <d2:cause xsi:type="d2:ManagedCause">
+          <d2:managedCause id="example-1-works" version="3" targetClass="SituationRecord" />
+        </d2:cause>
+        <d2:groupOfLocations xsi:type="d2:Linear">
+          <d2:linearExtension>
+            <d2:linearExtended>
+              <d2:gmlLineString>
+                <d2:srsName>EPSG:4326</d2:srsName>
+                <d2:posList>52.3701 9.7302 52.3815 9.7419 52.3902 9.7551</d2:posList>
+              </d2:gmlLineString>
+            </d2:linearExtended>
+          </d2:linearExtension>
+        </d2:groupOfLocations>
+        <d2:actionPlanIdentifier>S1</d2:actionPlanIdentifier>
+        <d2:complianceOption>mandatory</d2:complianceOption>
+        <d2:roadOrCarriagewayOrLaneManagementType>other</d2:roadOrCarriagewayOrLaneManagementType>
+      </d2:situationRecord>
+      <d2:situationRecord xsi:type="d2:SpeedManagement" id="example-1-works_speedRestrictionInOperation" version="3">
+        <d2:situationRecordCreationTime>2026-11-20T10:00:00Z</d2:situationRecordCreationTime>
+        <d2:situationRecordVersionTime>2026-12-01T07:55:00Z</d2:situationRecordVersionTime>
+        <d2:probabilityOfOccurrence>certain</d2:probabilityOfOccurrence>
+        <d2:validity>
+          <d2:validityStatus>definedByValidityTimeSpec</d2:validityStatus>
+          <d2:validityTimeSpecification>
+            <d2:overallStartTime>2026-12-07T20:00:00+01:00</d2:overallStartTime>
+            <d2:overallEndTime>2026-12-12T05:00:00+01:00</d2:overallEndTime>
+          </d2:validityTimeSpecification>
+        </d2:validity>
+        <d2:cause xsi:type="d2:ManagedCause">
+          <d2:managedCause id="example-1-works" version="3" targetClass="SituationRecord" />
+        </d2:cause>
+        <d2:groupOfLocations xsi:type="d2:Linear">
+          <d2:linearExtension>
+            <d2:linearExtended>
+              <d2:gmlLineString>
+                <d2:srsName>EPSG:4326</d2:srsName>
+                <d2:posList>52.3701 9.7302 52.3815 9.7419 52.3902 9.7551</d2:posList>
+              </d2:gmlLineString>
+            </d2:linearExtended>
+          </d2:linearExtension>
+        </d2:groupOfLocations>
+        <d2:actionPlanIdentifier>S1</d2:actionPlanIdentifier>
+        <d2:complianceOption>mandatory</d2:complianceOption>
+        <d2:speedManagementType>speedRestrictionInOperation</d2:speedManagementType>
+        <d2:temporarySpeedLimit>60</d2:temporarySpeedLimit>
+      </d2:situationRecord>
+    </d2:situation>
+  </d2:payloadPublication>
+</d2:d2LogicalModel>

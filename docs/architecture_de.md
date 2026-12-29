@@ -3,7 +3,8 @@
 English: [Architecture](architecture.md)
 
 Das Go-Modul `github.com/Graphmasters/datex2-rtti-profiles` liest DATEX II v2, wandelt es in
-DATEX II v3.7 um und schreibt v3.7 als XML oder JSON. Diese Seite zeigt seine Pakete und die
+DATEX II v3.7 um und schreibt v3.7 als XML oder JSON. Für Baustellen und Sperrungen gibt es auch den
+Rückweg ([Export nach MDM Baustellen](export-mdm_de.md)). Diese Seite zeigt seine Pakete und die
 Schritte eines Imports.
 
 ## Pakete
@@ -12,8 +13,9 @@ Schritte eines Imports.
 flowchart LR
   cli["cmd/datex2convert<br/>Kommandozeilen-Konverter"]
   importer["importer<br/>Konfiguration, Flags, Regeln, Ablauf"]
-  v2["datex2v2<br/>v2-Vereinigung, nur lesen"]
-  v2profile["datex2v2/profile<br/>v2-Profiltabellen, Check"]
+  exporter["exporter<br/>v3.7 nach MDM Baustellen: Regeln, Verluste"]
+  v2["datex2v2<br/>v2-Vereinigung, XML"]
+  v2profile["datex2v2/profile<br/>v2-Profiltabellen, Check und Restrict"]
   v3["datex2v3<br/>v3.7-Modell, XML und JSON"]
   rtti["datex2v3/rtti<br/>RTTI-Profil, Restrict und Check"]
   geo["geo<br/>srsName, UTM nach Breite und Länge"]
@@ -21,6 +23,12 @@ flowchart LR
   rt["internal/d2rt<br/>Codecs, Mapper, Profilprüfung"]
   cli --> importer
   cli --> v3
+  cli --> exporter
+  exporter --> v2
+  exporter --> v2profile
+  exporter --> v3
+  exporter --> geo
+  exporter --> rt
   importer --> v2
   importer --> v2profile
   importer --> v3
@@ -40,13 +48,15 @@ flowchart LR
 |---|---|
 | `datex2v3` | Go-Structs für das Situationsmodell von DATEX II v3.7 (Namensräume `com`, `comx`, `sit`, `loc`, `locx`, `rer`), XML-Decoder und -Encoder mit festen Namensraumpräfixen, JSON-Decoder und -Encoder. Erzeugt aus dem vollständigen v3.7-Modell, exportiert aus dem Webtool. |
 | `datex2v3/rtti` | Das Profil `rtti-situation-v3.7` als Tabelle: `Restrict` entfernt, was das Profil nicht erlaubt, `Check` meldet es. |
-| `datex2v2` | Go-Structs für DATEX II v2: das Vanilla-Modell plus die typisierten Erweiterungen der deutschen Profile, als eine Vereinigung. Nur ein XML-Decoder. |
-| `datex2v2/profile` | Eine Tabelle je v2-Profil (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`), jede mit der DATEX-II-Version, die ihr Schema nennt: `Check` meldet, was ein Dokument über sein Profil hinaus enthält, `BaseVersion` nennt die Version. |
+| `datex2v2` | Go-Structs für DATEX II v2: das Vanilla-Modell plus die typisierten Erweiterungen der deutschen Profile, als eine Vereinigung. XML-Decoder und -Encoder. |
+| `datex2v2/profile` | Eine Tabelle je v2-Profil (`datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00`), jede mit der DATEX-II-Version, die ihr Schema nennt: `Check` meldet, was ein Dokument über sein Profil hinaus enthält, `Restrict` entfernt es, `BaseVersion` nennt die Version. |
 | `importer` | Der Import von v2 nach v3.7: Konfiguration, Flag-Registry, Umwandlungsregeln, Ablauf. |
+| `exporter` | Der Export von v3.7 nach v2 für Baustellen und Sperrungen ([Export nach MDM Baustellen](export-mdm_de.md)). |
 | `diag` | `Issue` (Code, Schwere, Pfad, Situations- und Meldungs-ID, Text), `Report`. |
 | `geo` | Liest GML-`srsName`-Werte und rechnet UTM-Koordinaten (Zonen auf ETRS89 und WGS84) in Breite und Länge um. |
 | `cmd/datex2convert` | Der [Kommandozeilen-Konverter](cli_de.md). |
 | `internal/d2rt` | Die Laufzeit, die die erzeugten Pakete teilen: XML- und JSON-Codecs, gesteuert über Struct-Tags, der Mapper, der v2 über die Namen nach v3.7 kopiert, und die Prüfung, die ein Dokument gegen eine Profiltabelle prüft oder auf sie beschränkt. |
+| `internal/mdm` | Was Importer und Exporter zu MDM Baustellen teilen: die Maßnahmencodes, der Fahrstreifencode und die Erweiterung, die ihn mitführt. `internal/loc` enthält die gemeinsamen Hilfen für Orte in v3.7. |
 | `internal/gen` | Der Code-Generator: liest XML Schema und JSON Schema, schreibt die Modellpakete, die Profiltabellen und die Diagramme der Modellseiten. |
 
 Die Modellpakete sind erzeugt und passen deshalb immer zu den Schemas. Ein Test erzeugt sie neu und
@@ -66,7 +76,7 @@ flowchart TD
   convert --> merge["zu einer Publikation zusammenführen"]
   merge --> derivedIDs["IDs abgeleiteter Meldungen eindeutig"]
   derivedIDs --> waive1["Ausnahmen (Waiver)"]
-  waive1 --> policy["on-error drop-situation: Situationen mit Fehlern weglassen"]
+  waive1 --> policy["on-error drop-situation oder drop-record: Situationen oder Meldungen mit Fehlern weglassen"]
   policy --> converted["Flags der Stufe Converted"]
   converted --> restrict["auf das RTTI-Profil beschränken (außer vollständiges Modell)"]
   restrict --> waive2["Ausnahmen (Waiver)"]
@@ -76,8 +86,8 @@ flowchart TD
 ```
 
 Jeder Schritt schreibt seine Befunde in einen gemeinsamen Bericht. Ein Befund hat eine Schwere: Ein
-**Fehler** lässt den Import fehlschlagen (oder entfernt mit `on-error` `drop-situation` seine
-Situation), eine **Warnung** kennzeichnet geänderte oder verworfene Inhalte, eine **Info**
+**Fehler** lässt den Import fehlschlagen (oder entfernt mit [`on-error`](#fehler) seine Situation
+oder Meldung), eine **Warnung** kennzeichnet geänderte oder verworfene Inhalte, eine **Info**
 dokumentiert eine Entscheidung. Bei mehreren Eingaben nennt jeder Befund seine Eingabe.
 
 Der Importer ist streng: Was er nicht umwandeln kann, ist ein Fehler und wird nie stillschweigend
@@ -103,10 +113,25 @@ seine eigene Feed-Konfiguration ein:
 | `format` | `datex2-v2-xml` (Standard) |
 | `profile` | `datex2-v2.3`, `mdm-baustellen-04-00-00`, `mdm-verkehrsmeldungen-01-00-00`, `bid-roadworks-04-03-00`, `strategic-routing-01-00-00` |
 | `flags` | Flag-Name auf JSON-Wert; ein String-Flag darf als einfacher String angegeben werden |
-| `on-error` | `fail` (Standard) oder `drop-situation` |
+| `on-error` | `fail` (Standard), `drop-situation` oder `drop-record` (siehe [Fehler](#fehler)) |
 
 Der Importer wendet die Regeln des konfigurierten Profils an. Er errät das Profil nie aus dem
 Inhalt; ein abweichender `extensionName` im Dokument ist nur eine Warnung (`import.config`).
+
+### Fehler
+
+`on-error` legt fest, was ein Fehler bewirkt, den kein Flag ausnimmt:
+
+| Wert | Wirkung |
+|---|---|
+| `fail` | Der Import schlägt fehl; der Konverter schreibt keine Ausgabe. |
+| `drop-situation` | Jede Situation mit einem Fehler entfällt. |
+| `drop-record` | Jede Meldung mit einem Fehler entfällt, samt den aus ihr abgeleiteten Meldungen. Die übrigen Meldungen der Situation bleiben. Eine Situation entfällt, wenn der Fehler sie selbst und nicht eine Meldung betrifft oder wenn keine Meldung übrig ist. |
+
+Der Bericht behält die Fehler und nennt unter „dropped“, was entfallen ist. Ein Fehler des
+Decoders, etwa ein Wert, der sich nicht lesen lässt, gehört zu keiner Situation: Er steht im
+Bericht und lässt nichts entfallen. Mit `drop-record` kann eine Meldung, die bleibt, weiterhin eine
+entfallene Meldung als `managedCause` nennen.
 
 ## Das Modul verwenden
 

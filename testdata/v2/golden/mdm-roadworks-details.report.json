@@ -1,0 +1,60 @@
+{
+  "issues": [
+    {
+      "code": "convert.dropped-member",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/version",
+      "situationId": "EX-2026-010",
+      "message": "version dropped: a v3.7 situation has no version"
+    },
+    {
+      "code": "lanes.decoded",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/impact/impactExtension/impactExtended/laneStatusCoded",
+      "situationId": "EX-2026-010",
+      "recordId": "2001",
+      "message": "laneStatusCoded \"uluuo1ooxrx\" decoded into lane counts and lane numbers; the code itself is kept in the impact extension"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]",
+      "situationId": "EX-2026-010",
+      "recordId": "2001",
+      "message": "derived record 2001_contraflow"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[1]/operatorActionExtension/operatorActionExtended",
+      "situationId": "EX-2026-010",
+      "recordId": "2001",
+      "message": "derived record 2001_speedRestrictionInOperation"
+    },
+    {
+      "code": "convert.dropped-member",
+      "severity": "warning",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[2]/groupOfLocations/alertCPoint",
+      "situationId": "EX-2026-010",
+      "recordId": "2002",
+      "message": "alertCPoint dropped: ALERT-C locations are not converted"
+    },
+    {
+      "code": "lanes.decoded",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[2]/impact/impactExtension/impactExtended/laneStatusCoded",
+      "situationId": "EX-2026-010",
+      "recordId": "2002",
+      "message": "laneStatusCoded \"2xx\" decoded into lane counts and lane numbers; the code itself is kept in the impact extension"
+    },
+    {
+      "code": "derived.record",
+      "severity": "info",
+      "path": "d2LogicalModel/payloadPublication/situation[1]/situationRecord[3]/impact/impactExtension/impactExtended",
+      "situationId": "EX-2026-010",
+      "recordId": "2003",
+      "message": "derived record 2003_heightRestrictionInOperation"
+    }
+  ],
+  "dropped": []
+}

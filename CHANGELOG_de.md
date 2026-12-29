@@ -2,7 +2,10 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
-## Unveröffentlicht
+## v0.1.0 (Vorabversion)
+
+Erste Version mit Tag. Das Go-Modul ist in Entwicklung: Spätere Versionen können bis v1 inkompatible
+Änderungen an der API enthalten.
 
 ### Profil
 
@@ -39,7 +42,7 @@ English: [CHANGELOG.md](CHANGELOG.md)
   JSON-Decoder und -Encoder; `datex2v3/rtti` schränkt eine Payload auf das Profil ein und prüft sie.
   Die Einschränkung entfernt auch optionale Elemente und Listeneinträge, die sie ohne Inhalt
   zurücklässt, etwa eine Erweiterung, die nur ein entferntes Attribut enthielt.
-- `datex2v2`: Structs für DATEX II v2, nur zum Dekodieren, für das Grundmodell und die deutschen
+- `datex2v2`: Structs für DATEX II v2, XML-Decoder und -Encoder, für das Grundmodell und die deutschen
   Profile MDM Baustellen 04-00-00, MDM Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00
   und StrategicRouting 01-00-00; `datex2v2/profile` prüft ein Dokument gegen sein Profil und nennt
   die DATEX-II-Version, auf der jedes Profil aufbaut (`BaseVersion`). Die
@@ -70,6 +73,34 @@ English: [CHANGELOG.md](CHANGELOG.md)
   `_extended` mit dem Wert aus v2. Ein `TrafficSignalManagement` aus StrategicRouting wird ein
   `CapacityManagement` von v3.7 mit einer Signalmaßnahme, und das `additionalManagement` einer Route
   wird zu Kapazitätsmaßnahmen der Route. Das RTTI-Profil lässt beides weg.
+- Der Importer codiert die Typen um, die v3.7 nicht hat, wie der offizielle
+  [Leitfaden zur Konvertierung von v2.3 nach v3](https://docs.datex2.eu/user-guide/Conversionv2_v3/):
+  Unfall- und Kollisionstypen, Fahrzeug- und allgemeine Hindernisse, `slipperyRoad`,
+  `RoadsideServiceDisruption` und `CarParks`. Ein solcher Wert war bisher ein Fehler und verhinderte
+  die Ausgabe des ganzen Dokuments. Er übernimmt außerdem die SRTI-Kennzeichnung
+  `safetyRelatedMessage` und die Lage auf der Fahrbahn.
+- Ein Gesamtgewicht bekommt das Pflichtattribut `typeOfWeight` `actual`; bisher wurde es leer
+  geschrieben, und die Ausgabe war ungültig. Fahrzeugmerkmale einer Maßnahme ohne Fahrzeugtyp
+  bekommen `anyVehicle`, damit das RTTI-Profil eine Beschränkung wie „gesperrt über 7,5 t“ behält.
+- Ein `causeType`, den v3.7 nicht hat, etwa `congestion`, wird `_extended` mit dem Wert aus v2 statt
+  eines Fehlers.
+- Neue `on-error`-Strategie `drop-record`: Sie lässt nur die Meldungen mit einem Fehler weg, samt den
+  aus ihnen abgeleiteten. `datex2convert -on-error` setzt die Strategie auf der Kommandozeile.
+- `exporter`: wandelt v3.7 zurück in DATEX II v2 von MDM Baustellen 04-00-00, begrenzt auf Baustellen und
+  Sperrungen. Ein MDM-Feed, der über v3.7 gelaufen ist, kommt ohne ALERT-C zurück, das das
+  Profildokument verlangt, das Schema aber nicht; in einer künftigen Version des Profils wird es
+  voraussichtlich optional. Der Exporter meldet, was die Eingabe verliert, behandelt einen Verlust, der die Aussage einer Meldung ändern
+  würde, als Fehler, schreibt abgeleitete Meldungen in ihre Quelle zurück und gibt nur Dokumente aus,
+  die das Profil einhalten. Eine weitere Version des Profils ist ein weiterer Eintrag in seiner Tabelle
+  der Ziele. `datex2convert -export` führt ihn auf der Kommandozeile aus.
+- Der Importer führt den originalen MDM-Fahrstreifencode in `impact/_impactExtension` mit, im
+  vollständigen Modell und im RTTI-Profil, für MDM Baustellen und BaustellenInfo digital. Die Info zum
+  gelesenen Code hat jetzt den Code `lanes.decoded` statt `convert.dropped-member`.
+- `datex2v2.EncodeXML` schreibt v2-Dokumente, und `profile.Restrict` beschränkt sie auf ein Profil.
+- Die Prüfung von v2-Dokumenten gegen ein Profil (`input.*`) meldet jetzt auch Aufzählungswerte, die das
+  Profil nicht erlaubt. Das war dokumentiert, geschah aber nie.
+- Der Importer schreibt keinen leeren `impact` mehr, wenn der `impact` in v2 nur
+  `originalNumberOfLanes` enthielt.
 - `geo`: Lesen von `srsName` und Umrechnung von UTM-Koordinaten in Breite und Länge.
 - `diag`: der Importbericht.
 - `cmd/datex2convert`: Kommandozeilen-Konverter von v2-XML nach v3.7-XML oder -JSON. Eingaben

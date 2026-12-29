@@ -81,6 +81,9 @@ const (
 	OnErrorFail ErrorPolicy = "fail"
 	// OnErrorDropSituation leaves out every situation with an error and keeps the others.
 	OnErrorDropSituation ErrorPolicy = "drop-situation"
+	// OnErrorDropRecord leaves out every record with an error, with the records derived from it, and
+	// keeps the others. An error of the situation itself leaves out the situation.
+	OnErrorDropRecord ErrorPolicy = "drop-record"
 )
 
 // Config configures an import, typically one per feed. It is meant to be embedded as JSON in a
@@ -124,7 +127,7 @@ func (c Config) normalize() (Config, error) {
 	switch c.OnError {
 	case "":
 		c.OnError = OnErrorFail
-	case OnErrorFail, OnErrorDropSituation:
+	case OnErrorFail, OnErrorDropSituation, OnErrorDropRecord:
 	default:
 		return c, fmt.Errorf("importer: unknown on-error policy %q", c.OnError)
 	}

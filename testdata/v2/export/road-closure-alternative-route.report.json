@@ -1,0 +1,110 @@
+{
+  "issues": [
+    {
+      "code": "export.confidentiality",
+      "severity": "info",
+      "path": "payload/situation[1]/headerInformation/confidentiality",
+      "situationId": "example-2",
+      "message": "confidentiality noRestriction written, as configured: the situation has none"
+    },
+    {
+      "code": "export.scope",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[4]",
+      "situationId": "example-2",
+      "recordId": "example-2-works_alternativeRoute",
+      "message": "left out: ReroutingManagement is neither roadworks nor a closure"
+    },
+    {
+      "code": "export.period",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[1]/validity/validityStatus",
+      "situationId": "example-2",
+      "recordId": "example-2-works",
+      "message": "planned written as definedByValidityTimeSpec: v2 does not have the value"
+    },
+    {
+      "code": "export.road",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[1]/locationReference/supplementaryPositionalDescription/roadInformation",
+      "situationId": "example-2",
+      "recordId": "example-2-works",
+      "message": "roadName \"Example Street\" dropped: the profile has no place for it here"
+    },
+    {
+      "code": "export.period",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[2]/validity/validityStatus",
+      "situationId": "example-2",
+      "recordId": "example-2-works_roadClosed",
+      "message": "planned written as definedByValidityTimeSpec: v2 does not have the value"
+    },
+    {
+      "code": "export.action-plan",
+      "severity": "info",
+      "path": "payload/situation[1]/situationRecord[2]/actionPlanIdentifier",
+      "situationId": "example-2",
+      "recordId": "example-2-works_roadClosed",
+      "message": "the record has no action plan code; SP1 (Sperrung Richtungsfahrbahn) written for its type"
+    },
+    {
+      "code": "export.period",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[3]/validity/validityStatus",
+      "situationId": "example-2",
+      "recordId": "example-2-works_weightRestrictionInOperation",
+      "message": "planned written as definedByValidityTimeSpec: v2 does not have the value"
+    },
+    {
+      "code": "export.vehicles",
+      "severity": "error",
+      "path": "payload/situation[1]/situationRecord[3]",
+      "situationId": "example-2",
+      "recordId": "example-2-works_weightRestrictionInOperation",
+      "message": "weightRestrictionInOperation applies to some vehicles only, which the profile cannot express"
+    },
+    {
+      "code": "export.type",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[3]/roadOrCarriagewayOrLaneManagementType",
+      "situationId": "example-2",
+      "recordId": "example-2-works_weightRestrictionInOperation",
+      "message": "weightRestrictionInOperation written as other: the profile does not have the type or cannot limit it to vehicles"
+    },
+    {
+      "code": "export.action-plan",
+      "severity": "warning",
+      "path": "payload/situation[1]/situationRecord[3]/actionPlanIdentifier",
+      "situationId": "example-2",
+      "recordId": "example-2-works_weightRestrictionInOperation",
+      "message": "the record has no action plan code; S1 (Sonstiges) written, as no other code fits"
+    },
+    {
+      "code": "export.version",
+      "severity": "info",
+      "path": "payload/situation[1]",
+      "situationId": "example-2",
+      "message": "version 1 given to the situation: the highest version of its records, as a v3.7 situation has none"
+    },
+    {
+      "code": "profile.member-not-allowed",
+      "severity": "warning",
+      "path": "payloadPublication/situation/situationRecord/subjects/numberOfSubjects",
+      "situationId": "example-2",
+      "recordId": "example-2-works",
+      "message": "d2:numberOfSubjects is not allowed"
+    }
+  ],
+  "dropped": [
+    {
+      "situationId": "example-2",
+      "recordId": "example-2-works_alternativeRoute",
+      "reason": "ReroutingManagement is neither roadworks nor a closure"
+    },
+    {
+      "situationId": "example-2",
+      "recordId": "example-2-works_weightRestrictionInOperation",
+      "reason": "export.vehicles: weightRestrictionInOperation applies to some vehicles only, which the profile cannot express"
+    }
+  ]
+}

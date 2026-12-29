@@ -8,6 +8,7 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
 	"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/loc"
 )
 
 // bidRules are the rules of profile bid-roadworks-04-03-00 ("BaustellenInfo digital" 04-03-00).
@@ -34,7 +35,7 @@ func bidRerouting(c *d2rt.MapCtx, src, dst reflect.Value) {
 		if _, ok := r.(*datex2v3.ReroutingManagement); ok || derivedFrom(r) != "" {
 			continue // a derived record repeats its source's location
 		}
-		others = appendDistinct(others, locationsOf(withoutLanes(r.SituationRecordBase().LocationReference))...)
+		others = appendDistinct(others, locationsOf(loc.WithoutLanes(r.SituationRecordBase().LocationReference))...)
 	}
 	for _, r := range d.SituationRecord {
 		rm, ok := r.(*datex2v3.ReroutingManagement)
@@ -57,7 +58,7 @@ func bidRerouting(c *d2rt.MapCtx, src, dst reflect.Value) {
 			it.LocationContainedInItinerary = append(it.LocationContainedInItinerary, datex2v3.LocationContainedInItinerary{Index: i + 1, Location: l})
 		}
 		rm.AlternativeRoute = append(rm.AlternativeRoute, it)
-		rm.LocationReference = locationOf(clone(others))
+		rm.LocationReference = locationOf(d2rt.Clone(others))
 		issuef(c, CodeRerouting, diag.Info, "the location, the alternative route of %d lines, moves to alternativeRoute; the record takes the location of the situation's other records", len(route))
 		if len(route) > 1 {
 			issuef(c, CodeRerouting, diag.Info, "the lines of the unordered location group are indexed in document order")

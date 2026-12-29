@@ -12,6 +12,8 @@ import (
 	"github.com/Graphmasters/datex2-rtti-profiles/diag"
 	"github.com/Graphmasters/datex2-rtti-profiles/geo"
 	"github.com/Graphmasters/datex2-rtti-profiles/internal/d2rt"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/loc"
+	"github.com/Graphmasters/datex2-rtti-profiles/internal/mdm"
 )
 
 var (
@@ -77,7 +79,7 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 				as[*datex2v3.Cause](dst).ManagedCause = managedCause(r.ID, r.Version).ManagedCause
 			}
 		}})
-	m.Rule(datex2v2.NonManagedCause{}, d2rt.MapRule{Target: causeTarget})
+	m.Rule(datex2v2.NonManagedCause{}, d2rt.MapRule{Target: causeTarget, Members: map[string]string{"causeType": ""}, After: causeType})
 	// Links between situations: v3.7 wraps the versioned reference in a SituationReference.
 	m.Rule(datex2v2.SituationVersionedReference{}, d2rt.MapRule{Members: map[string]string{"id": "", "version": ""},
 		After: func(_ *d2rt.MapCtx, src, dst reflect.Value) {
@@ -135,6 +137,7 @@ func coreRules(m *d2rt.Mapper, p Profile) {
 	m.Rule(datex2v2.AreaExtension{}, d2rt.MapRule{Members: map[string]string{"areaExtended": ""}})
 	m.Rule(datex2v2.Area{}, d2rt.MapRule{After: func(c *d2rt.MapCtx, src, dst reflect.Value) { areaExtended(c, p, src, dst) }})
 	openlrRules(m)
+	guideRules(m)
 	extensionRules(m, p)
 }
 
@@ -246,6 +249,12 @@ func records(c *d2rt.MapCtx, src, dst reflect.Value) {
 		if v := c.Convert(reflect.ValueOf(rec), tSituationRecord); v.IsValid() {
 			d.SituationRecord = append(d.SituationRecord, as[datex2v3.SituationRecordG](v))
 			d.SituationRecord = append(d.SituationRecord, run.derived...)
+			for _, r := range run.derived {
+				if run.derivedOf == nil {
+					run.derivedOf = map[datex2v3.SituationRecordG]string{}
+				}
+				run.derivedOf[r] = base.ID
+			}
 		}
 		run.derived = nil
 		c.Pop()
@@ -275,6 +284,9 @@ func recordCore(c *d2rt.MapCtx, src, dst reflect.Value) {
 	d := as[datex2v3.SituationRecordG](dst).SituationRecordBase()
 	if s.Impact != nil && s.Impact.OriginalNumberOfLanes != nil {
 		setOriginalLanes(c, d, *s.Impact.OriginalNumberOfLanes)
+		if d.Impact != nil && reflect.ValueOf(d.Impact).Elem().IsZero() {
+			d.Impact = nil // the impact held only the number of lanes, which is on the carriageway now
+		}
 	}
 	if s.Impact != nil && s.Impact.TrafficConstrictionType != nil {
 		v := *s.Impact.TrafficConstrictionType
@@ -310,7 +322,7 @@ func recordCore(c *d2rt.MapCtx, src, dst reflect.Value) {
 // setOriginalLanes records the number of lanes without the event on the main carriageway of every
 // network location of a record.
 func setOriginalLanes(c *d2rt.MapCtx, d *datex2v3.SituationRecord, n int) {
-	locs := networkLocations(d.LocationReference)
+	locs := loc.NetworkLocations(d.LocationReference)
 	if len(locs) == 0 {
 		issuef(c, d2rt.CodeDroppedMember, diag.Info, "originalNumberOfLanes dropped: the record has no road location to carry it")
 		return
@@ -346,6 +358,10 @@ func positionalDescription(c *d2rt.MapCtx, src, dst reflect.Value) {
 	for _, ld := range s.LocationDescriptor {
 		if v := datex2v3.InfrastructureDescriptorEnum(ld); v.Valid() && d.InfrastructureDescriptor.Value == "" {
 			d.InfrastructureDescriptor = datex2v3.E(v)
+			continue
+		}
+		if v := datex2v3.RelativePositionOnCarriagewayEnum(ld); v.Valid() && d.PositionOnCarriageway.Value == "" {
+			d.PositionOnCarriageway = datex2v3.E(v)
 			continue
 		}
 		if v := datex2v3.GeographicCharacteristicEnum(ld); v.Valid() && d.GeographicDescriptor.Value == "" {
@@ -433,10 +449,10 @@ func plainOperatorAction(c *d2rt.MapCtx, src reflect.Value) reflect.Type {
 		return reflect.TypeOf(datex2v3.GenericSituationRecord{})
 	}
 	if plan := actionPlanOf(c, as[*datex2v2.OperatorAction](src)); plan != nil {
-		switch plan.class {
-		case classConstructionWorks:
+		switch plan.Class {
+		case mdm.ClassConstructionWorks:
 			return reflect.TypeOf(datex2v3.ConstructionWorks{})
-		case classLaneManagement:
+		case mdm.ClassLaneManagement:
 			return reflect.TypeOf(datex2v3.RoadOrCarriagewayOrLaneManagement{})
 		default:
 			return reflect.TypeOf(datex2v3.MaintenanceWorks{})
@@ -464,31 +480,31 @@ func plainOperatorActionAfter(c *d2rt.MapCtx, src, dst reflect.Value) {
 	}
 	plan := actionPlanOf(c, as[*datex2v2.OperatorAction](src))
 	if plan == nil {
-		plan = &actionPlan{class: classMaintenanceWorks, value: "roadworks"} // the fallback
+		plan = &mdm.ActionPlan{Class: mdm.ClassMaintenanceWorks, Value: "roadworks"} // the fallback
 	}
 	switch d := dst.Interface().(type) {
 	case *datex2v3.GenericSituationRecord:
 		d.GenericSituationRecordName = "other"
 		return
 	case *datex2v3.ConstructionWorks:
-		d.ConstructionWorkType = datex2v3.E(datex2v3.ConstructionWorkTypeEnum(plan.value))
+		d.ConstructionWorkType = datex2v3.E(datex2v3.ConstructionWorkTypeEnum(plan.Value))
 	case *datex2v3.MaintenanceWorks:
-		d.RoadMaintenanceType = []datex2v3.Ext[datex2v3.RoadMaintenanceTypeEnum]{datex2v3.E(datex2v3.RoadMaintenanceTypeEnum(plan.value))}
+		d.RoadMaintenanceType = []datex2v3.Ext[datex2v3.RoadMaintenanceTypeEnum]{datex2v3.E(datex2v3.RoadMaintenanceTypeEnum(plan.Value))}
 	case *datex2v3.RoadOrCarriagewayOrLaneManagement:
-		d.RoadOrCarriagewayOrLaneManagementType = datex2v3.E(datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum(plan.value))
+		d.RoadOrCarriagewayOrLaneManagementType = datex2v3.E(datex2v3.RoadOrCarriagewayOrLaneManagementTypeEnum(plan.Value))
 		if d.ComplianceOption.Value == "" {
 			d.ComplianceOption = datex2v3.E(datex2v3.ComplianceOptionMandatory)
 		}
-		if plan.subject != "" {
-			issuef(c, d2rt.CodeDroppedMember, diag.Info, "subject %s of action plan %s dropped: a RoadOrCarriagewayOrLaneManagement has no subjects", plan.subject, plan.name)
+		if plan.Subject != "" {
+			issuef(c, d2rt.CodeDroppedMember, diag.Info, "subject %s of action plan %s dropped: a RoadOrCarriagewayOrLaneManagement has no subjects", plan.Subject, plan.Name)
 		}
 	}
 	if rw, ok := dst.Interface().(datex2v3.RoadworksG); ok {
 		b := rw.RoadworksBase()
-		if plan.subject != "" && b.Subjects == nil {
-			b.Subjects = &datex2v3.Subjects{SubjectTypeOfWorks: datex2v3.E(datex2v3.SubjectTypeOfWorksEnum(plan.subject))}
+		if plan.Subject != "" && b.Subjects == nil {
+			b.Subjects = &datex2v3.Subjects{SubjectTypeOfWorks: datex2v3.E(datex2v3.SubjectTypeOfWorksEnum(plan.Subject))}
 		}
-		if plan.urgent {
+		if plan.Urgent {
 			b.UrgentRoadworks = datex2v3.Ptr(true)
 		}
 	}
@@ -603,6 +619,28 @@ func linearRoadNames(c *d2rt.MapCtx, _, dst reflect.Value) {
 		nl.SupplementaryPositionalDescription = &datex2v3.SupplementaryPositionalDescription{}
 	}
 	nl.SupplementaryPositionalDescription.RoadInformation = infos
+}
+
+// causeType converts the type of a cause. A v2 type that v3.7 does not have, such as congestion,
+// becomes _extended with the v2 literal as the extended value: the conversion guide copies all
+// types and names no replacement.
+func causeType(c *d2rt.MapCtx, src, dst reflect.Value) {
+	v := as[*datex2v2.NonManagedCause](src).CauseType
+	if v == nil {
+		return
+	}
+	c.Push("causeType")
+	defer c.Pop()
+	d := as[*datex2v3.Cause](dst)
+	switch t := datex2v3.CauseTypeEnum(*v); {
+	case !v.Valid():
+		issuef(c, d2rt.CodeConvertEnum, diag.Error, "%q is not a literal of CauseTypeEnum", string(*v))
+	case t.Valid():
+		d.CauseType = datex2v3.E(t)
+	default:
+		d.CauseType = datex2v3.Ext[datex2v3.CauseTypeEnum]{Value: datex2v3.CauseTypeExtended, Extended: string(*v)}
+		issuef(c, d2rt.CodeConvertEnum, diag.Info, "causeType %s has no v3.7 literal; written as _extended with that value", *v)
+	}
 }
 
 // headerConfidentiality converts the confidentiality of a header. v3.7 has no literals
