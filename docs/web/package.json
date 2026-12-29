@@ -1,0 +1,17 @@
+{
+  "name": "datex2-rtti-profiles-docs",
+  "description": "Scripts of the documentation site, bundled with Vite. Not published.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "highlight.js": "11.12.0",
+    "mermaid": "12.4.1",
+    "vite": "8.4.6"
+  }
+}

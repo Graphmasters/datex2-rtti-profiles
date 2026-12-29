@@ -2,6 +2,12 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## Unveröffentlicht
+
+- Das veröffentlichte Go-Modul enthält Mermaid und highlight.js nicht mehr, die ein Drittel seiner Größe
+  ausmachten. Vite bündelt sie aus npm, wenn die Dokumentationsseite gebaut wird (`docs/web`), und eine
+  Seite lädt nur die Teile, die sie braucht. Der Go-Code ist unverändert.
+
 ## v0.1.0 (Vorabversion)
 
 Erste Version mit Tag. Das Go-Modul ist in Entwicklung: Spätere Versionen können bis v1 inkompatible

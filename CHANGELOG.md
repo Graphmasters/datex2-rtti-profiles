@@ -2,6 +2,12 @@
 
 German: [CHANGELOG_de.md](CHANGELOG_de.md)
 
+## Unreleased
+
+- The published Go module no longer contains Mermaid and highlight.js, which made up a third of its size.
+  Vite bundles them from npm when the documentation site is built (`docs/web`), and a page loads only the
+  parts it needs. The Go code is unchanged.
+
 ## v0.1.0 (pre-release)
 
 First tagged version. The Go module is in development: later versions may introduce breaking changes to

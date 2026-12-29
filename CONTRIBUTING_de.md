@@ -22,6 +22,9 @@ test -z "$(gofmt -l .)" && go test --race ./... && golangci-lint run
 - Testeingaben sind von Hand geschrieben. Füge keine DATEX-II-Daten von Herausgebern hinzu.
 - Jede Markdown-Datei hat einen deutschen Zwilling mit der Endung `_de` (`README.md` und
   `README_de.md`). Ein Test schlägt fehl, wenn einer fehlt.
+- Die Skripte der Dokumentationsseite (Mermaid, highlight.js) bündelt Vite aus `docs/web/`. Führe vor
+  dem Bauen der Seite `npm ci --ignore-scripts --prefix docs/web && npm run build --prefix docs/web` mit
+  Node 22.12 oder neuer aus. Das Bündel wird nicht eingecheckt.
 - Die Dokumentationsseite baut mit `mkdocs build --strict` (siehe `docs/requirements.txt`). Der
   Build druckt auch die englische und die deutsche PDF mit Chromium: einmal mit
   `playwright install chromium-headless-shell` installieren oder die PDFs mit

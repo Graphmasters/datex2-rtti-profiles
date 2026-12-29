@@ -1,4 +1,6 @@
 # Documentation site, published at https://graphmasters.github.io/datex2-rtti-profiles/.
+# Bundle the scripts first (Node 22.12 or later), again after a change in docs/web/src:
+#   npm ci --ignore-scripts --prefix docs/web && npm run build --prefix docs/web
 # Preview: python3 -m venv .venv && .venv/bin/pip install -r docs/requirements.txt && .venv/bin/mkdocs serve
 # Build with the PDFs: .venv/bin/playwright install chromium-headless-shell && .venv/bin/mkdocs build
 # Build without them: MKDOCS_EXPORTER_PDF=false .venv/bin/mkdocs build
@@ -20,6 +22,7 @@ site_dir: _site
 exclude_docs: |
   requirements.txt
   /exporter/
+  /web/
 
 nav:
   - English:
@@ -60,20 +63,18 @@ theme:
   name: readthedocs
   locale: en
   navigation_depth: 3
-  # The theme would load highlight.js from cdnjs. It is bundled instead (see extra_javascript).
+  # The theme would load highlight.js from cdnjs. It is bundled instead (see docs/web).
   highlightjs: false
 
 extra_css:
-  - assets/css/highlight-github.min.css
+  - assets/web/site.css
   - css/site.css
 
-# highlight.js and Mermaid are bundled (see ATTRIBUTION.md), so the site makes no third-party
-# requests.
+# highlight.js and Mermaid, bundled by Vite from docs/web (see ATTRIBUTION.md), so the site makes no
+# third-party requests.
 extra_javascript:
-  - assets/js/highlight.min.js
-  - assets/js/highlight-init.js
-  - assets/js/mermaid.min.js
-  - assets/js/mermaid-init.js
+  - path: assets/web/site.js
+    type: module
 
 plugins:
   - search:
@@ -124,8 +125,10 @@ plugins:
         - preset: view-book
           title: PDF
 
-# Deletes the PDF the exporter writes for each page once the books are combined.
+# The first fails the build when the bundled scripts are missing. The second deletes the PDF the
+# exporter writes for each page once the books are combined.
 hooks:
+  - docs/web/hooks.py
   - docs/exporter/hooks.py
 
 markdown_extensions:
@@ -136,7 +139,7 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
-  # Code is highlighted in the browser by highlight.js (assets/js/highlight-init.js).
+  # Code is highlighted in the browser by highlight.js (docs/web/src/highlight.js).
   - pymdownx.highlight:
       use_pygments: false
   - pymdownx.superfences:
