@@ -2,14 +2,17 @@
 
 German: [CHANGELOG_de.md](CHANGELOG_de.md)
 
-## Unreleased
+## v0.2.0 (pre-release)
+
+The Go module is still in development: later versions may introduce breaking changes to the API until v1.
+This version does not change the API, but the profile checks are stricter.
 
 - `datex2convert -check` checks DATEX II v2 and v3.7 documents against a profile without converting them.
 - The profile checks (`profile.Check`, `rtti.Check`, `input.*`) now also report a value that is no literal
   of an enumeration at all where the profile does not restrict the enumeration. `Restrict` removes it.
 - The published Go module no longer contains Mermaid and highlight.js, which made up a third of its size.
   Vite bundles them from npm when the documentation site is built (`docs/web`), and a page loads only the
-  parts it needs. The Go code is unchanged.
+  parts it needs.
 - The DATEX II schemas, the code generator and the schema tests are a Go module of their own, `schemas`, and
   no longer part of the published module. Run `go generate ./...` in `schemas/`.
 

@@ -8,6 +8,33 @@ Ein DATEX-II-v3.7-Profil für **Baustellen, Sperrungen, Alternativrouten sowie v
 sicherheitsrelevante Ereignisse** und ein Go-Modul, das DATEX-II-v2-Daten liest und sie als
 v3.7-XML oder -JSON nach diesem Profil schreibt.
 
+## Motivation und Ziele
+
+Viele deutsche Verkehrsdaten-Feeds nutzen noch DATEX-II-v2-Profile, die meisten aus der Zeit des MDM
+(Mobilitäts Daten Marktplatz), des Vorgängers der Mobilithek: eigene Profile für Baustellen, Verkehrsmeldungen und
+Alternativrouten. Diensteanbieter bevorzugen DATEX II v3 nach den europäischen Referenzprofilen. Dieses
+Projekt hilft beim Weg vom einen zum anderen:
+
+1. **Die bisherigen MDM-Profile dokumentieren.** [Klassendiagramme](https://graphmasters.github.io/datex2-rtti-profiles/models-v2_de/)
+   und eine Abbildungsseite je Profil zeigen, was es enthält und auf welcher DATEX-II-Version es beruht.
+2. **Skripte bereitstellen, um v3-Profile mit dem Webtool zu bauen.** `scripts/webtool.sh` und
+   `internal/tools/sel` machen aus einer Auswahl des Wizards
+   [reproduzierbar](https://graphmasters.github.io/datex2-rtti-profiles/profile_de/#entstehung) Schemas.
+3. **Die Migration von v2.3 zu v3.7 erleichtern.** Jede
+   [Abbildungsregel](https://graphmasters.github.io/datex2-rtti-profiles/mapping-v2_de/) ist dokumentiert und im
+   Konverter umgesetzt, der meldet, was er ändert oder verwirft.
+4. **Ein v3.7-Sammelprofil für die bisherigen MDM-Profile anbieten.** `rtti-situation-v3.7` fasst die
+   Inhalte der getrennten v2-Profile in [einem Profil](https://graphmasters.github.io/datex2-rtti-profiles/profile_de/)
+   zusammen.
+5. **Mit den RRPs und dem TISA RTTI 5-Star Rating kompatibel bleiben.** Das Profil ist aus den
+   Recommended Reference Profiles (RRPs) gebaut und hat, was die
+   [TISA-Kriterien](https://graphmasters.github.io/datex2-rtti-profiles/tisa_de/) vom Format verlangen.
+
+Der [Überblick](https://graphmasters.github.io/datex2-rtti-profiles/index_de/#motivation-und-ziele) der Dokumentation sagt
+mehr zu jedem Ziel und seinen Grenzen.
+
+## Inhalt des Repositorys
+
 - **Profil** (`profile/rtti-situation-v3.7/`): erstellt mit dem [DATEX II Webtool](https://webtool.datex2.eu/wizard)
   aus den RTTI Recommended Reference Profiles für Baustellen, Fahrstreifensperrungen,
   Straßensperrungen, Brückensperrungen und temporäres Verkehrsmanagement, die verbindlich sind, und

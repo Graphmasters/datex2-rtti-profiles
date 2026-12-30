@@ -10,7 +10,7 @@ erzeugt sie aus den Schemas in `schemas/v2`, derselben Eingabe wie für das Go-P
 Ein Test schlägt fehl, wenn ein Diagramm veraltet ist.
 
 `datex2v2` ist eine Vereinigung aus dem Vanilla-Modell v2.3 und den typisierten Erweiterungen der
-Profile. Es liest nur: Nichts im Modul schreibt v2. Geben Vanilla-Modell und Profil einem
+Profile. Es liest und schreibt v2. Geben Vanilla-Modell und Profil einem
 Attribut verschiedene Kardinalitäten, nimmt die Vereinigung die lockerere. Das Paket
 `datex2v2/profile` prüft ein Dokument dann gegen das Profil, mit dem es konfiguriert ist (siehe
 [Architektur](architecture_de.md)).

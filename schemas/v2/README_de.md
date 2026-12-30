@@ -3,8 +3,7 @@
 English: [README.md](README.md)
 
 `schemas/internal/gen` liest diese Schemas und erzeugt daraus das Go-Paket `datex2v2`: eine Vereinigung
-des DATEX-II-v2.3-Grundmodells und der typisierten Erweiterungen der deutschen Profile, nur zum
-Dekodieren. Die Dateien sind unveränderte Kopien der veröffentlichten Schemas, bis auf die
+des DATEX-II-v2.3-Grundmodells und der typisierten Erweiterungen der deutschen Profile. Die Dateien sind unveränderte Kopien der veröffentlichten Schemas, bis auf die
 genannten Ausnahmen.
 
 Die deutschen Profile bauen auf unterschiedlichen Versionen von DATEX II v2 auf, und jedes Schema

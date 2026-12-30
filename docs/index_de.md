@@ -7,6 +7,40 @@ sowie verkehrs- und sicherheitsrelevante Ereignisse** und das Go-Modul, das DATE
 dorthin umwandelt. Sie erklärt die Datenmodelle und wie jedes v2-Profil auf v3.7 abgebildet wird,
 mit UML-Klassendiagrammen.
 
+## Motivation und Ziele
+
+Viele deutsche Verkehrsdaten-Feeds nutzen noch DATEX-II-v2-Profile, die meisten aus der Zeit des MDM
+(Mobilitäts Daten Marktplatz), des Vorgängers der Mobilithek. Für Baustellen, Verkehrsmeldungen und Alternativrouten gibt es
+je eigene Profile, und sie beruhen auf verschiedenen Versionen von v2. Diensteanbieter, die solche Daten
+nutzen, bevorzugen DATEX II v3 nach den europäischen Recommended Reference Profiles (RRPs). Dieses Projekt
+hilft Herausgebern und Nutzern der Daten beim Weg vom einen zum anderen. Es hat fünf Ziele:
+
+1. **Die bisherigen MDM-Profile dokumentieren.** Das [v2-Modell](models-v2_de.md) zeigt die Klassen und
+   Erweiterungen der deutschen Profile als Diagramme und vergleicht ihre DATEX-II-Versionen. Die
+   Abbildungsseiten zu [MDM Baustellen](mapping-mdm_de.md),
+   [MDM Verkehrsmeldungen](mapping-traffic-messages_de.md), [BaustellenInfo digital](mapping-bid_de.md) und
+   [StrategicRouting](mapping-strategic-routing_de.md) erklären ihre Codes und Sonderfälle. Die offiziellen
+   Dokumente der Profile ersetzen sie nicht.
+2. **Skripte bereitstellen, um v3-Profile mit dem Webtool zu bauen.** `scripts/webtool.sh` holt über die
+   Schnittstelle des DATEX II Webtools die RRPs und erzeugt aus einer Auswahl XML Schema und JSON Schema.
+   `internal/tools/sel` grenzt eine Auswahl auf die Klassen und Attribute ein, die ein Profil braucht. Ein
+   Profil lässt sich so reproduzieren und prüfen ([Entstehung](profile_de.md#entstehung)). Die Skripte
+   sind auf DATEX II v3.7 und die RRPs dieses Profils eingestellt; für ein anderes Profil sind die Listen
+   am Anfang von `webtool.sh` zu ändern. Inhalte über die RRPs hinaus werden weiterhin im Wizard angehakt.
+3. **Die Migration von v2.3 zu v3.7 erleichtern.** Die [Abbildungsregeln](mapping-v2_de.md) folgen dem
+   offiziellen Konvertierungsleitfaden, mit wenigen dokumentierten
+   [Unterschieden](mapping-v2_de.md#unterschiede-zum-konvertierungsleitfaden). Der [Konverter](cli_de.md)
+   wendet sie an, meldet, was er ändert oder verwirft, und prüft Dokumente gegen ein Profil. Für Empfänger,
+   die noch v2 brauchen, gibt es einen [Rückweg](export-mdm_de.md) nach MDM Baustellen.
+4. **Ein v3.7-Sammelprofil für die bisherigen MDM-Profile anbieten.** [`rtti-situation-v3.7`](profile_de.md)
+   trägt Baustellen, Sperrungen, Verkehrsmeldungen und Alternativrouten in einer Publikation. Manches lässt
+   es absichtlich aus, etwa ALERT-C, lineare Referenzierung und Veranstaltungen; der Konverter meldet, was
+   er nicht behalten kann.
+5. **Mit den RRPs und dem TISA RTTI 5-Star Rating kompatibel bleiben.** Das Profil behält jedes Element der
+   RTTI- und SRTI-Referenzprofile, aus denen es gebaut ist, und die Pflichtattribute derer für Baustellen
+   und Sperrungen. Es hat, was die [TISA-Kriterien](tisa_de.md) vom Format verlangen. Eine Bewertung
+   gehört zu einem Feed, das Projekt beansprucht deshalb keine.
+
 ## Inhalt des Repositorys
 
 | Teil | Inhalt |
