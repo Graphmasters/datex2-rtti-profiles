@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"os"
 
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v2"
 	"github.com/Graphmasters/datex2-rtti-profiles/datex2v3"
@@ -24,22 +23,16 @@ func runExport(o options, stdin io.Reader, stdout, stderr io.Writer) int {
 		msg.printf("datex2convert: %v\n", err)
 		return exitUsage
 	}
-	name, in := o.inputs[0], stdin
-	if name == "-" {
-		name = "stdin"
-	} else {
-		f, openErr := os.Open(name) // #nosec G304 -- a file the user names
-		if openErr != nil {
-			msg.printf("datex2convert: %v\n", openErr)
-			return exitUsage
-		}
-		defer func() {
-			if cerr := f.Close(); cerr != nil {
-				msg.printf("datex2convert: %v\n", cerr)
-			}
-		}()
-		in = f
+	name, in, err := openInput(o.inputs[0], stdin)
+	if err != nil {
+		msg.printf("datex2convert: %v\n", err)
+		return exitUsage
 	}
+	defer func() {
+		if cerr := in.Close(); cerr != nil {
+			msg.printf("datex2convert: %v\n", cerr)
+		}
+	}()
 	payload, issues, err := readV3(name, in)
 	if err != nil {
 		msg.printf("datex2convert: %s: %v\n", name, err)

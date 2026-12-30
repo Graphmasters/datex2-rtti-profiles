@@ -8,6 +8,10 @@
 //
 //	datex2convert -export mdm-baustellen-04-00-00 [-confidentiality noRestriction] [-on-error ...] [-gzip] [-report report.json] [-v] [-o out.xml] [in.xml | in.json | -]
 //
+// With -check it converts nothing and reports what a document has outside a profile:
+//
+//	datex2convert -check mdm-baustellen-04-00-00|...|rtti-situation-v3.7 [-report report.json] [-v] [in ... | -]
+//
 // It is a thin wrapper around the packages importer and exporter and behaves exactly like them. Several input
 // files are combined into one publication (importer.ImportAll); situation and record ids must be
 // unique across them unless flag deduplicate-ids is set, which keeps the first. The output is
@@ -15,7 +19,7 @@
 // stderr as text, or to the -report file as JSON.
 //
 // Exit codes: 0 converted, 1 the conversion failed (errors under on-error "fail"), 2 usage or
-// configuration error.
+// configuration error. With -check: 0 every input conforms, 1 one does not.
 package main
 
 import (
@@ -75,7 +79,7 @@ func (f flagValues) Set(s string) error {
 
 type options struct {
 	config, profile, onError, output, report, out string
-	export, confidentiality                       string
+	export, confidentiality, check                string
 	full, gzip, verbose                           bool
 	flags                                         flagValues
 	inputs                                        []string
@@ -106,13 +110,14 @@ func parseArgs(args []string, stderr io.Writer) (options, error) {
 	fs.BoolVar(&o.full, "full", false, "keep the full DATEX II v3.7 model instead of the RTTI profile")
 	fs.StringVar(&o.export, "export", "", "convert DATEX II v3.7, XML or JSON, into this v2 profile instead: "+exportProfileList())
 	fs.StringVar(&o.confidentiality, "confidentiality", "", "with -export: the confidentiality of situations that have none, for example noRestriction")
+	fs.StringVar(&o.check, "check", "", "convert nothing, report what the inputs have outside this profile: "+strings.Join(checkProfiles(), ", "))
 	fs.BoolVar(&o.gzip, "gzip", false, "compress the output with gzip; the report stays uncompressed")
 	fs.StringVar(&o.report, "report", "", "write the report as JSON to this file instead of text to stderr")
 	fs.BoolVar(&o.verbose, "v", false, "text report: list info issues too")
 	fs.StringVar(&o.out, "o", "", "output file (default stdout)")
 	fs.Usage = func() {
 		msg := &console{w: stderr}
-		msg.printf("usage: datex2convert [options] [in.xml ... | -]\n\nConverts DATEX II v2 XML, plain or gzip-compressed, into DATEX II v3.7. Several inputs become one publication.\nWith -export: converts one DATEX II v3.7 document into DATEX II v2 XML of a national profile.\n\n")
+		msg.printf("usage: datex2convert [options] [in.xml ... | -]\n\nConverts DATEX II v2 XML, plain or gzip-compressed, into DATEX II v3.7. Several inputs become one publication.\nWith -export: converts one DATEX II v3.7 document into DATEX II v2 XML of a national profile.\nWith -check: checks DATEX II v2 or v3.7 documents against a profile.\n\n")
 		fs.PrintDefaults()
 		msg.printf("\nimport flags:\n")
 		for _, s := range importer.Builtin().Specs() {
@@ -137,6 +142,11 @@ func parseArgs(args []string, stderr io.Writer) (options, error) {
 	}
 	if o.output != "xml" && o.output != "json" {
 		return o, fmt.Errorf("-output must be xml or json, not %q", o.output)
+	}
+	if o.check != "" {
+		var set []string
+		fs.Visit(func(f *flag.Flag) { set = append(set, f.Name) })
+		return o, o.checkArgs(set)
 	}
 	return o, checkExport(fs, o)
 }
@@ -213,6 +223,9 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	if err != nil {
 		msg.printf("datex2convert: %v\n", err)
 		return exitUsage
+	}
+	if o.check != "" {
+		return runCheck(o, stdin, stderr)
 	}
 	if o.export != "" {
 		return runExport(o, stdin, stdout, stderr)

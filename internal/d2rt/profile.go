@@ -44,8 +44,8 @@ type ProfileClass struct {
 	Any bool
 }
 
-// ProfileMember is the cardinality (Max -1 = unbounded) and, if restricted, the allowed
-// enumeration literals of a member.
+// ProfileMember is the cardinality (Max -1 = unbounded) and, if the profile restricts the
+// enumeration of the model, the allowed literals of a member.
 type ProfileMember struct {
 	Min, Max int
 	Enum     []string
@@ -370,9 +370,7 @@ func (w *profileWalker) value(f *fieldMeta, v reflect.Value, member ProfileMembe
 		}
 		return w.leaf(v, member)
 	case kScalar:
-		if member.Enum != nil { // only enumerations have one
-			return w.enum(fmt.Sprint(v.Interface()), member)
-		}
+		return w.enum(v, member)
 	}
 	return true
 }
@@ -502,19 +500,22 @@ func (w *profileWalker) context(t reflect.Type) string {
 
 // leaf checks the enumeration value of an Ext-like struct.
 func (w *profileWalker) leaf(v reflect.Value, member ProfileMember) bool {
-	if member.Enum == nil {
-		return true
-	}
 	m, err := w.r.meta(v.Type())
 	if err != nil || m.text < 0 || !m.fields[m.text].enum {
 		return true
 	}
-	return w.enum(fmt.Sprint(v.FieldByIndex(m.fields[m.text].index).Interface()), member)
+	return w.enum(v.FieldByIndex(m.fields[m.text].index), member)
 }
 
-func (w *profileWalker) enum(value string, member ProfileMember) bool {
-	i := sort.SearchStrings(member.Enum, value)
-	if i < len(member.Enum) && member.Enum[i] == value {
+// enum checks a scalar: a literal of an enumeration must be in the model, and in the profile if that
+// restricts the enumeration. Any other scalar is allowed.
+func (w *profileWalker) enum(v reflect.Value, member ProfileMember) bool {
+	value := fmt.Sprint(v.Interface())
+	if member.Enum != nil {
+		if i := sort.SearchStrings(member.Enum, value); i < len(member.Enum) && member.Enum[i] == value {
+			return true
+		}
+	} else if e, ok := v.Interface().(validator); !ok || e.Valid() {
 		return true
 	}
 	w.add(CodeEnumValue, w.severity(), "value %q is not allowed", value)
