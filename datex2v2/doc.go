@@ -1,4 +1,4 @@
-// Package datex2v2 decodes DATEX II v2 documents: the vanilla v2.3 model and the typed
+// Package datex2v2 decodes and encodes DATEX II v2 documents: the vanilla v2.3 model and the typed
 // extensions of the German profiles (MDM Datenmodell für Baustellen 04-00-00, MDM Datenmodell
 // Verkehrsmeldungen 01-00-00, BaustellenInfo digital 04-03-00, StrategicRouting 01-00-00).
 //
@@ -8,7 +8,8 @@
 // fields. Which profile a document follows is not decided by this package: the importer takes
 // it from the feed configuration.
 //
-// The package only decodes. Use the importer to convert v2 into DATEX II v3.7 (datex2v3).
+// The package does not convert: the importer turns v2 into DATEX II v3.7 (datex2v3), the exporter
+// turns v3.7 into v2.
 //
 // Conventions as in datex2v3: type names are the DATEX II class names, a class with subclasses
 // has an interface <Class>G and an Unknown<Class> fallback, optional values are pointers,

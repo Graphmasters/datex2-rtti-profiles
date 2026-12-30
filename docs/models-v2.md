@@ -10,8 +10,8 @@ them from the
 schemas in `schemas/v2`, the same input it uses for the Go package `datex2v2`. A test fails when
 a diagram is out of date.
 
-`datex2v2` is a union of the vanilla v2.3 model and the typed extensions of the profiles. It only
-decodes: nothing in the module writes v2. Where the vanilla model and a profile give a member
+`datex2v2` is a union of the vanilla v2.3 model and the typed extensions of the profiles. It
+reads and writes v2. Where the vanilla model and a profile give a member
 different cardinalities, the union takes the looser one. The package `datex2v2/profile` then checks
 a document against the profile it is configured with (see [Architecture](architecture.md)).
 

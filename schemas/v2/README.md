@@ -2,7 +2,7 @@
 
 German: [README_de.md](README_de.md)
 
-`schemas/internal/gen` reads these schemas to generate the Go package `datex2v2`, a decode-only union of
+`schemas/internal/gen` reads these schemas to generate the Go package `datex2v2`, a union of
 the vanilla DATEX II v2.3 model and the typed extensions of the German profiles. The files are
 unchanged copies of the published schemas, except where noted.
 

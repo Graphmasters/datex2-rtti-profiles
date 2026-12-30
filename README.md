@@ -8,6 +8,32 @@ A DATEX II v3.7 profile for **roadworks, closures, alternative routes, and traff
 safety-related events**, and a Go module that reads DATEX II v2 data and writes it as v3.7 XML or
 JSON that follows this profile.
 
+## Motivation and goals
+
+Many German traffic data feeds still use DATEX II v2 profiles, most of them from the time of the MDM
+(Mobilitäts Daten Marktplatz), the predecessor of the Mobilithek: separate profiles for roadworks, traffic messages and
+alternative routes. Service providers ask for DATEX II v3 that follows the European reference profiles.
+This project helps to get from one to the other:
+
+1. **Document the existing MDM profiles.** [Class diagrams](https://graphmasters.github.io/datex2-rtti-profiles/models-v2/)
+   and one mapping page per profile show what each contains and which DATEX II version it is based on.
+2. **Offer scripts for building v3 profiles with the webtool.** `scripts/webtool.sh` and
+   `internal/tools/sel` turn a selection of the wizard into schemas
+   [reproducibly](https://graphmasters.github.io/datex2-rtti-profiles/profile/#how-it-was-made).
+3. **Make the migration from v2.3 to v3.7 easier.** Every
+   [mapping rule](https://graphmasters.github.io/datex2-rtti-profiles/mapping-v2/) is documented and implemented in the
+   converter, which reports what it changes or drops.
+4. **Offer one v3.7 profile for all existing MDM profiles.** `rtti-situation-v3.7` holds the content of
+   the separate v2 profiles in [one profile](https://graphmasters.github.io/datex2-rtti-profiles/profile/).
+5. **Stay compatible with the RRPs and the TISA RTTI 5-Star Rating.** The profile is built from the
+   Recommended Reference Profiles (RRPs) and has what the
+   [TISA criteria](https://graphmasters.github.io/datex2-rtti-profiles/tisa/) ask of the format.
+
+The [overview](https://graphmasters.github.io/datex2-rtti-profiles/#motivation-and-goals) of the documentation says more
+about each goal and its limits.
+
+## What is in the repository
+
 - **Profile** (`profile/rtti-situation-v3.7/`): built with the [DATEX II webtool](https://webtool.datex2.eu/wizard)
   from the RTTI Recommended Reference Profiles for roadworks, lane closures, road closures, bridge
   closures and temporary traffic management, which are binding, and the Part 8 enhanced rerouting.
