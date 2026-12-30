@@ -12,7 +12,7 @@ JSON that follows this profile.
 
 Many German traffic data feeds still use DATEX II v2 profiles, most of them from the time of the MDM
 (Mobilitäts Daten Marktplatz), the predecessor of the Mobilithek: separate profiles for roadworks, traffic messages and
-alternative routes. Service providers ask for DATEX II v3 that follows the European reference profiles.
+alternative routes. Service providers prefer DATEX II v3 that follows the European reference profiles.
 This project helps to get from one to the other:
 
 1. **Document the existing MDM profiles.** [Class diagrams](https://graphmasters.github.io/datex2-rtti-profiles/models-v2/)

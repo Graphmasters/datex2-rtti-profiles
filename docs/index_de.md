@@ -12,7 +12,7 @@ mit UML-Klassendiagrammen.
 Viele deutsche Verkehrsdaten-Feeds nutzen noch DATEX-II-v2-Profile, die meisten aus der Zeit des MDM
 (Mobilitäts Daten Marktplatz), des Vorgängers der Mobilithek. Für Baustellen, Verkehrsmeldungen und Alternativrouten gibt es
 je eigene Profile, und sie beruhen auf verschiedenen Versionen von v2. Diensteanbieter, die solche Daten
-nutzen, verlangen DATEX II v3 nach den europäischen Recommended Reference Profiles (RRPs). Dieses Projekt
+nutzen, bevorzugen DATEX II v3 nach den europäischen Recommended Reference Profiles (RRPs). Dieses Projekt
 hilft Herausgebern und Nutzern der Daten beim Weg vom einen zum anderen. Es hat fünf Ziele:
 
 1. **Die bisherigen MDM-Profile dokumentieren.** Das [v2-Modell](models-v2_de.md) zeigt die Klassen und

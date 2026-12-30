@@ -11,7 +11,7 @@ explains the data models and how each v2 profile is mapped onto v3.7, with UML c
 Many German traffic data feeds still use DATEX II v2 profiles, most of them from the time of the MDM
 (Mobilitäts Daten Marktplatz), the predecessor of the Mobilithek. There are separate profiles for roadworks, traffic
 messages and alternative routes, and they are based on different versions of v2. Service providers that
-use such data ask for DATEX II v3 that follows the European Recommended Reference Profiles (RRPs). This
+use such data prefer DATEX II v3 that follows the European Recommended Reference Profiles (RRPs). This
 project helps publishers and users of the data to get from one to the other. It has five goals:
 
 1. **Document the existing MDM profiles.** The [v2 model](models-v2.md) shows the classes and extensions

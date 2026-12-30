@@ -11,7 +11,7 @@ webtool selection files, the XML Schema (`xsd/`) and the JSON Schema (`json/`).
 
 ## Why this profile
 
-Service providers that ingest traffic data from road authorities ask for DATEX II v3 that follows
+Service providers that ingest traffic data from road authorities prefer DATEX II v3 that follows
 the EU Recommended Reference Profiles (RRP) of the RTTI regulation, with polylines or OpenLR as
 locations, lane-level impact and vehicle classes (see [TISA RTTI 5-Star Rating](tisa.md)). The
 profile combines what roadworks and traffic message feeds carry into one SituationPublication:

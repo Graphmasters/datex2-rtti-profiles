@@ -12,7 +12,7 @@ Schema (`xsd/`) und das JSON Schema (`json/`).
 
 ## Warum dieses Profil
 
-Diensteanbieter, die Verkehrsdaten von Straßenbehörden übernehmen, verlangen DATEX II v3 nach den
+Diensteanbieter, die Verkehrsdaten von Straßenbehörden übernehmen, bevorzugen DATEX II v3 nach den
 EU Recommended Reference Profiles (RRP) der RTTI-Verordnung, mit Polylinien oder OpenLR als
 Ortsangabe, Auswirkungen je Fahrstreifen und Fahrzeugklassen (siehe
 [TISA RTTI 5-Star Rating](tisa_de.md)). Das Profil fasst, was Baustellen- und

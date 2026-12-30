@@ -12,7 +12,7 @@ v3.7-XML oder -JSON nach diesem Profil schreibt.
 
 Viele deutsche Verkehrsdaten-Feeds nutzen noch DATEX-II-v2-Profile, die meisten aus der Zeit des MDM
 (Mobilitäts Daten Marktplatz), des Vorgängers der Mobilithek: eigene Profile für Baustellen, Verkehrsmeldungen und
-Alternativrouten. Diensteanbieter verlangen DATEX II v3 nach den europäischen Referenzprofilen. Dieses
+Alternativrouten. Diensteanbieter bevorzugen DATEX II v3 nach den europäischen Referenzprofilen. Dieses
 Projekt hilft beim Weg vom einen zum anderen:
 
 1. **Die bisherigen MDM-Profile dokumentieren.** [Klassendiagramme](https://graphmasters.github.io/datex2-rtti-profiles/models-v2_de/)
